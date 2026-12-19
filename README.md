@@ -21,7 +21,7 @@ Requirements: Elixir 1.18+ with Erlang/OTP (tested with Elixir 1.20.5 / OTP 29).
 
 Open <http://localhost:4000>. The first run fetches dependencies, creates `data/german_b1_dev.db`, runs migrations, imports the scenario seed deck and builds assets. Later runs reuse the same database. Seeding replaces stale seed cards (old exam-deck cards and their states/reviews are deleted automatically) while keeping your own custom cards and their history.
 
-To use a different port: `PORT=4001 ./run.sh`.
+To use a different port: `PORT=4001 ./run.sh`. To make the local dev server reachable on your home LAN: `HOST_IP=0.0.0.0 ./run.sh` (or set `HOST_IP` in `.env`).
 
 ### Docker Compose
 
