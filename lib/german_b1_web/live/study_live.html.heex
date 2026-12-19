@@ -30,6 +30,33 @@
             {@current.card.explanation}
           </p>
 
+          <div class="card-audio">
+            <button
+              :if={@current.card.kind == :recognize}
+              type="button"
+              class="btn btn-ghost btn-small"
+              data-speak={@current.card.prompt}
+            >
+              Prompt hören
+            </button>
+            <button
+              :if={@current.card.kind in [:produce, :cloze]}
+              type="button"
+              class="btn btn-ghost btn-small"
+              data-speak={@current.card.answer}
+            >
+              Antwort hören
+            </button>
+            <button
+              :if={@current.card.example}
+              type="button"
+              class="btn btn-ghost btn-small"
+              data-speak={@current.card.example}
+            >
+              Beispiel hören
+            </button>
+          </div>
+
           <div class="rating-grid">
             <button
               :for={rating <- [:again, :hard, :good, :easy]}
@@ -45,9 +72,19 @@
           </div>
         <% else %>
           <div class="card-divider"></div>
-          <button type="button" class="btn btn-primary" phx-click="reveal">
-            Antwort zeigen
-          </button>
+          <div class="card-audio">
+            <button type="button" class="btn btn-primary" phx-click="reveal">
+              Antwort zeigen
+            </button>
+            <button
+              :if={@current.card.kind == :recognize}
+              type="button"
+              class="btn btn-ghost"
+              data-speak={@current.card.prompt}
+            >
+              Prompt hören
+            </button>
+          </div>
         <% end %>
       </article>
 

@@ -37,3 +37,4 @@ config :phoenix,
 
 # Mock DeepSeek HTTP calls in tests.
 config :german_b1, GermanB1.Coach, req_options: [plug: {Req.Test, GermanB1.Coach}]
+config :german_b1, GermanB1.Speech, req_options: [plug: {Req.Test, GermanB1.Speech}]

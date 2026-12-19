@@ -67,8 +67,28 @@
               <%= case split_correction(message.content) do %>
                 <% {reply, nil} -> %>
                   <span>{reply}</span>
+                  <div class="msg-actions">
+                    <button
+                      :if={reply != ""}
+                      type="button"
+                      class="btn btn-ghost btn-small"
+                      data-speak={reply}
+                    >
+                      Vorlesen
+                    </button>
+                  </div>
                 <% {reply, correction} -> %>
                   <span>{reply}</span>
+                  <div class="msg-actions">
+                    <button
+                      :if={reply != ""}
+                      type="button"
+                      class="btn btn-ghost btn-small"
+                      data-speak={reply}
+                    >
+                      Vorlesen
+                    </button>
+                  </div>
                   <div class="correction">
                     <strong>Korrektur:</strong>{correction}
                   </div>
@@ -82,7 +102,13 @@
 
         <p :if={@error} class="chat-error" role="alert">{@error}</p>
 
-        <form id="chat-form" phx-change="change_input" phx-submit="send" class="chat-form">
+        <form
+          id="chat-form"
+          phx-change="change_input"
+          phx-submit="send"
+          phx-hook="VoiceInput"
+          class="chat-form"
+        >
           <label class="sr-only" for="chat-message">Deine Nachricht auf Deutsch</label>
           <textarea
             id="chat-message"
@@ -90,9 +116,22 @@
             placeholder="Schreib auf Deutsch …"
             disabled={@loading}
           >{@input}</textarea>
-          <button type="submit" class="btn btn-primary" disabled={@loading}>
-            Nachricht senden
-          </button>
+          <div class="chat-actions">
+            <button
+              type="button"
+              id="mic-button"
+              class="btn btn-ghost mic-btn"
+              data-mic-button
+              aria-label="Sprachnachricht aufnehmen"
+              hidden
+            >
+              Aufnehmen
+            </button>
+            <button type="submit" class="btn btn-primary" disabled={@loading}>
+              Nachricht senden
+            </button>
+          </div>
+          <span class="voice-status" data-voice-status aria-live="polite"></span>
         </form>
 
         <p class="chat-note">

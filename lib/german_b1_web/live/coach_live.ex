@@ -59,6 +59,38 @@ defmodule GermanB1Web.CoachLive do
 
   def handle_event("send", _params, socket), do: {:noreply, socket}
 
+  def handle_event("transcript", %{"text" => text}, socket) do
+    text = text |> to_string() |> String.trim()
+
+    if text == "" do
+      {:noreply, socket}
+    else
+      input =
+        case String.trim(socket.assigns.input) do
+          "" -> text
+          existing -> existing <> " " <> text
+        end
+
+      {:noreply, assign(socket, input: input, error: nil)}
+    end
+  end
+
+  def handle_event("transcript", _params, socket), do: {:noreply, socket}
+
+  def handle_event("voice_error", params, socket) when is_map(params) do
+    message =
+      case params |> Map.get("message", "") |> to_string() |> String.trim() do
+        "" -> "Sprachaufnahme fehlgeschlagen."
+        trimmed -> trimmed
+      end
+
+    {:noreply, assign(socket, :error, message)}
+  end
+
+  def handle_event("voice_error", _params, socket) do
+    {:noreply, assign(socket, :error, "Sprachaufnahme fehlgeschlagen.")}
+  end
+
   def handle_event("reset", _params, socket) when not socket.assigns.loading do
     case socket.assigns.active do
       nil -> {:noreply, socket}

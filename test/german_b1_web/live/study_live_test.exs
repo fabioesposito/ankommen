@@ -194,6 +194,88 @@ defmodule GermanB1Web.StudyLiveTest do
     assert Repo.aggregate(Review, :count, :id) == 1
   end
 
+  test "shows listening controls without spoilers for recognize cards", %{conn: conn} do
+    Study.get_settings(Date.utc_today())
+
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("w01-arbeit-01", %{
+          "kind" => "recognize",
+          "prompt" => "Guten Morgen",
+          "answer" => "Good morning",
+          "example" => "Guten Morgen, wie geht es Ihnen?"
+        })
+      ])
+
+    {:ok, view, html} = live(conn, ~p"/lernen")
+
+    assert html =~ "Prompt hören"
+    assert html =~ ~s(data-speak="Guten Morgen")
+    refute html =~ "Beispiel hören"
+    refute html =~ ~s(data-speak="Guten Morgen, wie geht es Ihnen?")
+    refute html =~ ~s(data-speak="Good morning")
+
+    html = render_click(view, "reveal")
+
+    assert html =~ "Prompt hören"
+    assert html =~ "Beispiel hören"
+    assert html =~ ~s(data-speak="Guten Morgen, wie geht es Ihnen?")
+    refute html =~ "Antwort hören"
+    refute html =~ ~s(data-speak="Good morning")
+  end
+
+  test "produce cards reveal German answer and example audio only after reveal", %{conn: conn} do
+    Study.get_settings(Date.utc_today())
+
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("w01-arbeit-01", %{
+          "kind" => "produce",
+          "prompt" => "I would like a coffee, please.",
+          "answer" => "Ich möchte bitte einen Kaffee.",
+          "example" => "Guten Tag, ich möchte bitte einen Kaffee."
+        })
+      ])
+
+    {:ok, view, html} = live(conn, ~p"/lernen")
+    refute html =~ "data-speak"
+
+    html = render_click(view, "reveal")
+
+    assert html =~ "Antwort hören"
+    assert html =~ "Beispiel hören"
+    assert html =~ ~s(data-speak="Ich möchte bitte einen Kaffee.")
+    assert html =~ ~s(data-speak="Guten Tag, ich möchte bitte einen Kaffee.")
+    refute html =~ ~s(data-speak="I would like a coffee, please.")
+  end
+
+  test "cloze cards reveal answer and example audio without speaking the blanked prompt", %{
+    conn: conn
+  } do
+    Study.get_settings(Date.utc_today())
+
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("w01-arbeit-07", %{
+          "kind" => "cloze",
+          "prompt" => "Ich ___ heute im Homeoffice. (arbeiten, Präsens)",
+          "answer" => "arbeite",
+          "example" => "Ich arbeite heute im Homeoffice."
+        })
+      ])
+
+    {:ok, view, html} = live(conn, ~p"/lernen")
+    refute html =~ "data-speak"
+
+    html = render_click(view, "reveal")
+
+    assert html =~ "Antwort hören"
+    assert html =~ "Beispiel hören"
+    assert html =~ ~s(data-speak="arbeite")
+    assert html =~ ~s(data-speak="Ich arbeite heute im Homeoffice.")
+    refute html =~ ~s|data-speak="Ich ___ heute im Homeoffice. (arbeiten, Präsens)"|
+  end
+
   test "keeps the current card and shows a flash when persistence fails", %{conn: conn} do
     Study.get_settings(Date.utc_today())
 
