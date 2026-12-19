@@ -12,11 +12,20 @@ defmodule GermanB1.Study.Review do
     field :interval_after, :integer, default: 0
 
     belongs_to :card, Card
+    belongs_to :profile, GermanB1.Profiles.Profile
   end
 
   def changeset(review, attrs) do
     review
-    |> cast(attrs, [:card_id, :rating, :prev_state, :new_state, :reviewed_at, :interval_after])
+    |> cast(attrs, [
+      :card_id,
+      :rating,
+      :prev_state,
+      :new_state,
+      :reviewed_at,
+      :interval_after,
+      :profile_id
+    ])
     |> validate_required([
       :card_id,
       :rating,

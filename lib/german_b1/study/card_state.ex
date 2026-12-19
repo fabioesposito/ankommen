@@ -15,6 +15,7 @@ defmodule GermanB1.Study.CardState do
     field :introduced_at, :utc_datetime
 
     belongs_to :card, Card
+    belongs_to :profile, GermanB1.Profiles.Profile
 
     timestamps(type: :utc_datetime)
   end
@@ -30,7 +31,8 @@ defmodule GermanB1.Study.CardState do
       :lapses,
       :step,
       :introduced_at,
-      :card_id
+      :card_id,
+      :profile_id
     ])
     |> validate_required([:state, :interval_days, :ease, :repetitions, :lapses, :step])
   end

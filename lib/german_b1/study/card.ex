@@ -22,6 +22,7 @@ defmodule GermanB1.Study.Card do
     field :item_type, Ecto.Enum, values: [:phrase, :vocab]
     field :source, Ecto.Enum, values: [:seed, :user, :ai], default: :seed
 
+    belongs_to :profile, GermanB1.Profiles.Profile
     has_one :state, CardState
 
     timestamps(type: :utc_datetime)

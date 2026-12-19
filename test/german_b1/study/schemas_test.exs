@@ -42,6 +42,7 @@ defmodule GermanB1.Study.SchemasTest do
     assert "item_key" in card_columns
     assert "scenario" in card_columns
     assert "item_type" in card_columns
+    assert "profile_id" in card_columns
     refute "grammar_topic" in card_columns
 
     setting_columns =
@@ -49,6 +50,19 @@ defmodule GermanB1.Study.SchemasTest do
 
     refute "target_date" in setting_columns
     assert "start_date" in setting_columns
+    assert "profile_id" in setting_columns
+
+    for table <- ~w(card_states reviews) do
+      columns =
+        Repo.query!("PRAGMA table_info(#{table})", []).rows |> Enum.map(&Enum.at(&1, 1))
+
+      assert "profile_id" in columns
+    end
+
+    assert Repo.query!(
+             "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'profiles'",
+             []
+           ).rows == [["profiles"]]
   end
 
   describe "Setting.changeset/2" do
