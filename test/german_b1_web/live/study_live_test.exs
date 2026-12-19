@@ -43,6 +43,7 @@ defmodule GermanB1Web.StudyLiveTest do
     refute html =~ "Nochmal"
     assert html =~ "Antwort zeigen"
     assert html =~ "Beenden"
+    assert html =~ "0 heute wiederholt"
   end
 
   test "revealing shows answer, example and rating previews", %{conn: conn} do
@@ -106,6 +107,7 @@ defmodule GermanB1Web.StudyLiveTest do
     assert html =~ "Guten Morgen"
     refute html =~ "Good morning"
     assert html =~ "Antwort zeigen"
+    assert html =~ "1 heute wiederholt"
 
     render_click(view, "reveal")
     html = render_click(view, "rate", %{"rating" => "4"})
@@ -117,6 +119,7 @@ defmodule GermanB1Web.StudyLiveTest do
 
     assert html =~ "Runde beendet"
     assert html =~ "2 Karten"
+    assert html =~ "2 heute wiederholt"
     assert html =~ "Zur Übersicht"
     assert html =~ "Nochmal prüfen"
   end

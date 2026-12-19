@@ -44,6 +44,8 @@ defmodule GermanB1Web.ProgressLiveTest do
     {:ok, _view, html} = live(conn, ~p"/fortschritt")
 
     assert html =~ "Tag 1 / 90"
+    assert html =~ "Karten gesehen"
+    refute html =~ ">Gelernt<"
     assert html =~ "1 / 300"
     assert html =~ "Eigene Karten"
     assert html =~ "Heute wiederholt"

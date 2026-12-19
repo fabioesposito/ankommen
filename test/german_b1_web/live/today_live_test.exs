@@ -56,6 +56,8 @@ defmodule GermanB1Web.TodayLiveTest do
     assert html =~ "Ankommen &amp; Grundlagen"
     assert html =~ "1 fällig"
     assert html =~ "2 neue Karten"
+    assert html =~ "Karten gesehen"
+    refute html =~ ">Gelernt<"
 
     for label <- ["Arbeit", "Alltag", "Behörde", "Sprache"] do
       assert html =~ label
@@ -86,7 +88,14 @@ defmodule GermanB1Web.TodayLiveTest do
 
     view |> form("#settings-form", %{"new_per_day" => "11"}) |> render_submit()
 
-    assert render(view) =~ "must be less than or equal to"
+    html = render(view)
+    assert html =~ "Bitte eine Zahl von 0 bis 10 eingeben."
+    refute html =~ "%{"
+    assert Repo.get!(Setting, 1).new_per_day == 7
+
+    view |> form("#settings-form", %{"new_per_day" => ""}) |> render_submit()
+
+    assert render(view) =~ "Bitte eine Zahl von 0 bis 10 eingeben."
     assert Repo.get!(Setting, 1).new_per_day == 7
   end
 

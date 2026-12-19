@@ -179,6 +179,23 @@ defmodule GermanB1Web.CardsLiveTest do
     assert html =~ "Bitte einen Prompt angeben."
     assert Repo.aggregate(Card, :count, :id) == 5
     assert render(view) =~ "5 Karten"
+
+    long_prompt = String.duplicate("a", 501)
+
+    html =
+      render_submit(view, "save_card", %{
+        "card" => %{
+          "prompt" => long_prompt,
+          "answer" => "Antwort",
+          "example" => "",
+          "explanation" => "",
+          "track" => "arbeit"
+        }
+      })
+
+    assert html =~ "Der Prompt darf höchstens 500 Zeichen lang sein."
+    refute html =~ "%{count}"
+    assert Repo.aggregate(Card, :count, :id) == 5
   end
 
   test "paginates 50 per page and next-page click loads the rest", %{conn: conn} do

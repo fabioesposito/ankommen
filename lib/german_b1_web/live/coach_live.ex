@@ -29,7 +29,7 @@ defmodule GermanB1Web.CoachLive do
   def handle_event("select_scenario", _params, socket), do: {:noreply, socket}
 
   def handle_event("change_input", %{"message" => text}, socket) do
-    {:noreply, assign(socket, :input, text)}
+    {:noreply, assign(socket, input: text, error: nil)}
   end
 
   def handle_event("change_input", _params, socket), do: {:noreply, socket}
@@ -37,18 +37,23 @@ defmodule GermanB1Web.CoachLive do
   def handle_event("send", %{"message" => text}, socket) do
     text = String.trim(to_string(text))
 
-    if text == "" or socket.assigns.loading or is_nil(socket.assigns.active) do
-      {:noreply, socket}
-    else
-      active = socket.assigns.active
-      history = socket.assigns.messages ++ [%{role: "user", content: text}]
+    cond do
+      is_nil(socket.assigns.active) or socket.assigns.loading ->
+        {:noreply, socket}
 
-      socket =
-        socket
-        |> assign(messages: history, input: "", loading: true, error: nil)
-        |> start_async(:coach_reply, fn -> Coach.reply(active.id, history) end)
+      text == "" ->
+        {:noreply, assign(socket, :error, "Bitte schreibe eine Nachricht.")}
 
-      {:noreply, socket}
+      true ->
+        active = socket.assigns.active
+        history = socket.assigns.messages ++ [%{role: "user", content: text}]
+
+        socket =
+          socket
+          |> assign(messages: history, input: "", loading: true, error: nil)
+          |> start_async(:coach_reply, fn -> Coach.reply(active.id, history) end)
+
+        {:noreply, socket}
     end
   end
 

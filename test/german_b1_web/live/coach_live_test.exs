@@ -122,7 +122,11 @@ defmodule GermanB1Web.CoachLiveTest do
     html = render_submit(view, "send", %{"message" => "   \n  "})
     refute_receive :http_called, 50
 
+    assert html =~ "Bitte schreibe eine Nachricht."
     assert html =~ "Guten Tag! Sie sind heute in der Arztpraxis."
     refute html =~ "Coach antwortet"
+
+    html = render_submit(view, "change_input", %{"message" => "Ich habe Kopfschmerzen."})
+    refute html =~ "Bitte schreibe eine Nachricht."
   end
 end

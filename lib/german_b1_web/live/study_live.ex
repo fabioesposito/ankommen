@@ -52,6 +52,7 @@ defmodule GermanB1Web.StudyLive do
       queue: queue,
       current: List.first(queue),
       revealed: false,
+      reviews_today: Study.dashboard(now).reviews_today,
       session_counts: %{again: 0, hard: 0, good: 0, easy: 0}
     )
   end
@@ -86,6 +87,7 @@ defmodule GermanB1Web.StudyLive do
              queue: queue,
              current: List.first(queue),
              revealed: false,
+             reviews_today: Study.dashboard(now).reviews_today,
              session_counts: counts
            )}
 

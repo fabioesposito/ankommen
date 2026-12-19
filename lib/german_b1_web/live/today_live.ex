@@ -23,14 +23,12 @@ defmodule GermanB1Web.TodayLive do
     assign(socket, :dashboard, Study.dashboard())
   end
 
-  defp settings_error(changeset) do
-    case changeset.errors do
-      [{_field, {message, _opts}} | _] ->
-        "Einstellungen konnten nicht gespeichert werden: #{message}"
+  defp settings_error(%Ecto.Changeset{errors: [_ | _]}) do
+    "Einstellungen konnten nicht gespeichert werden: Bitte eine Zahl von 0 bis 10 eingeben."
+  end
 
-      _ ->
-        "Einstellungen konnten nicht gespeichert werden."
-    end
+  defp settings_error(_changeset) do
+    "Einstellungen konnten nicht gespeichert werden."
   end
 
   defp ready?(dashboard), do: dashboard.due_reviews == 0 and dashboard.new_left == 0

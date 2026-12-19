@@ -36,10 +36,19 @@ defmodule GermanB1.Study do
 
   def update_settings(attrs) do
     attrs = Map.take(attrs, ["new_per_day", :new_per_day])
+    setting = get_settings()
+    raw = Map.get(attrs, "new_per_day", Map.get(attrs, :new_per_day))
 
-    get_settings()
-    |> Setting.changeset(attrs)
-    |> Repo.update()
+    if is_binary(raw) and String.trim(raw) == "" do
+      {:error,
+       setting
+       |> Ecto.Changeset.change()
+       |> Ecto.Changeset.add_error(:new_per_day, "can't be blank")}
+    else
+      setting
+      |> Setting.changeset(attrs)
+      |> Repo.update()
+    end
   end
 
   # SEEDING --------------------------------------------------------------------

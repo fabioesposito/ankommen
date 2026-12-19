@@ -42,6 +42,9 @@ defmodule GermanB1.StudyTest do
       assert {:error, changeset} = Study.update_settings(%{"new_per_day" => "11"})
       assert {"must be less than or equal to %{number}", _} = changeset.errors[:new_per_day]
       assert {:error, _} = Study.update_settings(%{"new_per_day" => "-1"})
+      assert {:error, _} = Study.update_settings(%{"new_per_day" => ""})
+      assert {:error, _} = Study.update_settings(%{"new_per_day" => "  "})
+      assert Repo.get!(Setting, 1).new_per_day == 7
       assert {:ok, %Setting{new_per_day: 0}} = Study.update_settings(%{"new_per_day" => "0"})
     end
   end

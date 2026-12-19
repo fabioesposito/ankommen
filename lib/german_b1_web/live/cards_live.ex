@@ -80,16 +80,29 @@ defmodule GermanB1Web.CardsLive do
   end
 
   defp form_errors(changeset) do
-    Enum.reduce(changeset.errors, %{}, fn {field, {message, _opts}}, acc ->
-      text =
-        case {field, message} do
-          {:prompt, "can't be blank"} -> "Bitte einen Prompt angeben."
-          {:answer, "can't be blank"} -> "Bitte eine Antwort angeben."
-          {:track, _} -> "Bitte eine Kategorie wählen."
-          {_field, other} -> other
-        end
-
+    Enum.reduce(changeset.errors, %{}, fn {field, {message, opts}}, acc ->
+      text = translate_error(field, message, opts)
       Map.update(acc, Atom.to_string(field), [text], &[text | &1])
+    end)
+  end
+
+  defp translate_error(:prompt, "can't be blank", _opts), do: "Bitte einen Prompt angeben."
+  defp translate_error(:answer, "can't be blank", _opts), do: "Bitte eine Antwort angeben."
+  defp translate_error(:track, _message, _opts), do: "Bitte eine Kategorie wählen."
+
+  defp translate_error(:prompt, "should be at most %{count} character(s)", opts) do
+    "Der Prompt darf höchstens #{opts[:count]} Zeichen lang sein."
+  end
+
+  defp translate_error(:answer, "should be at most %{count} character(s)", opts) do
+    "Die Antwort darf höchstens #{opts[:count]} Zeichen lang sein."
+  end
+
+  defp translate_error(_field, "is invalid", _opts), do: "Bitte eine gültige Eingabe machen."
+
+  defp translate_error(_field, message, opts) do
+    Regex.replace(~r/%{(\w+)}/, message, fn _, key ->
+      opts |> Keyword.get(String.to_existing_atom(key), key) |> to_string()
     end)
   end
 
