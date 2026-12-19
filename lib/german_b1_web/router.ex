@@ -14,5 +14,6 @@ defmodule GermanB1Web.Router do
     pipe_through :browser
 
     live "/", TodayLive, :today
+    live "/lernen", StudyLive, :study
   end
 end
