@@ -60,9 +60,230 @@ document.addEventListener("click", (event) => {
   speakText(text)
 })
 
+// STT: push-to-talk microphone for the Coach chat.
+const MIC_MAX_MS = 60_000
+const MIC_MIN_MS = 300
+
+const VoiceInput = {
+  mounted() {
+    this.button = this.el.querySelector("[data-mic-button]")
+    this.status = this.el.querySelector("[data-voice-status]")
+    this.recording = false
+    this.pending = false
+    this.recorder = null
+    this.stream = null
+    this.chunks = []
+    this.startedAt = 0
+    this.timer = null
+
+    const supported = !!(
+      navigator.mediaDevices &&
+      navigator.mediaDevices.getUserMedia &&
+      typeof MediaRecorder !== "undefined"
+    )
+
+    if (!this.button || !supported) return
+
+    this.button.hidden = false
+    this.onClick = () => this.toggle()
+    this.button.addEventListener("click", this.onClick)
+  },
+
+  destroyed() {
+    if (this.button && this.onClick) this.button.removeEventListener("click", this.onClick)
+    this.clearTimer()
+    this.cleanupStream()
+  },
+
+  clearTimer() {
+    if (this.timer) {
+      clearTimeout(this.timer)
+      this.timer = null
+    }
+  },
+
+  cleanupStream() {
+    if (this.stream) {
+      this.stream.getTracks().forEach((track) => track.stop())
+      this.stream = null
+    }
+  },
+
+  setButton(label, disabled) {
+    if (!this.button) return
+    this.button.textContent = label
+    this.button.disabled = !!disabled
+  },
+
+  setStatus(text) {
+    if (this.status) this.status.textContent = text
+  },
+
+  pushVoiceError(message) {
+    this.pushEvent("voice_error", {message})
+  },
+
+  resetUi() {
+    this.setButton("Aufnehmen", false)
+    this.setStatus("")
+  },
+
+  recorderOptions() {
+    if (MediaRecorder.isTypeSupported("audio/webm;codecs=opus")) {
+      return {mimeType: "audio/webm;codecs=opus"}
+    }
+
+    if (MediaRecorder.isTypeSupported("audio/ogg;codecs=opus")) {
+      return {mimeType: "audio/ogg;codecs=opus"}
+    }
+
+    return {}
+  },
+
+  microphoneErrorMessage(error) {
+    const name = error && error.name
+
+    if (name === "NotAllowedError" || name === "SecurityError") {
+      return "Bitte Mikrofonzugriff erlauben."
+    }
+
+    if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+      return "Kein Mikrofon gefunden."
+    }
+
+    return "Sprachaufnahme fehlgeschlagen."
+  },
+
+  async toggle() {
+    if (this.pending) return
+    if (this.recording) {
+      this.stop()
+      return
+    }
+    await this.start()
+  },
+
+  async start() {
+    this.pending = true
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({audio: true})
+      this.stream = stream
+
+      let recorder
+      try {
+        recorder = new MediaRecorder(stream, this.recorderOptions())
+      } catch (_error) {
+        recorder = new MediaRecorder(stream)
+      }
+
+      this.recorder = recorder
+      this.chunks = []
+      this.startedAt = Date.now()
+
+      recorder.ondataavailable = (event) => {
+        if (event.data && event.data.size > 0) this.chunks.push(event.data)
+      }
+      recorder.onstop = () => this.finishRecording()
+      recorder.onerror = () => {
+        this.cleanupStream()
+        this.recording = false
+        this.pending = false
+        this.resetUi()
+        this.pushVoiceError("Sprachaufnahme fehlgeschlagen.")
+      }
+
+      recorder.start()
+      this.recording = true
+      this.setButton("Stoppen", false)
+      this.setStatus("Aufnahme läuft …")
+      this.clearTimer()
+      this.timer = setTimeout(() => {
+        if (this.recording) this.stop()
+      }, MIC_MAX_MS)
+    } catch (error) {
+      this.cleanupStream()
+      this.recording = false
+      this.resetUi()
+      this.pushVoiceError(this.microphoneErrorMessage(error))
+    } finally {
+      this.pending = false
+    }
+  },
+
+  stop() {
+    this.clearTimer()
+
+    if (this.recorder && this.recorder.state !== "inactive") {
+      try {
+        this.recorder.stop()
+      } catch (_error) {
+        this.cleanupStream()
+        this.recording = false
+        this.resetUi()
+      }
+    } else {
+      this.cleanupStream()
+      this.recording = false
+      this.resetUi()
+    }
+  },
+
+  async finishRecording() {
+    const duration = Date.now() - this.startedAt
+    const blob = new Blob(this.chunks, {
+      type: (this.recorder && this.recorder.mimeType) || "audio/webm",
+    })
+
+    this.chunks = []
+    this.recorder = null
+    this.recording = false
+    this.cleanupStream()
+
+    if (duration < MIC_MIN_MS || blob.size === 0) {
+      this.resetUi()
+      return
+    }
+
+    this.setButton("Wird transkribiert …", true)
+    this.setStatus("Wird transkribiert …")
+
+    try {
+      const form = new FormData()
+      form.append("audio", blob, "recording.webm")
+
+      const response = await fetch("/api/transcribe", {
+        method: "POST",
+        headers: {"x-csrf-token": csrfToken},
+        body: form,
+      })
+
+      let data = null
+      try {
+        data = await response.json()
+      } catch (_error) {
+        data = null
+      }
+
+      if (response.ok && data && typeof data.text === "string" && data.text.trim() !== "") {
+        this.pushEvent("transcript", {text: data.text})
+      } else {
+        this.pushVoiceError(
+          (data && data.error) || "Sprachaufnahme konnte nicht verarbeitet werden."
+        )
+      }
+    } catch (_error) {
+      this.pushVoiceError("Sprachaufnahme konnte nicht verarbeitet werden.")
+    } finally {
+      this.resetUi()
+    }
+  },
+}
+
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
+  hooks: {VoiceInput},
 })
 
 liveSocket.connect()

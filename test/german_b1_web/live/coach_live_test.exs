@@ -109,6 +109,81 @@ defmodule GermanB1Web.CoachLiveTest do
     assert html =~ "Korrektur:"
   end
 
+  test "renders the VoiceInput hook and mic button when configured", %{conn: conn} do
+    System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+
+    {:ok, view, _html} = live(conn, ~p"/coach")
+    html = render_click(view, "select_scenario", %{"id" => "arbeit"})
+
+    assert html =~ ~s(phx-hook="VoiceInput")
+    assert html =~ ~s(id="mic-button")
+    assert html =~ "data-mic-button"
+    assert html =~ "Aufnehmen"
+    assert html =~ "data-voice-status"
+  end
+
+  test "appends transcripts to the input without sending", %{conn: conn} do
+    System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+
+    {:ok, view, _html} = live(conn, ~p"/coach")
+    render_click(view, "select_scenario", %{"id" => "arbeit"})
+    render_submit(view, "change_input", %{"message" => "Ich habe"})
+
+    html = render_submit(view, "transcript", %{"text" => "Kopfschmerzen."})
+
+    assert html =~ "Ich habe Kopfschmerzen."
+    assert html =~ "Guten Morgen! Lass uns mit dem Stand-up starten."
+    refute html =~ ~s(class="msg msg-user")
+
+    html = render_submit(view, "transcript", %{"text" => "   "})
+    assert html =~ "Ich habe Kopfschmerzen."
+
+    render_click(view, "select_scenario", %{"id" => "alltag"})
+    html = render_submit(view, "transcript", %{"text" => "Guten Tag"})
+
+    assert html =~ ">Guten Tag</textarea>"
+    refute html =~ "Ich habe Kopfschmerzen."
+  end
+
+  test "transcript clears a voice error and preserves messages", %{conn: conn} do
+    System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+
+    {:ok, view, _html} = live(conn, ~p"/coach")
+    render_click(view, "select_scenario", %{"id" => "arbeit"})
+
+    html = render_submit(view, "voice_error", %{"message" => "Bitte Mikrofonzugriff erlauben."})
+    assert html =~ "Bitte Mikrofonzugriff erlauben."
+    assert html =~ "Guten Morgen! Lass uns mit dem Stand-up starten."
+
+    html = render_submit(view, "transcript", %{"text" => "Hallo"})
+    refute html =~ "Bitte Mikrofonzugriff erlauben."
+    assert html =~ ">Hallo</textarea>"
+    assert html =~ "Guten Morgen! Lass uns mit dem Stand-up starten."
+    refute html =~ ~s(class="msg msg-user")
+  end
+
+  test "voice_error trims messages, preserves input and uses a fallback", %{conn: conn} do
+    System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+
+    {:ok, view, _html} = live(conn, ~p"/coach")
+    render_click(view, "select_scenario", %{"id" => "arbeit"})
+    render_submit(view, "change_input", %{"message" => "Ich habe"})
+
+    html = render_submit(view, "voice_error", %{"message" => "  Kein Mikrofon gefunden.  "})
+    assert html =~ "Kein Mikrofon gefunden."
+    refute html =~ "  Kein Mikrofon gefunden.  "
+    assert html =~ ">Ich habe</textarea>"
+    assert html =~ "Guten Morgen! Lass uns mit dem Stand-up starten."
+
+    html = render_submit(view, "voice_error", %{"message" => "   "})
+    assert html =~ "Sprachaufnahme fehlgeschlagen."
+    assert html =~ ">Ich habe</textarea>"
+
+    html = render_submit(view, "voice_error", %{})
+    assert html =~ "Sprachaufnahme fehlgeschlagen."
+    assert html =~ ">Ich habe</textarea>"
+  end
+
   test "shows a friendly error and preserves the conversation on API failure", %{conn: conn} do
     System.put_env("DEEPSEEK_API_KEY", "sk-secret")
 

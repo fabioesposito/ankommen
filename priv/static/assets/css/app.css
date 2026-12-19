@@ -1397,15 +1397,35 @@ kbd {
 
 .chat-form {
   display: flex;
+  flex-wrap: wrap;
   gap: 10px;
   align-items: flex-end;
 }
 
 .chat-form textarea {
-  flex: 1 1 auto;
+  flex: 1 1 220px;
   min-height: 54px;
   max-height: 160px;
   resize: vertical;
+}
+
+.chat-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.chat-actions .btn {
+  white-space: nowrap;
+}
+
+.chat-form .voice-status {
+  flex-basis: 100%;
+}
+
+.chat-form .voice-status:empty {
+  display: none;
 }
 
 .chat-note {
@@ -1612,6 +1632,16 @@ kbd {
 
   .chat-form .btn {
     width: 100%;
+  }
+
+  .chat-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .chat-actions .btn {
+    flex: 1 1 auto;
+    width: auto;
   }
 
   .msg {
