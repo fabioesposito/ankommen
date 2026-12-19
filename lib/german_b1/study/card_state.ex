@@ -34,6 +34,14 @@ defmodule GermanB1.Study.CardState do
       :card_id,
       :profile_id
     ])
-    |> validate_required([:state, :interval_days, :ease, :repetitions, :lapses, :step])
+    |> validate_required([
+      :state,
+      :interval_days,
+      :ease,
+      :repetitions,
+      :lapses,
+      :step,
+      :profile_id
+    ])
   end
 end

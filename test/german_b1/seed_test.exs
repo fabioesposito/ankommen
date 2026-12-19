@@ -1,8 +1,14 @@
 defmodule GermanB1.SeedTest do
   use GermanB1.DataCase, async: false
 
+  import GermanB1.Fixtures
+
   alias GermanB1.{Repo, Seed, Study}
   alias GermanB1.Study.{Card, CardState}
+
+  setup do
+    {:ok, profile: profile_fixture()}
+  end
 
   test "old exam deck seed files and grammar module are gone" do
     for path <- [
@@ -288,8 +294,10 @@ defmodule GermanB1.SeedTest do
     assert Seed.get_dialogue("unknown") == nil
   end
 
-  test "full scenario deck replaces old seed cards and preserves custom cards" do
-    Study.get_settings(~D[2026-12-19])
+  test "full scenario deck replaces old seed cards and preserves custom cards", %{
+    profile: profile
+  } do
+    Study.get_settings(profile.id, ~D[2026-12-19])
 
     {:ok, _} =
       Study.import_seed([
@@ -310,6 +318,7 @@ defmodule GermanB1.SeedTest do
 
     Repo.insert!(%GermanB1.Study.Review{
       card_id: old.id,
+      profile_id: profile.id,
       rating: 3,
       prev_state: :new,
       new_state: :learning,
@@ -318,10 +327,15 @@ defmodule GermanB1.SeedTest do
     })
 
     {:ok, custom} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+      Study.create_card(profile.id, %{
+        "prompt" => "Eigene Karte",
+        "answer" => "own",
+        "track" => "alltag"
+      })
 
     Repo.insert!(%GermanB1.Study.Review{
       card_id: custom.id,
+      profile_id: profile.id,
       rating: 3,
       prev_state: :new,
       new_state: :learning,
@@ -343,8 +357,8 @@ defmodule GermanB1.SeedTest do
     assert Seed.scenario_order() == [:nachbarn, :alltag, :behoerde, :arbeit]
   end
 
-  test "replace_seed/1 prunes stale seed cards and keeps custom cards" do
-    Study.get_settings(~D[2026-12-19])
+  test "replace_seed/1 prunes stale seed cards and keeps custom cards", %{profile: profile} do
+    Study.get_settings(profile.id, ~D[2026-12-19])
 
     {:ok, _} =
       Study.import_seed([
@@ -362,7 +376,11 @@ defmodule GermanB1.SeedTest do
       ])
 
     {:ok, custom} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+      Study.create_card(profile.id, %{
+        "prompt" => "Eigene Karte",
+        "answer" => "own",
+        "track" => "alltag"
+      })
 
     assert Repo.aggregate(Card, :count, :id) == 2
 

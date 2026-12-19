@@ -23,9 +23,7 @@ defmodule GermanB1Web.CardsLiveTest do
     )
   end
 
-  defp fixture do
-    Study.get_settings(Date.utc_today())
-
+  defp fixture(profile) do
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -54,7 +52,7 @@ defmodule GermanB1Web.CardsLiveTest do
       ])
 
     {:ok, custom} =
-      Study.create_card(%{
+      Study.create_card(profile.id, %{
         "prompt" => "Meine Karte",
         "answer" => "my card",
         "example" => "Sonderbeispiel",
@@ -64,8 +62,8 @@ defmodule GermanB1Web.CardsLiveTest do
     %{custom: custom}
   end
 
-  test "lists cards and total count", %{conn: conn} do
-    fixture()
+  test "lists cards and total count", %{conn: conn, profile: profile} do
+    fixture(profile)
     {:ok, _view, html} = live(conn, ~p"/karten")
 
     assert html =~ "Meine Karte"
@@ -77,8 +75,8 @@ defmodule GermanB1Web.CardsLiveTest do
     assert html =~ ~s(id="card-form")
   end
 
-  test "filters by search text, track, week and state", %{conn: conn} do
-    fixture()
+  test "filters by search text, track, week and state", %{conn: conn, profile: profile} do
+    fixture(profile)
     {:ok, view, _html} = live(conn, ~p"/karten")
 
     html =
@@ -115,7 +113,7 @@ defmodule GermanB1Web.CardsLiveTest do
     refute html =~ "die Unterlagen"
 
     card = Repo.get_by!(Card, external_id: "w01-alltag-01")
-    state = Repo.get_by!(CardState, card_id: card.id)
+    state = Repo.get_by!(CardState, card_id: card.id, profile_id: profile.id)
 
     Repo.update!(
       Ecto.Changeset.change(state,
@@ -139,8 +137,8 @@ defmodule GermanB1Web.CardsLiveTest do
     assert html =~ "4 Karten"
   end
 
-  test "creates a custom card and shows validation errors", %{conn: conn} do
-    fixture()
+  test "creates a custom card and shows validation errors", %{conn: conn, profile: profile} do
+    fixture(profile)
     {:ok, view, _html} = live(conn, ~p"/karten")
 
     html =
@@ -164,7 +162,7 @@ defmodule GermanB1Web.CardsLiveTest do
     assert card.week == 0
     assert card.kind == :produce
     assert card.track == :arbeit
-    assert Repo.get_by!(CardState, card_id: card.id).state == :new
+    assert Repo.get_by!(CardState, card_id: card.id, profile_id: profile.id).state == :new
 
     html =
       render_submit(view, "save_card", %{
@@ -200,8 +198,6 @@ defmodule GermanB1Web.CardsLiveTest do
   end
 
   test "paginates 50 per page and next-page click loads the rest", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     cards =
       for i <- 1..55 do
         seed_card("w01-arbeit-#{String.pad_leading(Integer.to_string(i), 3, "0")}", %{
@@ -230,8 +226,6 @@ defmodule GermanB1Web.CardsLiveTest do
   test "filters by kind, shows selects and accepts wortschatz custom cards", %{
     conn: conn
   } do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"prompt" => "Produce prompt", "answer" => "Produce answer"}),
@@ -285,9 +279,10 @@ defmodule GermanB1Web.CardsLiveTest do
     assert card.track == :wortschatz
   end
 
-  test "filters by scenario and item_type and shows scenario labels", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
+  test "filters by scenario and item_type and shows scenario labels", %{
+    conn: conn,
+    profile: profile
+  } do
     {:ok, _} =
       Study.import_seed([
         seed_card("p-nachbarn-01-produce", %{
@@ -316,7 +311,11 @@ defmodule GermanB1Web.CardsLiveTest do
       ])
 
     {:ok, _} =
-      Study.create_card(%{"prompt" => "Custom card", "answer" => "own", "track" => "alltag"})
+      Study.create_card(profile.id, %{
+        "prompt" => "Custom card",
+        "answer" => "own",
+        "track" => "alltag"
+      })
 
     {:ok, view, html} = live(conn, ~p"/karten")
 

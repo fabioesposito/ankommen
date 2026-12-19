@@ -3,7 +3,7 @@ defmodule GermanB1Web.DialogueLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias GermanB1.{Repo, Seed, Study}
+  alias GermanB1.{Repo, Seed}
   alias GermanB1.Study.Review
 
   setup do
@@ -34,7 +34,6 @@ defmodule GermanB1Web.DialogueLiveTest do
   test "partner turns are audio-first, text and translation toggles work, typed fallback works without key",
        %{conn: conn} do
     System.delete_env("DEEPSEEK_API_KEY")
-    Study.get_settings(Date.utc_today())
 
     {:ok, view, html} = live(conn, ~p"/dialoge/d-nachbarn-01")
 
@@ -84,7 +83,6 @@ defmodule GermanB1Web.DialogueLiveTest do
     conn: conn
   } do
     System.delete_env("DEEPSEEK_API_KEY")
-    Study.get_settings(Date.utc_today())
     {:ok, view, _html} = live(conn, ~p"/dialoge/d-nachbarn-01")
 
     # 8 turns: partner, you, partner, you ...
@@ -110,7 +108,6 @@ defmodule GermanB1Web.DialogueLiveTest do
   test "with key shows mic, appends transcript, keeps turn on voice error and checks full answer",
        %{conn: conn} do
     System.put_env("DEEPSEEK_API_KEY", "sk-test")
-    Study.get_settings(Date.utc_today())
     {:ok, view, _html} = live(conn, ~p"/dialoge/d-nachbarn-01")
 
     html = render_click(view, "next_turn")

@@ -35,9 +35,10 @@ defmodule GermanB1Web.ProgressLiveTest do
     )
   end
 
-  test "renders scenario progress, skills, custom cards, forecast and activity", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
+  test "renders scenario progress, skills, custom cards, forecast and activity", %{
+    conn: conn,
+    profile: profile
+  } do
     {:ok, _} =
       Study.import_seed(
         phrase_cards("nachbarn", 1, "p-nachbarn-01") ++
@@ -46,10 +47,21 @@ defmodule GermanB1Web.ProgressLiveTest do
       )
 
     {:ok, _custom} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+      Study.create_card(profile.id, %{
+        "prompt" => "Eigene Karte",
+        "answer" => "own",
+        "track" => "alltag"
+      })
 
     card = Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")
-    {:ok, _} = Study.review_card(card.id, :good, DateTime.utc_now() |> DateTime.truncate(:second))
+
+    {:ok, _} =
+      Study.review_card(
+        profile.id,
+        card.id,
+        :good,
+        DateTime.utc_now() |> DateTime.truncate(:second)
+      )
 
     {:ok, _view, html} = live(conn, ~p"/fortschritt")
 

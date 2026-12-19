@@ -221,11 +221,17 @@ defmodule GermanB1Web.StudyLive do
   defp assign_queue(socket) do
     now = DateTime.utc_now() |> DateTime.truncate(:second)
 
+    profile_id = socket.assigns.current_profile.id
+
     queue =
       if socket.assigns.filters.scenario == :unknown do
         []
       else
-        Study.build_queue(now, queue_opts(socket.assigns.scope, socket.assigns.filters))
+        Study.build_queue(
+          profile_id,
+          now,
+          queue_opts(socket.assigns.scope, socket.assigns.filters)
+        )
         |> Enum.map(fn card ->
           %{card: card, previews: Scheduler.preview(card.state, now)}
         end)
@@ -235,7 +241,7 @@ defmodule GermanB1Web.StudyLive do
       queue: queue,
       current: List.first(queue),
       revealed: false,
-      reviews_today: Study.dashboard(now).reviews_today,
+      reviews_today: Study.dashboard(profile_id, now).reviews_today,
       session_counts: %{again: 0, hard: 0, good: 0, easy: 0},
       listen_miss: nil,
       speak_hint: nil,
@@ -257,7 +263,7 @@ defmodule GermanB1Web.StudyLive do
   defp rate_current(current, rating, socket) do
     now = DateTime.utc_now() |> DateTime.truncate(:second)
 
-    case Study.review_card(current.card.id, rating, now) do
+    case Study.review_card(socket.assigns.current_profile.id, current.card.id, rating, now) do
       {:ok, updated_card} ->
         rest = tl(socket.assigns.queue)
 
@@ -280,7 +286,7 @@ defmodule GermanB1Web.StudyLive do
           queue: queue,
           current: List.first(queue),
           revealed: false,
-          reviews_today: Study.dashboard(now).reviews_today,
+          reviews_today: Study.dashboard(socket.assigns.current_profile.id, now).reviews_today,
           session_counts: counts,
           listen_miss: nil,
           speak_hint: nil,

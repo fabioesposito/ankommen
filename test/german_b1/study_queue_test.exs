@@ -2,7 +2,13 @@ defmodule GermanB1.StudyQueueTest do
   use GermanB1.DataCase, async: false
 
   alias GermanB1.{Repo, Study}
+  import GermanB1.Fixtures
+
   alias GermanB1.Study.{Card, CardState, Review}
+
+  setup do
+    {:ok, profile: profile_fixture()}
+  end
 
   @now ~U[2026-12-19 10:00:00Z]
 
@@ -25,14 +31,14 @@ defmodule GermanB1.StudyQueueTest do
 
   defp card_by_external(id), do: Repo.get_by!(Card, external_id: id)
 
-  defp set_state(external_id, attrs) do
+  defp set_state(profile_id, external_id, attrs) do
     card = card_by_external(external_id)
-    state = Repo.get_by!(CardState, card_id: card.id)
+    state = Repo.get_by!(CardState, card_id: card.id, profile_id: profile_id)
     Repo.update!(Ecto.Changeset.change(state, attrs))
   end
 
   describe "build_queue/1" do
-    test "returns custom card and week-1 cards first, limited by new_per_day" do
+    test "returns custom card and week-1 cards first, limited by new_per_day", %{profile: profile} do
       cards = [
         seed_card("w01-arbeit-01", %{"prompt" => "W1 eins"}),
         seed_card("w01-arbeit-02", %{"prompt" => "W1 zwei"}),
@@ -43,36 +49,42 @@ defmodule GermanB1.StudyQueueTest do
       {:ok, _} = Study.import_seed(cards)
 
       {:ok, custom} =
-        Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+        Study.create_card(profile.id, %{
+          "prompt" => "Eigene Karte",
+          "answer" => "own",
+          "track" => "alltag"
+        })
 
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "2"})
 
-      queue = Study.build_queue(@now)
+      queue = Study.build_queue(profile.id, @now)
 
       assert Enum.map(queue, & &1.prompt) == ["Eigene Karte", "W1 eins"]
       assert hd(queue).id == custom.id
       assert Enum.all?(queue, &(&1.state.state == :new))
     end
 
-    test "counts new cards introduced today against the daily allowance" do
+    test "counts new cards introduced today against the daily allowance", %{profile: profile} do
       cards = for i <- 1..4, do: seed_card("w01-arbeit-0#{i}", %{"prompt" => "Karte #{i}"})
       {:ok, _} = Study.import_seed(cards)
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "2"})
 
-      [first | _] = Study.build_queue(@now)
-      assert {:ok, reviewed} = Study.review_card(first.id, :good, @now)
+      [first | _] = Study.build_queue(profile.id, @now)
+      assert {:ok, reviewed} = Study.review_card(profile.id, first.id, :good, @now)
       assert reviewed.state.state == :learning
 
-      queue = Study.build_queue(@now)
+      queue = Study.build_queue(profile.id, @now)
       assert length(queue) == 1
       assert hd(queue).state.state == :new
       refute Enum.any?(queue, &(&1.id == first.id))
 
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "0"})
-      assert Study.build_queue(@now) == []
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "0"})
+      assert Study.build_queue(profile.id, @now) == []
     end
 
-    test "queues the whole overdue backlog ordered by due time, then new cards" do
+    test "queues the whole overdue backlog ordered by due time, then new cards", %{
+      profile: profile
+    } do
       review_cards =
         for i <- 0..39 do
           seed_card("w01-arbeit-r#{String.pad_leading(Integer.to_string(i), 2, "0")}", %{
@@ -95,22 +107,22 @@ defmodule GermanB1.StudyQueueTest do
       ]
 
       {:ok, _} = Study.import_seed(review_cards ++ learning_cards ++ other_cards)
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "3"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "3"})
 
       due_entries =
         for i <- 0..39 do
           id = "w01-arbeit-r#{String.pad_leading(Integer.to_string(i), 2, "0")}"
           due_at = DateTime.add(@now, -(i + 1) * 60, :second)
-          set_state(id, state: :review, due_at: due_at, interval_days: 10)
+          set_state(profile.id, id, state: :review, due_at: due_at, interval_days: 10)
           {card_by_external(id).id, due_at}
         end
 
       l1_due = DateTime.add(@now, -7200, :second)
       l2_due = DateTime.add(@now, -5400, :second)
-      set_state("w01-arbeit-l1", state: :learning, due_at: l1_due, step: 0)
-      set_state("w01-arbeit-l2", state: :learning, due_at: l2_due, step: 0)
+      set_state(profile.id, "w01-arbeit-l1", state: :learning, due_at: l1_due, step: 0)
+      set_state(profile.id, "w01-arbeit-l2", state: :learning, due_at: l2_due, step: 0)
 
-      set_state("w01-arbeit-f1",
+      set_state(profile.id, "w01-arbeit-f1",
         state: :review,
         due_at: DateTime.add(@now, 3600, :second),
         interval_days: 5
@@ -129,7 +141,7 @@ defmodule GermanB1.StudyQueueTest do
           card_by_external("w01-arbeit-#{suffix}").id
         end
 
-      queue = Study.build_queue(@now)
+      queue = Study.build_queue(profile.id, @now)
       queue_ids = Enum.map(queue, & &1.id)
 
       # 40 review + 2 learning due cards all fit, plus 3 new cards. Future review excluded.
@@ -141,27 +153,27 @@ defmodule GermanB1.StudyQueueTest do
       assert Enum.all?(Enum.drop(queue, 42), &(&1.state.state == :new))
     end
 
-    test "does not include future learning or review cards" do
+    test "does not include future learning or review cards", %{profile: profile} do
       {:ok, _} = Study.import_seed([seed_card("w01-arbeit-01")])
 
-      set_state("w01-arbeit-01",
+      set_state(profile.id, "w01-arbeit-01",
         state: :review,
         due_at: DateTime.add(@now, 1, :second),
         interval_days: 3
       )
 
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "0"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "0"})
 
-      assert Study.build_queue(@now) == []
+      assert Study.build_queue(profile.id, @now) == []
     end
   end
 
   describe "review_card/3" do
-    test "persists scheduler transitions, review log and introduced_at" do
+    test "persists scheduler transitions, review log and introduced_at", %{profile: profile} do
       {:ok, _} = Study.import_seed([seed_card("w01-arbeit-01")])
       card = card_by_external("w01-arbeit-01")
 
-      assert {:ok, updated} = Study.review_card(card.id, :good, @now)
+      assert {:ok, updated} = Study.review_card(profile.id, card.id, :good, @now)
       assert updated.state.state == :learning
       assert updated.state.step == 1
       assert updated.state.due_at == DateTime.add(@now, 600, :second)
@@ -176,7 +188,7 @@ defmodule GermanB1.StudyQueueTest do
       assert review.interval_after == 0
       assert review.reviewed_at == @now
 
-      assert {:ok, graduated} = Study.review_card(card.id, 4, @now)
+      assert {:ok, graduated} = Study.review_card(profile.id, card.id, 4, @now)
       assert graduated.state.state == :review
       assert graduated.state.interval_days == 4
       assert graduated.state.repetitions == 1
@@ -185,26 +197,28 @@ defmodule GermanB1.StudyQueueTest do
       assert Enum.sort(Enum.map(Repo.all(Review), & &1.rating)) == [3, 4]
     end
 
-    test "returns errors for unknown cards and invalid ratings without writing" do
+    test "returns errors for unknown cards and invalid ratings without writing", %{
+      profile: profile
+    } do
       {:ok, _} = Study.import_seed([seed_card("w01-arbeit-01")])
       card = card_by_external("w01-arbeit-01")
 
-      assert Study.review_card(999_999, :good, @now) == {:error, :not_found}
-      assert Study.review_card(card.id, 5, @now) == {:error, :invalid_rating}
-      assert Study.review_card(card.id, :bogus, @now) == {:error, :invalid_rating}
+      assert Study.review_card(profile.id, 999_999, :good, @now) == {:error, :not_found}
+      assert Study.review_card(profile.id, card.id, 5, @now) == {:error, :invalid_rating}
+      assert Study.review_card(profile.id, card.id, :bogus, @now) == {:error, :invalid_rating}
       assert Repo.aggregate(Review, :count, :id) == 0
 
-      state = Repo.get_by!(CardState, card_id: card.id)
+      state = Repo.get_by!(CardState, card_id: card.id, profile_id: profile.id)
       assert state.state == :new
       assert state.due_at == nil
       assert state.introduced_at == nil
     end
 
-    test "uses the atom rating when given an atom" do
+    test "uses the atom rating when given an atom", %{profile: profile} do
       {:ok, _} = Study.import_seed([seed_card("w01-arbeit-01")])
       card = card_by_external("w01-arbeit-01")
 
-      assert {:ok, updated} = Study.review_card(card.id, :again, @now)
+      assert {:ok, updated} = Study.review_card(profile.id, card.id, :again, @now)
       assert updated.state.state == :learning
       assert updated.state.due_at == DateTime.add(@now, 60, :second)
       assert [%Review{rating: 1}] = Repo.all(Review)
@@ -225,7 +239,7 @@ defmodule GermanB1.StudyQueueTest do
       :ok
     end
 
-    test "filters due and new cards by kind, scenario and item_type" do
+    test "filters due and new cards by kind, scenario and item_type", %{profile: profile} do
       cards = [
         seed_card("p-nachbarn-01-produce", %{
           "kind" => "produce",
@@ -248,35 +262,51 @@ defmodule GermanB1.StudyQueueTest do
       ]
 
       {:ok, _} = Study.import_seed(cards)
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "10"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "10"})
 
       {:ok, _} =
-        Study.create_card(%{"prompt" => "Custom", "answer" => "own", "track" => "alltag"})
+        Study.create_card(profile.id, %{
+          "prompt" => "Custom",
+          "answer" => "own",
+          "track" => "alltag"
+        })
 
-      assert Enum.map(Study.build_queue(@now, kind: :listen), & &1.prompt) == ["Listen"]
+      assert Enum.map(Study.build_queue(profile.id, @now, kind: :listen), & &1.prompt) == [
+               "Listen"
+             ]
 
-      assert Enum.map(Study.build_queue(@now, scenario: :nachbarn), & &1.prompt) |> Enum.sort() ==
+      assert Enum.map(Study.build_queue(profile.id, @now, scenario: :nachbarn), & &1.prompt)
+             |> Enum.sort() ==
                ["Listen", "Produce"]
 
-      assert Enum.map(Study.build_queue(@now, item_type: :vocab), & &1.prompt) == ["Alltag"]
+      assert Enum.map(Study.build_queue(profile.id, @now, item_type: :vocab), & &1.prompt) == [
+               "Alltag"
+             ]
 
-      assert Enum.any?(Study.build_queue(@now), &(&1.prompt == "Custom"))
-      refute Enum.any?(Study.build_queue(@now, scenario: :nachbarn), &(&1.prompt == "Custom"))
-      assert Study.build_queue(@now, scenario: :arbeit) == []
+      assert Enum.any?(Study.build_queue(profile.id, @now), &(&1.prompt == "Custom"))
 
-      [listen | _] = Study.build_queue(@now, kind: :listen)
-      {:ok, _} = Study.review_card(listen.id, :good, @now)
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "1"})
+      refute Enum.any?(
+               Study.build_queue(profile.id, @now, scenario: :nachbarn),
+               &(&1.prompt == "Custom")
+             )
 
-      assert Study.build_queue(@now, kind: :listen) == []
+      assert Study.build_queue(profile.id, @now, scenario: :arbeit) == []
+
+      [listen | _] = Study.build_queue(profile.id, @now, kind: :listen)
+      {:ok, _} = Study.review_card(profile.id, listen.id, :good, @now)
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "1"})
+
+      assert Study.build_queue(profile.id, @now, kind: :listen) == []
 
       assert Enum.map(
-               Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :listen),
+               Study.build_queue(profile.id, DateTime.add(@now, 20 * 60, :second), kind: :listen),
                & &1.prompt
              ) == ["Listen"]
     end
 
-    test "hides speak cards when unconfigured and restores them with state when configured" do
+    test "hides speak cards when unconfigured and restores them with state when configured", %{
+      profile: profile
+    } do
       cards = [
         seed_card("w01-arbeit-01", %{"prompt" => "Produce 1"}),
         seed_card("w01-arbeit-02", %{"kind" => "speak", "prompt" => "Speak 1"}),
@@ -284,31 +314,45 @@ defmodule GermanB1.StudyQueueTest do
       ]
 
       {:ok, _} = Study.import_seed(cards)
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "2"})
 
-      assert Enum.map(Study.build_queue(@now), & &1.prompt) == ["Produce 1", "Produce 2"]
-      assert Study.build_queue(@now, kind: :speak) == []
+      assert Enum.map(Study.build_queue(profile.id, @now), & &1.prompt) == [
+               "Produce 1",
+               "Produce 2"
+             ]
+
+      assert Study.build_queue(profile.id, @now, kind: :speak) == []
 
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
-      assert Enum.map(Study.build_queue(@now), & &1.prompt) == ["Produce 1", "Speak 1"]
-      assert Enum.map(Study.build_queue(@now, kind: :speak), & &1.prompt) == ["Speak 1"]
+
+      assert Enum.map(Study.build_queue(profile.id, @now), & &1.prompt) == [
+               "Produce 1",
+               "Speak 1"
+             ]
+
+      assert Enum.map(Study.build_queue(profile.id, @now, kind: :speak), & &1.prompt) == [
+               "Speak 1"
+             ]
 
       speak = card_by_external("w01-arbeit-02")
-      {:ok, _} = Study.review_card(speak.id, :good, @now)
+      {:ok, _} = Study.review_card(profile.id, speak.id, :good, @now)
       System.delete_env("DEEPSEEK_API_KEY")
 
-      assert Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :speak) == []
+      assert Study.build_queue(profile.id, DateTime.add(@now, 20 * 60, :second), kind: :speak) ==
+               []
 
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
 
       assert Enum.map(
-               Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :speak),
+               Study.build_queue(profile.id, DateTime.add(@now, 20 * 60, :second), kind: :speak),
                & &1.id
              ) ==
                [speak.id]
     end
 
-    test "speak reviews do not consume the new-card allowance while unconfigured" do
+    test "speak reviews do not consume the new-card allowance while unconfigured", %{
+      profile: profile
+    } do
       cards = [
         seed_card("w01-arbeit-01", %{"kind" => "speak", "prompt" => "Speak"}),
         seed_card("w01-arbeit-02", %{"prompt" => "Produce"})
@@ -317,14 +361,15 @@ defmodule GermanB1.StudyQueueTest do
       {:ok, _} = Study.import_seed(cards)
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
       speak = card_by_external("w01-arbeit-01")
-      {:ok, _} = Study.review_card(speak.id, :again, @now)
+      {:ok, _} = Study.review_card(profile.id, speak.id, :again, @now)
 
       System.delete_env("DEEPSEEK_API_KEY")
-      {:ok, _} = Study.update_settings(%{"new_per_day" => "1"})
+      {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "1"})
 
-      assert Enum.map(Study.build_queue(DateTime.add(@now, 5, :second)), & &1.prompt) == [
-               "Produce"
-             ]
+      assert Enum.map(Study.build_queue(profile.id, DateTime.add(@now, 5, :second)), & &1.prompt) ==
+               [
+                 "Produce"
+               ]
     end
   end
 end

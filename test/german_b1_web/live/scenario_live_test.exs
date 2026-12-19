@@ -7,7 +7,6 @@ defmodule GermanB1Web.ScenarioLiveTest do
   alias GermanB1.Study.{Card, CardState, Review}
 
   test "lists all four scenarios with progress and links", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
     {:ok, _} = Study.replace_seed(Seed.load_cards())
 
     card = Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")
@@ -41,7 +40,6 @@ defmodule GermanB1Web.ScenarioLiveTest do
   end
 
   test "shows scenario detail, practice links, phrases, dialogues and words", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
     {:ok, _} = Study.replace_seed(Seed.load_cards())
 
     card = Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")

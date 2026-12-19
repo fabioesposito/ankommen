@@ -12,7 +12,7 @@ defmodule GermanB1Web.ScenarioLive do
   end
 
   defp mount_index(socket) do
-    progress = Study.scenario_progress()
+    progress = Study.scenario_progress(socket.assigns.current_profile.id)
 
     items =
       Enum.map(Seed.load_scenarios(), fn scenario ->
@@ -44,7 +44,10 @@ defmodule GermanB1Web.ScenarioLive do
         )
 
       scenario ->
-        progress = Map.get(Study.scenario_progress(), String.to_atom(slug), empty_progress())
+        profile_id = socket.assigns.current_profile.id
+
+        progress =
+          Map.get(Study.scenario_progress(profile_id), String.to_atom(slug), empty_progress())
 
         assign(socket,
           page_title: scenario["title"],
@@ -52,7 +55,7 @@ defmodule GermanB1Web.ScenarioLive do
           not_found: false,
           progress: progress,
           search: "",
-          phrase_states: Study.scenario_item_states(String.to_atom(slug))
+          phrase_states: Study.scenario_item_states(profile_id, String.to_atom(slug))
         )
     end
   end

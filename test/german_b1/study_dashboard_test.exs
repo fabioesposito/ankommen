@@ -2,6 +2,8 @@ defmodule GermanB1.StudyDashboardTest do
   use GermanB1.DataCase, async: false
 
   alias GermanB1.{Repo, Seed, Study}
+  import GermanB1.Fixtures
+
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
   @now ~U[2026-12-19 10:00:00Z]
@@ -15,7 +17,7 @@ defmodule GermanB1.StudyDashboardTest do
         else: System.delete_env("DEEPSEEK_API_KEY")
     end)
 
-    :ok
+    {:ok, profile: profile_fixture()}
   end
 
   defp seed_card(id, attrs) do
@@ -67,15 +69,17 @@ defmodule GermanB1.StudyDashboardTest do
 
   defp card_by_external(id), do: Repo.get_by!(Card, external_id: id)
 
-  defp set_state(external_id, attrs) do
+  defp set_state(profile_id, external_id, attrs) do
     card = card_by_external(external_id)
-    state = Repo.get_by!(CardState, card_id: card.id)
+    state = Repo.get_by!(CardState, card_id: card.id, profile_id: profile_id)
     Repo.update!(Ecto.Changeset.change(state, attrs))
   end
 
-  test "fresh database returns scenario-first defaults without old deck fields" do
-    Study.get_settings(~D[2026-12-19])
-    dashboard = Study.dashboard(@now)
+  test "fresh database returns scenario-first defaults without old deck fields", %{
+    profile: profile
+  } do
+    Study.get_settings(profile.id, ~D[2026-12-19])
+    dashboard = Study.dashboard(profile.id, @now)
 
     assert dashboard.settings.new_per_day == 10
     assert dashboard.day == 1
@@ -107,31 +111,35 @@ defmodule GermanB1.StudyDashboardTest do
     refute Map.has_key?(dashboard, :weeks)
   end
 
-  test "settings accept 0..50 and reject out-of-range or blank values" do
-    Study.get_settings(~D[2026-12-19])
+  test "settings accept 0..50 and reject out-of-range or blank values", %{profile: profile} do
+    Study.get_settings(profile.id, ~D[2026-12-19])
 
-    assert {:ok, %Setting{new_per_day: 50}} = Study.update_settings(%{"new_per_day" => "50"})
-    assert {:ok, %Setting{new_per_day: 0}} = Study.update_settings(%{"new_per_day" => "0"})
-    assert {:error, changeset} = Study.update_settings(%{"new_per_day" => "51"})
+    assert {:ok, %Setting{new_per_day: 50}} =
+             Study.update_settings(profile.id, %{"new_per_day" => "50"})
+
+    assert {:ok, %Setting{new_per_day: 0}} =
+             Study.update_settings(profile.id, %{"new_per_day" => "0"})
+
+    assert {:error, changeset} = Study.update_settings(profile.id, %{"new_per_day" => "51"})
     assert {"must be less than or equal to %{number}", _} = changeset.errors[:new_per_day]
-    assert {:error, _} = Study.update_settings(%{"new_per_day" => "-1"})
-    assert {:error, _} = Study.update_settings(%{"new_per_day" => ""})
-    assert Repo.get!(Setting, 1).new_per_day == 0
+    assert {:error, _} = Study.update_settings(profile.id, %{"new_per_day" => "-1"})
+    assert {:error, _} = Study.update_settings(profile.id, %{"new_per_day" => ""})
+    assert Repo.get_by!(Setting, profile_id: profile.id).new_per_day == 0
   end
 
-  test "elapsed day is unbounded" do
-    Repo.insert!(%Setting{
-      id: 1,
-      new_per_day: 10,
-      start_date: Date.add(DateTime.to_date(@now), -120)
-    })
+  test "elapsed day is unbounded", %{profile: profile} do
+    setting = Repo.get_by!(Setting, profile_id: profile.id)
 
-    assert Study.dashboard(@now).day == 121
+    Repo.update!(
+      Ecto.Changeset.change(setting, start_date: Date.add(DateTime.to_date(@now), -120))
+    )
+
+    assert Study.dashboard(profile.id, @now).day == 121
   end
 
-  test "computes scenario metrics, skills and custom cards separately" do
+  test "computes scenario metrics, skills and custom cards separately", %{profile: profile} do
     System.put_env("DEEPSEEK_API_KEY", "sk-test")
-    Study.get_settings(~D[2026-12-19])
+    Study.get_settings(profile.id, ~D[2026-12-19])
 
     cards =
       phrase_cards("nachbarn", 1, "p-nachbarn-01") ++
@@ -141,27 +149,31 @@ defmodule GermanB1.StudyDashboardTest do
     {:ok, _} = Study.import_seed(cards)
 
     {:ok, _custom} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+      Study.create_card(profile.id, %{
+        "prompt" => "Eigene Karte",
+        "answer" => "own",
+        "track" => "alltag"
+      })
 
-    set_state("p-nachbarn-01-produce",
+    set_state(profile.id, "p-nachbarn-01-produce",
       state: :review,
       interval_days: 25,
       due_at: DateTime.add(@now, 30 * 86_400, :second)
     )
 
-    set_state("p-nachbarn-01-listen",
+    set_state(profile.id, "p-nachbarn-01-listen",
       state: :learning,
       step: 0,
       due_at: DateTime.add(@now, -3600, :second)
     )
 
-    set_state("p-nachbarn-01-speak",
+    set_state(profile.id, "p-nachbarn-01-speak",
       state: :review,
       interval_days: 3,
       due_at: DateTime.add(@now, 86_400, :second)
     )
 
-    set_state("w-nachbarn-01-produce",
+    set_state(profile.id, "w-nachbarn-01-produce",
       state: :learning,
       interval_days: 0,
       due_at: DateTime.add(@now, 600, :second)
@@ -170,10 +182,13 @@ defmodule GermanB1.StudyDashboardTest do
     custom = Repo.get_by!(Card, source: :user)
 
     Repo.update!(
-      Ecto.Changeset.change(Repo.get_by!(CardState, card_id: custom.id), state: :review)
+      Ecto.Changeset.change(
+        Repo.get_by!(CardState, card_id: custom.id, profile_id: profile.id),
+        state: :review
+      )
     )
 
-    dashboard = Study.dashboard(@now)
+    dashboard = Study.dashboard(profile.id, @now)
 
     assert dashboard.day == 1
     assert dashboard.seed_total == 10
@@ -205,25 +220,27 @@ defmodule GermanB1.StudyDashboardTest do
     assert hd(dashboard.forecast).count == 2
   end
 
-  test "speak cards are dormant in scenario metrics when unconfigured and restore with key" do
-    Study.get_settings(~D[2026-12-19])
+  test "speak cards are dormant in scenario metrics when unconfigured and restore with key", %{
+    profile: profile
+  } do
+    Study.get_settings(profile.id, ~D[2026-12-19])
     {:ok, _} = Study.import_seed(phrase_cards("nachbarn", 1, "p-nachbarn-01"))
 
     for id <- ["p-nachbarn-01-produce", "p-nachbarn-01-listen", "p-nachbarn-01-understand"] do
-      set_state(id,
+      set_state(profile.id, id,
         state: :review,
         interval_days: 25,
         due_at: DateTime.add(@now, 86_400, :second)
       )
     end
 
-    set_state("p-nachbarn-01-speak",
+    set_state(profile.id, "p-nachbarn-01-speak",
       state: :learning,
       interval_days: 0,
       due_at: DateTime.add(@now, -60, :second)
     )
 
-    dormant = Study.dashboard(@now)
+    dormant = Study.dashboard(profile.id, @now)
     dormant_s = Enum.find(dormant.scenarios, &(&1.slug == :nachbarn))
 
     assert dormant.seed_total == 3
@@ -232,7 +249,7 @@ defmodule GermanB1.StudyDashboardTest do
     assert dormant_s.phrase_mature == 1
 
     System.put_env("DEEPSEEK_API_KEY", "sk-test")
-    configured = Study.dashboard(@now)
+    configured = Study.dashboard(profile.id, @now)
     configured_s = Enum.find(configured.scenarios, &(&1.slug == :nachbarn))
 
     assert configured.seed_total == 4
@@ -241,8 +258,8 @@ defmodule GermanB1.StudyDashboardTest do
     assert configured_s.phrase_mature == 0
   end
 
-  test "caps new_left by unseen active cards and tracks streak/activity" do
-    Study.get_settings(~D[2026-12-19])
+  test "caps new_left by unseen active cards and tracks streak/activity", %{profile: profile} do
+    Study.get_settings(profile.id, ~D[2026-12-19])
 
     {:ok, _} =
       Study.import_seed([
@@ -251,11 +268,12 @@ defmodule GermanB1.StudyDashboardTest do
         seed_card("a-3", %{"prompt" => "Three"})
       ])
 
-    {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
+    {:ok, _} = Study.update_settings(profile.id, %{"new_per_day" => "2"})
     card = card_by_external("a-1")
 
     Repo.insert!(%Review{
       card_id: card.id,
+      profile_id: profile.id,
       rating: 3,
       prev_state: :new,
       new_state: :learning,
@@ -265,6 +283,7 @@ defmodule GermanB1.StudyDashboardTest do
 
     Repo.insert!(%Review{
       card_id: card.id,
+      profile_id: profile.id,
       rating: 3,
       prev_state: :learning,
       new_state: :learning,
@@ -272,7 +291,7 @@ defmodule GermanB1.StudyDashboardTest do
       interval_after: 0
     })
 
-    dashboard = Study.dashboard(@now)
+    dashboard = Study.dashboard(profile.id, @now)
 
     assert dashboard.new_left == 2
     assert dashboard.streak == 2

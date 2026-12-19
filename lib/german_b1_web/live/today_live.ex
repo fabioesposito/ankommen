@@ -10,7 +10,7 @@ defmodule GermanB1Web.TodayLive do
 
   @impl true
   def handle_event("save_settings", %{"new_per_day" => value}, socket) do
-    case Study.update_settings(%{"new_per_day" => value}) do
+    case Study.update_settings(socket.assigns.current_profile.id, %{"new_per_day" => value}) do
       {:ok, _setting} ->
         {:noreply, socket |> put_flash(:info, "Einstellungen gespeichert.") |> assign_dashboard()}
 
@@ -20,7 +20,7 @@ defmodule GermanB1Web.TodayLive do
   end
 
   defp assign_dashboard(socket) do
-    assign(socket, :dashboard, Study.dashboard())
+    assign(socket, :dashboard, Study.dashboard(socket.assigns.current_profile.id))
   end
 
   defp settings_error(%Ecto.Changeset{errors: [_ | _]}) do

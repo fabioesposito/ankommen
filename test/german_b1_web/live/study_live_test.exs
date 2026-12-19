@@ -24,8 +24,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "shows the prompt first and hides the answer until revealed", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -48,8 +46,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "revealing shows answer, example and rating previews", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -77,8 +73,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "rating Good re-appends learning card and Easy graduates it to completion", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -128,8 +122,6 @@ defmodule GermanB1Web.StudyLiveTest do
   test "keyboard reveals with space, ignores ratings before reveal and rates with 1-4", %{
     conn: conn
   } do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"prompt" => "Erste Karte", "answer" => "First answer"}),
@@ -166,8 +158,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "guards no-op events on an empty queue and restart stays safe", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"prompt" => "Nur eine Karte", "answer" => "Only one"})
@@ -196,8 +186,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "shows listening controls without spoilers for recognize cards", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -226,8 +214,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "produce cards reveal German answer and example audio only after reveal", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{
@@ -253,8 +239,6 @@ defmodule GermanB1Web.StudyLiveTest do
   test "cloze cards reveal answer and example audio without speaking the blanked prompt", %{
     conn: conn
   } do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-07", %{
@@ -278,8 +262,6 @@ defmodule GermanB1Web.StudyLiveTest do
   end
 
   test "keeps the current card and shows a flash when persistence fails", %{conn: conn} do
-    Study.get_settings(Date.utc_today())
-
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"prompt" => "Gleich weg", "answer" => "Gone soon"})
@@ -326,7 +308,6 @@ defmodule GermanB1Web.StudyLiveTest do
     end
 
     test "listen session renders controls and auto-rates correct dictation as Good", %{conn: conn} do
-      Study.get_settings(Date.utc_today())
       {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
 
       {:ok, view, html} = live(conn, ~p"/hoeren")
@@ -353,7 +334,6 @@ defmodule GermanB1Web.StudyLiveTest do
          %{
            conn: conn
          } do
-      Study.get_settings(Date.utc_today())
       {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
 
       {:ok, view, _html} = live(conn, ~p"/hoeren")
@@ -378,7 +358,6 @@ defmodule GermanB1Web.StudyLiveTest do
     end
 
     test "listen skip reveal shows rating grid and records the chosen rating", %{conn: conn} do
-      Study.get_settings(Date.utc_today())
       {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
 
       {:ok, view, _html} = live(conn, ~p"/hoeren")
@@ -394,7 +373,6 @@ defmodule GermanB1Web.StudyLiveTest do
 
     test "speak tab shows setup hint when ASR is unconfigured", %{conn: conn} do
       System.delete_env("DEEPSEEK_API_KEY")
-      Study.get_settings(Date.utc_today())
 
       {:ok, _view, html} = live(conn, ~p"/sprechen")
 
@@ -410,7 +388,6 @@ defmodule GermanB1Web.StudyLiveTest do
       conn: conn
     } do
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
-      Study.get_settings(Date.utc_today())
 
       {:ok, _} =
         Study.import_seed([
@@ -459,7 +436,6 @@ defmodule GermanB1Web.StudyLiveTest do
       conn: conn
     } do
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
-      Study.get_settings(Date.utc_today())
 
       {:ok, _} =
         Study.import_seed([
@@ -490,7 +466,6 @@ defmodule GermanB1Web.StudyLiveTest do
 
     test "main session includes speak only when configured", %{conn: conn} do
       System.delete_env("DEEPSEEK_API_KEY")
-      Study.get_settings(Date.utc_today())
 
       {:ok, _} =
         Study.import_seed([
@@ -518,7 +493,6 @@ defmodule GermanB1Web.StudyLiveTest do
     end
 
     test "layout navigation includes Hören and Sprechen but no Grammatik", %{conn: conn} do
-      Study.get_settings(Date.utc_today())
       {:ok, _view, html} = live(conn, ~p"/")
 
       assert html =~ ~s(href="/hoeren")
@@ -529,9 +503,8 @@ defmodule GermanB1Web.StudyLiveTest do
 
   describe "scenario filters and understand cards" do
     test "filters study queue by scenario and item_type and excludes custom cards in scenario sessions",
-         %{conn: conn} do
-      Study.get_settings(Date.utc_today())
-      Study.update_settings(%{"new_per_day" => "50"})
+         %{conn: conn, profile: profile} do
+      Study.update_settings(profile.id, %{"new_per_day" => "50"})
 
       nachbarn_phrase =
         Seed.expand_phrase_item(
@@ -577,7 +550,7 @@ defmodule GermanB1Web.StudyLiveTest do
       {:ok, _} = Study.import_seed(nachbarn_phrase ++ nachbarn_word ++ alltag_word)
 
       {:ok, _} =
-        Study.create_card(%{
+        Study.create_card(profile.id, %{
           "prompt" => "Custom phrase",
           "answer" => "eigene",
           "track" => "alltag"
@@ -605,8 +578,6 @@ defmodule GermanB1Web.StudyLiveTest do
 
     test "understand card plays German audio, hides English answer until reveal and records one review",
          %{conn: conn} do
-      Study.get_settings(Date.utc_today())
-
       understand =
         %{
           "id" => "p-nachbarn-01-understand",

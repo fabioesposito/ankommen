@@ -4,6 +4,7 @@ defmodule GermanB1.Study do
   import Ecto.Query
 
   alias GermanB1.{Curriculum, Repo, Scheduler, Seed, Speech}
+  alias GermanB1.Profiles.Profile
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
   @day_seconds 86_400
@@ -36,11 +37,11 @@ defmodule GermanB1.Study do
 
   # SETTINGS -------------------------------------------------------------------
 
-  def get_settings(today \\ Date.utc_today()) do
-    case Repo.get(Setting, 1) do
+  def get_settings(profile_id, today \\ Date.utc_today()) do
+    case Repo.get_by(Setting, profile_id: profile_id) do
       nil ->
         Repo.insert!(%Setting{
-          id: 1,
+          profile_id: profile_id,
           new_per_day: 10,
           start_date: today
         })
@@ -50,9 +51,9 @@ defmodule GermanB1.Study do
     end
   end
 
-  def update_settings(attrs) do
+  def update_settings(profile_id, attrs) do
     attrs = Map.take(attrs, ["new_per_day", :new_per_day])
-    setting = get_settings()
+    setting = get_settings(profile_id)
     raw = Map.get(attrs, "new_per_day", Map.get(attrs, :new_per_day))
 
     if is_binary(raw) and String.trim(raw) == "" do
@@ -70,10 +71,10 @@ defmodule GermanB1.Study do
   # SEEDING --------------------------------------------------------------------
 
   def import_seed(cards) when is_list(cards) do
-    get_settings()
-
     result =
       Repo.transaction(fn ->
+        profile_ids = Repo.all(from p in Profile, select: p.id)
+
         cards
         |> Enum.with_index()
         |> Enum.reduce(%{inserted: 0, updated: 0}, fn {card, index}, acc ->
@@ -81,7 +82,7 @@ defmodule GermanB1.Study do
 
           case find_seed_card(attrs.external_id) do
             nil ->
-              insert_seed_card(attrs, acc)
+              insert_seed_card(attrs, profile_ids, acc)
 
             existing ->
               update_seed_card(existing, attrs, acc)
@@ -102,10 +103,10 @@ defmodule GermanB1.Study do
   end
 
   def replace_seed(cards) when is_list(cards) do
-    get_settings()
-
     result =
       Repo.transaction(fn ->
+        profile_ids = Repo.all(from p in Profile, select: p.id)
+
         acc =
           cards
           |> Enum.with_index()
@@ -113,7 +114,7 @@ defmodule GermanB1.Study do
             attrs = normalize_seed_attrs(card, index)
 
             case find_seed_card(attrs.external_id) do
-              nil -> insert_seed_card(attrs, acc)
+              nil -> insert_seed_card(attrs, profile_ids, acc)
               existing -> update_seed_card(existing, attrs, acc)
             end
           end)
@@ -181,15 +182,25 @@ defmodule GermanB1.Study do
   defp find_seed_card(nil), do: nil
   defp find_seed_card(external_id), do: Repo.get_by(Card, external_id: external_id)
 
-  defp insert_seed_card(attrs, acc) do
+  defp insert_seed_card(attrs, profile_ids, acc) do
     changeset = Card.seed_changeset(%Card{}, attrs)
 
     with {:ok, card} <- Repo.insert(changeset),
-         {:ok, _state} <- Repo.insert(CardState.changeset(%CardState{}, %{card_id: card.id})) do
+         :ok <- insert_states_for_profiles(card.id, profile_ids) do
       %{acc | inserted: acc.inserted + 1}
     else
       {:error, changeset} -> Repo.rollback(changeset)
     end
+  end
+
+  defp insert_states_for_profiles(card_id, profile_ids) do
+    Enum.each(profile_ids, fn profile_id ->
+      %CardState{}
+      |> CardState.changeset(%{card_id: card_id, profile_id: profile_id})
+      |> Repo.insert!()
+    end)
+
+    :ok
   end
 
   defp update_seed_card(card, attrs, acc) do
@@ -199,13 +210,14 @@ defmodule GermanB1.Study do
     end
   end
 
-  def scenario_progress do
+  def scenario_progress(profile_id) do
     configured? = Speech.configured?()
 
     rows =
       Repo.all(
         from c in Card,
-          join: s in assoc(c, :state),
+          join: s in CardState,
+          on: s.card_id == c.id and s.profile_id == ^profile_id,
           where: c.scenario in ^@active_scenarios,
           select: {c.scenario, c.item_type, c.kind, c.item_key, s.state, s.interval_days}
       )
@@ -264,13 +276,14 @@ defmodule GermanB1.Study do
     end)
   end
 
-  def scenario_item_states(slug) when is_atom(slug) do
+  def scenario_item_states(profile_id, slug) when is_atom(slug) do
     configured? = Speech.configured?()
 
     rows =
       Repo.all(
         from c in Card,
-          join: s in assoc(c, :state),
+          join: s in CardState,
+          on: s.card_id == c.id and s.profile_id == ^profile_id,
           where: c.scenario == ^slug and not is_nil(c.item_key),
           select: {c.item_key, c.kind, s.state}
       )
@@ -302,17 +315,26 @@ defmodule GermanB1.Study do
 
   # CUSTOM CARDS ---------------------------------------------------------------
 
-  def create_card(attrs) do
+  def create_card(profile_id, attrs) do
     result =
       Repo.transaction(fn ->
         position = next_custom_position()
 
         changeset =
-          %Card{source: :user, week: 0, kind: :produce, position: position}
+          %Card{
+            source: :user,
+            week: 0,
+            kind: :produce,
+            position: position,
+            profile_id: profile_id
+          }
           |> Card.custom_changeset(attrs)
 
         with {:ok, card} <- Repo.insert(changeset),
-             {:ok, _state} <- Repo.insert(CardState.changeset(%CardState{}, %{card_id: card.id})) do
+             {:ok, _state} <-
+               Repo.insert(
+                 CardState.changeset(%CardState{}, %{card_id: card.id, profile_id: profile_id})
+               ) do
           Repo.preload(card, :state)
         else
           {:error, changeset} -> Repo.rollback(changeset)
@@ -335,9 +357,9 @@ defmodule GermanB1.Study do
 
   # BROWSING -------------------------------------------------------------------
 
-  def list_cards(filters \\ %{}) when is_map(filters) do
+  def list_cards(profile_id, filters \\ %{}) when is_map(filters) do
     filters = normalize_filters(filters)
-    base = filtered_cards_query(filters)
+    base = filtered_cards_query(profile_id, filters)
     total = Repo.aggregate(base, :count, :id)
     total_pages = max(ceil(total / @per_page), 1)
     page = filters.page |> max(1) |> min(total_pages)
@@ -348,7 +370,7 @@ defmodule GermanB1.Study do
       |> order_by([c], asc: c.week, asc: c.position, asc: c.id)
       |> limit(@per_page)
       |> offset(^offset)
-      |> preload(:state)
+      |> preload([c, s], state: s)
       |> Repo.all()
 
     %{cards: cards, total: total, page: page, total_pages: total_pages}
@@ -367,8 +389,12 @@ defmodule GermanB1.Study do
     }
   end
 
-  defp filtered_cards_query(filters) do
-    query = from c in Card, join: s in assoc(c, :state)
+  defp filtered_cards_query(profile_id, filters) do
+    query =
+      from c in Card,
+        join: s in CardState,
+        on: s.card_id == c.id and s.profile_id == ^profile_id,
+        where: c.source == :seed or c.profile_id == ^profile_id
 
     query
     |> filter_search(filters.q)
@@ -459,34 +485,38 @@ defmodule GermanB1.Study do
 
   # QUEUE AND REVIEWS ----------------------------------------------------------
 
-  def build_queue(now \\ DateTime.utc_now(), opts \\ []) do
+  def build_queue(profile_id, now \\ DateTime.utc_now(), opts \\ []) do
     now = DateTime.truncate(now, :second)
-    settings = get_settings(DateTime.to_date(now))
+    settings = get_settings(profile_id, DateTime.to_date(now))
     today = DateTime.to_date(now)
     day_start = utc_day_start(today)
     day_end = DateTime.add(day_start, @day_seconds, :second)
-    remaining = max(settings.new_per_day - count_new_introduced(day_start, day_end), 0)
+
+    remaining =
+      max(settings.new_per_day - count_new_introduced(profile_id, day_start, day_end), 0)
 
     due =
       from(c in Card,
-        join: s in assoc(c, :state),
+        join: s in CardState,
+        on: s.card_id == c.id and s.profile_id == ^profile_id,
         where: s.state in [:learning, :review] and s.due_at <= ^now,
         order_by: [asc: s.due_at, asc: c.id],
         preload: [state: s]
       )
-      |> apply_queue_opts(opts)
+      |> apply_queue_opts(profile_id, opts)
       |> Repo.all()
 
     new_cards =
       if remaining > 0 do
         from(c in Card,
-          join: s in assoc(c, :state),
+          join: s in CardState,
+          on: s.card_id == c.id and s.profile_id == ^profile_id,
           where: s.state == :new,
           order_by: [asc: c.week, asc: c.position, asc: c.id],
           limit: ^remaining,
           preload: [state: s]
         )
-        |> apply_queue_opts(opts)
+        |> apply_queue_opts(profile_id, opts)
         |> Repo.all()
       else
         []
@@ -495,7 +525,7 @@ defmodule GermanB1.Study do
     due ++ new_cards
   end
 
-  defp apply_queue_opts(query, opts) do
+  defp apply_queue_opts(query, profile_id, opts) do
     query =
       if Speech.configured?() do
         query
@@ -506,7 +536,11 @@ defmodule GermanB1.Study do
     query =
       case Keyword.get(opts, :scenario) do
         nil ->
-          from(c in query, where: c.source == :user or c.scenario in ^@active_scenarios)
+          from(c in query,
+            where:
+              (c.source == :user and c.profile_id == ^profile_id) or
+                c.scenario in ^@active_scenarios
+          )
 
         scenario ->
           from(c in query, where: c.scenario == ^scenario)
@@ -524,7 +558,7 @@ defmodule GermanB1.Study do
     end
   end
 
-  def review_card(card_id, rating, now \\ DateTime.utc_now()) do
+  def review_card(profile_id, card_id, rating, now \\ DateTime.utc_now()) do
     with rating when not is_nil(rating) <- normalize_rating(rating) do
       now = DateTime.truncate(now, :second)
 
@@ -535,9 +569,9 @@ defmodule GermanB1.Study do
               Repo.rollback(:not_found)
 
             card ->
-              case Repo.get_by(CardState, card_id: card.id) do
+              case Repo.get_by(CardState, card_id: card.id, profile_id: profile_id) do
                 nil -> Repo.rollback(:not_found)
-                state -> apply_review(card, state, rating, now)
+                state -> apply_review(profile_id, card, state, rating, now)
               end
           end
         end)
@@ -551,7 +585,7 @@ defmodule GermanB1.Study do
     end
   end
 
-  defp apply_review(card, state, rating, now) do
+  defp apply_review(profile_id, card, state, rating, now) do
     prev_state = state.state
     next = Scheduler.apply(state, rating, now)
 
@@ -562,6 +596,7 @@ defmodule GermanB1.Study do
 
     review_attrs = %{
       card_id: card.id,
+      profile_id: profile_id,
       rating: Scheduler.rating_value(rating),
       prev_state: prev_state,
       new_state: next.state,
@@ -583,10 +618,10 @@ defmodule GermanB1.Study do
 
   # DASHBOARD ------------------------------------------------------------------
 
-  def dashboard(now \\ DateTime.utc_now()) do
+  def dashboard(profile_id, now \\ DateTime.utc_now()) do
     now = DateTime.truncate(now, :second)
     today = DateTime.to_date(now)
-    settings = get_settings(today)
+    settings = get_settings(profile_id, today)
     day_start = utc_day_start(today)
     day_end = DateTime.add(day_start, @day_seconds, :second)
     configured? = Speech.configured?()
@@ -596,8 +631,11 @@ defmodule GermanB1.Study do
     rows =
       Repo.all(
         from c in Card,
-          join: s in assoc(c, :state),
-          where: c.source == :user or c.scenario in ^@active_scenarios,
+          join: s in CardState,
+          on: s.card_id == c.id and s.profile_id == ^profile_id,
+          where:
+            (c.source == :user and c.profile_id == ^profile_id) or
+              c.scenario in ^@active_scenarios,
           select: {c.source, c.kind, s.state, s.interval_days, s.due_at}
       )
       |> then(fn rows ->
@@ -609,7 +647,10 @@ defmodule GermanB1.Study do
         from r in Review,
           join: c in Card,
           on: c.id == r.card_id,
-          where: c.source == :user or c.scenario in ^@active_scenarios,
+          where:
+            r.profile_id == ^profile_id and
+              ((c.source == :user and c.profile_id == ^profile_id) or
+                 c.scenario in ^@active_scenarios),
           select: {r.prev_state, r.reviewed_at, c.kind}
       )
       |> then(fn rows ->
@@ -633,7 +674,7 @@ defmodule GermanB1.Study do
     custom_rows = Enum.filter(rows, fn {source, _, _, _, _} -> source == :user end)
     custom_seen = Enum.count(custom_rows, fn {_, _, state, _, _} -> state != :new end)
 
-    progress = scenario_progress()
+    progress = scenario_progress(profile_id)
 
     scenarios =
       for slug <- @active_scenarios do
@@ -771,14 +812,16 @@ defmodule GermanB1.Study do
     end
   end
 
-  defp count_new_introduced(day_start, day_end) do
+  defp count_new_introduced(profile_id, day_start, day_end) do
     query =
       from(r in Review,
         join: c in Card,
         on: c.id == r.card_id,
         where:
-          r.prev_state == :new and r.reviewed_at >= ^day_start and r.reviewed_at < ^day_end and
-            (c.source == :user or c.scenario in ^@active_scenarios)
+          r.profile_id == ^profile_id and r.prev_state == :new and r.reviewed_at >= ^day_start and
+            r.reviewed_at < ^day_end and
+            ((c.source == :user and c.profile_id == ^profile_id) or
+               c.scenario in ^@active_scenarios)
       )
 
     query =

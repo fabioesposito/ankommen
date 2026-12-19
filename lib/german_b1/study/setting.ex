@@ -14,7 +14,7 @@ defmodule GermanB1.Study.Setting do
   def changeset(setting, attrs) do
     setting
     |> cast(attrs, [:new_per_day, :start_date, :profile_id])
-    |> validate_required([:new_per_day, :start_date])
+    |> validate_required([:new_per_day, :start_date, :profile_id])
     |> validate_number(:new_per_day, greater_than_or_equal_to: 0, less_than_or_equal_to: 50)
   end
 end

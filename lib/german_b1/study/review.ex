@@ -32,7 +32,8 @@ defmodule GermanB1.Study.Review do
       :prev_state,
       :new_state,
       :reviewed_at,
-      :interval_after
+      :interval_after,
+      :profile_id
     ])
     |> validate_number(:rating, greater_than_or_equal_to: 1, less_than_or_equal_to: 4)
   end

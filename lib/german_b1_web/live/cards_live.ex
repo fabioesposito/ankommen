@@ -59,7 +59,7 @@ defmodule GermanB1Web.CardsLive do
   def handle_event("save_card", %{"card" => params}, socket) when is_map(params) do
     params = Map.take(params, ["prompt", "answer", "example", "explanation", "track"])
 
-    case Study.create_card(params) do
+    case Study.create_card(socket.assigns.current_profile.id, params) do
       {:ok, _card} ->
         {:noreply,
          socket
@@ -80,7 +80,7 @@ defmodule GermanB1Web.CardsLive do
   def handle_event("save_card", _params, socket), do: {:noreply, socket}
 
   defp assign_listing(socket) do
-    listing = Study.list_cards(socket.assigns.filters)
+    listing = Study.list_cards(socket.assigns.current_profile.id, socket.assigns.filters)
     filters = Map.put(socket.assigns.filters, "page", Integer.to_string(listing.page))
     assign(socket, listing: listing, filters: filters)
   end

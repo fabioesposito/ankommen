@@ -67,14 +67,14 @@ defmodule GermanB1.Study.SchemasTest do
 
   describe "Setting.changeset/2" do
     test "rejects new_per_day outside 0..50" do
-      base = %Setting{start_date: ~D[2026-12-19]}
+      base = %Setting{profile_id: 1, start_date: ~D[2026-12-19]}
 
       refute Setting.changeset(base, %{"new_per_day" => -1}).valid?
       refute Setting.changeset(base, %{"new_per_day" => 51}).valid?
     end
 
     test "accepts boundary values 0, 10 and 50" do
-      base = %Setting{start_date: ~D[2026-12-19]}
+      base = %Setting{profile_id: 1, start_date: ~D[2026-12-19]}
 
       for value <- [0, 10, 50] do
         assert Setting.changeset(base, %{"new_per_day" => value}).valid?

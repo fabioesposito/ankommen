@@ -5,7 +5,7 @@ defmodule GermanB1Web.ProgressLive do
 
   @impl true
   def mount(_params, _session, socket) do
-    dashboard = Study.dashboard()
+    dashboard = Study.dashboard(socket.assigns.current_profile.id)
     max_activity = dashboard.activity |> Enum.map(& &1.count) |> Enum.max(fn -> 0 end) |> max(1)
 
     {:ok,
