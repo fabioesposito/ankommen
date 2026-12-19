@@ -5,8 +5,9 @@ File.mkdir_p!(Path.expand("../data", __DIR__))
 
 config :german_b1, GermanB1.Repo,
   database: System.get_env("DATABASE_PATH") || Path.expand("../data/german_b1_dev.db", __DIR__),
-  pool_size: 5,
+  pool_size: 1,
   busy_timeout: 5000,
+  log: false,
   stacktrace: true,
   show_sensitive_data_on_connection_error: true
 

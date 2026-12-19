@@ -996,14 +996,30 @@ kbd {
 
 .filters {
   display: grid;
-  grid-template-columns: minmax(160px, 1.6fr) repeat(3, minmax(0, 1fr)) auto;
-  gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   align-items: end;
   margin-bottom: 18px;
 }
 
+.filters .field {
+  min-width: 0;
+}
+
+.filters .field:first-child {
+  grid-column: 1 / -1;
+}
+
 .filters .field label {
   font-size: 0.64rem;
+}
+
+.filter-actions {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .card-list {
@@ -1488,6 +1504,10 @@ kbd {
     grid-column: 1 / -1;
   }
 
+  .filter-actions {
+    grid-column: 1 / -1;
+  }
+
   .scenario-grid {
     grid-template-columns: 1fr;
   }
@@ -1545,6 +1565,10 @@ kbd {
 
   .filters {
     grid-template-columns: 1fr;
+  }
+
+  .filters .field:first-child {
+    grid-column: auto;
   }
 
   .track-row {
