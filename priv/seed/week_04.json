@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w04-arbeit-01",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "In my opinion, we should test more.",
+    "answer": "Meiner Meinung nach sollten wir mehr testen.",
+    "example": "Meiner Meinung nach sollten wir mehr testen.",
+    "explanation": "Meiner Meinung nach = in my opinion; sollten = should (Konjunktiv II of sollen)."
+  },
+  {
+    "id": "w04-arbeit-02",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I think that the estimate is too optimistic.",
+    "answer": "Ich glaube, dass die Schätzung zu optimistisch ist.",
+    "example": "Ich glaube, dass die Schätzung zu optimistisch ist.",
+    "explanation": "dass-clause: the finite verb goes to the end (ist)."
+  },
+  {
+    "id": "w04-arbeit-03",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "We have to fix the bug because the customers are waiting.",
+    "answer": "Wir müssen den Fehler beheben, weil die Kunden warten.",
+    "example": "Wir müssen den Fehler beheben, weil die Kunden warten.",
+    "explanation": "weil sends the verb to the end; müssen + infinitive beheben at the end of the main clause."
+  },
+  {
+    "id": "w04-arbeit-04",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "die Meinung",
+    "answer": "the opinion",
+    "example": "Deine Meinung ist mir wichtig.",
+    "explanation": "die Meinung, plural die Meinungen; 'meiner Meinung nach'."
+  },
+  {
+    "id": "w04-arbeit-05",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "cloze",
+    "prompt": "Ich kann heute nicht kommen, ___ ich einen Arzttermin habe. (weil)",
+    "answer": "weil",
+    "example": "Ich kann heute nicht kommen, weil ich einen Arzttermin habe.",
+    "explanation": "weil introduces a reason and sends the verb to the end (habe)."
+  },
+  {
+    "id": "w04-arbeit-06",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "Can you explain that again? (informal)",
+    "answer": "Kannst du das noch einmal erklären?",
+    "example": "Kannst du das noch einmal erklären? Ich habe es nicht verstanden.",
+    "explanation": "noch einmal = again; erklären = to explain."
+  },
+  {
+    "id": "w04-arbeit-07",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I agree with you. (agreeing with a colleague)",
+    "answer": "Da stimme ich dir zu.",
+    "example": "Da stimme ich dir zu. Das ist ein guter Punkt.",
+    "explanation": "zustimmen = to agree (separable, dative: dir)."
+  },
+  {
+    "id": "w04-arbeit-08",
+    "week": 4,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "der Vorschlag",
+    "answer": "the suggestion / proposal",
+    "example": "Das ist ein guter Vorschlag.",
+    "explanation": "der Vorschlag, plural die Vorschläge; vorschlagen = to suggest."
+  },
+  {
+    "id": "w04-alltag-01",
+    "week": 4,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I have a headache and a fever.",
+    "answer": "Ich habe Kopfschmerzen und Fieber.",
+    "example": "Ich habe Kopfschmerzen und Fieber.",
+    "explanation": "die Kopfschmerzen (plural); das Fieber."
+  },
+  {
+    "id": "w04-alltag-02",
+    "week": 4,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I need an appointment at the doctor's as soon as possible.",
+    "answer": "Ich brauche so schnell wie möglich einen Termin beim Arzt.",
+    "example": "Ich brauche so schnell wie möglich einen Termin beim Arzt.",
+    "explanation": "so schnell wie möglich = as soon as possible."
+  },
+  {
+    "id": "w04-alltag-03",
+    "week": 4,
+    "track": "alltag",
+    "kind": "cloze",
+    "prompt": "Ich nehme die Tablette, ___ mir schlecht ist. (weil)",
+    "answer": "weil",
+    "example": "Ich nehme die Tablette, weil mir schlecht ist.",
+    "explanation": "weil-clause with the verb at the end: ... weil mir schlecht ist."
+  },
+  {
+    "id": "w04-alltag-04",
+    "week": 4,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "das Rezept",
+    "answer": "the prescription (also: recipe)",
+    "example": "Der Arzt schreibt mir ein Rezept.",
+    "explanation": "das Rezept; in a pharmacy it means prescription; ein Rezept ausstellen = to write a prescription."
+  },
+  {
+    "id": "w04-alltag-05",
+    "week": 4,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "Do I have to take the medicine before eating? (formal)",
+    "answer": "Muss ich das Medikament vor dem Essen nehmen?",
+    "example": "Muss ich das Medikament vor dem Essen nehmen?",
+    "explanation": "Modalverb muss + infinitive nehmen at the end; vor dem Essen (dative)."
+  },
+  {
+    "id": "w04-alltag-06",
+    "week": 4,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I don't feel well.",
+    "answer": "Mir geht es nicht gut.",
+    "example": "Mir geht es nicht gut. Ich habe seit gestern Fieber.",
+    "explanation": "Mir geht es ... (dative mir); the typical answer to 'Wie geht es dir?'."
+  },
+  {
+    "id": "w04-alltag-07",
+    "week": 4,
+    "track": "alltag",
+    "kind": "cloze",
+    "prompt": "Der Arzt sagt, ___ ich viel trinken soll. (dass)",
+    "answer": "dass",
+    "example": "Der Arzt sagt, dass ich viel trinken soll.",
+    "explanation": "dass-clause: verb at the end; sollen is used for advice."
+  },
+  {
+    "id": "w04-alltag-08",
+    "week": 4,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "die Apotheke",
+    "answer": "the pharmacy",
+    "example": "Die Apotheke ist neben der Arztpraxis.",
+    "explanation": "die Apotheke, plural die Apotheken."
+  },
+  {
+    "id": "w04-behoerde-01",
+    "week": 4,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I would like to know if my application is complete.",
+    "answer": "Ich möchte wissen, ob mein Antrag vollständig ist.",
+    "example": "Ich möchte wissen, ob mein Antrag vollständig ist.",
+    "explanation": "ob = whether; the verb goes to the end (ist) in the subordinate clause."
+  },
+  {
+    "id": "w04-behoerde-02",
+    "week": 4,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "Could you tell me when the decision will come?",
+    "answer": "Könnten Sie mir sagen, wann die Entscheidung kommt?",
+    "example": "Könnten Sie mir sagen, wann die Entscheidung kommt?",
+    "explanation": "Indirect question with wann; verb at the end; Könnten Sie is polite."
+  },
+  {
+    "id": "w04-behoerde-03",
+    "week": 4,
+    "track": "behoerde",
+    "kind": "recognize",
+    "prompt": "die Entscheidung",
+    "answer": "the decision",
+    "example": "Die Entscheidung kann mehrere Wochen dauern.",
+    "explanation": "die Entscheidung; entscheiden = to decide."
+  },
+  {
+    "id": "w04-behoerde-04",
+    "week": 4,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I have to wait because the office is closed.",
+    "answer": "Ich muss warten, weil das Amt geschlossen ist.",
+    "example": "Ich muss warten, weil das Amt geschlossen ist.",
+    "explanation": "das Amt = office; geschlossen = closed."
+  },
+  {
+    "id": "w04-behoerde-05",
+    "week": 4,
+    "track": "behoerde",
+    "kind": "cloze",
+    "prompt": "Ich weiß nicht, ___ ich das Formular noch einmal unterschreiben muss. (ob)",
+    "answer": "ob",
+    "example": "Ich weiß nicht, ob ich das Formular noch einmal unterschreiben muss.",
+    "explanation": "ob-clause: verb at the end (muss)."
+  },
+  {
+    "id": "w04-sprache-01",
+    "week": 4,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "I can speak a little German. (modal verb)",
+    "answer": "Ich kann ein bisschen Deutsch sprechen.",
+    "example": "Ich kann ein bisschen Deutsch sprechen.",
+    "explanation": "Modalverb kann + infinitive sprechen at the end."
+  },
+  {
+    "id": "w04-sprache-02",
+    "week": 4,
+    "track": "sprache",
+    "kind": "cloze",
+    "prompt": "Wir müssen heute länger ___. (arbeiten, Satzklammer)",
+    "answer": "arbeiten",
+    "example": "Wir müssen heute länger arbeiten.",
+    "explanation": "With modal verbs the infinitive goes to the end: müssen ... arbeiten."
+  },
+  {
+    "id": "w04-sprache-03",
+    "week": 4,
+    "track": "sprache",
+    "kind": "recognize",
+    "prompt": "dass",
+    "answer": "that (conjunction)",
+    "example": "Ich denke, dass das klappt.",
+    "explanation": "dass (conjunction) sends the verb to the end; don't confuse it with das (article/pronoun)."
+  },
+  {
+    "id": "w04-sprache-04",
+    "week": 4,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "I don't know whether he is coming. (indirect question)",
+    "answer": "Ich weiß nicht, ob er kommt.",
+    "example": "Ich weiß nicht, ob er kommt.",
+    "explanation": "ob = whether; verb at the end of the subordinate clause."
+  }
+]

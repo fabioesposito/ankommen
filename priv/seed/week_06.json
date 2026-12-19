@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w06-arbeit-01",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "This solution is simpler and faster than the old one.",
+    "answer": "Diese Lösung ist einfacher und schneller als die alte.",
+    "example": "Diese Lösung ist einfacher und schneller als die alte.",
+    "explanation": "Comparative: einfach → einfacher, schnell → schneller; comparison with als."
+  },
+  {
+    "id": "w06-arbeit-02",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "The new library is better than the old one.",
+    "answer": "Die neue Bibliothek ist besser als die alte.",
+    "example": "Die neue Bibliothek ist besser als die alte.",
+    "explanation": "gut → besser (irregular comparative); als = than."
+  },
+  {
+    "id": "w06-arbeit-03",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "If the tests pass, we can deploy.",
+    "answer": "Wenn die Tests durchlaufen, können wir deployen.",
+    "example": "Wenn die Tests durchlaufen, können wir deployen.",
+    "explanation": "wenn-clause (condition): verb at the end; the main clause starts with the verb (können)."
+  },
+  {
+    "id": "w06-arbeit-04",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "Although the code is old, it works well.",
+    "answer": "Obwohl der Code alt ist, funktioniert er gut.",
+    "example": "Obwohl der Code alt ist, funktioniert er gut.",
+    "explanation": "obwohl = although; subordinate verb at the end; main clause verb first."
+  },
+  {
+    "id": "w06-arbeit-05",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "der Vergleich",
+    "answer": "the comparison",
+    "example": "Im Vergleich zur letzten Woche ist es schneller.",
+    "explanation": "der Vergleich; im Vergleich zu = compared to."
+  },
+  {
+    "id": "w06-arbeit-06",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "cloze",
+    "prompt": "Je mehr Tests wir schreiben, ___ sicherer wird der Code. (desto)",
+    "answer": "desto",
+    "example": "Je mehr Tests wir schreiben, desto sicherer wird der Code.",
+    "explanation": "je ... desto ... = the more ... the more ...; desto + comparative + verb."
+  },
+  {
+    "id": "w06-arbeit-07",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "Could you take a look at my pull request when you have time?",
+    "answer": "Könntest du dir meinen Pull Request ansehen, wenn du Zeit hast?",
+    "example": "Könntest du dir meinen Pull Request ansehen, wenn du Zeit hast?",
+    "explanation": "sich etwas ansehen = to look at something; wenn du Zeit hast = when you have time."
+  },
+  {
+    "id": "w06-arbeit-08",
+    "week": 6,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "die Änderung",
+    "answer": "the change",
+    "example": "Die Änderung ist klein, aber wichtig.",
+    "explanation": "die Änderung, plural die Änderungen; ändern = to change."
+  },
+  {
+    "id": "w06-alltag-01",
+    "week": 6,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "This jacket is cheaper than the blue one.",
+    "answer": "Diese Jacke ist billiger als die blaue.",
+    "example": "Diese Jacke ist billiger als die blaue.",
+    "explanation": "billig → billiger; die blaue (Jacke) = the blue one."
+  },
+  {
+    "id": "w06-alltag-02",
+    "week": 6,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I prefer to travel by train because it's more relaxed.",
+    "answer": "Ich reise lieber mit dem Zug, weil es entspannter ist.",
+    "example": "Ich reise lieber mit dem Zug, weil es entspannter ist.",
+    "explanation": "lieber = prefer (comparative of gern); entspannt → entspannter."
+  },
+  {
+    "id": "w06-alltag-03",
+    "week": 6,
+    "track": "alltag",
+    "kind": "cloze",
+    "prompt": "Wenn ich Zeit ___, gehe ich schwimmen. (haben, Präsens)",
+    "answer": "habe",
+    "example": "Wenn ich Zeit habe, gehe ich schwimmen.",
+    "explanation": "wenn-clause: verb at the end (habe); main clause verb first (gehe)."
+  },
+  {
+    "id": "w06-alltag-04",
+    "week": 6,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "obwohl",
+    "answer": "although / even though",
+    "example": "Obwohl es regnet, gehe ich spazieren.",
+    "explanation": "obwohl introduces a contrast; verb at the end of the subordinate clause."
+  },
+  {
+    "id": "w06-alltag-05",
+    "week": 6,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I would like to pay, if possible.",
+    "answer": "Ich möchte zahlen, wenn es möglich ist.",
+    "example": "Ich möchte zahlen, wenn es möglich ist.",
+    "explanation": "wenn es möglich ist = if possible."
+  },
+  {
+    "id": "w06-alltag-06",
+    "week": 6,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "The station is farther than I thought.",
+    "answer": "Der Bahnhof ist weiter, als ich dachte.",
+    "example": "Der Bahnhof ist weiter, als ich dachte.",
+    "explanation": "weit → weiter; als ich dachte = than I thought."
+  },
+  {
+    "id": "w06-alltag-07",
+    "week": 6,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "der Rabatt",
+    "answer": "the discount",
+    "example": "Gibt es einen Rabatt, wenn ich zwei Stück kaufe?",
+    "explanation": "der Rabatt, plural die Rabatte; Rabatt geben/gewähren."
+  },
+  {
+    "id": "w06-alltag-08",
+    "week": 6,
+    "track": "alltag",
+    "kind": "cloze",
+    "prompt": "Das Hotel war ___ als erwartet. (teuer, Komparativ)",
+    "answer": "teurer",
+    "example": "Das Hotel war teurer als erwartet.",
+    "explanation": "teuer → teurer (drops the e); als erwartet = than expected."
+  },
+  {
+    "id": "w06-behoerde-01",
+    "week": 6,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "If you don't have the document, you have to request it.",
+    "answer": "Wenn Sie das Dokument nicht haben, müssen Sie es anfordern.",
+    "example": "Wenn Sie das Dokument nicht haben, müssen Sie es anfordern.",
+    "explanation": "anfordern = to request; wenn-clause with the verb at the end."
+  },
+  {
+    "id": "w06-behoerde-02",
+    "week": 6,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "Although I called, nobody answered.",
+    "answer": "Obwohl ich angerufen habe, hat niemand geantwortet.",
+    "example": "Obwohl ich angerufen habe, hat niemand geantwortet.",
+    "explanation": "Perfekt in the subordinate clause: ... angerufen habe; main clause: hat niemand geantwortet."
+  },
+  {
+    "id": "w06-behoerde-03",
+    "week": 6,
+    "track": "behoerde",
+    "kind": "recognize",
+    "prompt": "die Wartezeit",
+    "answer": "the waiting time",
+    "example": "Die Wartezeit beträgt etwa vier Wochen.",
+    "explanation": "die Wartezeit; betragen = to amount to (formal)."
+  },
+  {
+    "id": "w06-behoerde-04",
+    "week": 6,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "It is better to make an appointment online than to wait in line.",
+    "answer": "Es ist besser, online einen Termin zu vereinbaren, als in der Schlange zu warten.",
+    "example": "Es ist besser, online einen Termin zu vereinbaren, als in der Schlange zu warten.",
+    "explanation": "besser ... als; einen Termin vereinbaren = to make an appointment; in der Schlange warten = to wait in line."
+  },
+  {
+    "id": "w06-behoerde-05",
+    "week": 6,
+    "track": "behoerde",
+    "kind": "cloze",
+    "prompt": "Je früher Sie den Antrag stellen, ___ schneller bekommen Sie eine Antwort. (desto)",
+    "answer": "desto",
+    "example": "Je früher Sie den Antrag stellen, desto schneller bekommen Sie eine Antwort.",
+    "explanation": "je + comparative, desto + comparative; the verb follows the comparative in the main clause."
+  },
+  {
+    "id": "w06-sprache-01",
+    "week": 6,
+    "track": "sprache",
+    "kind": "cloze",
+    "prompt": "Mein Bruder ist ___ als ich. (groß, Komparativ)",
+    "answer": "größer",
+    "example": "Mein Bruder ist größer als ich.",
+    "explanation": "groß → größer (umlaut + -er); als = than."
+  },
+  {
+    "id": "w06-sprache-02",
+    "week": 6,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "the best (predicative superlative)",
+    "answer": "am besten",
+    "example": "Dieses Restaurant ist am besten.",
+    "explanation": "Predicative superlative: am + -sten: am besten; attributive: der beste."
+  },
+  {
+    "id": "w06-sprache-03",
+    "week": 6,
+    "track": "sprache",
+    "kind": "recognize",
+    "prompt": "so ... wie",
+    "answer": "as ... as (equality)",
+    "example": "Er ist so schnell wie ich.",
+    "explanation": "so + adjective + wie = as ... as; nicht so ... wie = not as ... as."
+  },
+  {
+    "id": "w06-sprache-04",
+    "week": 6,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "I don't know if the shop is open. (indirect question with ob)",
+    "answer": "Ich weiß nicht, ob der Laden geöffnet ist.",
+    "example": "Ich weiß nicht, ob der Laden geöffnet ist.",
+    "explanation": "ob-clause: verb at the end (ist); geöffnet = open."
+  }
+]
