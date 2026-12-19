@@ -81,6 +81,34 @@ defmodule GermanB1Web.CoachLiveTest do
     refute html =~ "Alles klar, wir schauen uns den Fehler gemeinsam an."
   end
 
+  test "shows listen buttons for starter and roleplay reply without the correction", %{conn: conn} do
+    System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+
+    Req.Test.stub(GermanB1.Coach, fn conn ->
+      Req.Test.json(conn, %{
+        "choices" => [%{"message" => %{"content" => "Guten Morgen!\nKorrektur: —"}}]
+      })
+    end)
+
+    {:ok, view, _html} = live(conn, ~p"/coach")
+    allow_coach(view)
+
+    html = render_click(view, "select_scenario", %{"id" => "arbeit"})
+
+    assert html =~ "Vorlesen"
+
+    assert html =~
+             ~s(data-speak="Guten Morgen! Lass uns mit dem Stand-up starten. Woran arbeitest du heute?")
+
+    render_submit(view, "send", %{"message" => "Morgen!"})
+    html = render_async(view)
+
+    assert html =~ "Vorlesen"
+    assert html =~ ~s(data-speak="Guten Morgen!")
+    refute html =~ ~s(data-speak="Guten Morgen!\nKorrektur: —")
+    assert html =~ "Korrektur:"
+  end
+
   test "shows a friendly error and preserves the conversation on API failure", %{conn: conn} do
     System.put_env("DEEPSEEK_API_KEY", "sk-secret")
 

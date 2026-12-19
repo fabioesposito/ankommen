@@ -67,8 +67,28 @@
               <%= case split_correction(message.content) do %>
                 <% {reply, nil} -> %>
                   <span>{reply}</span>
+                  <div class="msg-actions">
+                    <button
+                      :if={reply != ""}
+                      type="button"
+                      class="btn btn-ghost btn-small"
+                      data-speak={reply}
+                    >
+                      Vorlesen
+                    </button>
+                  </div>
                 <% {reply, correction} -> %>
                   <span>{reply}</span>
+                  <div class="msg-actions">
+                    <button
+                      :if={reply != ""}
+                      type="button"
+                      class="btn btn-ghost btn-small"
+                      data-speak={reply}
+                    >
+                      Vorlesen
+                    </button>
+                  </div>
                   <div class="correction">
                     <strong>Korrektur:</strong>{correction}
                   </div>
