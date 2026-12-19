@@ -266,7 +266,15 @@ const VoiceInput = {
       }
 
       if (response.ok && data && typeof data.text === "string" && data.text.trim() !== "") {
-        this.pushEvent("transcript", {text: data.text})
+        this.pushEvent("transcript", {text: data.text}, () => {
+          const textarea = this.el.querySelector("textarea")
+
+          if (textarea) {
+            textarea.focus()
+            const length = textarea.value.length
+            textarea.setSelectionRange(length, length)
+          }
+        })
       } else {
         this.pushVoiceError(
           (data && data.error) || "Sprachaufnahme konnte nicht verarbeitet werden."

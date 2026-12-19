@@ -144,6 +144,27 @@ defmodule GermanB1Web.TranscribeControllerTest do
     end
   end
 
+  test "returns JSON 413 for an oversized real multipart body through Plug.Parsers", %{
+    conn: conn
+  } do
+    boundary = "----b1multipartboundary"
+    big = :binary.copy("a", 10_000_001)
+
+    body =
+      "--#{boundary}\r\n" <>
+        "Content-Disposition: form-data; name=\"audio\"; filename=\"big.webm\"\r\n" <>
+        "Content-Type: audio/webm\r\n\r\n" <>
+        big <>
+        "\r\n--#{boundary}--\r\n"
+
+    conn =
+      conn
+      |> put_req_header("content-type", "multipart/form-data; boundary=#{boundary}")
+      |> post(~p"/api/transcribe", body)
+
+    assert %{"error" => "Die Aufnahme ist zu groß."} = json_response(conn, 413)
+  end
+
   test "returns 413 for uploads larger than 10 MB without calling ASR", %{
     conn: conn,
     upload_dir: dir
