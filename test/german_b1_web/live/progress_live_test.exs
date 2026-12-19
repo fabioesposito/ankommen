@@ -103,9 +103,10 @@ defmodule GermanB1Web.ProgressLiveTest do
     assert html =~ "Plan-Fortschritt"
   end
 
-  test "elapsed day keeps counting past 90 days", %{conn: conn} do
+  test "elapsed day keeps counting past 90 days", %{conn: conn, profile: profile} do
     today = Date.utc_today()
-    Repo.insert!(%Setting{id: 1, new_per_day: 10, start_date: Date.add(today, -120)})
+    setting = Repo.get_by!(Setting, profile_id: profile.id)
+    Repo.update!(Ecto.Changeset.change(setting, start_date: Date.add(today, -120)))
 
     {:ok, _view, html} = live(conn, ~p"/fortschritt")
 

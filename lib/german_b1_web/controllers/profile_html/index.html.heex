@@ -1,0 +1,64 @@
+<Layouts.app flash={@flash} active={nil}>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Profil</p>
+      <h1>Wer lernt?</h1>
+      <p class="lede">
+        Wähle dein Profil. Jedes Profil hat einen eigenen Fortschritt, eigene Einstellungen und eigene Karten.
+      </p>
+    </div>
+  </header>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Vorhanden</p>
+        <h2>Profil wählen</h2>
+      </div>
+    </div>
+
+    <div class="profile-list">
+      <div :for={profile <- @profiles} class="profile-row">
+        <form action={~p"/profil/select"} method="post" class="profile-select-form">
+          <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+          <input type="hidden" name="profile_id" value={profile.id} />
+          <button type="submit" class="btn btn-primary">
+            Als {profile.name} lernen
+          </button>
+        </form>
+
+        <form action={~p"/profil/#{profile.id}/rename"} method="post" class="profile-rename-form">
+          <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+          <input
+            name="name"
+            value={profile.name}
+            maxlength="40"
+            aria-label={"Name von #{profile.name}"}
+            required
+          />
+          <button type="submit" class="btn btn-ghost btn-small">Umbenennen</button>
+        </form>
+      </div>
+    </div>
+
+    <p :if={@profiles == []} class="muted">Noch kein Profil. Lege das erste an.</p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Neu</p>
+        <h2>Neues Profil</h2>
+      </div>
+    </div>
+
+    <form action={~p"/profil"} method="post" class="profile-create-form">
+      <input type="hidden" name="_csrf_token" value={get_csrf_token()} />
+      <label for="profile-name">Name</label>
+      <input id="profile-name" name="name" value={@name} maxlength="40" required />
+      <button type="submit" class="btn btn-primary">Profil anlegen</button>
+    </form>
+
+    <p :if={@error} class="flash flash-error" role="alert">{@error}</p>
+  </section>
+</Layouts.app>

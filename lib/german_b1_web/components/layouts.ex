@@ -19,6 +19,7 @@ defmodule GermanB1Web.Layouts do
 
   attr :flash, :map, required: true
   attr :active, :atom, default: nil
+  attr :current_profile, :map, default: nil
   slot :inner_block, required: true
 
   def app(assigns) do
@@ -47,6 +48,17 @@ defmodule GermanB1Web.Layouts do
             <span>{item.label}</span>
           </a>
         </nav>
+
+        <a
+          :if={@current_profile}
+          href="/profil"
+          class="profile-switch"
+          aria-label="Profil wechseln"
+        >
+          <span class="profile-switch-label">Profil</span>
+          <strong class="profile-switch-name">{@current_profile.name}</strong>
+          <span class="profile-switch-hint">wechseln</span>
+        </a>
 
         <p class="sidebar-note">Behörde · Arbeit · Alltag</p>
       </aside>

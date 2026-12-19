@@ -33,6 +33,12 @@ defmodule GermanB1Web.ConnCase do
 
   setup tags do
     GermanB1.DataCase.setup_sandbox(tags)
-    {:ok, conn: Phoenix.ConnTest.build_conn()}
+    profile = GermanB1.Fixtures.profile_fixture()
+
+    conn =
+      Phoenix.ConnTest.build_conn()
+      |> Phoenix.ConnTest.init_test_session(%{"profile_id" => profile.id})
+
+    {:ok, conn: conn, profile: profile}
   end
 end

@@ -8,7 +8,8 @@ defmodule GermanB1Web.Endpoint do
     store: :cookie,
     key: "_german_b1_key",
     signing_salt: "Ar8IdYli",
-    same_site: "Lax"
+    same_site: "Lax",
+    max_age: 31_536_000
   ]
 
   socket "/live", Phoenix.LiveView.Socket,
