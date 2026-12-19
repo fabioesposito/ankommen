@@ -1,7 +1,7 @@
 defmodule GermanB1.SeedDeckTest do
   use GermanB1.DataCase, async: false
 
-  alias GermanB1.{Curriculum, Repo, Study}
+  alias GermanB1.{Repo, Study}
   alias GermanB1.Study.{Card, CardState, Review}
 
   @seed_dir Path.expand("priv/seed", File.cwd!())
@@ -95,11 +95,83 @@ defmodule GermanB1.SeedDeckTest do
              "behoerde" => 60,
              "sprache" => 48
            }
+  end
 
-    assert Enum.frequencies_by(cards, & &1["track"]) ==
-             Map.new(Curriculum.track_totals(), fn {track, count} ->
-               {Atom.to_string(track), count}
-             end)
+  test "full seed deck import is idempotent and creates states for every card" do
+    cards = GermanB1.Seed.load_cards()
+    total = length(cards)
+    assert total > 6_000
+
+    assert {:ok, %{inserted: ^total, updated: 0, total: ^total}} = Study.import_seed(cards)
+    assert Repo.aggregate(Card, :count, :id) == total
+    assert Repo.aggregate(CardState, :count, :id) == total
+
+    assert {:ok, %{inserted: 0, updated: ^total, total: ^total}} = Study.import_seed(cards)
+    assert Repo.aggregate(Card, :count, :id) == total
+    assert Repo.aggregate(CardState, :count, :id) == total
+  end
+
+  test "full seed re-import preserves card states and review history" do
+    cards = GermanB1.Seed.load_cards()
+    total = length(cards)
+    {:ok, _} = Study.import_seed(cards)
+
+    legacy = Repo.get_by!(Card, external_id: "w01-arbeit-01")
+    derived = Repo.get_by!(Card, external_id: "v0001-produce")
+    legacy_state = Repo.get_by!(CardState, card_id: legacy.id)
+    derived_state = Repo.get_by!(CardState, card_id: derived.id)
+
+    Repo.update!(
+      Ecto.Changeset.change(legacy_state,
+        state: :review,
+        interval_days: 12,
+        repetitions: 3,
+        due_at: ~U[2027-01-01 10:00:00Z]
+      )
+    )
+
+    Repo.update!(
+      Ecto.Changeset.change(derived_state,
+        state: :learning,
+        step: 1,
+        due_at: ~U[2026-12-19 10:10:00Z]
+      )
+    )
+
+    Repo.insert!(%Review{
+      card_id: legacy.id,
+      rating: 3,
+      prev_state: :new,
+      new_state: :review,
+      reviewed_at: ~U[2026-12-19 09:00:00Z],
+      interval_after: 12
+    })
+
+    Repo.insert!(%Review{
+      card_id: derived.id,
+      rating: 3,
+      prev_state: :new,
+      new_state: :learning,
+      reviewed_at: ~U[2026-12-19 09:05:00Z],
+      interval_after: 0
+    })
+
+    assert {:ok, %{inserted: 0, updated: ^total, total: ^total}} = Study.import_seed(cards)
+
+    assert Repo.get_by!(Card, external_id: "w01-arbeit-01").id == legacy.id
+    assert Repo.get_by!(Card, external_id: "v0001-produce").id == derived.id
+    assert Repo.aggregate(Review, :count, :id) == 2
+
+    preserved_legacy = Repo.get_by!(CardState, card_id: legacy.id)
+    assert preserved_legacy.state == :review
+    assert preserved_legacy.interval_days == 12
+    assert preserved_legacy.repetitions == 3
+    assert preserved_legacy.due_at == ~U[2027-01-01 10:00:00Z]
+
+    preserved_derived = Repo.get_by!(CardState, card_id: derived.id)
+    assert preserved_derived.state == :learning
+    assert preserved_derived.step == 1
+    assert preserved_derived.due_at == ~U[2026-12-19 10:10:00Z]
   end
 
   test "importing the deck is idempotent and preserves scheduling state" do

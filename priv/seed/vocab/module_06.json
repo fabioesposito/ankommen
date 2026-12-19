@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "v0836",
+    "module": 6,
+    "type": "noun",
+    "term": "die Ähnlichkeit",
+    "prompt": "the similarity",
+    "example": "Die Ähnlichkeit ist überraschend.",
+    "explanation": "die Ähnlichkeit, -en"
+  },
+  {
+    "id": "v0837",
+    "module": 6,
+    "type": "noun",
+    "term": "die Größe",
+    "prompt": "the size",
+    "example": "Die Größe der Wohnung ist ideal.",
+    "explanation": "die Größe, -n"
+  },
+  {
+    "id": "v0838",
+    "module": 6,
+    "type": "noun",
+    "term": "die Länge",
+    "prompt": "the length",
+    "example": "Die Länge des Vertrags ist zwei Jahre.",
+    "explanation": "die Länge, -n"
+  },
+  {
+    "id": "v0839",
+    "module": 6,
+    "type": "noun",
+    "term": "die Breite",
+    "prompt": "the width",
+    "example": "Die Breite des Schranks ist zu groß.",
+    "explanation": "die Breite, -n"
+  },
+  {
+    "id": "v0840",
+    "module": 6,
+    "type": "noun",
+    "term": "die Höhe",
+    "prompt": "the height",
+    "example": "Die Höhe der Miete ist zu hoch.",
+    "explanation": "die Höhe, -n"
+  },
+  {
+    "id": "v0841",
+    "module": 6,
+    "type": "noun",
+    "term": "das Gewicht",
+    "prompt": "the weight",
+    "example": "Das Gewicht des Pakets ist drei Kilo.",
+    "explanation": "das Gewicht, -e"
+  },
+  {
+    "id": "v0842",
+    "module": 6,
+    "type": "noun",
+    "term": "die Qualität",
+    "prompt": "the quality",
+    "example": "Die Qualität ist sehr gut.",
+    "explanation": "die Qualität, -en"
+  },
+  {
+    "id": "v0843",
+    "module": 6,
+    "type": "noun",
+    "term": "die Quantität",
+    "prompt": "the quantity",
+    "example": "Die Quantität der Bewerbungen steigt.",
+    "explanation": "die Quantität, -en"
+  },
+  {
+    "id": "v0844",
+    "module": 6,
+    "type": "noun",
+    "term": "der Vorteil",
+    "prompt": "the advantage",
+    "example": "Der Vorteil des Angebots ist der Preis.",
+    "explanation": "der Vorteil, -e"
+  },
+  {
+    "id": "v0845",
+    "module": 6,
+    "type": "noun",
+    "term": "der Nachteil",
+    "prompt": "the disadvantage",
+    "example": "Der Nachteil des Plans ist die Zeit.",
+    "explanation": "der Nachteil, -e"
+  },
+  {
+    "id": "v0846",
+    "module": 6,
+    "type": "noun",
+    "term": "die Möglichkeit",
+    "prompt": "the possibility",
+    "example": "Die Möglichkeit der Verlängerung besteht.",
+    "explanation": "die Möglichkeit, -en"
+  },
+  {
+    "id": "v0847",
+    "module": 6,
+    "type": "noun",
+    "term": "die Alternative",
+    "prompt": "the alternative",
+    "example": "Die Alternative ist etwas teurer.",
+    "explanation": "die Alternative, -n"
+  },
+  {
+    "id": "v0848",
+    "module": 6,
+    "type": "noun",
+    "term": "die Wahl",
+    "prompt": "the choice",
+    "example": "Die Wahl des Kurses war gut.",
+    "explanation": "die Wahl, -en"
+  },
+  {
+    "id": "v0849",
+    "module": 6,
+    "type": "noun",
+    "term": "die Voraussetzung",
+    "prompt": "the prerequisite",
+    "example": "Die Voraussetzung ist ein Abschluss.",
+    "explanation": "die Voraussetzung, -en"
+  },
+  {
+    "id": "v0850",
+    "module": 6,
+    "type": "noun",
+    "term": "die Auswirkung",
+    "prompt": "the impact",
+    "example": "Die Auswirkung auf den Preis ist groß.",
+    "explanation": "die Auswirkung, -en"
+  },
+  {
+    "id": "v0851",
+    "module": 6,
+    "type": "noun",
+    "term": "der Zusammenhang",
+    "prompt": "the connection (context or link)",
+    "example": "Der Zusammenhang ist nicht klar.",
+    "explanation": "der Zusammenhang, ¨-e"
+  },
+  {
+    "id": "v0852",
+    "module": 6,
+    "type": "noun",
+    "term": "der Gegensatz",
+    "prompt": "the contrast",
+    "example": "Der Gegensatz zwischen alt und neu ist sichtbar.",
+    "explanation": "der Gegensatz, ¨-e"
+  },
+  {
+    "id": "v0853",
+    "module": 6,
+    "type": "noun",
+    "term": "die Mehrheit",
+    "prompt": "the majority",
+    "example": "Die Mehrheit der Kunden war zufrieden.",
+    "explanation": "die Mehrheit, -en"
+  },
+  {
+    "id": "v0854",
+    "module": 6,
+    "type": "noun",
+    "term": "die Minderheit",
+    "prompt": "the minority",
+    "example": "Die Minderheit hat anders gestimmt.",
+    "explanation": "die Minderheit, -en"
+  },
+  {
+    "id": "v0855",
+    "module": 6,
+    "type": "noun",
+    "term": "die Statistik",
+    "prompt": "the statistic",
+    "example": "Die Statistik zeigt einen Trend.",
+    "explanation": "die Statistik, -en"
+  },
+  {
+    "id": "v0856",
+    "module": 6,
+    "type": "noun",
+    "term": "die Umfrage",
+    "prompt": "the survey",
+    "example": "Die Umfrage hatte tausend Teilnehmer.",
+    "explanation": "die Umfrage, -n"
+  },
+  {
+    "id": "v0857",
+    "module": 6,
+    "type": "noun",
+    "term": "die Bewertung",
+    "prompt": "the rating",
+    "example": "Die Bewertung der Bewerber ist schwierig.",
+    "explanation": "die Bewertung, -en"
+  },
+  {
+    "id": "v0858",
+    "module": 6,
+    "type": "noun",
+    "term": "die Rezension",
+    "prompt": "the review",
+    "example": "Die Rezension lobt das Produkt.",
+    "explanation": "die Rezension, -en"
+  },
+  {
+    "id": "v0859",
+    "module": 6,
+    "type": "noun",
+    "term": "das Produkt",
+    "prompt": "the product",
+    "example": "Das Produkt ist neu auf dem Markt.",
+    "explanation": "das Produkt, -e"
+  },
+  {
+    "id": "v0860",
+    "module": 6,
+    "type": "noun",
+    "term": "der Artikel",
+    "prompt": "the article / item",
+    "example": "Der Artikel ist nicht mehr lieferbar.",
+    "explanation": "der Artikel, -"
+  },
+  {
+    "id": "v0861",
+    "module": 6,
+    "type": "noun",
+    "term": "die Ware",
+    "prompt": "the goods",
+    "example": "Die Ware kam beschädigt an.",
+    "explanation": "die Ware, -n"
+  },
+  {
+    "id": "v0862",
+    "module": 6,
+    "type": "noun",
+    "term": "die Retoure",
+    "prompt": "the return",
+    "example": "Die Retoure muss angemeldet werden.",
+    "explanation": "die Retoure, -n"
+  },
+  {
+    "id": "v0863",
+    "module": 6,
+    "type": "noun",
+    "term": "die Rückgabe",
+    "prompt": "the return (returning goods)",
+    "example": "Die Rückgabe ist binnen 14 Tagen möglich.",
+    "explanation": "die Rückgabe, -n"
+  },
+  {
+    "id": "v0864",
+    "module": 6,
+    "type": "noun",
+    "term": "die Garantie",
+    "prompt": "the warranty",
+    "example": "Die Garantie gilt zwei Jahre.",
+    "explanation": "die Garantie, -n"
+  },
+  {
+    "id": "v0865",
+    "module": 6,
+    "type": "noun",
+    "term": "die Reklamation",
+    "prompt": "the complaint",
+    "example": "Die Reklamation wurde bearbeitet.",
+    "explanation": "die Reklamation, -en"
+  },
+  {
+    "id": "v0866",
+    "module": 6,
+    "type": "noun",
+    "term": "das Angebot",
+    "prompt": "the offer / sale",
+    "example": "Das Angebot gilt bis Ende der Woche.",
+    "explanation": "das Angebot, -e"
+  },
+  {
+    "id": "v0867",
+    "module": 6,
+    "type": "noun",
+    "term": "der Rabatt",
+    "prompt": "the discount",
+    "example": "Der Rabatt beträgt zwanzig Prozent.",
+    "explanation": "der Rabatt, -e"
+  },
+  {
+    "id": "v0868",
+    "module": 6,
+    "type": "noun",
+    "term": "der Ausverkauf",
+    "prompt": "the sale",
+    "example": "Der Ausverkauf beginnt am Samstag.",
+    "explanation": "der Ausverkauf, ¨-e"
+  },
+  {
+    "id": "v0869",
+    "module": 6,
+    "type": "noun",
+    "term": "die Kasse",
+    "prompt": "the checkout / till",
+    "example": "Die Kasse ist am Ausgang.",
+    "explanation": "die Kasse, -n"
+  },
+  {
+    "id": "v0870",
+    "module": 6,
+    "type": "noun",
+    "term": "die Quittung",
+    "prompt": "the receipt",
+    "example": "Die Quittung braucht man für die Rückgabe.",
+    "explanation": "die Quittung, -en"
+  },
+  {
+    "id": "v0871",
+    "module": 6,
+    "type": "noun",
+    "term": "der Kassenbon",
+    "prompt": "the receipt (till receipt)",
+    "example": "Der Kassenbon ist noch vorhanden.",
+    "explanation": "der Kassenbon, -s"
+  },
+  {
+    "id": "v0872",
+    "module": 6,
+    "type": "noun",
+    "term": "der Einkauf",
+    "prompt": "the purchase / shopping",
+    "example": "Der Einkauf hat lange gedauert.",
+    "explanation": "der Einkauf, ¨-e"
+  },
+  {
+    "id": "v0873",
+    "module": 6,
+    "type": "noun",
+    "term": "das Einkaufszentrum",
+    "prompt": "the shopping center",
+    "example": "Das Einkaufszentrum ist sehr groß.",
+    "explanation": "das Einkaufszentrum, -en"
+  },
+  {
+    "id": "v0874",
+    "module": 6,
+    "type": "noun",
+    "term": "der Laden",
+    "prompt": "the shop",
+    "example": "Der Laden schließt um acht Uhr.",
+    "explanation": "der Laden, ¨-"
+  },
+  {
+    "id": "v0875",
+    "module": 6,
+    "type": "noun",
+    "term": "das Geschäft",
+    "prompt": "the shop / business",
+    "example": "Das Geschäft liegt in der Innenstadt.",
+    "explanation": "das Geschäft, -e"
+  },
+  {
+    "id": "v0876",
+    "module": 6,
+    "type": "noun",
+    "term": "der Markt",
+    "prompt": "the market",
+    "example": "Der Markt ist samstags geöffnet.",
+    "explanation": "der Markt, ¨-e"
+  },
+  {
+    "id": "v0877",
+    "module": 6,
+    "type": "noun",
+    "term": "der Supermarkt",
+    "prompt": "the supermarket",
+    "example": "Der Supermarkt hat frische Sachen.",
+    "explanation": "der Supermarkt, ¨-e"
+  },
+  {
+    "id": "v0878",
+    "module": 6,
+    "type": "noun",
+    "term": "die Bäckerei",
+    "prompt": "the bakery",
+    "example": "Die Bäckerei riecht nach Brot.",
+    "explanation": "die Bäckerei, -en"
+  },
+  {
+    "id": "v0879",
+    "module": 6,
+    "type": "noun",
+    "term": "die Metzgerei",
+    "prompt": "the butcher's",
+    "example": "Die Metzgerei ist heute zu.",
+    "explanation": "die Metzgerei, -en"
+  },
+  {
+    "id": "v0880",
+    "module": 6,
+    "type": "noun",
+    "term": "das Brot",
+    "prompt": "the bread",
+    "example": "Das Brot ist noch warm.",
+    "explanation": "das Brot, -e"
+  },
+  {
+    "id": "v0881",
+    "module": 6,
+    "type": "noun",
+    "term": "das Brötchen",
+    "prompt": "the bread roll",
+    "example": "Das Brötchen kostet fünfzig Cent.",
+    "explanation": "das Brötchen, -"
+  },
+  {
+    "id": "v0882",
+    "module": 6,
+    "type": "noun",
+    "term": "die Milch",
+    "prompt": "the milk",
+    "example": "Die Milch ist im Kühlschrank.",
+    "explanation": "die Milch, -"
+  },
+  {
+    "id": "v0883",
+    "module": 6,
+    "type": "noun",
+    "term": "der Käse",
+    "prompt": "the cheese",
+    "example": "Der Käse schmeckt kräftig.",
+    "explanation": "der Käse, -"
+  },
+  {
+    "id": "v0884",
+    "module": 6,
+    "type": "noun",
+    "term": "das Fleisch",
+    "prompt": "the meat",
+    "example": "Das Fleisch ist heute im Angebot.",
+    "explanation": "das Fleisch, -"
+  },
+  {
+    "id": "v0885",
+    "module": 6,
+    "type": "noun",
+    "term": "das Gemüse",
+    "prompt": "the vegetables",
+    "example": "Das Gemüse ist sehr frisch.",
+    "explanation": "das Gemüse, -"
+  },
+  {
+    "id": "v0886",
+    "module": 6,
+    "type": "noun",
+    "term": "das Obst",
+    "prompt": "the fruit",
+    "example": "Das Obst kommt aus der Region.",
+    "explanation": "das Obst, -"
+  },
+  {
+    "id": "v0887",
+    "module": 6,
+    "type": "noun",
+    "term": "der Apfel",
+    "prompt": "the apple",
+    "example": "Der Apfel ist rot und süß.",
+    "explanation": "der Apfel, ¨-"
+  },
+  {
+    "id": "v0888",
+    "module": 6,
+    "type": "noun",
+    "term": "die Banane",
+    "prompt": "the banana",
+    "example": "Die Banane ist noch grün.",
+    "explanation": "die Banane, -n"
+  },
+  {
+    "id": "v0889",
+    "module": 6,
+    "type": "noun",
+    "term": "die Kartoffel",
+    "prompt": "the potato",
+    "example": "Die Kartoffel ist aus Deutschland.",
+    "explanation": "die Kartoffel, -n"
+  },
+  {
+    "id": "v0890",
+    "module": 6,
+    "type": "noun",
+    "term": "die Tomate",
+    "prompt": "the tomato",
+    "example": "Die Tomate schmeckt gut im Salat.",
+    "explanation": "die Tomate, -n"
+  },
+  {
+    "id": "v0891",
+    "module": 6,
+    "type": "noun",
+    "term": "die Zwiebel",
+    "prompt": "the onion",
+    "example": "Die Zwiebel bringt mich zum Weinen.",
+    "explanation": "die Zwiebel, -n"
+  },
+  {
+    "id": "v0892",
+    "module": 6,
+    "type": "noun",
+    "term": "der Zucker",
+    "prompt": "the sugar",
+    "example": "Der Zucker ist fast leer.",
+    "explanation": "der Zucker, -"
+  },
+  {
+    "id": "v0893",
+    "module": 6,
+    "type": "noun",
+    "term": "das Salz",
+    "prompt": "the salt",
+    "example": "Das Salz steht neben dem Herd.",
+    "explanation": "das Salz, -e"
+  },
+  {
+    "id": "v0894",
+    "module": 6,
+    "type": "noun",
+    "term": "das Öl",
+    "prompt": "the oil",
+    "example": "Das Öl ist kalt gepresst.",
+    "explanation": "das Öl, -e"
+  },
+  {
+    "id": "v0895",
+    "module": 6,
+    "type": "noun",
+    "term": "die Flasche",
+    "prompt": "the bottle",
+    "example": "Die Flasche ist aus Glas.",
+    "explanation": "die Flasche, -n"
+  },
+  {
+    "id": "v0896",
+    "module": 6,
+    "type": "noun",
+    "term": "die Dose",
+    "prompt": "the can / tin",
+    "example": "Die Dose ist leicht zu öffnen.",
+    "explanation": "die Dose, -n"
+  },
+  {
+    "id": "v0897",
+    "module": 6,
+    "type": "noun",
+    "term": "die Packung",
+    "prompt": "the packet",
+    "example": "Die Packung reicht für zwei Wochen.",
+    "explanation": "die Packung, -en"
+  },
+  {
+    "id": "v0898",
+    "module": 6,
+    "type": "phrase",
+    "term": "im Vergleich zu",
+    "prompt": "compared to",
+    "example": "Im Vergleich zu letztem Jahr ist die Miete gestiegen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0899",
+    "module": 6,
+    "type": "phrase",
+    "term": "genauso wie",
+    "prompt": "just like",
+    "example": "Das neue Modell ist genauso teuer wie das alte.",
+    "explanation": "Vergleich",
+    "example_form": "genauso teuer wie"
+  },
+  {
+    "id": "v0900",
+    "module": 6,
+    "type": "phrase",
+    "term": "besser als",
+    "prompt": "better than",
+    "example": "Der neue Plan ist besser als der alte.",
+    "explanation": "Vergleich"
+  },
+  {
+    "id": "v0901",
+    "module": 6,
+    "type": "phrase",
+    "term": "so ... wie",
+    "prompt": "as ... as",
+    "example": "Die Wohnung ist so groß wie beschrieben.",
+    "explanation": "Vergleich",
+    "example_form": "so groß wie"
+  },
+  {
+    "id": "v0902",
+    "module": 6,
+    "type": "phrase",
+    "term": "je ... desto",
+    "prompt": "the more ... the more",
+    "example": "Je mehr Tests wir schreiben, desto sicherer wird der Code.",
+    "explanation": "Konjunktion",
+    "example_form": "je mehr"
+  },
+  {
+    "id": "v0903",
+    "module": 6,
+    "type": "phrase",
+    "term": "unter der Bedingung, dass",
+    "prompt": "on condition that",
+    "example": "Wir kommen unter der Bedingung, dass der Preis bleibt.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0904",
+    "module": 6,
+    "type": "phrase",
+    "term": "es hängt davon ab",
+    "prompt": "it depends on",
+    "example": "Es hängt davon ab, ob der Kunde zustimmt.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0905",
+    "module": 6,
+    "type": "phrase",
+    "term": "falls nötig",
+    "prompt": "if necessary",
+    "example": "Falls nötig, kann ich mehr Zeit investieren.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0906",
+    "module": 6,
+    "type": "phrase",
+    "term": "im Gegensatz zu",
+    "prompt": "in contrast to",
+    "example": "Im Gegensatz zu früher ist die Lieferung schnell.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0907",
+    "module": 6,
+    "type": "phrase",
+    "term": "auf der einen Seite",
+    "prompt": "on the one hand",
+    "example": "Auf der einen Seite ist es teuer, auf der anderen Seite gut.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0908",
+    "module": 6,
+    "type": "phrase",
+    "term": "auf der anderen Seite",
+    "prompt": "on the other hand",
+    "example": "Auf der anderen Seite spart man Zeit.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0909",
+    "module": 6,
+    "type": "phrase",
+    "term": "in Frage kommen",
+    "prompt": "to be an option",
+    "example": "Welche Alternativen kommen in Frage?",
+    "explanation": "Redemittel",
+    "example_form": "kommen in Frage"
+  },
+  {
+    "id": "v0910",
+    "module": 6,
+    "type": "phrase",
+    "term": "sich entscheiden für",
+    "prompt": "to decide in favor of",
+    "example": "Wir wollen uns für das günstigere Angebot entscheiden.",
+    "explanation": "Redemittel",
+    "example_form": "entscheiden"
+  },
+  {
+    "id": "v0911",
+    "module": 6,
+    "type": "phrase",
+    "term": "verzichten auf",
+    "prompt": "to do without",
+    "example": "Wir können auf den Rabatt verzichten.",
+    "explanation": "Redemittel",
+    "example_form": "verzichten"
+  },
+  {
+    "id": "v0912",
+    "module": 6,
+    "type": "phrase",
+    "term": "einen Kompromiss finden",
+    "prompt": "to find a compromise",
+    "example": "Wir müssen einen Kompromiss finden.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0913",
+    "module": 6,
+    "type": "phrase",
+    "term": "einen Vergleich anstellen",
+    "prompt": "to make a comparison",
+    "example": "Sie sollen einen Vergleich anstellen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0914",
+    "module": 6,
+    "type": "phrase",
+    "term": "in Betracht ziehen",
+    "prompt": "to consider",
+    "example": "Wir müssen auch andere Optionen in Betracht ziehen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0915",
+    "module": 6,
+    "type": "phrase",
+    "term": "sich lohnen",
+    "prompt": "to be worth it",
+    "example": "Der Vergleich kann sich lohnen.",
+    "explanation": "Redemittel",
+    "example_form": "lohnen"
+  },
+  {
+    "id": "v0916",
+    "module": 6,
+    "type": "verb",
+    "term": "unterscheiden",
+    "prompt": "to distinguish",
+    "example": "Die Kunden müssen die Angebote unterscheiden.",
+    "explanation": "unterscheidet, hat unterschieden"
+  },
+  {
+    "id": "v0917",
+    "module": 6,
+    "type": "verb",
+    "term": "gleichen",
+    "prompt": "to be similar",
+    "example": "Die Modelle gleichen sich sehr.",
+    "explanation": "gleicht, hat geglichen"
+  },
+  {
+    "id": "v0918",
+    "module": 6,
+    "type": "verb",
+    "term": "ähneln",
+    "prompt": "to resemble",
+    "example": "Die Wohnungen ähneln sich.",
+    "explanation": "ähnelt, hat geähnelt"
+  },
+  {
+    "id": "v0919",
+    "module": 6,
+    "type": "verb",
+    "term": "bevorzugen",
+    "prompt": "to prefer",
+    "example": "Viele Kunden bevorzugen die schnelle Lieferung.",
+    "explanation": "bevorzugt, hat bevorzugt"
+  },
+  {
+    "id": "v0920",
+    "module": 6,
+    "type": "verb",
+    "term": "auswählen",
+    "prompt": "to select",
+    "example": "Bitte die passende Größe auswählen.",
+    "explanation": "wählt aus, hat ausgewählt"
+  },
+  {
+    "id": "v0921",
+    "module": 6,
+    "type": "verb",
+    "term": "wählen",
+    "prompt": "to choose",
+    "example": "Sie können den Termin frei wählen.",
+    "explanation": "wählt, hat gewählt"
+  },
+  {
+    "id": "v0922",
+    "module": 6,
+    "type": "verb",
+    "term": "verzichten",
+    "prompt": "to do without (do without (general))",
+    "example": "Wir können auf den Rabatt verzichten.",
+    "explanation": "verzichtet, hat verzichtet"
+  },
+  {
+    "id": "v0923",
+    "module": 6,
+    "type": "verb",
+    "term": "wechseln",
+    "prompt": "to change (switch or swap)",
+    "example": "Wir wollen den Anbieter wechseln.",
+    "explanation": "wechselt, hat gewechselt"
+  },
+  {
+    "id": "v0924",
+    "module": 6,
+    "type": "verb",
+    "term": "ausgeben",
+    "prompt": "to spend",
+    "example": "Wir müssen nicht so viel ausgeben.",
+    "explanation": "gibt aus, hat ausgegeben"
+  },
+  {
+    "id": "v0925",
+    "module": 6,
+    "type": "verb",
+    "term": "bestellen",
+    "prompt": "to order",
+    "example": "Ich möchte das Produkt bestellen.",
+    "explanation": "bestellt, hat bestellt"
+  },
+  {
+    "id": "v0926",
+    "module": 6,
+    "type": "verb",
+    "term": "liefern",
+    "prompt": "to deliver",
+    "example": "Der Laden soll morgen liefern.",
+    "explanation": "liefert, hat geliefert"
+  },
+  {
+    "id": "v0927",
+    "module": 6,
+    "type": "verb",
+    "term": "zurückschicken",
+    "prompt": "to send back",
+    "example": "Wir müssen die Ware zurückschicken.",
+    "explanation": "schickt zurück, hat zurückgeschickt"
+  },
+  {
+    "id": "v0928",
+    "module": 6,
+    "type": "verb",
+    "term": "reklamieren",
+    "prompt": "to complain",
+    "example": "Der Kunde will die Ware reklamieren.",
+    "explanation": "reklamiert, hat reklamiert"
+  },
+  {
+    "id": "v0929",
+    "module": 6,
+    "type": "verb",
+    "term": "umtauschen",
+    "prompt": "to exchange",
+    "example": "Sie können das Geschenk umtauschen.",
+    "explanation": "tauscht um, hat umgetauscht"
+  },
+  {
+    "id": "v0930",
+    "module": 6,
+    "type": "verb",
+    "term": "anprobieren",
+    "prompt": "to try on",
+    "example": "Ich möchte die Jacke anprobieren.",
+    "explanation": "probiert an, hat anprobiert"
+  },
+  {
+    "id": "v0931",
+    "module": 6,
+    "type": "verb",
+    "term": "stehen",
+    "prompt": "to suit",
+    "example": "Die Farbe kann Ihnen gut stehen.",
+    "explanation": "steht, hat gestanden"
+  },
+  {
+    "id": "v0932",
+    "module": 6,
+    "type": "verb",
+    "term": "kaufen",
+    "prompt": "to buy",
+    "example": "Wir wollen frisches Obst kaufen.",
+    "explanation": "kauft, hat gekauft"
+  },
+  {
+    "id": "v0933",
+    "module": 6,
+    "type": "verb",
+    "term": "verkaufen",
+    "prompt": "to sell",
+    "example": "Der Händler will das Auto verkaufen.",
+    "explanation": "verkauft, hat verkauft"
+  },
+  {
+    "id": "v0934",
+    "module": 6,
+    "type": "verb",
+    "term": "einkaufen",
+    "prompt": "to shop",
+    "example": "Wir müssen heute einkaufen.",
+    "explanation": "kauft ein, hat eingekauft"
+  },
+  {
+    "id": "v0935",
+    "module": 6,
+    "type": "phrase",
+    "term": "ausverkauft sein",
+    "prompt": "to be sold out",
+    "example": "Das Produkt kann schnell ausverkauft sein.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0936",
+    "module": 6,
+    "type": "phrase",
+    "term": "lieferbar sein",
+    "prompt": "to be available (be available for delivery)",
+    "example": "Der Artikel soll wieder lieferbar sein.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0937",
+    "module": 6,
+    "type": "verb",
+    "term": "reisen",
+    "prompt": "to travel",
+    "example": "Wir möchten im Sommer reisen.",
+    "explanation": "reist, ist gereist"
+  },
+  {
+    "id": "v0938",
+    "module": 6,
+    "type": "verb",
+    "term": "fliegen",
+    "prompt": "to fly",
+    "example": "Sie möchten nach Spanien fliegen.",
+    "explanation": "fliegt, ist geflogen"
+  },
+  {
+    "id": "v0939",
+    "module": 6,
+    "type": "verb",
+    "term": "packen",
+    "prompt": "to pack",
+    "example": "Wir müssen die Koffer packen.",
+    "explanation": "packt, hat gepackt"
+  },
+  {
+    "id": "v0940",
+    "module": 6,
+    "type": "verb",
+    "term": "einpacken",
+    "prompt": "to pack up",
+    "example": "Bitte die Sachen einpacken.",
+    "explanation": "packt ein, hat eingepackt"
+  },
+  {
+    "id": "v0941",
+    "module": 6,
+    "type": "verb",
+    "term": "auspacken",
+    "prompt": "to unpack",
+    "example": "Die Kinder wollen die Geschenke auspacken.",
+    "explanation": "packt aus, hat ausgepackt"
+  },
+  {
+    "id": "v0942",
+    "module": 6,
+    "type": "verb",
+    "term": "besuchen",
+    "prompt": "to visit",
+    "example": "Wir müssen die Großeltern besuchen.",
+    "explanation": "besucht, hat besucht"
+  },
+  {
+    "id": "v0943",
+    "module": 6,
+    "type": "verb",
+    "term": "übernachten",
+    "prompt": "to stay overnight",
+    "example": "Wir können im Hotel übernachten.",
+    "explanation": "übernachtet, hat übernachtet"
+  },
+  {
+    "id": "v0944",
+    "module": 6,
+    "type": "verb",
+    "term": "starten",
+    "prompt": "to start",
+    "example": "Das Flugzeug soll pünktlich starten.",
+    "explanation": "startet, ist gestartet"
+  },
+  {
+    "id": "v0945",
+    "module": 6,
+    "type": "verb",
+    "term": "landen",
+    "prompt": "to land",
+    "example": "Die Maschine wird in Frankfurt landen.",
+    "explanation": "landet, ist gelandet"
+  },
+  {
+    "id": "v0946",
+    "module": 6,
+    "type": "verb",
+    "term": "regnen",
+    "prompt": "to rain",
+    "example": "Es kann den ganzen Tag regnen.",
+    "explanation": "regnet, hat geregnet"
+  },
+  {
+    "id": "v0947",
+    "module": 6,
+    "type": "verb",
+    "term": "schneien",
+    "prompt": "to snow",
+    "example": "Im Januar kann es viel schneien.",
+    "explanation": "schneit, hat geschneit"
+  },
+  {
+    "id": "v0948",
+    "module": 6,
+    "type": "verb",
+    "term": "scheinen",
+    "prompt": "to shine",
+    "example": "Die Sonne soll morgen scheinen.",
+    "explanation": "scheint, hat geschienen"
+  },
+  {
+    "id": "v0949",
+    "module": 6,
+    "type": "verb",
+    "term": "wehen",
+    "prompt": "to blow",
+    "example": "Der Wind kann stark wehen.",
+    "explanation": "weht, hat geweht"
+  },
+  {
+    "id": "v0950",
+    "module": 6,
+    "type": "verb",
+    "term": "sinken",
+    "prompt": "to sink / drop",
+    "example": "Die Temperatur kann schnell sinken.",
+    "explanation": "sinkt, ist gesunken"
+  },
+  {
+    "id": "v0951",
+    "module": 6,
+    "type": "verb",
+    "term": "steigen",
+    "prompt": "to rise",
+    "example": "Die Preise werden weiter steigen.",
+    "explanation": "steigt, ist gestiegen"
+  },
+  {
+    "id": "v0952",
+    "module": 6,
+    "type": "verb",
+    "term": "bedeuten",
+    "prompt": "to mean",
+    "example": "Was soll das Wort bedeuten?",
+    "explanation": "bedeutet, hat bedeutet"
+  },
+  {
+    "id": "v0953",
+    "module": 6,
+    "type": "verb",
+    "term": "schätzen",
+    "prompt": "to estimate",
+    "example": "Die Experten schätzen die Kosten auf tausend Euro.",
+    "explanation": "schätzt, hat geschätzt"
+  },
+  {
+    "id": "v0954",
+    "module": 6,
+    "type": "verb",
+    "term": "eingrenzen",
+    "prompt": "to narrow down",
+    "example": "Wir müssen die Auswahl eingrenzen.",
+    "explanation": "grenzt ein, hat eingegrenzt"
+  },
+  {
+    "id": "v0955",
+    "module": 6,
+    "type": "verb",
+    "term": "vorziehen",
+    "prompt": "to prefer (prefer over another)",
+    "example": "Ich würde den früheren Termin vorziehen.",
+    "explanation": "zieht vor, hat vorgezogen"
+  },
+  {
+    "id": "v0956",
+    "module": 6,
+    "type": "verb",
+    "term": "ausprobieren",
+    "prompt": "to try out",
+    "example": "Wir sollen das neue Angebot ausprobieren.",
+    "explanation": "probiert aus, hat ausprobiert"
+  },
+  {
+    "id": "v0957",
+    "module": 6,
+    "type": "verb",
+    "term": "testen",
+    "prompt": "to test",
+    "example": "Sie müssen das Produkt testen.",
+    "explanation": "testet, hat getestet"
+  },
+  {
+    "id": "v0958",
+    "module": 6,
+    "type": "verb",
+    "term": "funktionieren",
+    "prompt": "to work (function properly)",
+    "example": "Der neue Plan soll funktionieren.",
+    "explanation": "funktioniert, hat funktioniert"
+  },
+  {
+    "id": "v0959",
+    "module": 6,
+    "type": "adjective",
+    "term": "abhängig",
+    "prompt": "dependent (auf + Akkusativ)",
+    "example": "Wir sind vom Wetter abhängig.",
+    "explanation": "abhängig (Adjektiv; von + Dativ)",
+    "example_form": "abhängig"
+  },
+  {
+    "id": "v0960",
+    "module": 6,
+    "type": "adjective",
+    "term": "teuer",
+    "prompt": "expensive",
+    "example": "Das Auto ist zu teuer.",
+    "explanation": "teuer (teurer, am teuersten)"
+  },
+  {
+    "id": "v0961",
+    "module": 6,
+    "type": "adjective",
+    "term": "günstig",
+    "prompt": "cheap / favorable",
+    "example": "Das Angebot ist sehr günstig.",
+    "explanation": "günstig (günstiger, am günstigsten)"
+  },
+  {
+    "id": "v0962",
+    "module": 6,
+    "type": "adjective",
+    "term": "billig",
+    "prompt": "cheap",
+    "example": "Die Ware ist billig.",
+    "explanation": "billig (billiger, am billigsten)"
+  },
+  {
+    "id": "v0963",
+    "module": 6,
+    "type": "adjective",
+    "term": "besser",
+    "prompt": "better",
+    "example": "Das neue Modell ist besser.",
+    "explanation": "Komparativ von gut"
+  },
+  {
+    "id": "v0964",
+    "module": 6,
+    "type": "adjective",
+    "term": "schlechter",
+    "prompt": "worse",
+    "example": "Die Qualität ist schlechter geworden.",
+    "explanation": "Komparativ von schlecht"
+  },
+  {
+    "id": "v0965",
+    "module": 6,
+    "type": "adjective",
+    "term": "größer",
+    "prompt": "bigger",
+    "example": "Die Wohnung ist größer als die alte.",
+    "explanation": "Komparativ von groß"
+  },
+  {
+    "id": "v0966",
+    "module": 6,
+    "type": "adjective",
+    "term": "kleiner",
+    "prompt": "smaller",
+    "example": "Der Schrank ist kleiner als gedacht.",
+    "explanation": "Komparativ von klein"
+  },
+  {
+    "id": "v0967",
+    "module": 6,
+    "type": "adjective",
+    "term": "ähnlich",
+    "prompt": "similar",
+    "example": "Die Angebote sind sich sehr ähnlich.",
+    "explanation": "ähnlich (ähnlicher, am ähnlichsten)"
+  },
+  {
+    "id": "v0968",
+    "module": 6,
+    "type": "adjective",
+    "term": "verschieden",
+    "prompt": "different",
+    "example": "Die Meinungen sind sehr verschieden.",
+    "explanation": "verschieden (verschiedener, am verschiedensten)"
+  },
+  {
+    "id": "v0969",
+    "module": 6,
+    "type": "adjective",
+    "term": "unterschiedlich",
+    "prompt": "different (varying)",
+    "example": "Die Preise sind sehr unterschiedlich.",
+    "explanation": "unterschiedlich (unterschiedlicher, am unterschiedlichsten)"
+  },
+  {
+    "id": "v0970",
+    "module": 6,
+    "type": "adjective",
+    "term": "kostenlos",
+    "prompt": "free of charge",
+    "example": "Die Lieferung ist kostenlos.",
+    "explanation": "kostenlos (keine Steigerung)"
+  },
+  {
+    "id": "v0971",
+    "module": 6,
+    "type": "adjective",
+    "term": "sonnig",
+    "prompt": "sunny",
+    "example": "Das Wetter ist morgen sonnig.",
+    "explanation": "sonnig (sonniger, am sonnigsten)"
+  },
+  {
+    "id": "v0972",
+    "module": 6,
+    "type": "adjective",
+    "term": "bewölkt",
+    "prompt": "cloudy",
+    "example": "Der Himmel ist stark bewölkt.",
+    "explanation": "bewölkt (keine Steigerung)"
+  },
+  {
+    "id": "v0973",
+    "module": 6,
+    "type": "adjective",
+    "term": "windig",
+    "prompt": "windy",
+    "example": "Am Meer ist es oft windig.",
+    "explanation": "windig (windiger, am windigsten)"
+  },
+  {
+    "id": "v0974",
+    "module": 6,
+    "type": "adverb",
+    "term": "übermorgen",
+    "prompt": "the day after tomorrow",
+    "example": "Übermorgen ist der Ausflug.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0975",
+    "module": 6,
+    "type": "adverb",
+    "term": "vorgestern",
+    "prompt": "the day before yesterday",
+    "example": "Vorgestern kam das Paket.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0976",
+    "module": 6,
+    "type": "adverb",
+    "term": "genau",
+    "prompt": "exactly",
+    "example": "Das Angebot passt genau.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0977",
+    "module": 6,
+    "type": "adverb",
+    "term": "besonders",
+    "prompt": "especially",
+    "example": "Der Sommer war besonders heiß.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0978",
+    "module": 6,
+    "type": "function",
+    "term": "als",
+    "prompt": "than",
+    "example": "Der neue Plan ist besser als der alte.",
+    "explanation": "Vergleichswort"
+  },
+  {
+    "id": "v0979",
+    "module": 6,
+    "type": "function",
+    "term": "wie",
+    "prompt": "as / like",
+    "example": "Die Wohnung ist genauso groß wie beschrieben.",
+    "explanation": "Vergleichswort"
+  },
+  {
+    "id": "v0980",
+    "module": 6,
+    "type": "function",
+    "term": "je",
+    "prompt": "the (with desto)",
+    "example": "Je mehr, desto besser.",
+    "explanation": "Vergleichspartikel"
+  },
+  {
+    "id": "v0981",
+    "module": 6,
+    "type": "function",
+    "term": "desto",
+    "prompt": "the (with je)",
+    "example": "Je mehr Tests, desto sicherer ist der Code.",
+    "explanation": "Vergleichspartikel"
+  },
+  {
+    "id": "v0982",
+    "module": 6,
+    "type": "function",
+    "term": "wenn",
+    "prompt": "if / when",
+    "example": "Wenn es regnet, bleiben wir zu Hause.",
+    "explanation": "Bedingung"
+  },
+  {
+    "id": "v0983",
+    "module": 6,
+    "type": "function",
+    "term": "falls",
+    "prompt": "in case",
+    "example": "Falls Sie Fragen haben, rufen Sie an.",
+    "explanation": "Bedingung"
+  },
+  {
+    "id": "v0984",
+    "module": 6,
+    "type": "noun",
+    "term": "das Pfund",
+    "prompt": "the pound (500 g)",
+    "example": "Das Pfund Kartoffeln kostet zwei Euro.",
+    "explanation": "das Pfund, -"
+  },
+  {
+    "id": "v0985",
+    "module": 6,
+    "type": "noun",
+    "term": "das Kilo",
+    "prompt": "the kilo",
+    "example": "Das Kilo Äpfel ist im Angebot.",
+    "explanation": "das Kilo, -s"
+  },
+  {
+    "id": "v0986",
+    "module": 6,
+    "type": "noun",
+    "term": "der Liter",
+    "prompt": "the liter",
+    "example": "Der Liter Milch kostet 1,20 Euro.",
+    "explanation": "der Liter, -"
+  },
+  {
+    "id": "v0987",
+    "module": 6,
+    "type": "noun",
+    "term": "die Reise",
+    "prompt": "the journey / trip",
+    "example": "Die Reise nach Berlin war schön.",
+    "explanation": "die Reise, -n"
+  },
+  {
+    "id": "v0988",
+    "module": 6,
+    "type": "noun",
+    "term": "die Fahrt",
+    "prompt": "the ride / trip",
+    "example": "Die Fahrt dauert zwei Stunden.",
+    "explanation": "die Fahrt, -en"
+  },
+  {
+    "id": "v0989",
+    "module": 6,
+    "type": "noun",
+    "term": "der Urlaub",
+    "prompt": "the vacation",
+    "example": "Der Urlaub am Meer war erholsam.",
+    "explanation": "der Urlaub, -e"
+  },
+  {
+    "id": "v0990",
+    "module": 6,
+    "type": "noun",
+    "term": "die Ferien",
+    "prompt": "the holidays",
+    "example": "Die Ferien beginnen nächste Woche.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0991",
+    "module": 6,
+    "type": "noun",
+    "term": "die Unterkunft",
+    "prompt": "the accommodation",
+    "example": "Die Unterkunft ist einfach, aber sauber.",
+    "explanation": "die Unterkunft, ¨-e"
+  },
+  {
+    "id": "v0992",
+    "module": 6,
+    "type": "noun",
+    "term": "das Hotel",
+    "prompt": "the hotel",
+    "example": "Das Hotel liegt direkt am Strand.",
+    "explanation": "das Hotel, -s"
+  },
+  {
+    "id": "v0993",
+    "module": 6,
+    "type": "noun",
+    "term": "die Jugendherberge",
+    "prompt": "the youth hostel",
+    "example": "Die Jugendherberge ist günstig.",
+    "explanation": "die Jugendherberge, -n"
+  },
+  {
+    "id": "v0994",
+    "module": 6,
+    "type": "noun",
+    "term": "die Rezeption",
+    "prompt": "the reception",
+    "example": "Die Rezeption ist rund um die Uhr besetzt.",
+    "explanation": "die Rezeption, -en"
+  },
+  {
+    "id": "v0995",
+    "module": 6,
+    "type": "noun",
+    "term": "die Buchung",
+    "prompt": "the booking",
+    "example": "Die Buchung ist bestätigt.",
+    "explanation": "die Buchung, -en"
+  },
+  {
+    "id": "v0996",
+    "module": 6,
+    "type": "noun",
+    "term": "der Flug",
+    "prompt": "the flight",
+    "example": "Der Flug hat zwei Stunden Verspätung.",
+    "explanation": "der Flug, ¨-e"
+  },
+  {
+    "id": "v0997",
+    "module": 6,
+    "type": "noun",
+    "term": "der Flughafen",
+    "prompt": "the airport",
+    "example": "Der Flughafen liegt außerhalb der Stadt.",
+    "explanation": "der Flughafen, ¨-"
+  },
+  {
+    "id": "v0998",
+    "module": 6,
+    "type": "noun",
+    "term": "das Flugzeug",
+    "prompt": "the airplane",
+    "example": "Das Flugzeug startet um acht Uhr.",
+    "explanation": "das Flugzeug, -e"
+  },
+  {
+    "id": "v0999",
+    "module": 6,
+    "type": "noun",
+    "term": "die Bahn",
+    "prompt": "the train",
+    "example": "Die Bahn ist pünktlich angekommen.",
+    "explanation": "die Bahn, -en"
+  },
+  {
+    "id": "v1000",
+    "module": 6,
+    "type": "noun",
+    "term": "der Zug",
+    "prompt": "the train (train (vehicle))",
+    "example": "Der Zug fährt von Gleis drei.",
+    "explanation": "der Zug, ¨-e"
+  },
+  {
+    "id": "v1001",
+    "module": 6,
+    "type": "noun",
+    "term": "das Auto",
+    "prompt": "the car",
+    "example": "Das Auto ist elektrisch.",
+    "explanation": "das Auto, -s"
+  },
+  {
+    "id": "v1002",
+    "module": 6,
+    "type": "noun",
+    "term": "der Mietwagen",
+    "prompt": "the rental car",
+    "example": "Der Mietwagen ist vollgetankt.",
+    "explanation": "der Mietwagen, -"
+  }
+]

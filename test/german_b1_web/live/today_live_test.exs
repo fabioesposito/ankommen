@@ -4,7 +4,7 @@ defmodule GermanB1Web.TodayLiveTest do
   import Phoenix.LiveViewTest
 
   alias GermanB1.{Repo, Study}
-  alias GermanB1.Study.{Card, CardState, Setting}
+  alias GermanB1.Study.Setting
 
   defp seed_card(id, attrs) do
     Map.merge(
@@ -22,106 +22,85 @@ defmodule GermanB1Web.TodayLiveTest do
     )
   end
 
-  test "renders dashboard summary, track labels, week title and forecast", %{conn: conn} do
-    today = Date.utc_today()
-    Study.get_settings(today)
+  test "renders flexible dashboard summary without fixed 90-day or 300-card targets", %{
+    conn: conn
+  } do
+    Study.get_settings(Date.utc_today())
 
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"track" => "arbeit"}),
-        seed_card("w01-alltag-01", %{"track" => "alltag"})
+        seed_card("v0001-produce", %{"track" => "wortschatz", "item_key" => "v0001"}),
+        seed_card("g-perfekt-01", %{"track" => "sprache", "grammar_topic" => "perfekt"})
       ])
 
     {:ok, _} =
       Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "behoerde"})
 
-    card = Repo.get_by!(Card, external_id: "w01-arbeit-01")
-    now = DateTime.utc_now() |> DateTime.truncate(:second)
-    {:ok, reviewed} = Study.review_card(card.id, :good, now)
-
-    state = Repo.get_by!(CardState, card_id: card.id)
-
-    Repo.update!(
-      Ecto.Changeset.change(state, state: :learning, due_at: DateTime.add(now, -60, :second))
-    )
-
-    _ = reviewed
-
     {:ok, view, html} = live(conn, ~p"/")
 
     assert html =~ "B1 Kompass"
-    assert html =~ "Tag 1 / 90"
+    assert html =~ "Tag 1"
+    refute html =~ "Tag 1 / 90"
+    refute html =~ "/ 300"
+    refute html =~ "Zielzeitraum erreicht"
+    assert html =~ "Dein Weg durch Behörde, Arbeit und Alltag."
     assert html =~ "Lernen starten"
     assert html =~ "Fällige Wiederholungen (7 Tage)"
-    assert html =~ "Ankommen &amp; Grundlagen"
-    assert html =~ "1 fällig"
-    assert html =~ "2 neue Karten"
     assert html =~ "Karten gesehen"
-    refute html =~ ">Gelernt<"
+    assert html =~ "0 / 3"
 
-    for label <- ["Arbeit", "Alltag", "Behörde", "Sprache"] do
+    for label <- ["Wortschatz", "Arbeit", "Alltag", "Behörde", "Sprache"] do
       assert html =~ label
     end
+
+    assert html =~ ~s(max="50")
+    refute html =~ "Ziel:"
 
     for day_label <- ~w(Mo Di Mi Do Fr Sa So) do
       assert render(view) =~ day_label
     end
-
-    # due count 1 (learning) and new_left 2 (allowance 4 capped by 2 unseen cards)
-    assert html =~ ~s(href="/lernen")
 
     for path <- ["/lernen", "/karten", "/fortschritt", "/coach"] do
       assert html =~ ~s(href="#{path}")
     end
   end
 
-  test "saves valid settings and rejects invalid values", %{conn: conn} do
-    today = Date.utc_today()
-    Study.get_settings(today)
-
+  test "saves valid settings in 0..50 and rejects invalid values", %{conn: conn} do
+    Study.get_settings(Date.utc_today())
     {:ok, view, _html} = live(conn, ~p"/")
 
-    view |> form("#settings-form", %{"new_per_day" => "7"}) |> render_submit()
-
+    view |> form("#settings-form", %{"new_per_day" => "50"}) |> render_submit()
     assert render(view) =~ "Einstellungen gespeichert."
-    assert Repo.get!(Setting, 1).new_per_day == 7
+    assert Repo.get!(Setting, 1).new_per_day == 50
 
-    view |> form("#settings-form", %{"new_per_day" => "11"}) |> render_submit()
+    view |> form("#settings-form", %{"new_per_day" => "51"}) |> render_submit()
 
     html = render(view)
-    assert html =~ "Bitte eine Zahl von 0 bis 10 eingeben."
+    assert html =~ "Bitte eine Zahl von 0 bis 50 eingeben."
     refute html =~ "%{"
-    assert Repo.get!(Setting, 1).new_per_day == 7
+    assert Repo.get!(Setting, 1).new_per_day == 50
 
     view |> form("#settings-form", %{"new_per_day" => ""}) |> render_submit()
-
-    assert render(view) =~ "Bitte eine Zahl von 0 bis 10 eingeben."
-    assert Repo.get!(Setting, 1).new_per_day == 7
+    assert render(view) =~ "Bitte eine Zahl von 0 bis 50 eingeben."
+    assert Repo.get!(Setting, 1).new_per_day == 50
   end
 
   test "shows completion state with no cards", %{conn: conn} do
     Study.get_settings(Date.utc_today())
-
     {:ok, _view, html} = live(conn, ~p"/")
-
     assert html =~ "Für heute geschafft"
-    assert html =~ "Tag 1 / 90"
+    assert html =~ "Tag 1"
   end
 
-  test "shows the reached message and frozen day after the target date", %{conn: conn} do
+  test "elapsed day keeps counting past 90 days", %{conn: conn} do
     today = Date.utc_today()
-    start_date = Date.add(today, -120)
-
-    Repo.insert!(%Setting{
-      id: 1,
-      new_per_day: 5,
-      start_date: start_date,
-      target_date: Date.add(start_date, 90)
-    })
+    Repo.insert!(%Setting{id: 1, new_per_day: 10, start_date: Date.add(today, -120)})
 
     {:ok, _view, html} = live(conn, ~p"/")
 
-    assert html =~ "Tag 90 / 90"
-    assert html =~ "Zielzeitraum erreicht"
+    assert html =~ "Tag 121"
+    refute html =~ "Tag 90 / 90"
+    refute html =~ "Zielzeitraum erreicht"
   end
 end

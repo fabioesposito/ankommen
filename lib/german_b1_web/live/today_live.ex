@@ -24,7 +24,7 @@ defmodule GermanB1Web.TodayLive do
   end
 
   defp settings_error(%Ecto.Changeset{errors: [_ | _]}) do
-    "Einstellungen konnten nicht gespeichert werden: Bitte eine Zahl von 0 bis 10 eingeben."
+    "Einstellungen konnten nicht gespeichert werden: Bitte eine Zahl von 0 bis 50 eingeben."
   end
 
   defp settings_error(_changeset) do

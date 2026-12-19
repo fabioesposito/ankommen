@@ -10,10 +10,12 @@ defmodule GermanB1.Study.Card do
     field :answer, :string
     field :example, :string
     field :explanation, :string
-    field :track, Ecto.Enum, values: [:arbeit, :alltag, :behoerde, :sprache]
-    field :kind, Ecto.Enum, values: [:recognize, :produce, :cloze]
+    field :track, Ecto.Enum, values: [:wortschatz, :arbeit, :alltag, :behoerde, :sprache]
+    field :kind, Ecto.Enum, values: [:recognize, :produce, :cloze, :listen, :speak]
     field :week, :integer, default: 0
     field :position, :integer, default: 0
+    field :item_key, :string
+    field :grammar_topic, :string
     field :source, Ecto.Enum, values: [:seed, :user, :ai], default: :seed
 
     has_one :state, CardState
@@ -33,6 +35,8 @@ defmodule GermanB1.Study.Card do
       :kind,
       :week,
       :position,
+      :item_key,
+      :grammar_topic,
       :source
     ])
     |> validate_required([

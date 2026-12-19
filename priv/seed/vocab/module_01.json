@@ -1,0 +1,1522 @@
+[
+  {
+    "id": "v0001",
+    "module": 1,
+    "type": "phrase",
+    "term": "Guten Morgen",
+    "prompt": "Good morning",
+    "example": "Guten Morgen, wie geht es Ihnen?",
+    "explanation": "Begrüßung am Morgen"
+  },
+  {
+    "id": "v0002",
+    "module": 1,
+    "type": "phrase",
+    "term": "Guten Tag",
+    "prompt": "Good day / hello (daytime)",
+    "example": "Guten Tag, mein Name ist Weber.",
+    "explanation": "Formelle Begrüßung"
+  },
+  {
+    "id": "v0003",
+    "module": 1,
+    "type": "phrase",
+    "term": "Guten Abend",
+    "prompt": "Good evening",
+    "example": "Guten Abend, schön Sie kennenzulernen.",
+    "explanation": "Begrüßung am Abend"
+  },
+  {
+    "id": "v0004",
+    "module": 1,
+    "type": "phrase",
+    "term": "Auf Wiedersehen",
+    "prompt": "Goodbye (formal)",
+    "example": "Auf Wiedersehen, bis nächste Woche.",
+    "explanation": "Formelle Verabschiedung"
+  },
+  {
+    "id": "v0005",
+    "module": 1,
+    "type": "phrase",
+    "term": "Bis später",
+    "prompt": "See you later",
+    "example": "Bis später, ich muss zurück ins Büro.",
+    "explanation": "Informelle Verabschiedung"
+  },
+  {
+    "id": "v0006",
+    "module": 1,
+    "type": "phrase",
+    "term": "Wie geht es Ihnen?",
+    "prompt": "How are you? (formal)",
+    "example": "Wie geht es Ihnen heute?",
+    "explanation": "Höfliche Frage mit Dativ"
+  },
+  {
+    "id": "v0007",
+    "module": 1,
+    "type": "phrase",
+    "term": "Wie geht's?",
+    "prompt": "How are you? (informal)",
+    "example": "Hallo Tom, wie geht's?",
+    "explanation": "Informelle Kurzform"
+  },
+  {
+    "id": "v0008",
+    "module": 1,
+    "type": "phrase",
+    "term": "Mir geht es gut.",
+    "prompt": "I'm doing well.",
+    "example": "Danke, mir geht es gut.",
+    "explanation": "Antwort mit Dativ: mir"
+  },
+  {
+    "id": "v0009",
+    "module": 1,
+    "type": "phrase",
+    "term": "Es tut mir leid.",
+    "prompt": "I'm sorry.",
+    "example": "Es tut mir leid, dass ich zu spät komme.",
+    "explanation": "Entschuldigung mit Dativ"
+  },
+  {
+    "id": "v0010",
+    "module": 1,
+    "type": "phrase",
+    "term": "Kein Problem",
+    "prompt": "No problem",
+    "example": "Kein Problem, ich warte kurz.",
+    "explanation": "Umgangssprachliche Antwort"
+  },
+  {
+    "id": "v0011",
+    "module": 1,
+    "type": "phrase",
+    "term": "Bitte schön",
+    "prompt": "You're welcome / here you are",
+    "example": "Bitte schön, hier ist Ihr Kaffee.",
+    "explanation": "Höfliche Floskel"
+  },
+  {
+    "id": "v0012",
+    "module": 1,
+    "type": "phrase",
+    "term": "Entschuldigung",
+    "prompt": "Excuse me / sorry",
+    "example": "Entschuldigung, wo ist der Bahnhof?",
+    "explanation": "Höfliche Anrede"
+  },
+  {
+    "id": "v0013",
+    "module": 1,
+    "type": "phrase",
+    "term": "Vielen Dank",
+    "prompt": "Thank you very much",
+    "example": "Vielen Dank für Ihre Hilfe.",
+    "explanation": "Formeller Dank"
+  },
+  {
+    "id": "v0014",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich heiße ...",
+    "prompt": "My name is ...",
+    "example": "Ich heiße Lukas und komme aus Österreich.",
+    "explanation": "Vorstellung"
+  },
+  {
+    "id": "v0015",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich komme aus ...",
+    "prompt": "I come from ...",
+    "example": "Ich komme aus Spanien.",
+    "explanation": "Herkunft angeben"
+  },
+  {
+    "id": "v0016",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich wohne in ...",
+    "prompt": "I live in ...",
+    "example": "Ich wohne in Berlin.",
+    "explanation": "Wohnort angeben"
+  },
+  {
+    "id": "v0017",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich arbeite bei ...",
+    "prompt": "I work at ...",
+    "example": "Ich arbeite bei einer Softwarefirma.",
+    "explanation": "Arbeitgeber nennen"
+  },
+  {
+    "id": "v0018",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich bin Entwickler.",
+    "prompt": "I am a developer.",
+    "example": "Ich bin Entwickler und neu im Team.",
+    "explanation": "Beruf nennen"
+  },
+  {
+    "id": "v0019",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich bin neu hier.",
+    "prompt": "I'm new here.",
+    "example": "Hallo, ich bin neu hier.",
+    "explanation": "Sich vorstellen"
+  },
+  {
+    "id": "v0020",
+    "module": 1,
+    "type": "phrase",
+    "term": "Freut mich",
+    "prompt": "Nice to meet you",
+    "example": "Freut mich, ich bin Frau Klein.",
+    "explanation": "Kurze Begrüßung"
+  },
+  {
+    "id": "v0021",
+    "module": 1,
+    "type": "phrase",
+    "term": "Wie bitte?",
+    "prompt": "Pardon? / Could you repeat that?",
+    "example": "Wie bitte, kannst du das wiederholen?",
+    "explanation": "Nachfragen"
+  },
+  {
+    "id": "v0022",
+    "module": 1,
+    "type": "phrase",
+    "term": "Alles klar",
+    "prompt": "All right / got it",
+    "example": "Alles klar, bis morgen.",
+    "explanation": "Umgangssprachliche Zustimmung"
+  },
+  {
+    "id": "v0023",
+    "module": 1,
+    "type": "phrase",
+    "term": "Keine Ursache",
+    "prompt": "You're welcome",
+    "example": "Keine Ursache, das mache ich gern.",
+    "explanation": "Antwort auf Dank"
+  },
+  {
+    "id": "v0024",
+    "module": 1,
+    "type": "phrase",
+    "term": "Einen Moment, bitte",
+    "prompt": "One moment, please",
+    "example": "Einen Moment, bitte, ich prüfe das.",
+    "explanation": "Höfliche Bitte"
+  },
+  {
+    "id": "v0025",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich verstehe das nicht.",
+    "prompt": "I don't understand that.",
+    "example": "Entschuldigung, ich verstehe das nicht.",
+    "explanation": "Verständnisproblem"
+  },
+  {
+    "id": "v0026",
+    "module": 1,
+    "type": "phrase",
+    "term": "Können Sie das wiederholen?",
+    "prompt": "Can you repeat that? (formal)",
+    "example": "Können Sie das wiederholen? Ich habe es nicht verstanden.",
+    "explanation": "Bitte um Wiederholung"
+  },
+  {
+    "id": "v0027",
+    "module": 1,
+    "type": "phrase",
+    "term": "Sprechen Sie Englisch?",
+    "prompt": "Do you speak English?",
+    "example": "Entschuldigung, sprechen Sie Englisch?",
+    "explanation": "Sprachkenntnis erfragen"
+  },
+  {
+    "id": "v0028",
+    "module": 1,
+    "type": "phrase",
+    "term": "Ich spreche ein bisschen Deutsch.",
+    "prompt": "I speak a little German.",
+    "example": "Ich spreche ein bisschen Deutsch.",
+    "explanation": "Sprachniveau angeben"
+  },
+  {
+    "id": "v0029",
+    "module": 1,
+    "type": "phrase",
+    "term": "Das ist ...",
+    "prompt": "This is ...",
+    "example": "Das ist meine Kollegin Frau Meier.",
+    "explanation": "Vorstellen"
+  },
+  {
+    "id": "v0030",
+    "module": 1,
+    "type": "phrase",
+    "term": "Sehr angenehm",
+    "prompt": "Pleased to meet you",
+    "example": "Sehr angenehm, ich bin Paul.",
+    "explanation": "Formelle Begrüßung"
+  },
+  {
+    "id": "v0031",
+    "module": 1,
+    "type": "noun",
+    "term": "der Name",
+    "prompt": "the name",
+    "example": "Der Name steht oben auf dem Formular.",
+    "explanation": "der Name, -n"
+  },
+  {
+    "id": "v0032",
+    "module": 1,
+    "type": "noun",
+    "term": "der Vorname",
+    "prompt": "the first name",
+    "example": "Der Vorname ist auf dem Ausweis nicht lesbar.",
+    "explanation": "der Vorname, -n"
+  },
+  {
+    "id": "v0033",
+    "module": 1,
+    "type": "noun",
+    "term": "der Nachname",
+    "prompt": "the surname",
+    "example": "Der Nachname muss korrekt geschrieben sein.",
+    "explanation": "der Nachname, -n"
+  },
+  {
+    "id": "v0034",
+    "module": 1,
+    "type": "noun",
+    "term": "die Adresse",
+    "prompt": "the address",
+    "example": "Die Adresse ist auf dem Brief falsch.",
+    "explanation": "die Adresse, -n"
+  },
+  {
+    "id": "v0035",
+    "module": 1,
+    "type": "noun",
+    "term": "die Telefonnummer",
+    "prompt": "the phone number",
+    "example": "Die Telefonnummer steht in der E-Mail.",
+    "explanation": "die Telefonnummer, -n"
+  },
+  {
+    "id": "v0036",
+    "module": 1,
+    "type": "noun",
+    "term": "die E-Mail-Adresse",
+    "prompt": "the email address",
+    "example": "Die E-Mail-Adresse ist noch nicht bestätigt.",
+    "explanation": "die E-Mail-Adresse, -n"
+  },
+  {
+    "id": "v0037",
+    "module": 1,
+    "type": "noun",
+    "term": "das Land",
+    "prompt": "the country",
+    "example": "Das Land hat eine lange Geschichte.",
+    "explanation": "das Land, ¨-er"
+  },
+  {
+    "id": "v0038",
+    "module": 1,
+    "type": "noun",
+    "term": "die Stadt",
+    "prompt": "the city",
+    "example": "Die Stadt ist sehr lebendig.",
+    "explanation": "die Stadt, ¨-e"
+  },
+  {
+    "id": "v0039",
+    "module": 1,
+    "type": "noun",
+    "term": "die Sprache",
+    "prompt": "the language",
+    "example": "Die Sprache klingt für mich noch fremd.",
+    "explanation": "die Sprache, -n"
+  },
+  {
+    "id": "v0040",
+    "module": 1,
+    "type": "noun",
+    "term": "das Wort",
+    "prompt": "the word",
+    "example": "Das Wort kenne ich nicht.",
+    "explanation": "das Wort, ¨-er"
+  },
+  {
+    "id": "v0041",
+    "module": 1,
+    "type": "noun",
+    "term": "der Satz",
+    "prompt": "the sentence",
+    "example": "Der Satz ist zu lang.",
+    "explanation": "der Satz, ¨-e"
+  },
+  {
+    "id": "v0042",
+    "module": 1,
+    "type": "noun",
+    "term": "die Frage",
+    "prompt": "the question",
+    "example": "Die Frage ist sehr wichtig.",
+    "explanation": "die Frage, -n"
+  },
+  {
+    "id": "v0043",
+    "module": 1,
+    "type": "noun",
+    "term": "die Antwort",
+    "prompt": "the answer",
+    "example": "Die Antwort kommt später per Mail.",
+    "explanation": "die Antwort, -en"
+  },
+  {
+    "id": "v0044",
+    "module": 1,
+    "type": "noun",
+    "term": "das Beispiel",
+    "prompt": "the example",
+    "example": "Das Beispiel hilft mir beim Lernen.",
+    "explanation": "das Beispiel, -e"
+  },
+  {
+    "id": "v0045",
+    "module": 1,
+    "type": "noun",
+    "term": "die Bedeutung",
+    "prompt": "the meaning",
+    "example": "Die Bedeutung des Wortes ist unklar.",
+    "explanation": "die Bedeutung, -en"
+  },
+  {
+    "id": "v0046",
+    "module": 1,
+    "type": "noun",
+    "term": "die Grammatik",
+    "prompt": "the grammar",
+    "example": "Die Grammatik ist nicht so schwer.",
+    "explanation": "die Grammatik, -en"
+  },
+  {
+    "id": "v0047",
+    "module": 1,
+    "type": "noun",
+    "term": "die Aussprache",
+    "prompt": "the pronunciation",
+    "example": "Die Aussprache braucht noch Übung.",
+    "explanation": "die Aussprache, -n"
+  },
+  {
+    "id": "v0048",
+    "module": 1,
+    "type": "noun",
+    "term": "die Übung",
+    "prompt": "the exercise / practice",
+    "example": "Die Übung macht Spaß.",
+    "explanation": "die Übung, -en"
+  },
+  {
+    "id": "v0049",
+    "module": 1,
+    "type": "noun",
+    "term": "die Lektion",
+    "prompt": "the lesson",
+    "example": "Die Lektion beginnt um neun Uhr.",
+    "explanation": "die Lektion, -en"
+  },
+  {
+    "id": "v0050",
+    "module": 1,
+    "type": "noun",
+    "term": "das Buch",
+    "prompt": "the book",
+    "example": "Das Buch liegt auf dem Schreibtisch.",
+    "explanation": "das Buch, ¨-er"
+  },
+  {
+    "id": "v0051",
+    "module": 1,
+    "type": "noun",
+    "term": "das Heft",
+    "prompt": "the notebook",
+    "example": "Das Heft ist noch leer.",
+    "explanation": "das Heft, -e"
+  },
+  {
+    "id": "v0052",
+    "module": 1,
+    "type": "noun",
+    "term": "der Stift",
+    "prompt": "the pen",
+    "example": "Der Stift schreibt nicht mehr.",
+    "explanation": "der Stift, -e"
+  },
+  {
+    "id": "v0053",
+    "module": 1,
+    "type": "noun",
+    "term": "das Papier",
+    "prompt": "the paper",
+    "example": "Das Papier ist auf dem Stapel.",
+    "explanation": "das Papier, -e"
+  },
+  {
+    "id": "v0054",
+    "module": 1,
+    "type": "noun",
+    "term": "der Computer",
+    "prompt": "the computer",
+    "example": "Der Computer startet sehr langsam.",
+    "explanation": "der Computer, -"
+  },
+  {
+    "id": "v0055",
+    "module": 1,
+    "type": "noun",
+    "term": "das Handy",
+    "prompt": "the mobile phone",
+    "example": "Das Handy klingelt im Meeting.",
+    "explanation": "das Handy, -s"
+  },
+  {
+    "id": "v0056",
+    "module": 1,
+    "type": "noun",
+    "term": "der Bildschirm",
+    "prompt": "the screen",
+    "example": "Der Bildschirm ist zu hell.",
+    "explanation": "der Bildschirm, -e"
+  },
+  {
+    "id": "v0057",
+    "module": 1,
+    "type": "noun",
+    "term": "die Tastatur",
+    "prompt": "the keyboard",
+    "example": "Die Tastatur ist nicht mehr sauber.",
+    "explanation": "die Tastatur, -en"
+  },
+  {
+    "id": "v0058",
+    "module": 1,
+    "type": "noun",
+    "term": "die Maus",
+    "prompt": "the mouse",
+    "example": "Die Maus funktioniert nicht.",
+    "explanation": "die Maus, ¨-e"
+  },
+  {
+    "id": "v0059",
+    "module": 1,
+    "type": "noun",
+    "term": "das Passwort",
+    "prompt": "the password",
+    "example": "Das Passwort ist zu kurz.",
+    "explanation": "das Passwort, ¨-er"
+  },
+  {
+    "id": "v0060",
+    "module": 1,
+    "type": "noun",
+    "term": "der Zugang",
+    "prompt": "the access",
+    "example": "Der Zugang zum Server fehlt.",
+    "explanation": "der Zugang, ¨-e"
+  },
+  {
+    "id": "v0061",
+    "module": 1,
+    "type": "noun",
+    "term": "die Datei",
+    "prompt": "the file",
+    "example": "Die Datei ist zu groß.",
+    "explanation": "die Datei, -en"
+  },
+  {
+    "id": "v0062",
+    "module": 1,
+    "type": "noun",
+    "term": "der Ordner",
+    "prompt": "the folder",
+    "example": "Der Ordner liegt im Laufwerk.",
+    "explanation": "der Ordner, -"
+  },
+  {
+    "id": "v0063",
+    "module": 1,
+    "type": "noun",
+    "term": "die Nachricht",
+    "prompt": "the message",
+    "example": "Die Nachricht kam gerade an.",
+    "explanation": "die Nachricht, -en"
+  },
+  {
+    "id": "v0064",
+    "module": 1,
+    "type": "noun",
+    "term": "das Gespräch",
+    "prompt": "the conversation",
+    "example": "Das Gespräch war sehr hilfreich.",
+    "explanation": "das Gespräch, -e"
+  },
+  {
+    "id": "v0065",
+    "module": 1,
+    "type": "noun",
+    "term": "die Arbeit",
+    "prompt": "the work",
+    "example": "Die Arbeit gefällt mir gut.",
+    "explanation": "die Arbeit, -en"
+  },
+  {
+    "id": "v0066",
+    "module": 1,
+    "type": "noun",
+    "term": "die Stelle",
+    "prompt": "the position / job",
+    "example": "Die Stelle ist ab Montag frei.",
+    "explanation": "die Stelle, -n"
+  },
+  {
+    "id": "v0067",
+    "module": 1,
+    "type": "noun",
+    "term": "der Kollege",
+    "prompt": "the colleague",
+    "example": "Der Kollege hilft mir beim Einrichten.",
+    "explanation": "der Kollege, -n"
+  },
+  {
+    "id": "v0068",
+    "module": 1,
+    "type": "noun",
+    "term": "die Kollegin",
+    "prompt": "the colleague (female)",
+    "example": "Die Kollegin sitzt neben mir.",
+    "explanation": "die Kollegin, -nen"
+  },
+  {
+    "id": "v0069",
+    "module": 1,
+    "type": "noun",
+    "term": "der Chef",
+    "prompt": "the boss",
+    "example": "Der Chef kommt später zur Besprechung.",
+    "explanation": "der Chef, -s"
+  },
+  {
+    "id": "v0070",
+    "module": 1,
+    "type": "noun",
+    "term": "die Chefin",
+    "prompt": "the boss (female)",
+    "example": "Die Chefin leitet das Team.",
+    "explanation": "die Chefin, -nen"
+  },
+  {
+    "id": "v0071",
+    "module": 1,
+    "type": "noun",
+    "term": "das Team",
+    "prompt": "the team",
+    "example": "Das Team arbeitet sehr gut zusammen.",
+    "explanation": "das Team, -s"
+  },
+  {
+    "id": "v0072",
+    "module": 1,
+    "type": "noun",
+    "term": "die Firma",
+    "prompt": "the company",
+    "example": "Die Firma hat ihren Sitz in München.",
+    "explanation": "die Firma, -en"
+  },
+  {
+    "id": "v0073",
+    "module": 1,
+    "type": "noun",
+    "term": "das Büro",
+    "prompt": "the office",
+    "example": "Das Büro ist im dritten Stock.",
+    "explanation": "das Büro, -s"
+  },
+  {
+    "id": "v0074",
+    "module": 1,
+    "type": "noun",
+    "term": "das Meeting",
+    "prompt": "the meeting",
+    "example": "Das Meeting beginnt gleich.",
+    "explanation": "das Meeting, -s"
+  },
+  {
+    "id": "v0075",
+    "module": 1,
+    "type": "noun",
+    "term": "die Besprechung",
+    "prompt": "the meeting / discussion",
+    "example": "Die Besprechung dauert eine Stunde.",
+    "explanation": "die Besprechung, -en"
+  },
+  {
+    "id": "v0076",
+    "module": 1,
+    "type": "verb",
+    "term": "heißen",
+    "prompt": "to be called",
+    "example": "Ich heiße Anna.",
+    "explanation": "heißt, hat geheißen",
+    "example_form": "heiße"
+  },
+  {
+    "id": "v0077",
+    "module": 1,
+    "type": "verb",
+    "term": "kommen",
+    "prompt": "to come",
+    "example": "Wir kommen aus Polen.",
+    "explanation": "kommt, ist gekommen"
+  },
+  {
+    "id": "v0078",
+    "module": 1,
+    "type": "verb",
+    "term": "wohnen",
+    "prompt": "to live / reside",
+    "example": "Sie wohnt in Hamburg.",
+    "explanation": "wohnt, hat gewohnt",
+    "example_form": "wohnt"
+  },
+  {
+    "id": "v0079",
+    "module": 1,
+    "type": "verb",
+    "term": "arbeiten",
+    "prompt": "to work",
+    "example": "Er arbeitet bei einer Bank.",
+    "explanation": "arbeitet, hat gearbeitet",
+    "example_form": "arbeitet"
+  },
+  {
+    "id": "v0080",
+    "module": 1,
+    "type": "verb",
+    "term": "lernen",
+    "prompt": "to learn",
+    "example": "Wir lernen jeden Tag Deutsch.",
+    "explanation": "lernt, hat gelernt"
+  },
+  {
+    "id": "v0081",
+    "module": 1,
+    "type": "verb",
+    "term": "sprechen",
+    "prompt": "to speak",
+    "example": "Sie sprechen sehr gut Deutsch.",
+    "explanation": "spricht, hat gesprochen"
+  },
+  {
+    "id": "v0082",
+    "module": 1,
+    "type": "verb",
+    "term": "verstehen",
+    "prompt": "to understand",
+    "example": "Ich verstehe die Frage nicht.",
+    "explanation": "versteht, hat verstanden",
+    "example_form": "verstehe"
+  },
+  {
+    "id": "v0083",
+    "module": 1,
+    "type": "verb",
+    "term": "fragen",
+    "prompt": "to ask",
+    "example": "Darf ich fragen, wo das Amt ist?",
+    "explanation": "fragt, hat gefragt"
+  },
+  {
+    "id": "v0084",
+    "module": 1,
+    "type": "verb",
+    "term": "antworten",
+    "prompt": "to answer",
+    "example": "Bitte antworten Sie bis morgen.",
+    "explanation": "antwortet, hat geantwortet"
+  },
+  {
+    "id": "v0085",
+    "module": 1,
+    "type": "verb",
+    "term": "sagen",
+    "prompt": "to say",
+    "example": "Er sagt immer die Wahrheit.",
+    "explanation": "sagt, hat gesagt",
+    "example_form": "sagt"
+  },
+  {
+    "id": "v0086",
+    "module": 1,
+    "type": "verb",
+    "term": "lesen",
+    "prompt": "to read",
+    "example": "Ich lese das Formular langsam.",
+    "explanation": "liest, hat gelesen",
+    "example_form": "lese"
+  },
+  {
+    "id": "v0087",
+    "module": 1,
+    "type": "verb",
+    "term": "schreiben",
+    "prompt": "to write",
+    "example": "Wir schreiben eine E-Mail an den Chef.",
+    "explanation": "schreibt, hat geschrieben"
+  },
+  {
+    "id": "v0088",
+    "module": 1,
+    "type": "verb",
+    "term": "hören",
+    "prompt": "to hear / listen",
+    "example": "Ich höre Musik beim Arbeiten.",
+    "explanation": "hört, hat gehört",
+    "example_form": "höre"
+  },
+  {
+    "id": "v0089",
+    "module": 1,
+    "type": "verb",
+    "term": "sehen",
+    "prompt": "to see",
+    "example": "Ich sehe den Bildschirm nicht gut.",
+    "explanation": "sieht, hat gesehen",
+    "example_form": "sehe"
+  },
+  {
+    "id": "v0090",
+    "module": 1,
+    "type": "verb",
+    "term": "machen",
+    "prompt": "to do / make",
+    "example": "Was machen Sie am Wochenende?",
+    "explanation": "macht, hat gemacht"
+  },
+  {
+    "id": "v0091",
+    "module": 1,
+    "type": "verb",
+    "term": "gehen",
+    "prompt": "to go",
+    "example": "Wir gehen um acht Uhr los.",
+    "explanation": "geht, ist gegangen"
+  },
+  {
+    "id": "v0092",
+    "module": 1,
+    "type": "verb",
+    "term": "fahren",
+    "prompt": "to drive / go",
+    "example": "Ich fahre mit dem Bus zur Arbeit.",
+    "explanation": "fährt, ist gefahren",
+    "example_form": "fahre"
+  },
+  {
+    "id": "v0093",
+    "module": 1,
+    "type": "verb",
+    "term": "essen",
+    "prompt": "to eat",
+    "example": "Wir essen um zwölf Uhr zu Mittag.",
+    "explanation": "isst, hat gegessen"
+  },
+  {
+    "id": "v0094",
+    "module": 1,
+    "type": "verb",
+    "term": "trinken",
+    "prompt": "to drink",
+    "example": "Ich trinke morgens einen Kaffee.",
+    "explanation": "trinkt, hat getrunken",
+    "example_form": "trinke"
+  },
+  {
+    "id": "v0095",
+    "module": 1,
+    "type": "verb",
+    "term": "schlafen",
+    "prompt": "to sleep",
+    "example": "Ich schlafe gern acht Stunden.",
+    "explanation": "schläft, hat geschlafen",
+    "example_form": "schlafe"
+  },
+  {
+    "id": "v0096",
+    "module": 1,
+    "type": "verb",
+    "term": "aufstehen",
+    "prompt": "to get up",
+    "example": "Ich muss früh aufstehen.",
+    "explanation": "trennbar: steht auf, ist aufgestanden"
+  },
+  {
+    "id": "v0097",
+    "module": 1,
+    "type": "verb",
+    "term": "anfangen",
+    "prompt": "to begin / start",
+    "example": "Wir können um neun Uhr anfangen.",
+    "explanation": "trennbar: fängt an, hat angefangen"
+  },
+  {
+    "id": "v0098",
+    "module": 1,
+    "type": "verb",
+    "term": "aufhören",
+    "prompt": "to stop",
+    "example": "Bitte müssen wir jetzt aufhören?",
+    "explanation": "trennbar: hört auf, hat aufgehört"
+  },
+  {
+    "id": "v0099",
+    "module": 1,
+    "type": "verb",
+    "term": "anrufen",
+    "prompt": "to call",
+    "example": "Ich will meine Mutter anrufen.",
+    "explanation": "trennbar: ruft an, hat angerufen"
+  },
+  {
+    "id": "v0100",
+    "module": 1,
+    "type": "verb",
+    "term": "vorstellen",
+    "prompt": "to introduce / imagine",
+    "example": "Ich möchte mich vorstellen.",
+    "explanation": "trennbar: stellt vor, hat vorgestellt"
+  },
+  {
+    "id": "v0101",
+    "module": 1,
+    "type": "verb",
+    "term": "kennenlernen",
+    "prompt": "to get to know",
+    "example": "Wir wollen die Kollegen kennenlernen.",
+    "explanation": "trennbar: lernt kennen, hat kennengelernt"
+  },
+  {
+    "id": "v0102",
+    "module": 1,
+    "type": "verb",
+    "term": "erklären",
+    "prompt": "to explain",
+    "example": "Können Sie das bitte erklären?",
+    "explanation": "erklärt, hat erklärt"
+  },
+  {
+    "id": "v0103",
+    "module": 1,
+    "type": "verb",
+    "term": "wiederholen",
+    "prompt": "to repeat",
+    "example": "Bitte wiederholen Sie den Satz.",
+    "explanation": "wiederholt, hat wiederholt"
+  },
+  {
+    "id": "v0104",
+    "module": 1,
+    "type": "verb",
+    "term": "buchen",
+    "prompt": "to book",
+    "example": "Ich muss einen Termin buchen.",
+    "explanation": "bucht, hat gebucht"
+  },
+  {
+    "id": "v0105",
+    "module": 1,
+    "type": "verb",
+    "term": "bestätigen",
+    "prompt": "to confirm",
+    "example": "Wir müssen den Termin bestätigen.",
+    "explanation": "bestätigt, hat bestätigt"
+  },
+  {
+    "id": "v0106",
+    "module": 1,
+    "type": "verb",
+    "term": "absagen",
+    "prompt": "to cancel",
+    "example": "Ich muss das Meeting absagen.",
+    "explanation": "trennbar: sagt ab, hat abgesagt"
+  },
+  {
+    "id": "v0107",
+    "module": 1,
+    "type": "verb",
+    "term": "verschieben",
+    "prompt": "to postpone",
+    "example": "Wir wollen den Termin verschieben.",
+    "explanation": "verschiebt, hat verschoben"
+  },
+  {
+    "id": "v0108",
+    "module": 1,
+    "type": "verb",
+    "term": "bezahlen",
+    "prompt": "to pay",
+    "example": "Ich muss die Rechnung bezahlen.",
+    "explanation": "bezahlt, hat bezahlt"
+  },
+  {
+    "id": "v0109",
+    "module": 1,
+    "type": "verb",
+    "term": "kosten",
+    "prompt": "to cost",
+    "example": "Die Fahrkarte kostet drei Euro.",
+    "explanation": "kostet, hat gekostet",
+    "example_form": "kostet"
+  },
+  {
+    "id": "v0110",
+    "module": 1,
+    "type": "verb",
+    "term": "suchen",
+    "prompt": "to search / look for",
+    "example": "Wir suchen eine neue Wohnung.",
+    "explanation": "sucht, hat gesucht"
+  },
+  {
+    "id": "v0111",
+    "module": 1,
+    "type": "verb",
+    "term": "finden",
+    "prompt": "to find",
+    "example": "Ich finde den Schlüssel nicht.",
+    "explanation": "findet, hat gefunden",
+    "example_form": "finde"
+  },
+  {
+    "id": "v0112",
+    "module": 1,
+    "type": "verb",
+    "term": "brauchen",
+    "prompt": "to need",
+    "example": "Sie brauchen einen Ausweis.",
+    "explanation": "braucht, hat gebraucht"
+  },
+  {
+    "id": "v0113",
+    "module": 1,
+    "type": "verb",
+    "term": "haben",
+    "prompt": "to have",
+    "example": "Wir haben heute viel zu tun.",
+    "explanation": "hat, hat gehabt"
+  },
+  {
+    "id": "v0114",
+    "module": 1,
+    "type": "verb",
+    "term": "sein",
+    "prompt": "to be",
+    "example": "Ich bin neu in der Firma.",
+    "explanation": "ist, ist gewesen",
+    "example_form": "bin"
+  },
+  {
+    "id": "v0115",
+    "module": 1,
+    "type": "verb",
+    "term": "werden",
+    "prompt": "to become",
+    "example": "Wir werden das Problem lösen.",
+    "explanation": "wird, ist geworden"
+  },
+  {
+    "id": "v0116",
+    "module": 1,
+    "type": "verb",
+    "term": "können",
+    "prompt": "can / to be able to",
+    "example": "Ich kann ein bisschen Deutsch.",
+    "explanation": "kann, hat gekonnt",
+    "example_form": "kann"
+  },
+  {
+    "id": "v0117",
+    "module": 1,
+    "type": "verb",
+    "term": "müssen",
+    "prompt": "must / to have to",
+    "example": "Sie müssen das Formular unterschreiben.",
+    "explanation": "muss, hat gemusst"
+  },
+  {
+    "id": "v0118",
+    "module": 1,
+    "type": "verb",
+    "term": "dürfen",
+    "prompt": "may / to be allowed to",
+    "example": "Darf ich kurz fragen?",
+    "explanation": "darf, hat gedurft",
+    "example_form": "Darf"
+  },
+  {
+    "id": "v0119",
+    "module": 1,
+    "type": "verb",
+    "term": "wollen",
+    "prompt": "to want",
+    "example": "Wir wollen früher anfangen.",
+    "explanation": "will, hat gewollt"
+  },
+  {
+    "id": "v0120",
+    "module": 1,
+    "type": "verb",
+    "term": "sollen",
+    "prompt": "should / to be supposed to",
+    "example": "Du sollst pünktlich sein.",
+    "explanation": "soll, hat gesollt",
+    "example_form": "sollst"
+  },
+  {
+    "id": "v0121",
+    "module": 1,
+    "type": "adjective",
+    "term": "neu",
+    "prompt": "new",
+    "example": "Der Kollege ist neu im Team.",
+    "explanation": "neu (neuer, am neuesten)"
+  },
+  {
+    "id": "v0122",
+    "module": 1,
+    "type": "adjective",
+    "term": "alt",
+    "prompt": "old",
+    "example": "Der Computer ist sehr alt.",
+    "explanation": "alt (älter, am ältesten)"
+  },
+  {
+    "id": "v0123",
+    "module": 1,
+    "type": "adjective",
+    "term": "gut",
+    "prompt": "good",
+    "example": "Das Essen ist sehr gut.",
+    "explanation": "gut (besser, am besten)"
+  },
+  {
+    "id": "v0124",
+    "module": 1,
+    "type": "adjective",
+    "term": "schlecht",
+    "prompt": "bad",
+    "example": "Das Wetter ist heute schlecht.",
+    "explanation": "schlecht (schlechter, am schlechtesten)"
+  },
+  {
+    "id": "v0125",
+    "module": 1,
+    "type": "adjective",
+    "term": "groß",
+    "prompt": "big / tall",
+    "example": "Das Büro ist sehr groß.",
+    "explanation": "groß (größer, am größten)"
+  },
+  {
+    "id": "v0126",
+    "module": 1,
+    "type": "adjective",
+    "term": "klein",
+    "prompt": "small",
+    "example": "Die Wohnung ist klein.",
+    "explanation": "klein (kleiner, am kleinsten)"
+  },
+  {
+    "id": "v0127",
+    "module": 1,
+    "type": "adjective",
+    "term": "schnell",
+    "prompt": "fast",
+    "example": "Der Zug ist sehr schnell.",
+    "explanation": "schnell (schneller, am schnellsten)"
+  },
+  {
+    "id": "v0128",
+    "module": 1,
+    "type": "adjective",
+    "term": "langsam",
+    "prompt": "slow",
+    "example": "Das Internet ist heute langsam.",
+    "explanation": "langsam (langsamer, am langsamsten)"
+  },
+  {
+    "id": "v0129",
+    "module": 1,
+    "type": "adjective",
+    "term": "wichtig",
+    "prompt": "important",
+    "example": "Die Frist ist sehr wichtig.",
+    "explanation": "wichtig (wichtiger, am wichtigsten)"
+  },
+  {
+    "id": "v0130",
+    "module": 1,
+    "type": "adjective",
+    "term": "richtig",
+    "prompt": "correct / right",
+    "example": "Die Antwort ist richtig.",
+    "explanation": "richtig (richtiger, am richtigsten)"
+  },
+  {
+    "id": "v0131",
+    "module": 1,
+    "type": "adjective",
+    "term": "falsch",
+    "prompt": "wrong",
+    "example": "Die Adresse ist falsch.",
+    "explanation": "falsch (falscher, am falschesten)"
+  },
+  {
+    "id": "v0132",
+    "module": 1,
+    "type": "adjective",
+    "term": "einfach",
+    "prompt": "easy / simple",
+    "example": "Die Aufgabe ist einfach.",
+    "explanation": "einfach (einfacher, am einfachsten)"
+  },
+  {
+    "id": "v0133",
+    "module": 1,
+    "type": "adjective",
+    "term": "schwer",
+    "prompt": "difficult / heavy",
+    "example": "Die Grammatik ist schwer.",
+    "explanation": "schwer (schwerer, am schwersten)"
+  },
+  {
+    "id": "v0134",
+    "module": 1,
+    "type": "adjective",
+    "term": "frei",
+    "prompt": "free / available",
+    "example": "Der Termin ist noch frei.",
+    "explanation": "frei (freier, am freisten)"
+  },
+  {
+    "id": "v0135",
+    "module": 1,
+    "type": "adjective",
+    "term": "fertig",
+    "prompt": "finished / ready",
+    "example": "Der Bericht ist fertig.",
+    "explanation": "fertig (keine Steigerung)"
+  },
+  {
+    "id": "v0136",
+    "module": 1,
+    "type": "adjective",
+    "term": "offen",
+    "prompt": "open",
+    "example": "Die Tür ist offen.",
+    "explanation": "offen (offener, am offensten)"
+  },
+  {
+    "id": "v0137",
+    "module": 1,
+    "type": "adjective",
+    "term": "geschlossen",
+    "prompt": "closed",
+    "example": "Die Bank ist heute geschlossen.",
+    "explanation": "geschlossen (keine Steigerung)"
+  },
+  {
+    "id": "v0138",
+    "module": 1,
+    "type": "adjective",
+    "term": "pünktlich",
+    "prompt": "punctual",
+    "example": "Sei bitte pünktlich zum Termin.",
+    "explanation": "pünktlich (pünktlicher, am pünktlichsten)"
+  },
+  {
+    "id": "v0139",
+    "module": 1,
+    "type": "adjective",
+    "term": "freundlich",
+    "prompt": "friendly",
+    "example": "Die Kollegin ist sehr freundlich.",
+    "explanation": "freundlich (freundlicher, am freundlichsten)"
+  },
+  {
+    "id": "v0140",
+    "module": 1,
+    "type": "adjective",
+    "term": "ruhig",
+    "prompt": "quiet / calm",
+    "example": "Das Büro ist am Morgen ruhig.",
+    "explanation": "ruhig (ruhiger, am ruhigsten)"
+  },
+  {
+    "id": "v0141",
+    "module": 1,
+    "type": "adverb",
+    "term": "heute",
+    "prompt": "today",
+    "example": "Heute habe ich einen Termin.",
+    "explanation": "Zeitadverb"
+  },
+  {
+    "id": "v0142",
+    "module": 1,
+    "type": "adverb",
+    "term": "morgen",
+    "prompt": "tomorrow",
+    "example": "Morgen beginnt die Woche.",
+    "explanation": "Zeitadverb"
+  },
+  {
+    "id": "v0143",
+    "module": 1,
+    "type": "adverb",
+    "term": "gestern",
+    "prompt": "yesterday",
+    "example": "Gestern war ich beim Arzt.",
+    "explanation": "Zeitadverb"
+  },
+  {
+    "id": "v0144",
+    "module": 1,
+    "type": "adverb",
+    "term": "jetzt",
+    "prompt": "now",
+    "example": "Jetzt beginnt das Meeting.",
+    "explanation": "Zeitadverb"
+  },
+  {
+    "id": "v0145",
+    "module": 1,
+    "type": "adverb",
+    "term": "hier",
+    "prompt": "here",
+    "example": "Hier ist mein Arbeitsplatz.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0146",
+    "module": 1,
+    "type": "adverb",
+    "term": "dort",
+    "prompt": "there",
+    "example": "Dort steht der Kopierer.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0147",
+    "module": 1,
+    "type": "adverb",
+    "term": "immer",
+    "prompt": "always",
+    "example": "Ich bin immer pünktlich.",
+    "explanation": "Häufigkeitsadverb"
+  },
+  {
+    "id": "v0148",
+    "module": 1,
+    "type": "adverb",
+    "term": "oft",
+    "prompt": "often",
+    "example": "Wir treffen uns oft im Büro.",
+    "explanation": "Häufigkeitsadverb"
+  },
+  {
+    "id": "v0149",
+    "module": 1,
+    "type": "adverb",
+    "term": "manchmal",
+    "prompt": "sometimes",
+    "example": "Manchmal arbeite ich von zu Hause.",
+    "explanation": "Häufigkeitsadverb"
+  },
+  {
+    "id": "v0150",
+    "module": 1,
+    "type": "function",
+    "term": "ich",
+    "prompt": "I",
+    "example": "Ich heiße Lukas.",
+    "explanation": "Personalpronomen 1. Person"
+  },
+  {
+    "id": "v0151",
+    "module": 1,
+    "type": "function",
+    "term": "du",
+    "prompt": "you (informal)",
+    "example": "Du bist neu hier.",
+    "explanation": "Personalpronomen 2. Person informell"
+  },
+  {
+    "id": "v0152",
+    "module": 1,
+    "type": "function",
+    "term": "Sie",
+    "prompt": "you (formal)",
+    "example": "Sie sind der neue Kollege.",
+    "explanation": "Höfliche Anrede"
+  },
+  {
+    "id": "v0153",
+    "module": 1,
+    "type": "function",
+    "term": "er",
+    "prompt": "he",
+    "example": "Er arbeitet im Büro.",
+    "explanation": "Personalpronomen maskulin"
+  },
+  {
+    "id": "v0154",
+    "module": 1,
+    "type": "function",
+    "term": "sie",
+    "prompt": "she / they",
+    "example": "Sie wohnt in Berlin.",
+    "explanation": "Personalpronomen feminin/Plural"
+  },
+  {
+    "id": "v0155",
+    "module": 1,
+    "type": "function",
+    "term": "es",
+    "prompt": "it",
+    "example": "Es ist kalt draußen.",
+    "explanation": "Personalpronomen neutral"
+  },
+  {
+    "id": "v0156",
+    "module": 1,
+    "type": "function",
+    "term": "wir",
+    "prompt": "we",
+    "example": "Wir lernen zusammen Deutsch.",
+    "explanation": "Personalpronomen 1. Person Plural"
+  },
+  {
+    "id": "v0157",
+    "module": 1,
+    "type": "function",
+    "term": "und",
+    "prompt": "and",
+    "example": "Ich lese und schreibe.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v0158",
+    "module": 1,
+    "type": "function",
+    "term": "oder",
+    "prompt": "or",
+    "example": "Möchten Sie Tee oder Kaffee?",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v0159",
+    "module": 1,
+    "type": "function",
+    "term": "aber",
+    "prompt": "but",
+    "example": "Das ist klein, aber praktisch.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v0160",
+    "module": 1,
+    "type": "function",
+    "term": "mit",
+    "prompt": "with",
+    "example": "Ich komme mit dem Bus.",
+    "explanation": "Präposition + Dativ"
+  },
+  {
+    "id": "v0161",
+    "module": 1,
+    "type": "function",
+    "term": "ohne",
+    "prompt": "without",
+    "example": "Ich trinke Kaffee ohne Zucker.",
+    "explanation": "Präposition + Akkusativ"
+  },
+  {
+    "id": "v0162",
+    "module": 1,
+    "type": "function",
+    "term": "für",
+    "prompt": "for",
+    "example": "Das Geschenk ist für dich.",
+    "explanation": "Präposition + Akkusativ"
+  },
+  {
+    "id": "v0163",
+    "module": 1,
+    "type": "function",
+    "term": "in",
+    "prompt": "in",
+    "example": "Ich arbeite in Berlin.",
+    "explanation": "Präposition"
+  },
+  {
+    "id": "v0164",
+    "module": 1,
+    "type": "function",
+    "term": "an",
+    "prompt": "at / on",
+    "example": "Wir wohnen an der Hauptstraße.",
+    "explanation": "Präposition"
+  },
+  {
+    "id": "v0165",
+    "module": 1,
+    "type": "function",
+    "term": "auf",
+    "prompt": "on",
+    "example": "Das Buch liegt auf dem Tisch.",
+    "explanation": "Präposition"
+  },
+  {
+    "id": "v0166",
+    "module": 1,
+    "type": "function",
+    "term": "bitte",
+    "prompt": "please",
+    "example": "Bitte wiederholen Sie das.",
+    "explanation": "Höflichkeitswort"
+  },
+  {
+    "id": "v0167",
+    "module": 1,
+    "type": "function",
+    "term": "danke",
+    "prompt": "thank you",
+    "example": "Danke für die Hilfe.",
+    "explanation": "Dankeswort"
+  }
+]

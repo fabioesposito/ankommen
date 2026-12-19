@@ -1,0 +1,352 @@
+[
+  {
+    "id": "praesens_verbklammer",
+    "module": 1,
+    "title": "Präsens und Verbklammer",
+    "summary": "Regelmäßige und unregelmäßige Verben im Präsens; Satzklammer mit trennbaren Verben und Modalverben.",
+    "sections": [
+      {"heading": "Konjugation", "text": "Im Präsens bekommt das Verb eine Endung nach Person. Bei Verben mit Vokalwechsel ändert sich nur die 2. und 3. Person Singular (du fährst, er fährt).", "examples": [{"de": "Ich arbeite im Büro und du arbeitest von zu Hause.", "en": "I work in the office and you work from home."}, {"de": "Er fährt um acht Uhr zur Arbeit.", "en": "He drives to work at eight."}]},
+      {"heading": "Satzklammer", "text": "Bei trennbaren Verben und Modalverben stehen die finite Verbform an Position 2 und der Verbzusatz bzw. Infinitiv am Satzende.", "examples": [{"de": "Ich stehe jeden Morgen um sechs Uhr auf.", "en": "I get up every morning at six."}, {"de": "Wir müssen den Termin noch bestätigen.", "en": "We still have to confirm the appointment."}]}
+    ]
+  },
+  {
+    "id": "w_fragen",
+    "module": 1,
+    "title": "W-Fragen und Ja/Nein-Fragen",
+    "summary": "Fragen mit W-Wörtern bilden sowie Fragen ohne Fragewort mit Verb am Anfang.",
+    "sections": [
+      {"heading": "W-Fragen", "text": "Das Fragewort steht an Position 1, die finite Verbform an Position 2. Häufige Fragewörter: wer, was, wo, wann, wie, warum, wie lange, welcher.", "examples": [{"de": "Wann beginnt das Vorstellungsgespräch?", "en": "When does the job interview start?"}, {"de": "Wie lange dauert der Termin beim Amt?", "en": "How long does the appointment at the office take?"}]},
+      {"heading": "Ja/Nein-Fragen", "text": "Ohne Fragewort beginnt der Satz mit der finiten Verbform. Die Antwort ist ja, nein oder doch.", "examples": [{"de": "Haben Sie einen Termin?", "en": "Do you have an appointment?"}, {"de": "Kommst du heute Abend mit?", "en": "Are you coming along tonight?"}]}
+    ]
+  },
+  {
+    "id": "artikel_genus",
+    "module": 1,
+    "title": "Artikel und Genus",
+    "summary": "Der, die, das im Nominativ; Genus als Grundlage für Artikel, Pronomen und Adjektivendungen.",
+    "sections": [
+      {"heading": "Bestimmte und unbestimmte Artikel", "text": "Bestimmte Artikel: der (maskulin), die (feminin), das (neutral), die (Plural). Unbestimmte: ein, eine, ein.", "examples": [{"de": "Der Antrag liegt auf dem Tisch.", "en": "The application is on the table."}, {"de": "Ich brauche einen Termin und eine Bescheinigung.", "en": "I need an appointment and a certificate."}]},
+      {"heading": "Genus lernen", "text": "Lerne Nomen immer mit Artikel und Plural. Endungen wie -ung, -heit und -keit sind meist feminin, -chen und -ment meist neutral.", "examples": [{"de": "Die Wohnung ist klein, aber das Zimmer ist hell.", "en": "The apartment is small, but the room is bright."}, {"de": "Das Dokument fehlt noch.", "en": "The document is still missing."}]}
+    ]
+  },
+  {
+    "id": "perfekt",
+    "module": 2,
+    "title": "Perfekt",
+    "summary": "Vergangenheit im Gespräch mit haben oder sein und Partizip II.",
+    "sections": [
+      {"heading": "Bildung", "text": "Perfekt = finites haben/sein an Position 2 + Partizip II am Satzende. Regelmäßige Partizipien: ge- + Stamm + -t; unregelmäßige oft ge- + Stamm + -en.", "examples": [{"de": "Ich habe den Antrag gestern abgeschickt.", "en": "I sent the application yesterday."}, {"de": "Sie ist letzte Woche nach Berlin gezogen.", "en": "She moved to Berlin last week."}]},
+      {"heading": "Haben oder sein", "text": "Bewegung von A nach B und Zustandswechsel nutzen sein; die meisten anderen Verben nutzen haben.", "examples": [{"de": "Wir sind pünktlich angekommen.", "en": "We arrived on time."}, {"de": "Hast du das Meeting vorbereitet?", "en": "Did you prepare the meeting?"}]}
+    ]
+  },
+  {
+    "id": "trennbare_verben",
+    "module": 2,
+    "title": "Trennbare und untrennbare Verben",
+    "summary": "Präfixe wie an-, auf-, mit- trennen sich; be-, ver-, er- und ent- bleiben am Verb.",
+    "sections": [
+      {"heading": "Trennbare Verben", "text": "Trennbare Präfixe stehen im Hauptsatz am Ende. Im Partizip II steht -ge- zwischen Präfix und Stamm.", "examples": [{"de": "Ich rufe dich heute Abend an.", "en": "I'll call you this evening."}, {"de": "Wir haben das Problem schnell gelöst.", "en": "We solved the problem quickly."}]},
+      {"heading": "Untrennbare Verben", "text": "Untrennbare Präfixe bleiben beim Verb und bekommen kein ge- im Partizip II.", "examples": [{"de": "Bitte bezahlen Sie die Rechnung bis Freitag.", "en": "Please pay the invoice by Friday."}, {"de": "Er versteht die Frage nicht.", "en": "He doesn't understand the question."}]}
+    ]
+  },
+  {
+    "id": "akkusativ",
+    "module": 3,
+    "title": "Akkusativ",
+    "summary": "Das direkte Objekt und die Akkusativformen der Artikel und Pronomen.",
+    "sections": [
+      {"heading": "Artikel im Akkusativ", "text": "Nur maskulin ändert sich: der wird den, ein wird einen. Die anderen Formen bleiben gleich.", "examples": [{"de": "Ich sehe den neuen Kollegen.", "en": "I see the new colleague."}, {"de": "Hast du einen Stift?", "en": "Do you have a pen?"}]},
+      {"heading": "Verben und Präpositionen", "text": "Viele Verben verlangen den Akkusativ, z. B. haben, brauchen, suchen, finden. Auch durch, für, gegen, ohne und um stehen mit Akkusativ.", "examples": [{"de": "Wir suchen eine größere Wohnung.", "en": "We are looking for a bigger apartment."}, {"de": "Das Geschenk ist für meinen Bruder.", "en": "The present is for my brother."}]}
+    ]
+  },
+  {
+    "id": "dativ",
+    "module": 3,
+    "title": "Dativ",
+    "summary": "Indirektes Objekt, Dativverben und Dativpräpositionen.",
+    "sections": [
+      {"heading": "Artikel im Dativ", "text": "Maskulin und neutral werden dem/einem, feminin der/einer, Plural den/— + n am Nomen.", "examples": [{"de": "Ich helfe dem Nachbarn beim Umzug.", "en": "I help the neighbor with the move."}, {"de": "Die Frau gibt ihrem Kind eine Banane.", "en": "The woman gives her child a banana."}]},
+      {"heading": "Verben mit Dativ", "text": "Verben wie helfen, danken, antworten, gefallen, passen und gehören stehen mit Dativ.", "examples": [{"de": "Der Termin passt mir gut.", "en": "The appointment suits me well."}, {"de": "Ich danke Ihnen für die Hilfe.", "en": "I thank you for the help."}]}
+    ]
+  },
+  {
+    "id": "wechselpraepositionen",
+    "module": 3,
+    "title": "Wechselpräpositionen",
+    "summary": "Präpositionen mit Akkusativ bei Bewegung und Dativ bei Ort.",
+    "sections": [
+      {"heading": "Wo? – Dativ", "text": "Bei einer festen Position fragen wir wo und nutzen Dativ.", "examples": [{"de": "Das Buch liegt auf dem Tisch.", "en": "The book is lying on the table."}, {"de": "Wir wohnen in einer kleinen Wohnung.", "en": "We live in a small apartment."}]},
+      {"heading": "Wohin? – Akkusativ", "text": "Bei einer Bewegung fragen wir wohin und nutzen Akkusativ.", "examples": [{"de": "Ich lege das Buch auf den Tisch.", "en": "I put the book on the table."}, {"de": "Wir ziehen in eine neue Wohnung.", "en": "We are moving into a new apartment."}]}
+    ]
+  },
+  {
+    "id": "possessivartikel",
+    "module": 3,
+    "title": "Possessivartikel",
+    "summary": "mein, dein, sein, ihr, unser, euer, ihr/Ihr mit den passenden Endungen.",
+    "sections": [
+      {"heading": "Endungen", "text": "Possessivartikel bekommen die gleichen Endungen wie ein/eine: Nominativ maskulin/neutral mein, feminin meine, Plural meine.", "examples": [{"de": "Mein Antrag fehlt noch, aber meine Unterlagen sind vollständig.", "en": "My application is still missing, but my documents are complete."}, {"de": "Unsere Kollegin hat ihren Laptop vergessen.", "en": "Our colleague forgot her laptop."}]},
+      {"heading": "Höfliche Form", "text": "Die höfliche Anrede nutzt Ihren/Ihre/Ihr mit großem I.", "examples": [{"de": "Ist das Ihr Termin?", "en": "Is that your appointment?"}, {"de": "Kann ich Ihre Telefonnummer haben?", "en": "Can I have your phone number?"}]}
+    ]
+  },
+  {
+    "id": "adjektivdeklination",
+    "module": 3,
+    "title": "Adjektivdeklination",
+    "summary": "Adjektive vor Nomen: schwache, gemischte und starke Deklination.",
+    "sections": [
+      {"heading": "Nach bestimmtem Artikel", "text": "Nach der/die/das endet das Adjektiv fast immer auf -e (Nominativ) oder -en (alle anderen Fälle).", "examples": [{"de": "Die neue Wohnung hat einen großen Balkon.", "en": "The new apartment has a big balcony."}, {"de": "Wir warten auf den nächsten Termin.", "en": "We are waiting for the next appointment."}]},
+      {"heading": "Nach unbestimmtem Artikel", "text": "Nach ein/eine trägt das Adjektiv oft die Endung, die der bestimmte Artikel hätte.", "examples": [{"de": "Ich brauche einen neuen Ausweis.", "en": "I need a new ID card."}, {"de": "Das ist ein gutes Beispiel.", "en": "That is a good example."}]}
+    ]
+  },
+  {
+    "id": "modalverben",
+    "module": 4,
+    "title": "Modalverben",
+    "summary": "können, müssen, dürfen, sollen, wollen, mögen im Präsens und ihre Bedeutung.",
+    "sections": [
+      {"heading": "Bedeutung", "text": "Modalverben drücken Fähigkeit, Notwendigkeit, Erlaubnis, Empfehlung oder Wunsch aus. Der Infinitiv steht am Satzende.", "examples": [{"de": "Ich muss den Bericht bis morgen schreiben.", "en": "I have to write the report by tomorrow."}, {"de": "Du darfst das Formular hier abgeben.", "en": "You may hand in the form here."}]},
+      {"heading": "Konjugation", "text": "Die 1. und 3. Person Singular sind oft gleich: ich kann, er kann; ich muss, er muss.", "examples": [{"de": "Er will die Stelle wechseln.", "en": "He wants to change jobs."}, {"de": "Wir sollen pünktlich anfangen.", "en": "We are supposed to start on time."}]}
+    ]
+  },
+  {
+    "id": "nebensatz_weil",
+    "module": 4,
+    "title": "Nebensätze mit weil",
+    "summary": "Gründe nennen mit weil und die Verbendstellung im Nebensatz.",
+    "sections": [
+      {"heading": "Verbendstellung", "text": "In einem Nebensatz mit weil steht die finite Verbform am Ende.", "examples": [{"de": "Ich komme später, weil ich noch einen Termin habe.", "en": "I'll come later because I still have an appointment."}, {"de": "Er lernt Deutsch, weil er in Deutschland arbeitet.", "en": "He learns German because he works in Germany."}]},
+      {"heading": "Weil oder denn", "text": "Weil leitet einen Nebensatz ein (Verb am Ende), denn verbindet zwei Hauptsätze (normaler Wortstellung).", "examples": [{"de": "Sie bleibt zu Hause, weil sie krank ist.", "en": "She stays home because she is sick."}, {"de": "Sie bleibt zu Hause, denn sie ist krank.", "en": "She stays home because she is sick."}]}
+    ]
+  },
+  {
+    "id": "nebensatz_dass",
+    "module": 4,
+    "title": "Nebensätze mit dass",
+    "summary": "Aussagen, Meinungen und Gefühle mit dass verbinden.",
+    "sections": [
+      {"heading": "Bildung", "text": "Nach Verben wie sagen, denken, glauben, hoffen und finden folgt oft ein dass-Satz mit Verb am Ende.", "examples": [{"de": "Ich finde, dass der Plan gut funktioniert.", "en": "I think that the plan works well."}, {"de": "Ich hoffe, dass wir das Problem schnell lösen.", "en": "I hope that we solve the problem quickly."}]},
+      {"heading": "Komma", "text": "Vor dass steht ein Komma. Das Verb im Hauptsatz bleibt an Position 2.", "examples": [{"de": "Wir wissen, dass der Termin verschoben wurde.", "en": "We know that the appointment was postponed."}, {"de": "Er sagte, dass er pünktlich kommt.", "en": "He said that he would come on time."}]}
+    ]
+  },
+  {
+    "id": "imperativ",
+    "module": 5,
+    "title": "Imperativ",
+    "summary": "Aufforderungen und Bitten in du-, ihr-, Sie- und wir-Form.",
+    "sections": [
+      {"heading": "Formen", "text": "Für du fällt -st weg (Arbeite!); für ihr nutzt man die normale ihr-Form (Arbeitet!); für Sie und wir steht das Verb am Anfang.", "examples": [{"de": "Bitte bring die Unterlagen mit.", "en": "Please bring the documents along."}, {"de": "Sprechen Sie bitte langsamer.", "en": "Please speak more slowly."}]},
+      {"heading": "Höflich machen", "text": "Bitte, mal, einmal und ein Satz mit können oder könnten machen Bitten höflicher.", "examples": [{"de": "Können Sie mir bitte helfen?", "en": "Could you please help me?"}, {"de": "Warten Sie einen Moment, bitte.", "en": "Please wait a moment."}]}
+    ]
+  },
+  {
+    "id": "praepositionen_zeit",
+    "module": 5,
+    "title": "Zeitpräpositionen",
+    "summary": "temporale Präpositionen und Fälle.",
+    "sections": [
+      {"heading": "Uhrzeit und Dauer", "text": "um + Uhrzeit, von … bis für Zeiträume, seit + Dativ für eine Handlung, die noch andauert.", "examples": [{"de": "Der Termin beginnt um neun Uhr.", "en": "The appointment starts at nine."}, {"de": "Ich wohne seit einem Jahr hier.", "en": "I have lived here for a year."}]},
+      {"heading": "Tag und Woche", "text": "am + Wochentag/Datum, im + Monat/Jahreszeit, in + Zeitraum in der Zukunft.", "examples": [{"de": "Am Montag habe ich einen Termin beim Amt.", "en": "On Monday I have an appointment at the office."}, {"de": "Im Dezember fahre ich nach Hause.", "en": "In December I'm going home."}]}
+    ]
+  },
+  {
+    "id": "reflexive_verben",
+    "module": 5,
+    "title": "Reflexive Verben",
+    "summary": "Reflexivpronomen im Akkusativ und Dativ.",
+    "sections": [
+      {"heading": "Akkusativ", "text": "Viele Verben mit sich: sich freuen, sich interessieren, sich beeilen, sich erinnern. Das Pronomen richtet sich nach dem Subjekt.", "examples": [{"de": "Ich freue mich auf das Wochenende.", "en": "I'm looking forward to the weekend."}, {"de": "Beeilst du dich bitte?", "en": "Can you hurry please?"}]},
+      {"heading": "Dativ", "text": "Mit einem weiteren Objekt steht das Reflexivpronomen im Dativ: Ich wasche mir die Hände.", "examples": [{"de": "Ich habe mir den Fuß verletzt.", "en": "I hurt my foot."}, {"de": "Sie kauft sich ein neues Fahrrad.", "en": "She is buying herself a new bike."}]}
+    ]
+  },
+  {
+    "id": "komparativ_superlativ",
+    "module": 6,
+    "title": "Komparativ und Superlativ",
+    "summary": "Vergleiche mit als und wie sowie Steigerungsformen.",
+    "sections": [
+      {"heading": "Steigerung", "text": "Komparativ: Adjektiv + -er (schneller), Superlativ: am + -sten oder der/die/das + -ste. Häufige Formen: gut–besser–besten, viel–mehr–meisten.", "examples": [{"de": "Der neue Prozess ist schneller als der alte.", "en": "The new process is faster than the old one."}, {"de": "Das ist die beste Lösung.", "en": "That is the best solution."}]},
+      {"heading": "als und wie", "text": "Bei Ungleichheit: Komparativ + als. Bei Gleichheit: so + Adjektiv + wie.", "examples": [{"de": "Die Miete ist genauso hoch wie letztes Jahr.", "en": "The rent is just as high as last year."}, {"de": "Mein Kollege arbeitet länger als ich.", "en": "My colleague works longer than I do."}]}
+    ]
+  },
+  {
+    "id": "nebensatz_wenn",
+    "module": 6,
+    "title": "Nebensätze mit wenn",
+    "summary": "Bedingungen und wiederkehrende Situationen mit wenn.",
+    "sections": [
+      {"heading": "Bedingung", "text": "Wenn leitet einen Nebensatz mit Verb am Ende ein. Der Hauptsatz beginnt mit dem Verb, wenn der wenn-Satz vorne steht.", "examples": [{"de": "Wenn du Freitag keine Zeit hast, verschieben wir den Termin.", "en": "If you don't have time on Friday, we'll postpone the appointment."}, {"de": "Ich rufe dich an, wenn ich zu Hause bin.", "en": "I'll call you when I'm home."}]},
+      {"heading": "Wiederholung", "text": "Wenn kann auch eine wiederkehrende Situation beschreiben.", "examples": [{"de": "Immer wenn ich müde bin, trinke ich einen Tee.", "en": "Whenever I'm tired, I drink a tea."}, {"de": "Wenn es regnet, fahre ich mit der Bahn.", "en": "When it rains, I take the train."}]}
+    ]
+  },
+  {
+    "id": "nebensatz_obwohl",
+    "module": 6,
+    "title": "Nebensätze mit obwohl",
+    "summary": "Gegensätze und Konzessionen mit obwohl ausdrücken.",
+    "sections": [
+      {"heading": "Konzessive Nebensätze", "text": "Obwohl leitet einen Nebensatz mit Verb am Ende ein und drückt einen Gegensatz aus.", "examples": [{"de": "Obwohl ich müde war, habe ich den Bericht fertig geschrieben.", "en": "Although I was tired, I finished the report."}, {"de": "Er kommt pünktlich, obwohl der Bus Verspätung hatte.", "en": "He arrives on time although the bus was delayed."}]},
+      {"heading": "Trotzdem", "text": "Obwohl verbindet Nebensatz und Hauptsatz; trotzdem steht im Hauptsatz an Position 1.", "examples": [{"de": "Ich habe wenig Zeit, trotzdem helfe ich dir.", "en": "I have little time, but I'll still help you."}, {"de": "Obwohl es regnet, gehen wir spazieren.", "en": "Although it's raining, we're going for a walk."}]}
+    ]
+  },
+  {
+    "id": "praeteritum",
+    "module": 7,
+    "title": "Präteritum",
+    "summary": "Schriftliche Vergangenheit mit sein, haben, Modalverben und regelmäßigen Verben.",
+    "sections": [
+      {"heading": "Sein, haben und Modalverben", "text": "Diese Verben nutzen im Präteritum oft eigene Formen: war, hatte, konnte, musste, wollte, durfte, sollte.", "examples": [{"de": "Ich war gestern beim Arzt.", "en": "I was at the doctor's yesterday."}, {"de": "Wir mussten den Termin leider absagen.", "en": "Unfortunately we had to cancel the appointment."}]},
+      {"heading": "Regelmäßige Verben", "text": "Regelmäßige Verben bilden das Präteritum mit -te: machte, arbeitete, fragte.", "examples": [{"de": "Er fragte nach den Unterlagen.", "en": "He asked for the documents."}, {"de": "Wir arbeiteten bis spät am Abend.", "en": "We worked until late in the evening."}]}
+    ]
+  },
+  {
+    "id": "konnektoren_deshalb_trotzdem",
+    "module": 7,
+    "title": "Konnektoren: deshalb und trotzdem",
+    "summary": "Folge und Gegensatz im Hauptsatz; Wortstellung nach deshalb/trotzdem.",
+    "sections": [
+      {"heading": "deshalb", "text": "Deshalb drückt eine Folge aus und steht an Position 1; das Verb folgt sofort an Position 2.", "examples": [{"de": "Der Zug fiel aus, deshalb kam ich zu spät.", "en": "The train was cancelled, so I was late."}, {"de": "Ich habe viel gelernt, deshalb fühle ich mich sicherer.", "en": "I studied a lot, so I feel more confident."}]},
+      {"heading": "trotzdem", "text": "Trotzdem drückt einen Gegensatz zum vorherigen Satz aus und steht ebenfalls an Position 1.", "examples": [{"de": "Das Wetter war schlecht, trotzdem sind wir gewandert.", "en": "The weather was bad, but we still went hiking."}, {"de": "Ich hatte wenig Schlaf, trotzdem war ich konzentriert.", "en": "I had little sleep, but I was still focused."}]}
+    ]
+  },
+  {
+    "id": "adverbien_haeufigkeit",
+    "module": 7,
+    "title": "Adverbien der Häufigkeit",
+    "summary": "immer, oft, manchmal, selten, nie und ihre Position im Satz.",
+    "sections": [
+      {"heading": "Häufigkeit", "text": "Adverbien der Häufigkeit stehen meist nach dem Verb und vor anderen Satzgliedern. nie/niemals verneint die Aussage.", "examples": [{"de": "Ich trinke morgens immer Kaffee.", "en": "I always drink coffee in the morning."}, {"de": "Wir fahren selten mit dem Auto zur Arbeit.", "en": "We rarely drive to work by car."}]},
+      {"heading": "Position", "text": "Im Hauptsatz stehen diese Adverbien oft nach der finiten Verbform; im Perfekt nach dem Hilfsverb.", "examples": [{"de": "Er hat nie mit einem so großen Team gearbeitet.", "en": "He has never worked with such a large team."}, {"de": "Manchmal vergesse ich meinen Schlüssel.", "en": "Sometimes I forget my key."}]}
+    ]
+  },
+  {
+    "id": "konjunktiv_ii_hoeflich",
+    "module": 8,
+    "title": "Konjunktiv II: höfliche Bitten",
+    "summary": "könnte, würde, hätte, wäre für höfliche Fragen und Bitten.",
+    "sections": [
+      {"heading": "Höfliche Bitten", "text": "Mit Konjunktiv II klingen Wünsche und Bitten höflicher: Könnten Sie…? Würden Sie…? Ich hätte eine Frage.", "examples": [{"de": "Könnten Sie mir bitte kurz helfen?", "en": "Could you please help me briefly?"}, {"de": "Ich hätte eine Frage zum Antrag.", "en": "I have a question about the application."}]},
+      {"heading": "Formen", "text": "können → könnte, haben → hätte, sein → wäre, werden → würde. Would + infinitive für die meisten anderen Verben.", "examples": [{"de": "Wären Sie mit einem Termin am Freitag einverstanden?", "en": "Would you agree to an appointment on Friday?"}, {"de": "Es wäre nett, wenn Sie mir Bescheid geben würden.", "en": "It would be nice if you could let me know."}]}
+    ]
+  },
+  {
+    "id": "konjunktiv_ii_wuensche",
+    "module": 8,
+    "title": "Konjunktiv II: Wünsche und Ratschläge",
+    "summary": "Unwirkliche Wünsche und Ratschläge mit sollte, würde und wäre.",
+    "sections": [
+      {"heading": "Ratschläge", "text": "Sollte gibt einen Ratschlag: Du solltest…; man sollte….", "examples": [{"de": "Du solltest den Termin lieber heute bestätigen.", "en": "You should rather confirm the appointment today."}, {"de": "Man sollte die Unterlagen vorher prüfen.", "en": "One should check the documents beforehand."}]},
+      {"heading": "Wünsche", "text": "Wünsche über die Gegenwart nutzen wäre/hätte/würde: Wenn ich nur mehr Zeit hätte!", "examples": [{"de": "Wenn ich nur mehr Zeit hätte.", "en": "If only I had more time."}, {"de": "Ich würde lieber früher anfangen.", "en": "I would rather start earlier."}]}
+    ]
+  },
+  {
+    "id": "vorschlaege_machen",
+    "module": 8,
+    "title": "Vorschläge machen und reagieren",
+    "summary": "Redemittel für Vorschläge, Zustimmung und Ablehnung in Meetings.",
+    "sections": [
+      {"heading": "Vorschlagen", "text": "Typische Formen: Wie wäre es, wenn…? Was hältst du davon, … zu…? Ich schlage vor, dass…", "examples": [{"de": "Wie wäre es, wenn wir das Meeting auf Donnerstag verschieben?", "en": "How about we move the meeting to Thursday?"}, {"de": "Ich schlage vor, dass wir zuerst die Tests prüfen.", "en": "I suggest that we check the tests first."}]},
+      {"heading": "Reagieren", "text": "Zustimmen: Das klingt gut. / Einverstanden. Ablehnen: Da bin ich mir nicht sicher. / Ich hätte einen anderen Vorschlag.", "examples": [{"de": "Das klingt gut, machen wir das so.", "en": "That sounds good, let's do it that way."}, {"de": "Da bin ich mir nicht sicher. Ich hätte einen anderen Vorschlag.", "en": "I'm not sure about that. I'd have another suggestion."}]}
+    ]
+  },
+  {
+    "id": "passiv_praesens",
+    "module": 9,
+    "title": "Passiv Präsens",
+    "summary": "Prozesse und Handlungen ohne handelnde Person mit werden + Partizip II.",
+    "sections": [
+      {"heading": "Bildung", "text": "Passiv Präsens = werden (konjugiert) + Partizip II am Satzende. Die handelnde Person wird weggelassen oder mit von + Dativ genannt.", "examples": [{"de": "Die Änderung wird morgen auf dem Server installiert.", "en": "The change is installed on the server tomorrow."}, {"de": "Das Formular wird vom Amt geprüft.", "en": "The form is checked by the office."}]},
+      {"heading": "Verwendung", "text": "Passiv beschreibt den Vorgang; die handelnde Person ist unwichtig oder unbekannt.", "examples": [{"de": "Die Tickets werden automatisch erstellt.", "en": "The tickets are created automatically."}, {"de": "Hier wird nicht geraucht.", "en": "Smoking is not allowed here."}]}
+    ]
+  },
+  {
+    "id": "relativsaetze",
+    "module": 9,
+    "title": "Relativsätze",
+    "summary": "Nomen mit der/die/das als Relativpronomen genauer bestimmen.",
+    "sections": [
+      {"heading": "Relativpronomen", "text": "Das Relativpronomen richtet sich in Genus und Numerum nach dem Nomen und im Kasus nach seiner Rolle im Relativsatz.", "examples": [{"de": "Das ist der Kollege, der das Projekt leitet.", "en": "That is the colleague who leads the project."}, {"de": "Die Wohnung, die wir besichtigt haben, war zu teuer.", "en": "The apartment that we viewed was too expensive."}]},
+      {"heading": "Präpositionen", "text": "Mit Präposition steht sie vor dem Relativpronomen: der Mann, mit dem ich gesprochen habe.", "examples": [{"de": "Das ist die Firma, bei der ich arbeite.", "en": "That is the company where I work."}, {"de": "Der Antrag, den ich abgeschickt habe, fehlt noch.", "en": "The application that I sent is still missing."}]}
+    ]
+  },
+  {
+    "id": "infinitiv_mit_zu",
+    "module": 9,
+    "title": "Infinitivsätze mit zu",
+    "summary": "zu + Infinitiv nach Verben, Adjektiven und Nomen.",
+    "sections": [
+      {"heading": "Bildung", "text": "Bei Verben wie versuchen, vergessen, planen und anfangen steht zu + Infinitiv. Bei trennbaren Verben steht zu zwischen Präfix und Stamm.", "examples": [{"de": "Ich versuche, früher anzufangen.", "en": "I'm trying to start earlier."}, {"de": "Vergiss nicht, den Termin zu bestätigen.", "en": "Don't forget to confirm the appointment."}]},
+      {"heading": "Adjektive und Nomen", "text": "Auch nach Adjektiven (Es ist wichtig, …) und Nomen (Die Möglichkeit, …) stehen Infinitivsätze mit zu.", "examples": [{"de": "Es ist wichtig, die Frist einzuhalten.", "en": "It is important to meet the deadline."}, {"de": "Ich habe keine Zeit, den Bericht zu lesen.", "en": "I have no time to read the report."}]}
+    ]
+  },
+  {
+    "id": "verben_mit_praepositionen",
+    "module": 10,
+    "title": "Verben mit Präpositionen",
+    "summary": "Feste Präpositionen bei Verben wie warten auf, sich interessieren für, sprechen über.",
+    "sections": [
+      {"heading": "Verb und Präposition", "text": "Die Präposition und der Fall müssen mitgelernt werden: warten auf + Akkusativ, helfen bei + Dativ, sprechen über + Akkusativ.", "examples": [{"de": "Ich warte auf den Bescheid.", "en": "I'm waiting for the decision."}, {"de": "Wir sprechen über den neuen Plan.", "en": "We are talking about the new plan."}]},
+      {"heading": "Fragen", "text": "Für Sachen fragt man wo(r)+Präposition (worauf, womit), für Personen Präposition + wen/wem.", "examples": [{"de": "Worauf wartest du?", "en": "What are you waiting for?"}, {"de": "Mit wem hast du gesprochen?", "en": "Who did you speak with?"}]}
+    ]
+  },
+  {
+    "id": "redemittel_widersprechen",
+    "module": 10,
+    "title": "Höflich widersprechen",
+    "summary": "Meinungen äußern und höflich widersprechen im Arbeitsalltag.",
+    "sections": [
+      {"heading": "Meinung sagen", "text": "Meiner Meinung nach…, Ich denke, dass…, Aus meiner Sicht….", "examples": [{"de": "Meiner Meinung nach sollten wir zuerst die Tests schreiben.", "en": "In my opinion we should write the tests first."}, {"de": "Aus meiner Sicht ist das Risiko zu hoch.", "en": "From my point of view the risk is too high."}]},
+      {"heading": "Widersprechen", "text": "Ich sehe das anders, weil…, Da stimme ich nicht ganz zu, denn…, Das sehe ich etwas anders.", "examples": [{"de": "Ich sehe das anders, weil wir noch keine Daten haben.", "en": "I see that differently because we don't have any data yet."}, {"de": "Da stimme ich nicht ganz zu, denn der Aufwand ist hoch.", "en": "I don't quite agree because the effort is high."}]}
+    ]
+  },
+  {
+    "id": "redemittel_telefonieren",
+    "module": 10,
+    "title": "Am Telefon: Redemittel",
+    "summary": "Sich am Telefon melden, verbinden lassen, um Wiederholung bitten.",
+    "sections": [
+      {"heading": "Anruf beginnen", "text": "Guten Tag, hier ist… Ich rufe wegen… an. Könnten Sie mich bitte mit… verbinden?", "examples": [{"de": "Guten Tag, hier ist Anna Weber. Ich rufe wegen meines Antrags an.", "en": "Good day, this is Anna Weber. I'm calling about my application."}, {"de": "Könnten Sie mich bitte mit Herrn Becker verbinden?", "en": "Could you please connect me with Mr. Becker?"}]},
+      {"heading": "Nachfragen", "text": "Entschuldigung, könnten Sie das bitte wiederholen? Wie war Ihr Name? Ich verstehe Sie gerade schlecht.", "examples": [{"de": "Entschuldigung, könnten Sie das bitte wiederholen?", "en": "Sorry, could you repeat that please?"}, {"de": "Könnten Sie etwas langsamer sprechen?", "en": "Could you speak a little more slowly?"}]}
+    ]
+  },
+  {
+    "id": "konnektoren_um_zu_damit",
+    "module": 11,
+    "title": "um … zu und damit",
+    "summary": "Ziele ausdrücken mit um zu + Infinitiv oder damit + Nebensatz.",
+    "sections": [
+      {"heading": "um … zu", "text": "Gleiches Subjekt in Haupt- und Nebensatz: um + zu + Infinitiv am Satzende.", "examples": [{"de": "Ich lerne Deutsch, um im Team besser zu kommunizieren.", "en": "I learn German in order to communicate better in the team."}, {"de": "Wir haben den Termin verschoben, um mehr Zeit zu haben.", "en": "We postponed the appointment to have more time."}]},
+      {"heading": "damit", "text": "Verschiedene Subjekte oder Modalverben: damit + Nebensatz mit Verb am Ende.", "examples": [{"de": "Ich spreche langsam, damit alle mich verstehen.", "en": "I speak slowly so that everyone understands me."}, {"de": "Er schickt die Datei, damit ich sie prüfen kann.", "en": "He sends the file so that I can check it."}]}
+    ]
+  },
+  {
+    "id": "indirekte_fragen",
+    "module": 11,
+    "title": "Indirekte Fragen",
+    "summary": "Höfliche Fragen mit ob und W-Wörtern als Nebensatz.",
+    "sections": [
+      {"heading": "ob-Fragen", "text": "Ja/Nein-Fragen werden indirekt mit ob + Verb am Ende gebildet.", "examples": [{"de": "Könnten Sie mir sagen, ob der Termin noch frei ist?", "en": "Could you tell me whether the appointment is still available?"}, {"de": "Ich weiß nicht, ob ich das Formular schon abgeschickt habe.", "en": "I don't know whether I have already sent the form."}]},
+      {"heading": "W-Fragen", "text": "W-Fragen werden mit dem Fragewort eingeleitet; das Verb steht am Ende.", "examples": [{"de": "Könnten Sie mir sagen, wann das Amt öffnet?", "en": "Could you tell me when the office opens?"}, {"de": "Ich frage mich, warum der Build fehlgeschlagen ist.", "en": "I wonder why the build failed."}]}
+    ]
+  },
+  {
+    "id": "redemittel_meinung_zusammenfassen",
+    "module": 11,
+    "title": "Meinung äußern und zusammenfassen",
+    "summary": "Redemittel für Präsentationen, Zusammenfassungen und Gesprächsbeiträge.",
+    "sections": [
+      {"heading": "Zusammenfassen", "text": "Zusammenfassend kann man sagen, dass…, Kurz gesagt…, Das Wichtigste ist…", "examples": [{"de": "Zusammenfassend kann man sagen, dass wir auf Kurs sind.", "en": "In summary, one can say that we are on track."}, {"de": "Das Wichtigste ist, dass das Deployment stabil läuft.", "en": "The most important thing is that the deployment runs stable."}]},
+      {"heading": "Strukturieren", "text": "Erstens…, zweitens…; Einerseits…, andererseits…; Abschließend möchte ich…", "examples": [{"de": "Einerseits ist die Lösung schnell, andererseits fehlen noch Tests.", "en": "On the one hand the solution is fast, on the other hand tests are still missing."}, {"de": "Abschließend möchte ich die offenen Fragen sammeln.", "en": "Finally, I would like to collect the open questions."}]}
+    ]
+  },
+  {
+    "id": "genitiv",
+    "module": 12,
+    "title": "Genitiv",
+    "summary": "Besitz und Zugehörigkeit mit des/der und -s bei Eigennamen.",
+    "sections": [
+      {"heading": "Genitivartikel", "text": "Maskulin und neutral: des + -s/-es am Nomen; feminin und Plural: der. Fragen: Wessen…?", "examples": [{"de": "Die Frist des Antrags läuft am Freitag ab.", "en": "The deadline of the application expires on Friday."}, {"de": "Wegen des schlechten Wetters bleiben wir zu Hause.", "en": "Because of the bad weather we stay home."}]},
+      {"heading": "Präpositionen und Namen", "text": "Präpositionen mit Genitiv: wegen, während, trotz, innerhalb. Bei Eigennamen steht -s ohne Artikel.", "examples": [{"de": "Während der Besprechung hat mein Telefon geklingelt.", "en": "During the meeting my phone rang."}, {"de": "Das ist Marias Laptop.", "en": "That is Maria's laptop."}]}
+    ]
+  }
+]

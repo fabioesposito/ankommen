@@ -8,9 +8,12 @@ defmodule GermanB1Web.Layouts do
   @nav [
     %{key: :today, href: "/", label: "Heute", num: "01"},
     %{key: :study, href: "/lernen", label: "Lernen", num: "02"},
-    %{key: :cards, href: "/karten", label: "Karten", num: "03"},
-    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "04"},
-    %{key: :coach, href: "/coach", label: "Coach", num: "05"}
+    %{key: :listen, href: "/hoeren", label: "Hören", num: "03"},
+    %{key: :speak, href: "/sprechen", label: "Sprechen", num: "04"},
+    %{key: :grammar, href: "/grammatik", label: "Grammatik", num: "05"},
+    %{key: :cards, href: "/karten", label: "Karten", num: "06"},
+    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "07"},
+    %{key: :coach, href: "/coach", label: "Coach", num: "08"}
   ]
 
   attr :flash, :map, required: true
@@ -27,7 +30,7 @@ defmodule GermanB1Web.Layouts do
           <span class="brand-mark">B1</span>
           <span class="brand-text">
             <strong>B1 Kompass</strong>
-            <small>Deutsch in 90 Tagen</small>
+            <small>Dein Weg bis B1</small>
           </span>
         </a>
 

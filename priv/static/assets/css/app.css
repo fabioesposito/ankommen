@@ -1662,3 +1662,119 @@ kbd {
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Skill sessions: listening dictation and speaking */
+.badge-track-wortschatz {
+  background: #efe4cc;
+  color: #6b4f1d;
+}
+
+.badge-kind-listen {
+  background: #dce9e3;
+  color: #2f5c48;
+}
+
+.badge-kind-speak {
+  background: #e8dfef;
+  color: #55406b;
+}
+
+.listen-form,
+.speak-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.listen-form input,
+.speak-form textarea {
+  width: 100%;
+  font: inherit;
+  padding: 12px 14px;
+  border: 1px solid rgba(40, 36, 30, 0.25);
+  border-radius: 8px;
+  background: var(--paper, #faf6ee);
+  color: inherit;
+}
+
+.listen-form input:focus,
+.speak-form textarea:focus {
+  outline: 2px solid var(--red, #c63b2f);
+  outline-offset: 1px;
+}
+
+.listen-form {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.listen-form input {
+  flex: 1;
+}
+
+.listen-feedback .diff {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--mono, monospace);
+  font-size: 0.95rem;
+  margin: 12px 0;
+}
+
+.diff-eq {
+  opacity: 0.8;
+}
+
+.diff-del {
+  color: #a32a20;
+  text-decoration: line-through;
+}
+
+.diff-ins {
+  color: #1f6b45;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.rating-grid-single {
+  grid-template-columns: minmax(0, 220px);
+}
+
+.speak-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.speak-mic-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.speak-hint {
+  margin: 14px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: rgba(63, 90, 74, 0.08);
+}
+
+.speak-hint p {
+  margin: 4px 0;
+}
+
+.speak-matched {
+  color: #1f6b45;
+}
+
+.speak-missing {
+  color: #a32a20;
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  .listen-form {
+    flex-direction: column;
+  }
+}

@@ -209,4 +209,106 @@ defmodule GermanB1.StudyQueueTest do
       assert [%Review{rating: 1}] = Repo.all(Review)
     end
   end
+
+  describe "build_queue/2 filters and speak dormancy" do
+    setup do
+      previous = System.get_env("DEEPSEEK_API_KEY")
+      System.delete_env("DEEPSEEK_API_KEY")
+
+      on_exit(fn ->
+        if previous,
+          do: System.put_env("DEEPSEEK_API_KEY", previous),
+          else: System.delete_env("DEEPSEEK_API_KEY")
+      end)
+
+      :ok
+    end
+
+    test "filters due and new cards by kind and grammar topic" do
+      cards = [
+        seed_card("w01-arbeit-01", %{"kind" => "produce", "prompt" => "Produce"}),
+        seed_card("w01-arbeit-02", %{"kind" => "listen", "prompt" => "Listen"}),
+        seed_card("w01-arbeit-03", %{
+          "kind" => "produce",
+          "prompt" => "Grammar",
+          "grammar_topic" => "perfekt"
+        })
+      ]
+
+      {:ok, _} = Study.import_seed(cards)
+      {:ok, _} = Study.update_settings(%{"new_per_day" => "10"})
+
+      assert Enum.map(Study.build_queue(@now, kind: :listen), & &1.prompt) == ["Listen"]
+
+      assert Enum.map(Study.build_queue(@now, grammar_topic: "perfekt"), & &1.prompt) == [
+               "Grammar"
+             ]
+
+      assert Study.build_queue(@now, grammar_topic: "unbekannt") == []
+
+      [listen | _] = Study.build_queue(@now, kind: :listen)
+      {:ok, _} = Study.review_card(listen.id, :good, @now)
+      {:ok, _} = Study.update_settings(%{"new_per_day" => "1"})
+
+      assert Enum.map(
+               Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :listen),
+               & &1.prompt
+             ) ==
+               ["Listen"]
+
+      # New-card allowance is shared with other kinds: no new cards remain today.
+      assert Study.build_queue(DateTime.add(@now, 1, :second), kind: :listen) == []
+    end
+
+    test "hides speak cards when unconfigured and restores them with state when configured" do
+      cards = [
+        seed_card("w01-arbeit-01", %{"prompt" => "Produce 1"}),
+        seed_card("w01-arbeit-02", %{"kind" => "speak", "prompt" => "Speak 1"}),
+        seed_card("w01-arbeit-03", %{"prompt" => "Produce 2"})
+      ]
+
+      {:ok, _} = Study.import_seed(cards)
+      {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
+
+      assert Enum.map(Study.build_queue(@now), & &1.prompt) == ["Produce 1", "Produce 2"]
+      assert Study.build_queue(@now, kind: :speak) == []
+
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      assert Enum.map(Study.build_queue(@now), & &1.prompt) == ["Produce 1", "Speak 1"]
+      assert Enum.map(Study.build_queue(@now, kind: :speak), & &1.prompt) == ["Speak 1"]
+
+      speak = card_by_external("w01-arbeit-02")
+      {:ok, _} = Study.review_card(speak.id, :good, @now)
+      System.delete_env("DEEPSEEK_API_KEY")
+
+      assert Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :speak) == []
+
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+
+      assert Enum.map(
+               Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :speak),
+               & &1.id
+             ) ==
+               [speak.id]
+    end
+
+    test "speak reviews do not consume the new-card allowance while unconfigured" do
+      cards = [
+        seed_card("w01-arbeit-01", %{"kind" => "speak", "prompt" => "Speak"}),
+        seed_card("w01-arbeit-02", %{"prompt" => "Produce"})
+      ]
+
+      {:ok, _} = Study.import_seed(cards)
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      speak = card_by_external("w01-arbeit-01")
+      {:ok, _} = Study.review_card(speak.id, :again, @now)
+
+      System.delete_env("DEEPSEEK_API_KEY")
+      {:ok, _} = Study.update_settings(%{"new_per_day" => "1"})
+
+      assert Enum.map(Study.build_queue(DateTime.add(@now, 5, :second)), & &1.prompt) == [
+               "Produce"
+             ]
+    end
+  end
 end

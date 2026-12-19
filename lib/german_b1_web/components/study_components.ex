@@ -66,4 +66,6 @@ defmodule GermanB1Web.StudyComponents do
   defp kind_label(:recognize), do: "Erkennen"
   defp kind_label(:produce), do: "Produzieren"
   defp kind_label(:cloze), do: "Lücke"
+  defp kind_label(:listen), do: "Hören"
+  defp kind_label(:speak), do: "Sprechen"
 end

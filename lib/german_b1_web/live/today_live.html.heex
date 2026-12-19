@@ -4,11 +4,11 @@
       <p class="eyebrow">Dein Plan</p>
       <h1>Guten Tag.</h1>
       <p class="lede">
-        Zwanzig Minuten am Tag für Behörde, Arbeit und Alltag.
+        Dein Weg durch Behörde, Arbeit und Alltag.
       </p>
     </div>
-    <div class="day-badge" aria-label="Fortschritt im 90-Tage-Plan">
-      Tag {@dashboard.day} / 90
+    <div class="day-badge" aria-label="Fortschritt im Lernplan">
+      Tag {@dashboard.day}
     </div>
   </header>
 
@@ -22,9 +22,6 @@
         <span class="mono">{@dashboard.due_reviews} fällig</span>
         <span class="dot" aria-hidden="true">·</span>
         <span class="mono">{@dashboard.new_left} neue Karten</span>
-      </p>
-      <p :if={@dashboard.target_passed} class="target-note">
-        Zielzeitraum erreicht — weiter üben.
       </p>
     </div>
     <div class="hero-actions">
@@ -64,8 +61,8 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <p class="eyebrow">Woche {@dashboard.current_week}</p>
-          <h2>{@dashboard.week_title}</h2>
+          <p class="eyebrow">Dein Plan</p>
+          <h2>Module &amp; Kategorien</h2>
         </div>
         <a href="/fortschritt" class="text-link">Fortschritt ansehen →</a>
       </div>
@@ -74,9 +71,15 @@
         <div :for={track <- @dashboard.tracks} class="track-row">
           <.track_badge track={track.track} />
           <.progress_bar value={track.seen} total={track.total} label={track.label} />
-          <span class="mono track-count">{track.seen} / {track.total}</span>
+          <span class="mono track-count">
+            {track.seen} / {track.total} {if track.unit == :items, do: "Wörter", else: "Karten"}
+          </span>
         </div>
       </div>
+
+      <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
+        Vokabeln {@dashboard.vocab.items_seen} / {@dashboard.vocab.items_total} · Grammatik {@dashboard.grammar.topics_started} / {@dashboard.grammar.topics_total} Themen
+      </p>
     </section>
 
     <section class="panel">
@@ -104,8 +107,7 @@
         <h2>Einstellungen</h2>
       </div>
       <p class="muted">
-        Ziel: <span class="mono">{format_date(@dashboard.settings.target_date)}</span>
-        · Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
+        Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
       </p>
     </div>
 
@@ -116,7 +118,7 @@
         name="new_per_day"
         type="number"
         min="0"
-        max="10"
+        max="50"
         value={@dashboard.settings.new_per_day}
       />
       <button type="submit" class="btn btn-secondary">Speichern</button>

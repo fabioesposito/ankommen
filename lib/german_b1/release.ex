@@ -18,16 +18,7 @@ defmodule GermanB1.Release do
   end
 
   def seed! do
-    seed_dir = Path.join(Application.app_dir(@app, "priv"), "seed")
-
-    cards =
-      seed_dir
-      |> Path.join("week_*.json")
-      |> Path.wildcard()
-      |> Enum.sort()
-      |> Enum.flat_map(fn file ->
-        file |> File.read!() |> Jason.decode!()
-      end)
+    cards = GermanB1.Seed.load_cards()
 
     case GermanB1.Study.import_seed(cards) do
       {:ok, _counts} ->

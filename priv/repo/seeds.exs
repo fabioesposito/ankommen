@@ -1,13 +1,4 @@
-seed_dir = Path.join(to_string(:code.priv_dir(:german_b1)), "seed")
-
-cards =
-  seed_dir
-  |> Path.join("week_*.json")
-  |> Path.wildcard()
-  |> Enum.sort()
-  |> Enum.flat_map(fn file ->
-    file |> File.read!() |> Jason.decode!()
-  end)
+cards = GermanB1.Seed.load_cards()
 
 case GermanB1.Study.import_seed(cards) do
   {:ok, %{inserted: inserted, updated: updated, total: total}} ->

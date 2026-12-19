@@ -1,0 +1,1510 @@
+[
+  {
+    "id": "v1003",
+    "module": 7,
+    "type": "noun",
+    "term": "das Problem",
+    "prompt": "the problem",
+    "example": "Das Problem ist noch nicht gelöst.",
+    "explanation": "das Problem, -e"
+  },
+  {
+    "id": "v1004",
+    "module": 7,
+    "type": "noun",
+    "term": "die Schwierigkeit",
+    "prompt": "the difficulty",
+    "example": "Die Schwierigkeit liegt im Detail.",
+    "explanation": "die Schwierigkeit, -en"
+  },
+  {
+    "id": "v1005",
+    "module": 7,
+    "type": "noun",
+    "term": "die Panne",
+    "prompt": "the breakdown",
+    "example": "Die Panne am Auto war ärgerlich.",
+    "explanation": "die Panne, -n"
+  },
+  {
+    "id": "v1006",
+    "module": 7,
+    "type": "noun",
+    "term": "der Zwischenfall",
+    "prompt": "the incident (minor incident)",
+    "example": "Der Zwischenfall hatte keine Folgen.",
+    "explanation": "der Zwischenfall, ¨-e"
+  },
+  {
+    "id": "v1007",
+    "module": 7,
+    "type": "noun",
+    "term": "der Unfall",
+    "prompt": "the accident",
+    "example": "Der Unfall passierte an der Kreuzung.",
+    "explanation": "der Unfall, ¨-e"
+  },
+  {
+    "id": "v1008",
+    "module": 7,
+    "type": "noun",
+    "term": "der Notfall",
+    "prompt": "the emergency",
+    "example": "Der Notfall muss sofort gemeldet werden.",
+    "explanation": "der Notfall, ¨-e"
+  },
+  {
+    "id": "v1009",
+    "module": 7,
+    "type": "noun",
+    "term": "die Störung",
+    "prompt": "the disruption",
+    "example": "Die Störung im Netz dauerte eine Stunde.",
+    "explanation": "die Störung, -en"
+  },
+  {
+    "id": "v1010",
+    "module": 7,
+    "type": "noun",
+    "term": "der Ausfall",
+    "prompt": "the failure / outage",
+    "example": "Der Ausfall des Servers war kurz.",
+    "explanation": "der Ausfall, ¨-e"
+  },
+  {
+    "id": "v1011",
+    "module": 7,
+    "type": "noun",
+    "term": "die Unterbrechung",
+    "prompt": "the interruption",
+    "example": "Die Unterbrechung war nur kurz.",
+    "explanation": "die Unterbrechung, -en"
+  },
+  {
+    "id": "v1012",
+    "module": 7,
+    "type": "noun",
+    "term": "der Bug",
+    "prompt": "the bug",
+    "example": "Der Bug tritt nur selten auf.",
+    "explanation": "der Bug, -s"
+  },
+  {
+    "id": "v1013",
+    "module": 7,
+    "type": "noun",
+    "term": "die Fehlermeldung",
+    "prompt": "the error message",
+    "example": "Die Fehlermeldung erscheint beim Start.",
+    "explanation": "die Fehlermeldung, -en"
+  },
+  {
+    "id": "v1014",
+    "module": 7,
+    "type": "noun",
+    "term": "der Workaround",
+    "prompt": "the workaround",
+    "example": "Der Workaround funktioniert erstmal.",
+    "explanation": "der Workaround, -s"
+  },
+  {
+    "id": "v1015",
+    "module": 7,
+    "type": "noun",
+    "term": "die Maßnahme",
+    "prompt": "the measure",
+    "example": "Die Maßnahme wurde sofort umgesetzt.",
+    "explanation": "die Maßnahme, -n"
+  },
+  {
+    "id": "v1016",
+    "module": 7,
+    "type": "noun",
+    "term": "der Schritt",
+    "prompt": "the step",
+    "example": "Der Schritt muss dokumentiert werden.",
+    "explanation": "der Schritt, -e"
+  },
+  {
+    "id": "v1017",
+    "module": 7,
+    "type": "noun",
+    "term": "die Maßnahmenliste",
+    "prompt": "the action list",
+    "example": "Die Maßnahmenliste ist noch offen.",
+    "explanation": "die Maßnahmenliste, -n"
+  },
+  {
+    "id": "v1018",
+    "module": 7,
+    "type": "noun",
+    "term": "der Zeitplan",
+    "prompt": "the schedule",
+    "example": "Der Zeitplan ist realistisch.",
+    "explanation": "der Zeitplan, ¨-e"
+  },
+  {
+    "id": "v1019",
+    "module": 7,
+    "type": "noun",
+    "term": "der Verzug",
+    "prompt": "the delay (being overdue)",
+    "example": "Der Verzug kostet zusätzliches Geld.",
+    "explanation": "der Verzug, ¨-e"
+  },
+  {
+    "id": "v1020",
+    "module": 7,
+    "type": "noun",
+    "term": "die Verzögerung",
+    "prompt": "the delay (slowdown)",
+    "example": "Die Verzögerung beträgt zwei Tage.",
+    "explanation": "die Verzögerung, -en"
+  },
+  {
+    "id": "v1021",
+    "module": 7,
+    "type": "noun",
+    "term": "der Engpass",
+    "prompt": "the bottleneck",
+    "example": "Der Engpass liegt beim Team.",
+    "explanation": "der Engpass, ¨-e"
+  },
+  {
+    "id": "v1022",
+    "module": 7,
+    "type": "noun",
+    "term": "die Ressource",
+    "prompt": "the resource",
+    "example": "Die Ressource ist begrenzt.",
+    "explanation": "die Ressource, -n"
+  },
+  {
+    "id": "v1023",
+    "module": 7,
+    "type": "noun",
+    "term": "der Aufwand",
+    "prompt": "the effort",
+    "example": "Der Aufwand war größer als geplant.",
+    "explanation": "der Aufwand, ¨-e"
+  },
+  {
+    "id": "v1024",
+    "module": 7,
+    "type": "noun",
+    "term": "die Ausnahme",
+    "prompt": "the exception",
+    "example": "Die Ausnahme muss begründet werden.",
+    "explanation": "die Ausnahme, -n"
+  },
+  {
+    "id": "v1025",
+    "module": 7,
+    "type": "noun",
+    "term": "die Regel",
+    "prompt": "the rule",
+    "example": "Die Regel gilt für alle.",
+    "explanation": "die Regel, -n"
+  },
+  {
+    "id": "v1026",
+    "module": 7,
+    "type": "noun",
+    "term": "der Hinweis",
+    "prompt": "the hint / note",
+    "example": "Der Hinweis steht in der Fehlermeldung.",
+    "explanation": "der Hinweis, -e"
+  },
+  {
+    "id": "v1027",
+    "module": 7,
+    "type": "noun",
+    "term": "die Warnung",
+    "prompt": "the warning",
+    "example": "Die Warnung wurde ignoriert.",
+    "explanation": "die Warnung, -en"
+  },
+  {
+    "id": "v1028",
+    "module": 7,
+    "type": "noun",
+    "term": "die Meldung",
+    "prompt": "the notification",
+    "example": "Die Meldung kam um Mitternacht.",
+    "explanation": "die Meldung, -en"
+  },
+  {
+    "id": "v1029",
+    "module": 7,
+    "type": "noun",
+    "term": "die Zusammenfassung",
+    "prompt": "the summary",
+    "example": "Die Zusammenfassung steht am Anfang.",
+    "explanation": "die Zusammenfassung, -en"
+  },
+  {
+    "id": "v1030",
+    "module": 7,
+    "type": "noun",
+    "term": "die Beschreibung",
+    "prompt": "the description",
+    "example": "Die Beschreibung des Problems hilft.",
+    "explanation": "die Beschreibung, -en"
+  },
+  {
+    "id": "v1031",
+    "module": 7,
+    "type": "noun",
+    "term": "der Widerspruch",
+    "prompt": "the objection",
+    "example": "Der Widerspruch muss begründet sein.",
+    "explanation": "der Widerspruch, ¨-e"
+  },
+  {
+    "id": "v1032",
+    "module": 7,
+    "type": "noun",
+    "term": "die Frist",
+    "prompt": "the deadline",
+    "example": "Die Frist läuft am Montag ab.",
+    "explanation": "die Frist, -en"
+  },
+  {
+    "id": "v1033",
+    "module": 7,
+    "type": "noun",
+    "term": "die Klage",
+    "prompt": "the lawsuit",
+    "example": "Die Klage ist beim Gericht eingegangen.",
+    "explanation": "die Klage, -n"
+  },
+  {
+    "id": "v1034",
+    "module": 7,
+    "type": "noun",
+    "term": "der Anwalt",
+    "prompt": "the lawyer",
+    "example": "Der Anwalt prüft den Vertrag.",
+    "explanation": "der Anwalt, ¨-e"
+  },
+  {
+    "id": "v1035",
+    "module": 7,
+    "type": "noun",
+    "term": "die Beratung",
+    "prompt": "the advice / consultation",
+    "example": "Die Beratung ist kostenlos.",
+    "explanation": "die Beratung, -en"
+  },
+  {
+    "id": "v1036",
+    "module": 7,
+    "type": "noun",
+    "term": "die Beschwerde",
+    "prompt": "the complaint (formal complaint)",
+    "example": "Die Beschwerde wurde ernst genommen.",
+    "explanation": "die Beschwerde, -n"
+  },
+  {
+    "id": "v1037",
+    "module": 7,
+    "type": "noun",
+    "term": "der Kundendienst",
+    "prompt": "the customer service (after-sales service)",
+    "example": "Der Kundendienst hat geholfen.",
+    "explanation": "der Kundendienst, -e"
+  },
+  {
+    "id": "v1038",
+    "module": 7,
+    "type": "noun",
+    "term": "der Verlust",
+    "prompt": "the loss",
+    "example": "Der Verlust der Daten ist ärgerlich.",
+    "explanation": "der Verlust, -e"
+  },
+  {
+    "id": "v1039",
+    "module": 7,
+    "type": "noun",
+    "term": "die Sicherung",
+    "prompt": "the backup",
+    "example": "Die Sicherung läuft jede Nacht.",
+    "explanation": "die Sicherung, -en"
+  },
+  {
+    "id": "v1040",
+    "module": 7,
+    "type": "noun",
+    "term": "die Wiederherstellung",
+    "prompt": "the recovery (restoring data)",
+    "example": "Die Wiederherstellung war erfolgreich.",
+    "explanation": "die Wiederherstellung, -en"
+  },
+  {
+    "id": "v1041",
+    "module": 7,
+    "type": "noun",
+    "term": "die Wartung",
+    "prompt": "the maintenance",
+    "example": "Die Wartung ist für Sonntag geplant.",
+    "explanation": "die Wartung, -en"
+  },
+  {
+    "id": "v1042",
+    "module": 7,
+    "type": "noun",
+    "term": "die Aktualisierung",
+    "prompt": "the update",
+    "example": "Die Aktualisierung dauert zehn Minuten.",
+    "explanation": "die Aktualisierung, -en"
+  },
+  {
+    "id": "v1043",
+    "module": 7,
+    "type": "noun",
+    "term": "die Version",
+    "prompt": "the version",
+    "example": "Die Version ist nicht mehr aktuell.",
+    "explanation": "die Version, -en"
+  },
+  {
+    "id": "v1044",
+    "module": 7,
+    "type": "noun",
+    "term": "der Absturz",
+    "prompt": "the crash",
+    "example": "Der Absturz passierte ohne Vorwarnung.",
+    "explanation": "der Absturz, ¨-e"
+  },
+  {
+    "id": "v1045",
+    "module": 7,
+    "type": "noun",
+    "term": "die Absturzursache",
+    "prompt": "the crash cause",
+    "example": "Die Absturzursache wurde analysiert.",
+    "explanation": "die Absturzursache, -n"
+  },
+  {
+    "id": "v1046",
+    "module": 7,
+    "type": "noun",
+    "term": "der Speicher",
+    "prompt": "the memory / storage",
+    "example": "Der Speicher ist voll.",
+    "explanation": "der Speicher, -"
+  },
+  {
+    "id": "v1047",
+    "module": 7,
+    "type": "noun",
+    "term": "die Festplatte",
+    "prompt": "the hard drive",
+    "example": "Die Festplatte ist fast voll.",
+    "explanation": "die Festplatte, -n"
+  },
+  {
+    "id": "v1048",
+    "module": 7,
+    "type": "noun",
+    "term": "der Server",
+    "prompt": "the server",
+    "example": "Der Server ist nicht erreichbar.",
+    "explanation": "der Server, -"
+  },
+  {
+    "id": "v1049",
+    "module": 7,
+    "type": "noun",
+    "term": "die Datenbank",
+    "prompt": "the database",
+    "example": "Die Datenbank läuft stabil.",
+    "explanation": "die Datenbank, -en"
+  },
+  {
+    "id": "v1050",
+    "module": 7,
+    "type": "noun",
+    "term": "das Netzwerk",
+    "prompt": "the network",
+    "example": "Das Netzwerk hat eine Störung.",
+    "explanation": "das Netzwerk, -e"
+  },
+  {
+    "id": "v1051",
+    "module": 7,
+    "type": "noun",
+    "term": "die Verbindung",
+    "prompt": "the connection (technical link)",
+    "example": "Die Verbindung ist sehr langsam.",
+    "explanation": "die Verbindung, -en"
+  },
+  {
+    "id": "v1052",
+    "module": 7,
+    "type": "noun",
+    "term": "der Zugriff",
+    "prompt": "the access (system access)",
+    "example": "Der Zugriff ist gesperrt.",
+    "explanation": "der Zugriff, -e"
+  },
+  {
+    "id": "v1053",
+    "module": 7,
+    "type": "noun",
+    "term": "die Berechtigung",
+    "prompt": "the permission",
+    "example": "Die Berechtigung fehlt noch.",
+    "explanation": "die Berechtigung, -en"
+  },
+  {
+    "id": "v1054",
+    "module": 7,
+    "type": "noun",
+    "term": "der Benutzer",
+    "prompt": "the user",
+    "example": "Der Benutzer kann sich nicht anmelden.",
+    "explanation": "der Benutzer, -"
+  },
+  {
+    "id": "v1055",
+    "module": 7,
+    "type": "noun",
+    "term": "die Anmeldung",
+    "prompt": "the login / registration",
+    "example": "Die Anmeldung schlägt fehl.",
+    "explanation": "die Anmeldung, -en"
+  },
+  {
+    "id": "v1056",
+    "module": 7,
+    "type": "noun",
+    "term": "die Supportanfrage",
+    "prompt": "the support request",
+    "example": "Die Supportanfrage ist dringend.",
+    "explanation": "die Supportanfrage, -n"
+  },
+  {
+    "id": "v1057",
+    "module": 7,
+    "type": "noun",
+    "term": "das Ticket",
+    "prompt": "the ticket (support ticket)",
+    "example": "Das Ticket wurde sofort erstellt.",
+    "explanation": "das Ticket, -s"
+  },
+  {
+    "id": "v1058",
+    "module": 7,
+    "type": "noun",
+    "term": "der Ticketstatus",
+    "prompt": "the ticket status",
+    "example": "Der Ticketstatus steht auf offen.",
+    "explanation": "der Ticketstatus, -"
+  },
+  {
+    "id": "v1059",
+    "module": 7,
+    "type": "noun",
+    "term": "die Priorität",
+    "prompt": "the priority",
+    "example": "Die Priorität liegt beim Login.",
+    "explanation": "die Priorität, -en"
+  },
+  {
+    "id": "v1060",
+    "module": 7,
+    "type": "noun",
+    "term": "die Eskalation",
+    "prompt": "the escalation",
+    "example": "Die Eskalation war leider nötig.",
+    "explanation": "die Eskalation, -en"
+  },
+  {
+    "id": "v1061",
+    "module": 7,
+    "type": "noun",
+    "term": "der Test",
+    "prompt": "the test",
+    "example": "Der Test deckt den Fehler ab.",
+    "explanation": "der Test, -e"
+  },
+  {
+    "id": "v1062",
+    "module": 7,
+    "type": "noun",
+    "term": "die Prüfung",
+    "prompt": "the check / examination",
+    "example": "Die Prüfung der Logs dauerte lange.",
+    "explanation": "die Prüfung, -en"
+  },
+  {
+    "id": "v1063",
+    "module": 7,
+    "type": "noun",
+    "term": "der Nachweis",
+    "prompt": "the proof",
+    "example": "Der Nachweis fehlt im Antrag.",
+    "explanation": "der Nachweis, -e"
+  },
+  {
+    "id": "v1064",
+    "module": 7,
+    "type": "noun",
+    "term": "die Sicherungskopie",
+    "prompt": "the backup copy",
+    "example": "Die Sicherungskopie liegt extern.",
+    "explanation": "die Sicherungskopie, -n"
+  },
+  {
+    "id": "v1065",
+    "module": 7,
+    "type": "noun",
+    "term": "der Notausgang",
+    "prompt": "the emergency exit",
+    "example": "Der Notausgang ist gekennzeichnet.",
+    "explanation": "der Notausgang, ¨-e"
+  },
+  {
+    "id": "v1066",
+    "module": 7,
+    "type": "noun",
+    "term": "der Stromausfall",
+    "prompt": "the power outage",
+    "example": "Der Stromausfall dauerte zwei Stunden.",
+    "explanation": "der Stromausfall, ¨-e"
+  },
+  {
+    "id": "v1067",
+    "module": 7,
+    "type": "noun",
+    "term": "der Wasserschaden",
+    "prompt": "the water damage",
+    "example": "Der Wasserschaden muss gemeldet werden.",
+    "explanation": "der Wasserschaden, ¨-"
+  },
+  {
+    "id": "v1068",
+    "module": 7,
+    "type": "noun",
+    "term": "der Rohrbruch",
+    "prompt": "the burst pipe",
+    "example": "Der Rohrbruch war schnell repariert.",
+    "explanation": "der Rohrbruch, ¨-e"
+  },
+  {
+    "id": "v1069",
+    "module": 7,
+    "type": "noun",
+    "term": "die Undichtigkeit",
+    "prompt": "the leak",
+    "example": "Die Undichtigkeit ist im Keller.",
+    "explanation": "die Undichtigkeit, -en"
+  },
+  {
+    "id": "v1070",
+    "module": 7,
+    "type": "noun",
+    "term": "der Schlüsselverlust",
+    "prompt": "the loss of keys",
+    "example": "Der Schlüsselverlust kostet Gebühren.",
+    "explanation": "der Schlüsselverlust, -e"
+  },
+  {
+    "id": "v1071",
+    "module": 7,
+    "type": "noun",
+    "term": "der Kostenvoranschlag",
+    "prompt": "the cost estimate",
+    "example": "Der Kostenvoranschlag ist zu hoch.",
+    "explanation": "der Kostenvoranschlag, ¨-e"
+  },
+  {
+    "id": "v1072",
+    "module": 7,
+    "type": "noun",
+    "term": "die Rechnung",
+    "prompt": "the bill",
+    "example": "Die Rechnung ist doppelt.",
+    "explanation": "die Rechnung, -en"
+  },
+  {
+    "id": "v1073",
+    "module": 7,
+    "type": "noun",
+    "term": "die Zahlung",
+    "prompt": "the payment",
+    "example": "Die Zahlung ist noch nicht eingegangen.",
+    "explanation": "die Zahlung, -en"
+  },
+  {
+    "id": "v1074",
+    "module": 7,
+    "type": "noun",
+    "term": "der Rückstand",
+    "prompt": "the arrears",
+    "example": "Der Rückstand beträgt eine Miete.",
+    "explanation": "der Rückstand, ¨-e"
+  },
+  {
+    "id": "v1075",
+    "module": 7,
+    "type": "noun",
+    "term": "die Mahnung",
+    "prompt": "the reminder (payment reminder)",
+    "example": "Die Mahnung kam nach zwei Wochen.",
+    "explanation": "die Mahnung, -en"
+  },
+  {
+    "id": "v1076",
+    "module": 7,
+    "type": "noun",
+    "term": "der Inkasso-Brief",
+    "prompt": "the debt collection letter",
+    "example": "Der Inkasso-Brief kam per Post.",
+    "explanation": "der Brief, -e"
+  },
+  {
+    "id": "v1077",
+    "module": 7,
+    "type": "noun",
+    "term": "die Schuld",
+    "prompt": "the debt / guilt",
+    "example": "Die Schuld ist nicht bewiesen.",
+    "explanation": "die Schuld, -en"
+  },
+  {
+    "id": "v1078",
+    "module": 7,
+    "type": "noun",
+    "term": "die Verantwortung",
+    "prompt": "the responsibility",
+    "example": "Die Verantwortung liegt beim Team.",
+    "explanation": "die Verantwortung, -en"
+  },
+  {
+    "id": "v1079",
+    "module": 7,
+    "type": "noun",
+    "term": "der Zuständige",
+    "prompt": "the responsible person",
+    "example": "Der Zuständige meldet sich morgen.",
+    "explanation": "der Zuständige, -n"
+  },
+  {
+    "id": "v1080",
+    "module": 7,
+    "type": "noun",
+    "term": "die Erklärung",
+    "prompt": "the explanation",
+    "example": "Die Erklärung des Fehlers fehlt.",
+    "explanation": "die Erklärung, -en"
+  },
+  {
+    "id": "v1081",
+    "module": 7,
+    "type": "noun",
+    "term": "die Lösungsidee",
+    "prompt": "the idea for a solution",
+    "example": "Die Lösungsidee kam vom Kollegen.",
+    "explanation": "die Lösungsidee, -n"
+  },
+  {
+    "id": "v1082",
+    "module": 7,
+    "type": "noun",
+    "term": "der Verbesserungsvorschlag",
+    "prompt": "the improvement suggestion",
+    "example": "Der Verbesserungsvorschlag wurde angenommen.",
+    "explanation": "der Verbesserungsvorschlag, ¨-e"
+  },
+  {
+    "id": "v1083",
+    "module": 7,
+    "type": "noun",
+    "term": "der Fehlercode",
+    "prompt": "the error code",
+    "example": "Der Fehlercode lautet 500.",
+    "explanation": "der Fehlercode, -s"
+  },
+  {
+    "id": "v1084",
+    "module": 7,
+    "type": "noun",
+    "term": "die Logdatei",
+    "prompt": "the log file",
+    "example": "Die Logdatei zeigt den Absturz.",
+    "explanation": "die Logdatei, -en"
+  },
+  {
+    "id": "v1085",
+    "module": 7,
+    "type": "phrase",
+    "term": "etwas läuft schief",
+    "prompt": "something goes wrong",
+    "example": "Manchmal läuft schief, was nicht geplant war.",
+    "explanation": "Redemittel",
+    "example_form": "läuft schief"
+  },
+  {
+    "id": "v1086",
+    "module": 7,
+    "type": "phrase",
+    "term": "ein Problem melden",
+    "prompt": "to report a problem",
+    "example": "Bitte ein Problem melden.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1087",
+    "module": 7,
+    "type": "phrase",
+    "term": "einen Fehler beheben",
+    "prompt": "to fix an error",
+    "example": "Wir müssen einen Fehler beheben.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1088",
+    "module": 7,
+    "type": "phrase",
+    "term": "etwas in Ordnung bringen",
+    "prompt": "to sort out",
+    "example": "Wir wollen das Problem in Ordnung bringen.",
+    "explanation": "Redemittel",
+    "example_form": "in Ordnung bringen"
+  },
+  {
+    "id": "v1089",
+    "module": 7,
+    "type": "phrase",
+    "term": "verantwortlich sein für",
+    "prompt": "to be responsible for (be accountable for)",
+    "example": "Wer kann für den Fehler verantwortlich sein?",
+    "explanation": "Redemittel",
+    "example_form": "verantwortlich sein"
+  },
+  {
+    "id": "v1090",
+    "module": 7,
+    "type": "phrase",
+    "term": "außer Betrieb sein",
+    "prompt": "to be out of order",
+    "example": "Der Aufzug kann außer Betrieb sein.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1091",
+    "module": 7,
+    "type": "phrase",
+    "term": "wieder funktionieren",
+    "prompt": "to work again",
+    "example": "Der Server soll bald wieder funktionieren.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1092",
+    "module": 7,
+    "type": "phrase",
+    "term": "in Gang setzen",
+    "prompt": "to start up",
+    "example": "Die Technik muss das System in Gang setzen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1093",
+    "module": 7,
+    "type": "phrase",
+    "term": "über den Stand informieren",
+    "prompt": "to update on status",
+    "example": "Bitte den Kunden über den Stand informieren.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1094",
+    "module": 7,
+    "type": "phrase",
+    "term": "zu einem Ergebnis kommen",
+    "prompt": "to reach a result",
+    "example": "Wir müssen zu einem Ergebnis kommen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1095",
+    "module": 7,
+    "type": "phrase",
+    "term": "einen Termin einhalten",
+    "prompt": "to keep a deadline",
+    "example": "Wir wollen den Termin einhalten.",
+    "explanation": "Redemittel",
+    "example_form": "Termin einhalten"
+  },
+  {
+    "id": "v1096",
+    "module": 7,
+    "type": "phrase",
+    "term": "in Verzug geraten",
+    "prompt": "to fall behind schedule",
+    "example": "Das Projekt kann in Verzug geraten.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1097",
+    "module": 7,
+    "type": "phrase",
+    "term": "Maßnahmen ergreifen",
+    "prompt": "to take measures",
+    "example": "Die Firma muss Maßnahmen ergreifen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1098",
+    "module": 7,
+    "type": "phrase",
+    "term": "den Schaden begrenzen",
+    "prompt": "to limit the damage",
+    "example": "Wir müssen den Schaden begrenzen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1099",
+    "module": 7,
+    "type": "phrase",
+    "term": "aus Versehen",
+    "prompt": "by mistake",
+    "example": "Ich habe die Datei aus Versehen gelöscht.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1100",
+    "module": 7,
+    "type": "verb",
+    "term": "ausfallen",
+    "prompt": "to fail",
+    "example": "Der Server kann heute ausfallen.",
+    "explanation": "fällt aus, ist ausgefallen"
+  },
+  {
+    "id": "v1101",
+    "module": 7,
+    "type": "verb",
+    "term": "abstürzen",
+    "prompt": "to crash",
+    "example": "Die Anwendung könnte abstürzen.",
+    "explanation": "stürzt ab, ist abgestürzt"
+  },
+  {
+    "id": "v1102",
+    "module": 7,
+    "type": "verb",
+    "term": "scheitern",
+    "prompt": "to fail (fall through)",
+    "example": "Der Login kann scheitern.",
+    "explanation": "scheitert, ist gescheitert"
+  },
+  {
+    "id": "v1103",
+    "module": 7,
+    "type": "verb",
+    "term": "beheben",
+    "prompt": "to fix",
+    "example": "Wir müssen den Fehler beheben.",
+    "explanation": "behebt, hat behoben"
+  },
+  {
+    "id": "v1104",
+    "module": 7,
+    "type": "verb",
+    "term": "lösen",
+    "prompt": "to solve",
+    "example": "Das Team will das Problem lösen.",
+    "explanation": "löst, hat gelöst"
+  },
+  {
+    "id": "v1105",
+    "module": 7,
+    "type": "verb",
+    "term": "wiederherstellen",
+    "prompt": "to restore",
+    "example": "Wir müssen die Daten wiederherstellen.",
+    "explanation": "stellt wieder her, hat wiederhergestellt"
+  },
+  {
+    "id": "v1106",
+    "module": 7,
+    "type": "verb",
+    "term": "sichern",
+    "prompt": "to secure / back up",
+    "example": "Wir sollen die Daten täglich sichern.",
+    "explanation": "sichert, hat gesichert"
+  },
+  {
+    "id": "v1107",
+    "module": 7,
+    "type": "verb",
+    "term": "aktualisieren",
+    "prompt": "to update",
+    "example": "Wir müssen das System aktualisieren.",
+    "explanation": "aktualisiert, hat aktualisiert"
+  },
+  {
+    "id": "v1108",
+    "module": 7,
+    "type": "verb",
+    "term": "installieren",
+    "prompt": "to install",
+    "example": "Die Technik soll die Version installieren.",
+    "explanation": "installiert, hat installiert"
+  },
+  {
+    "id": "v1109",
+    "module": 7,
+    "type": "verb",
+    "term": "neustarten",
+    "prompt": "to restart",
+    "example": "Bitte den Server neustarten.",
+    "explanation": "startet neu, hat neu gestartet"
+  },
+  {
+    "id": "v1110",
+    "module": 7,
+    "type": "verb",
+    "term": "überwachen",
+    "prompt": "to monitor",
+    "example": "Das Monitoring kann den Dienst überwachen.",
+    "explanation": "überwacht, hat überwacht"
+  },
+  {
+    "id": "v1111",
+    "module": 7,
+    "type": "verb",
+    "term": "benachrichtigen",
+    "prompt": "to notify",
+    "example": "Wir müssen die Kunden benachrichtigen.",
+    "explanation": "benachrichtigt, hat benachrichtigt"
+  },
+  {
+    "id": "v1112",
+    "module": 7,
+    "type": "verb",
+    "term": "eskalieren",
+    "prompt": "to escalate",
+    "example": "Wir sollten das Ticket eskalieren.",
+    "explanation": "eskaliert, hat eskaliert"
+  },
+  {
+    "id": "v1113",
+    "module": 7,
+    "type": "verb",
+    "term": "dokumentieren",
+    "prompt": "to document",
+    "example": "Bitte den Vorfall dokumentieren.",
+    "explanation": "dokumentiert, hat dokumentiert"
+  },
+  {
+    "id": "v1114",
+    "module": 7,
+    "type": "verb",
+    "term": "beschreiben",
+    "prompt": "to describe",
+    "example": "Können Sie den Fehler beschreiben?",
+    "explanation": "beschreibt, hat beschrieben"
+  },
+  {
+    "id": "v1115",
+    "module": 7,
+    "type": "verb",
+    "term": "reproduzieren",
+    "prompt": "to reproduce",
+    "example": "Wir können den Bug nicht reproduzieren.",
+    "explanation": "reproduziert, hat reproduziert"
+  },
+  {
+    "id": "v1116",
+    "module": 7,
+    "type": "verb",
+    "term": "überprüfen",
+    "prompt": "to verify",
+    "example": "Bitte die Ergebnisse überprüfen.",
+    "explanation": "überprüft, hat überprüft"
+  },
+  {
+    "id": "v1117",
+    "module": 7,
+    "type": "verb",
+    "term": "analysieren",
+    "prompt": "to analyze",
+    "example": "Die Experten wollen den Vorfall analysieren.",
+    "explanation": "analysiert, hat analysiert"
+  },
+  {
+    "id": "v1118",
+    "module": 7,
+    "type": "verb",
+    "term": "feststellen",
+    "prompt": "to determine",
+    "example": "Wir müssen die Ursache feststellen.",
+    "explanation": "stellt fest, hat festgestellt"
+  },
+  {
+    "id": "v1119",
+    "module": 7,
+    "type": "verb",
+    "term": "herausfinden",
+    "prompt": "to find out (discover)",
+    "example": "Der Support will die Ursache herausfinden.",
+    "explanation": "findet heraus, hat herausgefunden"
+  },
+  {
+    "id": "v1120",
+    "module": 7,
+    "type": "verb",
+    "term": "rausfinden",
+    "prompt": "to find out (find out (colloquial))",
+    "example": "Wir müssen rausfinden, was passiert ist.",
+    "explanation": "findet raus, hat rausgefunden"
+  },
+  {
+    "id": "v1121",
+    "module": 7,
+    "type": "verb",
+    "term": "abgrenzen",
+    "prompt": "to delimit",
+    "example": "Das Team muss die Aufgaben abgrenzen.",
+    "explanation": "grenzt ab, hat abgegrenzt"
+  },
+  {
+    "id": "v1122",
+    "module": 7,
+    "type": "verb",
+    "term": "umsetzen",
+    "prompt": "to implement",
+    "example": "Die Firma will die Maßnahme umsetzen.",
+    "explanation": "setzt um, hat umgesetzt"
+  },
+  {
+    "id": "v1123",
+    "module": 7,
+    "type": "verb",
+    "term": "durchführen",
+    "prompt": "to carry out",
+    "example": "Wir müssen die Wartung durchführen.",
+    "explanation": "führt durch, hat durchgeführt"
+  },
+  {
+    "id": "v1124",
+    "module": 7,
+    "type": "verb",
+    "term": "einhalten",
+    "prompt": "to comply with",
+    "example": "Wir müssen die Frist einhalten.",
+    "explanation": "hält ein, hat eingehalten"
+  },
+  {
+    "id": "v1125",
+    "module": 7,
+    "type": "verb",
+    "term": "verursachen",
+    "prompt": "to cause",
+    "example": "Der Fehler kann großen Schaden verursachen.",
+    "explanation": "verursacht, hat verursacht"
+  },
+  {
+    "id": "v1126",
+    "module": 7,
+    "type": "verb",
+    "term": "verhindern",
+    "prompt": "to prevent",
+    "example": "Wir müssen den Ausfall verhindern.",
+    "explanation": "verhindert, hat verhindert"
+  },
+  {
+    "id": "v1127",
+    "module": 7,
+    "type": "verb",
+    "term": "vermeiden",
+    "prompt": "to avoid",
+    "example": "Das Team will den Fehler vermeiden.",
+    "explanation": "vermeidet, hat vermieden"
+  },
+  {
+    "id": "v1128",
+    "module": 7,
+    "type": "verb",
+    "term": "begrenzen",
+    "prompt": "to limit",
+    "example": "Wir sollen den Schaden begrenzen.",
+    "explanation": "begrenzt, hat begrenzt"
+  },
+  {
+    "id": "v1129",
+    "module": 7,
+    "type": "verb",
+    "term": "auftreten",
+    "prompt": "to occur",
+    "example": "Der Bug kann nur selten auftreten.",
+    "explanation": "tritt auf, ist aufgetreten"
+  },
+  {
+    "id": "v1130",
+    "module": 7,
+    "type": "verb",
+    "term": "erscheinen",
+    "prompt": "to appear",
+    "example": "Die Fehlermeldung kann beim Start erscheinen.",
+    "explanation": "erscheint, ist erschienen"
+  },
+  {
+    "id": "v1131",
+    "module": 7,
+    "type": "verb",
+    "term": "verschwinden",
+    "prompt": "to disappear",
+    "example": "Die Nachricht soll nicht verschwinden.",
+    "explanation": "verschwindet, ist verschwunden"
+  },
+  {
+    "id": "v1132",
+    "module": 7,
+    "type": "verb",
+    "term": "beobachten",
+    "prompt": "to observe",
+    "example": "Die Technik soll das System beobachten.",
+    "explanation": "beobachtet, hat beobachtet"
+  },
+  {
+    "id": "v1133",
+    "module": 7,
+    "type": "verb",
+    "term": "gedulden",
+    "prompt": "to be patient",
+    "example": "Die Kunden müssen sich gedulden.",
+    "explanation": "geduldet sich, hat sich geduldet"
+  },
+  {
+    "id": "v1134",
+    "module": 7,
+    "type": "verb",
+    "term": "entschuldigen",
+    "prompt": "to apologize (excuse or apologize for)",
+    "example": "Wir müssen uns für den Ausfall entschuldigen.",
+    "explanation": "entschuldigt sich, hat sich entschuldigt"
+  },
+  {
+    "id": "v1135",
+    "module": 7,
+    "type": "verb",
+    "term": "danken",
+    "prompt": "to thank (thank someone)",
+    "example": "Der Kunde soll für die Geduld danken.",
+    "explanation": "dankt, hat gedankt"
+  },
+  {
+    "id": "v1136",
+    "module": 7,
+    "type": "verb",
+    "term": "erstatten",
+    "prompt": "to reimburse",
+    "example": "Die Firma will die Kosten erstatten.",
+    "explanation": "erstattet, hat erstattet"
+  },
+  {
+    "id": "v1137",
+    "module": 7,
+    "type": "verb",
+    "term": "übernehmen",
+    "prompt": "to take over",
+    "example": "Der Kollege kann die Aufgabe übernehmen.",
+    "explanation": "übernimmt, hat übernommen"
+  },
+  {
+    "id": "v1138",
+    "module": 7,
+    "type": "verb",
+    "term": "delegieren",
+    "prompt": "to delegate",
+    "example": "Der Chef soll die Aufgaben delegieren.",
+    "explanation": "delegiert, hat delegiert"
+  },
+  {
+    "id": "v1139",
+    "module": 7,
+    "type": "verb",
+    "term": "koordinieren",
+    "prompt": "to coordinate",
+    "example": "Wir müssen die Einsätze koordinieren.",
+    "explanation": "koordiniert, hat koordiniert"
+  },
+  {
+    "id": "v1140",
+    "module": 7,
+    "type": "verb",
+    "term": "nachbereiten",
+    "prompt": "to follow up",
+    "example": "Das Team will den Vorfall nachbereiten.",
+    "explanation": "bereitet nach, hat nachbereitet"
+  },
+  {
+    "id": "v1141",
+    "module": 7,
+    "type": "verb",
+    "term": "archivieren",
+    "prompt": "to archive",
+    "example": "Bitte die Unterlagen archivieren.",
+    "explanation": "archiviert, hat archiviert"
+  },
+  {
+    "id": "v1142",
+    "module": 7,
+    "type": "verb",
+    "term": "mahnen",
+    "prompt": "to remind",
+    "example": "Die Firma kann den Kunden mahnen.",
+    "explanation": "mahnt, hat gemahnt"
+  },
+  {
+    "id": "v1143",
+    "module": 7,
+    "type": "verb",
+    "term": "einlegen",
+    "prompt": "to lodge",
+    "example": "Sie sollen Widerspruch einlegen.",
+    "explanation": "legt ein, hat eingelegt"
+  },
+  {
+    "id": "v1144",
+    "module": 7,
+    "type": "verb",
+    "term": "ablehnen",
+    "prompt": "to reject",
+    "example": "Die Behörde kann den Antrag ablehnen.",
+    "explanation": "lehnt ab, hat abgelehnt"
+  },
+  {
+    "id": "v1145",
+    "module": 7,
+    "type": "adjective",
+    "term": "schwerwiegend",
+    "prompt": "serious",
+    "example": "Der Schaden ist schwerwiegend.",
+    "explanation": "schwerwiegend (schwerwiegender, am schwerwiegendsten)"
+  },
+  {
+    "id": "v1146",
+    "module": 7,
+    "type": "adjective",
+    "term": "harmlos",
+    "prompt": "harmless",
+    "example": "Der Fehler ist harmlos.",
+    "explanation": "harmlos (harmloser, am harmlosesten)"
+  },
+  {
+    "id": "v1147",
+    "module": 7,
+    "type": "adjective",
+    "term": "defekt",
+    "prompt": "defective",
+    "example": "Der Server ist defekt.",
+    "explanation": "defekt (defekter, am defektesten)"
+  },
+  {
+    "id": "v1148",
+    "module": 7,
+    "type": "adjective",
+    "term": "erreichbar",
+    "prompt": "reachable",
+    "example": "Der Server ist nicht erreichbar.",
+    "explanation": "erreichbar (erreichbarer, am erreichbarsten)"
+  },
+  {
+    "id": "v1149",
+    "module": 7,
+    "type": "adjective",
+    "term": "gesperrt",
+    "prompt": "blocked",
+    "example": "Der Zugang ist gesperrt.",
+    "explanation": "gesperrt (keine Steigerung)"
+  },
+  {
+    "id": "v1150",
+    "module": 7,
+    "type": "adjective",
+    "term": "gelöst",
+    "prompt": "solved",
+    "example": "Das Problem ist endlich gelöst.",
+    "explanation": "gelöst (keine Steigerung)"
+  },
+  {
+    "id": "v1151",
+    "module": 7,
+    "type": "adjective",
+    "term": "instabil",
+    "prompt": "unstable",
+    "example": "Die Verbindung ist instabil.",
+    "explanation": "instabil (instabiler, am instabilsten)"
+  },
+  {
+    "id": "v1152",
+    "module": 7,
+    "type": "adjective",
+    "term": "verantwortlich",
+    "prompt": "responsible",
+    "example": "Das Team ist dafür verantwortlich.",
+    "explanation": "verantwortlich (Adjektiv)"
+  },
+  {
+    "id": "v1153",
+    "module": 7,
+    "type": "adjective",
+    "term": "zuständig",
+    "prompt": "responsible (in charge)",
+    "example": "Die Behörde ist zuständig.",
+    "explanation": "zuständig (zuständiger, am zuständigsten)"
+  },
+  {
+    "id": "v1154",
+    "module": 7,
+    "type": "adjective",
+    "term": "schuld",
+    "prompt": "at fault",
+    "example": "Der Benutzer ist nicht schuld.",
+    "explanation": "schuld (Adjektiv)",
+    "example_form": "schuld"
+  },
+  {
+    "id": "v1155",
+    "module": 7,
+    "type": "adjective",
+    "term": "zufrieden",
+    "prompt": "satisfied",
+    "example": "Der Kunde ist wieder zufrieden.",
+    "explanation": "zufrieden (zufriedener, am zufriedensten)"
+  },
+  {
+    "id": "v1156",
+    "module": 7,
+    "type": "adjective",
+    "term": "unzufrieden",
+    "prompt": "dissatisfied",
+    "example": "Der Kunde war sehr unzufrieden.",
+    "explanation": "unzufrieden (unzufriedener, am unzufriedensten)"
+  },
+  {
+    "id": "v1157",
+    "module": 7,
+    "type": "adverb",
+    "term": "endlich",
+    "prompt": "finally",
+    "example": "Endlich ist das Problem gelöst.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1158",
+    "module": 7,
+    "type": "adverb",
+    "term": "wieder",
+    "prompt": "again",
+    "example": "Der Server funktioniert wieder.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1159",
+    "module": 7,
+    "type": "function",
+    "term": "daher",
+    "prompt": "therefore (for that reason)",
+    "example": "Der Zug fiel aus, daher kam ich spät.",
+    "explanation": "Konnektor"
+  },
+  {
+    "id": "v1160",
+    "module": 7,
+    "type": "function",
+    "term": "obwohl",
+    "prompt": "although",
+    "example": "Obwohl wir getestet haben, gab es einen Fehler.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1161",
+    "module": 7,
+    "type": "function",
+    "term": "damit",
+    "prompt": "so that",
+    "example": "Wir testen alles, damit nichts ausfällt.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1162",
+    "module": 7,
+    "type": "function",
+    "term": "sobald",
+    "prompt": "as soon as",
+    "example": "Sobald der Fehler behoben ist, melde ich mich.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1163",
+    "module": 7,
+    "type": "noun",
+    "term": "der Zeitstempel",
+    "prompt": "the timestamp",
+    "example": "Der Zeitstempel ist nicht korrekt.",
+    "explanation": "der Zeitstempel, -"
+  },
+  {
+    "id": "v1164",
+    "module": 7,
+    "type": "noun",
+    "term": "die Zeitzone",
+    "prompt": "the timezone",
+    "example": "Die Zeitzone ist auf UTC gesetzt.",
+    "explanation": "die Zeitzone, -n"
+  },
+  {
+    "id": "v1165",
+    "module": 7,
+    "type": "noun",
+    "term": "der Testfall",
+    "prompt": "the test case",
+    "example": "Der Testfall war nicht abgedeckt.",
+    "explanation": "der Testfall, ¨-e"
+  },
+  {
+    "id": "v1166",
+    "module": 7,
+    "type": "noun",
+    "term": "die Testumgebung",
+    "prompt": "the test environment",
+    "example": "Die Testumgebung ist noch nicht bereit.",
+    "explanation": "die Testumgebung, -en"
+  },
+  {
+    "id": "v1167",
+    "module": 7,
+    "type": "noun",
+    "term": "die Produktion",
+    "prompt": "the production",
+    "example": "Die Produktion darf nicht ausfallen.",
+    "explanation": "die Produktion, -en"
+  },
+  {
+    "id": "v1168",
+    "module": 7,
+    "type": "noun",
+    "term": "der Rollback",
+    "prompt": "the rollback",
+    "example": "Der Rollback war erfolgreich.",
+    "explanation": "der Rollback, -s"
+  },
+  {
+    "id": "v1169",
+    "module": 7,
+    "type": "noun",
+    "term": "die Deployment-Prüfung",
+    "prompt": "the deployment check",
+    "example": "Die Deployment-Prüfung ist bestanden.",
+    "explanation": "die Prüfung, -en"
+  }
+]

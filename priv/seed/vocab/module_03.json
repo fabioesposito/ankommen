@@ -1,0 +1,1510 @@
+[
+  {
+    "id": "v0335",
+    "module": 3,
+    "type": "noun",
+    "term": "die Wohnung",
+    "prompt": "the apartment (flat)",
+    "example": "Die Wohnung hat drei Zimmer.",
+    "explanation": "die Wohnung, -en"
+  },
+  {
+    "id": "v0336",
+    "module": 3,
+    "type": "noun",
+    "term": "das Zimmer",
+    "prompt": "the room",
+    "example": "Das Zimmer ist sehr hell.",
+    "explanation": "das Zimmer, -"
+  },
+  {
+    "id": "v0337",
+    "module": 3,
+    "type": "noun",
+    "term": "das Wohnzimmer",
+    "prompt": "the living room",
+    "example": "Das Wohnzimmer ist groß genug.",
+    "explanation": "das Wohnzimmer, -"
+  },
+  {
+    "id": "v0338",
+    "module": 3,
+    "type": "noun",
+    "term": "das Schlafzimmer",
+    "prompt": "the bedroom",
+    "example": "Das Schlafzimmer liegt nach hinten.",
+    "explanation": "das Schlafzimmer, -"
+  },
+  {
+    "id": "v0339",
+    "module": 3,
+    "type": "noun",
+    "term": "die Küche",
+    "prompt": "the kitchen",
+    "example": "Die Küche ist klein, aber modern.",
+    "explanation": "die Küche, -n"
+  },
+  {
+    "id": "v0340",
+    "module": 3,
+    "type": "noun",
+    "term": "das Badezimmer",
+    "prompt": "the bathroom",
+    "example": "Das Badezimmer hat ein Fenster.",
+    "explanation": "das Badezimmer, -"
+  },
+  {
+    "id": "v0341",
+    "module": 3,
+    "type": "noun",
+    "term": "die Toilette",
+    "prompt": "the toilet",
+    "example": "Die Toilette ist neben dem Bad.",
+    "explanation": "die Toilette, -n"
+  },
+  {
+    "id": "v0342",
+    "module": 3,
+    "type": "noun",
+    "term": "der Flur",
+    "prompt": "the hallway",
+    "example": "Der Flur verbindet die Zimmer.",
+    "explanation": "der Flur, -e"
+  },
+  {
+    "id": "v0343",
+    "module": 3,
+    "type": "noun",
+    "term": "der Balkon",
+    "prompt": "the balcony",
+    "example": "Der Balkon geht auf den Hof.",
+    "explanation": "der Balkon, -e"
+  },
+  {
+    "id": "v0344",
+    "module": 3,
+    "type": "noun",
+    "term": "der Keller",
+    "prompt": "the basement",
+    "example": "Der Keller ist trocken.",
+    "explanation": "der Keller, -"
+  },
+  {
+    "id": "v0345",
+    "module": 3,
+    "type": "noun",
+    "term": "der Dachboden",
+    "prompt": "the attic",
+    "example": "Der Dachboden hat wenig Licht.",
+    "explanation": "der Dachboden, ¨-"
+  },
+  {
+    "id": "v0346",
+    "module": 3,
+    "type": "noun",
+    "term": "die Garage",
+    "prompt": "the garage",
+    "example": "Die Garage ist im Mietpreis enthalten.",
+    "explanation": "die Garage, -n"
+  },
+  {
+    "id": "v0347",
+    "module": 3,
+    "type": "noun",
+    "term": "der Garten",
+    "prompt": "the garden",
+    "example": "Der Garten ist für alle Mieter.",
+    "explanation": "der Garten, ¨-"
+  },
+  {
+    "id": "v0348",
+    "module": 3,
+    "type": "noun",
+    "term": "der Hof",
+    "prompt": "the courtyard",
+    "example": "Der Hof ist ruhig.",
+    "explanation": "der Hof, ¨-e"
+  },
+  {
+    "id": "v0349",
+    "module": 3,
+    "type": "noun",
+    "term": "die Miete",
+    "prompt": "the rent",
+    "example": "Die Miete wird monatlich überwiesen.",
+    "explanation": "die Miete, -n"
+  },
+  {
+    "id": "v0350",
+    "module": 3,
+    "type": "noun",
+    "term": "die Kaution",
+    "prompt": "the deposit",
+    "example": "Die Kaution beträgt drei Monatsmieten.",
+    "explanation": "die Kaution, -en"
+  },
+  {
+    "id": "v0351",
+    "module": 3,
+    "type": "noun",
+    "term": "die Nebenkosten",
+    "prompt": "the additional costs",
+    "example": "Die Nebenkosten sind in der Miete enthalten.",
+    "explanation": "Plural: die Nebenkosten"
+  },
+  {
+    "id": "v0352",
+    "module": 3,
+    "type": "noun",
+    "term": "die Heizung",
+    "prompt": "the heating",
+    "example": "Die Heizung funktioniert nicht richtig.",
+    "explanation": "die Heizung, -en"
+  },
+  {
+    "id": "v0353",
+    "module": 3,
+    "type": "noun",
+    "term": "die Warmmiete",
+    "prompt": "the rent including utilities",
+    "example": "Die Warmmiete steht im Vertrag.",
+    "explanation": "die Warmmiete, -n"
+  },
+  {
+    "id": "v0354",
+    "module": 3,
+    "type": "noun",
+    "term": "die Kaltmiete",
+    "prompt": "the base rent",
+    "example": "Die Kaltmiete ist im Inserat angegeben.",
+    "explanation": "die Kaltmiete, -n"
+  },
+  {
+    "id": "v0355",
+    "module": 3,
+    "type": "noun",
+    "term": "der Mietvertrag",
+    "prompt": "the lease contract",
+    "example": "Der Mietvertrag hat sechs Seiten.",
+    "explanation": "der Mietvertrag, ¨-e"
+  },
+  {
+    "id": "v0356",
+    "module": 3,
+    "type": "noun",
+    "term": "der Vermieter",
+    "prompt": "the landlord",
+    "example": "Der Vermieter wohnt im Erdgeschoss.",
+    "explanation": "der Vermieter, -"
+  },
+  {
+    "id": "v0357",
+    "module": 3,
+    "type": "noun",
+    "term": "die Vermieterin",
+    "prompt": "the landlady",
+    "example": "Die Vermieterin ist sehr freundlich.",
+    "explanation": "die Vermieterin, -nen"
+  },
+  {
+    "id": "v0358",
+    "module": 3,
+    "type": "noun",
+    "term": "der Mieter",
+    "prompt": "the tenant",
+    "example": "Der Mieter muss die Wohnung pflegen.",
+    "explanation": "der Mieter, -"
+  },
+  {
+    "id": "v0359",
+    "module": 3,
+    "type": "noun",
+    "term": "die Mieterin",
+    "prompt": "the tenant (female)",
+    "example": "Die Mieterin zieht im Herbst aus.",
+    "explanation": "die Mieterin, -nen"
+  },
+  {
+    "id": "v0360",
+    "module": 3,
+    "type": "noun",
+    "term": "die Hausverwaltung",
+    "prompt": "the property management",
+    "example": "Die Hausverwaltung regelt den Schaden.",
+    "explanation": "die Hausverwaltung, -en"
+  },
+  {
+    "id": "v0361",
+    "module": 3,
+    "type": "noun",
+    "term": "der Nachbar",
+    "prompt": "the neighbor",
+    "example": "Der Nachbar hilft beim Tragen.",
+    "explanation": "der Nachbar, -n"
+  },
+  {
+    "id": "v0362",
+    "module": 3,
+    "type": "noun",
+    "term": "die Nachbarin",
+    "prompt": "the neighbor (female)",
+    "example": "Die Nachbarin grüßt auf der Treppe.",
+    "explanation": "die Nachbarin, -nen"
+  },
+  {
+    "id": "v0363",
+    "module": 3,
+    "type": "noun",
+    "term": "die Nachbarschaft",
+    "prompt": "the neighborhood",
+    "example": "Die Nachbarschaft ist familiär.",
+    "explanation": "die Nachbarschaft, -en"
+  },
+  {
+    "id": "v0364",
+    "module": 3,
+    "type": "noun",
+    "term": "das Haus",
+    "prompt": "the house",
+    "example": "Das Haus hat einen Aufzug.",
+    "explanation": "das Haus, ¨-er"
+  },
+  {
+    "id": "v0365",
+    "module": 3,
+    "type": "noun",
+    "term": "das Erdgeschoss",
+    "prompt": "the ground floor",
+    "example": "Das Erdgeschoss ist barrierefrei.",
+    "explanation": "das Erdgeschoss, -e"
+  },
+  {
+    "id": "v0366",
+    "module": 3,
+    "type": "noun",
+    "term": "der Mietpreis",
+    "prompt": "the rental price",
+    "example": "Der Mietpreis ist verhandelbar.",
+    "explanation": "der Mietpreis, -e"
+  },
+  {
+    "id": "v0367",
+    "module": 3,
+    "type": "noun",
+    "term": "die Quadratmeterzahl",
+    "prompt": "the square meter size",
+    "example": "Die Quadratmeterzahl steht im Exposé.",
+    "explanation": "die Quadratmeterzahl, -en"
+  },
+  {
+    "id": "v0368",
+    "module": 3,
+    "type": "noun",
+    "term": "das Beschreibungsprotokoll",
+    "prompt": "the inventory",
+    "example": "Das Beschreibungsprotokoll wird bei Übergabe geprüft.",
+    "explanation": "das Protokoll, -e"
+  },
+  {
+    "id": "v0369",
+    "module": 3,
+    "type": "noun",
+    "term": "die Übergabe",
+    "prompt": "the handover",
+    "example": "Die Übergabe der Schlüssel ist am Montag.",
+    "explanation": "die Übergabe, -n"
+  },
+  {
+    "id": "v0370",
+    "module": 3,
+    "type": "noun",
+    "term": "die Abnahme",
+    "prompt": "the acceptance / inspection",
+    "example": "Die Abnahme der Wohnung läuft gut.",
+    "explanation": "die Abnahme, -n"
+  },
+  {
+    "id": "v0371",
+    "module": 3,
+    "type": "noun",
+    "term": "der Einzug",
+    "prompt": "the move-in",
+    "example": "Der Einzug ist für den ersten Juli geplant.",
+    "explanation": "der Einzug, ¨-e"
+  },
+  {
+    "id": "v0372",
+    "module": 3,
+    "type": "noun",
+    "term": "der Auszug",
+    "prompt": "the move-out",
+    "example": "Der Auszug muss schriftlich angekündigt werden.",
+    "explanation": "der Auszug, ¨-e"
+  },
+  {
+    "id": "v0373",
+    "module": 3,
+    "type": "noun",
+    "term": "der Umzug",
+    "prompt": "the move",
+    "example": "Der Umzug ist anstrengend.",
+    "explanation": "der Umzug, ¨-e"
+  },
+  {
+    "id": "v0374",
+    "module": 3,
+    "type": "noun",
+    "term": "die Umzugskiste",
+    "prompt": "the moving box",
+    "example": "Die Umzugskiste steht im Flur.",
+    "explanation": "die Umzugskiste, -n"
+  },
+  {
+    "id": "v0375",
+    "module": 3,
+    "type": "noun",
+    "term": "das Möbelstück",
+    "prompt": "the piece of furniture",
+    "example": "Das Möbelstück passt nicht durch die Tür.",
+    "explanation": "das Möbelstück, -e"
+  },
+  {
+    "id": "v0376",
+    "module": 3,
+    "type": "noun",
+    "term": "der Schrank",
+    "prompt": "the cupboard / wardrobe",
+    "example": "Der Schrank ist fast neu.",
+    "explanation": "der Schrank, ¨-e"
+  },
+  {
+    "id": "v0377",
+    "module": 3,
+    "type": "noun",
+    "term": "das Regal",
+    "prompt": "the shelf",
+    "example": "Das Regal hängt an der Wand.",
+    "explanation": "das Regal, -e"
+  },
+  {
+    "id": "v0378",
+    "module": 3,
+    "type": "noun",
+    "term": "das Sofa",
+    "prompt": "the sofa",
+    "example": "Das Sofa ist bequem.",
+    "explanation": "das Sofa, -s"
+  },
+  {
+    "id": "v0379",
+    "module": 3,
+    "type": "noun",
+    "term": "das Bett",
+    "prompt": "the bed",
+    "example": "Das Bett steht am Fenster.",
+    "explanation": "das Bett, -en"
+  },
+  {
+    "id": "v0380",
+    "module": 3,
+    "type": "noun",
+    "term": "die Lampe",
+    "prompt": "the lamp",
+    "example": "Die Lampe ist kaputt.",
+    "explanation": "die Lampe, -n"
+  },
+  {
+    "id": "v0381",
+    "module": 3,
+    "type": "noun",
+    "term": "der Teppich",
+    "prompt": "the carpet",
+    "example": "Der Teppich ist aus Wolle.",
+    "explanation": "der Teppich, -e"
+  },
+  {
+    "id": "v0382",
+    "module": 3,
+    "type": "noun",
+    "term": "die Gardine",
+    "prompt": "the curtain",
+    "example": "Die Gardine ist zu lang.",
+    "explanation": "die Gardine, -n"
+  },
+  {
+    "id": "v0383",
+    "module": 3,
+    "type": "noun",
+    "term": "das Geschirr",
+    "prompt": "the dishes",
+    "example": "Das Geschirr steht im Schrank.",
+    "explanation": "das Geschirr, -"
+  },
+  {
+    "id": "v0384",
+    "module": 3,
+    "type": "noun",
+    "term": "die Waschmaschine",
+    "prompt": "the washing machine",
+    "example": "Die Waschmaschine ist im Bad.",
+    "explanation": "die Waschmaschine, -n"
+  },
+  {
+    "id": "v0385",
+    "module": 3,
+    "type": "noun",
+    "term": "der Kühlschrank",
+    "prompt": "the fridge",
+    "example": "Der Kühlschrank ist fast leer.",
+    "explanation": "der Kühlschrank, ¨-e"
+  },
+  {
+    "id": "v0386",
+    "module": 3,
+    "type": "noun",
+    "term": "der Herd",
+    "prompt": "the stove",
+    "example": "Der Herd hat vier Platten.",
+    "explanation": "der Herd, -e"
+  },
+  {
+    "id": "v0387",
+    "module": 3,
+    "type": "noun",
+    "term": "der Backofen",
+    "prompt": "the oven",
+    "example": "Der Backofen braucht lange.",
+    "explanation": "der Backofen, ¨-"
+  },
+  {
+    "id": "v0388",
+    "module": 3,
+    "type": "noun",
+    "term": "die Spüle",
+    "prompt": "the sink",
+    "example": "Die Spüle ist unter dem Fenster.",
+    "explanation": "die Spüle, -n"
+  },
+  {
+    "id": "v0389",
+    "module": 3,
+    "type": "noun",
+    "term": "die Dusche",
+    "prompt": "the shower",
+    "example": "Die Dusche ist neu gemacht.",
+    "explanation": "die Dusche, -n"
+  },
+  {
+    "id": "v0390",
+    "module": 3,
+    "type": "noun",
+    "term": "die Badewanne",
+    "prompt": "the bathtub",
+    "example": "Die Badewanne ist sehr tief.",
+    "explanation": "die Badewanne, -n"
+  },
+  {
+    "id": "v0391",
+    "module": 3,
+    "type": "noun",
+    "term": "das Waschbecken",
+    "prompt": "the washbasin",
+    "example": "Das Waschbecken tropft.",
+    "explanation": "das Waschbecken, -"
+  },
+  {
+    "id": "v0392",
+    "module": 3,
+    "type": "noun",
+    "term": "der Schaden",
+    "prompt": "the damage",
+    "example": "Der Schaden muss gemeldet werden.",
+    "explanation": "der Schaden, ¨-"
+  },
+  {
+    "id": "v0393",
+    "module": 3,
+    "type": "noun",
+    "term": "die Reparatur",
+    "prompt": "the repair",
+    "example": "Die Reparatur kostet hundert Euro.",
+    "explanation": "die Reparatur, -en"
+  },
+  {
+    "id": "v0394",
+    "module": 3,
+    "type": "noun",
+    "term": "der Handwerker",
+    "prompt": "the tradesman",
+    "example": "Der Handwerker kommt am Dienstag.",
+    "explanation": "der Handwerker, -"
+  },
+  {
+    "id": "v0395",
+    "module": 3,
+    "type": "noun",
+    "term": "die Hausordnung",
+    "prompt": "the house rules",
+    "example": "Die Hausordnung hängt im Treppenhaus.",
+    "explanation": "die Hausordnung, -en"
+  },
+  {
+    "id": "v0396",
+    "module": 3,
+    "type": "noun",
+    "term": "der Lärm",
+    "prompt": "the noise",
+    "example": "Der Lärm von der Straße ist laut.",
+    "explanation": "der Lärm, -"
+  },
+  {
+    "id": "v0397",
+    "module": 3,
+    "type": "noun",
+    "term": "der Müll",
+    "prompt": "the rubbish",
+    "example": "Der Müll wird am Donnerstag abgeholt.",
+    "explanation": "der Müll, -"
+  },
+  {
+    "id": "v0398",
+    "module": 3,
+    "type": "noun",
+    "term": "die Mülltonne",
+    "prompt": "the rubbish bin",
+    "example": "Die Mülltonne steht im Hof.",
+    "explanation": "die Mülltonne, -n"
+  },
+  {
+    "id": "v0399",
+    "module": 3,
+    "type": "noun",
+    "term": "das Wasser",
+    "prompt": "the water",
+    "example": "Das Wasser ist abgestellt.",
+    "explanation": "das Wasser, -"
+  },
+  {
+    "id": "v0400",
+    "module": 3,
+    "type": "noun",
+    "term": "der Strom",
+    "prompt": "the electricity",
+    "example": "Der Strom wurde abgelesen.",
+    "explanation": "der Strom, ¨-e"
+  },
+  {
+    "id": "v0401",
+    "module": 3,
+    "type": "noun",
+    "term": "die Gasrechnung",
+    "prompt": "the gas bill",
+    "example": "Die Gasrechnung war zu hoch.",
+    "explanation": "die Gasrechnung, -en"
+  },
+  {
+    "id": "v0402",
+    "module": 3,
+    "type": "noun",
+    "term": "der Wohnort",
+    "prompt": "the place of residence",
+    "example": "Der Wohnort steht im Ausweis.",
+    "explanation": "der Wohnort, -e"
+  },
+  {
+    "id": "v0403",
+    "module": 3,
+    "type": "noun",
+    "term": "die Anmeldung beim Amt",
+    "prompt": "the registration at the office",
+    "example": "Die Anmeldung beim Amt muss nach dem Umzug erfolgen.",
+    "explanation": "die Anmeldung, -en"
+  },
+  {
+    "id": "v0404",
+    "module": 3,
+    "type": "noun",
+    "term": "die Meldebescheinigung",
+    "prompt": "the registration certificate",
+    "example": "Die Meldebescheinigung brauche ich für den Job.",
+    "explanation": "die Meldebescheinigung, -en"
+  },
+  {
+    "id": "v0405",
+    "module": 3,
+    "type": "noun",
+    "term": "der Mietzuschuss",
+    "prompt": "the rent subsidy",
+    "example": "Der Mietzuschuss wird monatlich gezahlt.",
+    "explanation": "der Mietzuschuss, ¨-e"
+  },
+  {
+    "id": "v0406",
+    "module": 3,
+    "type": "noun",
+    "term": "die Mietminderung",
+    "prompt": "the rent reduction",
+    "example": "Die Mietminderung ist rechtlich geprüft.",
+    "explanation": "die Mietminderung, -en"
+  },
+  {
+    "id": "v0407",
+    "module": 3,
+    "type": "noun",
+    "term": "die Kündigung",
+    "prompt": "the notice / cancellation",
+    "example": "Die Kündigung muss fristgerecht sein.",
+    "explanation": "die Kündigung, -en"
+  },
+  {
+    "id": "v0408",
+    "module": 3,
+    "type": "noun",
+    "term": "die Kündigungsfrist",
+    "prompt": "the notice period",
+    "example": "Die Kündigungsfrist beträgt drei Monate.",
+    "explanation": "die Kündigungsfrist, -en"
+  },
+  {
+    "id": "v0409",
+    "module": 3,
+    "type": "noun",
+    "term": "das Formular",
+    "prompt": "the form",
+    "example": "Das Formular liegt auf dem Tisch.",
+    "explanation": "das Formular, -e"
+  },
+  {
+    "id": "v0410",
+    "module": 3,
+    "type": "noun",
+    "term": "das Feld",
+    "prompt": "the field",
+    "example": "Das Feld muss noch ausgefüllt werden.",
+    "explanation": "das Feld, -er"
+  },
+  {
+    "id": "v0411",
+    "module": 3,
+    "type": "noun",
+    "term": "die Zeile",
+    "prompt": "the line",
+    "example": "Die Zeile ist unleserlich.",
+    "explanation": "die Zeile, -n"
+  },
+  {
+    "id": "v0412",
+    "module": 3,
+    "type": "noun",
+    "term": "die Spalte",
+    "prompt": "the column",
+    "example": "Die Spalte enthält die Zahlen.",
+    "explanation": "die Spalte, -n"
+  },
+  {
+    "id": "v0413",
+    "module": 3,
+    "type": "noun",
+    "term": "der Buchstabe",
+    "prompt": "the letter",
+    "example": "Der Buchstabe ist zu klein geschrieben.",
+    "explanation": "der Buchstabe, -n"
+  },
+  {
+    "id": "v0414",
+    "module": 3,
+    "type": "noun",
+    "term": "die Zahl",
+    "prompt": "the number",
+    "example": "Die Zahl auf dem Brief ist falsch.",
+    "explanation": "die Zahl, -en"
+  },
+  {
+    "id": "v0415",
+    "module": 3,
+    "type": "noun",
+    "term": "die Unterschrift",
+    "prompt": "the signature",
+    "example": "Die Unterschrift des Mieters fehlt.",
+    "explanation": "die Unterschrift, -en"
+  },
+  {
+    "id": "v0416",
+    "module": 3,
+    "type": "noun",
+    "term": "das Datum",
+    "prompt": "the date",
+    "example": "Das Datum der Übergabe ist der 1. Juli.",
+    "explanation": "das Datum, Daten"
+  },
+  {
+    "id": "v0417",
+    "module": 3,
+    "type": "noun",
+    "term": "der Stempel",
+    "prompt": "the stamp",
+    "example": "Der Stempel der Behörde fehlt.",
+    "explanation": "der Stempel, -"
+  },
+  {
+    "id": "v0418",
+    "module": 3,
+    "type": "noun",
+    "term": "die Bescheinigung",
+    "prompt": "the confirmation (official certificate)",
+    "example": "Die Bescheinigung ist nur kopiert.",
+    "explanation": "die Bescheinigung, -en"
+  },
+  {
+    "id": "v0419",
+    "module": 3,
+    "type": "noun",
+    "term": "der Vertrag",
+    "prompt": "the contract",
+    "example": "Der Vertrag muss noch unterschrieben werden.",
+    "explanation": "der Vertrag, ¨-e"
+  },
+  {
+    "id": "v0420",
+    "module": 3,
+    "type": "phrase",
+    "term": "zur Miete",
+    "prompt": "for rent",
+    "example": "Die Wohnung steht zur Miete.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0421",
+    "module": 3,
+    "type": "phrase",
+    "term": "zuständig sein für",
+    "prompt": "to be responsible for",
+    "example": "Das Amt kann für die Anmeldung zuständig sein.",
+    "explanation": "Redemittel",
+    "example_form": "zuständig sein"
+  },
+  {
+    "id": "v0422",
+    "module": 3,
+    "type": "phrase",
+    "term": "sich kümmern um",
+    "prompt": "to take care of",
+    "example": "Wir müssen uns um den Umzug kümmern.",
+    "explanation": "reflexiv + um + Akkusativ",
+    "example_form": "kümmern"
+  },
+  {
+    "id": "v0423",
+    "module": 3,
+    "type": "phrase",
+    "term": "Bescheid sagen",
+    "prompt": "to let someone know (let someone know (informal))",
+    "example": "Bitte Bescheid sagen, wenn etwas kaputt ist.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0424",
+    "module": 3,
+    "type": "phrase",
+    "term": "in Ordnung",
+    "prompt": "okay / fine",
+    "example": "Die Wohnung ist in Ordnung.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0425",
+    "module": 3,
+    "type": "phrase",
+    "term": "zurücktreten von",
+    "prompt": "to withdraw from",
+    "example": "Der Mieter will vom Vertrag zurücktreten.",
+    "explanation": "formell",
+    "example_form": "zurücktreten"
+  },
+  {
+    "id": "v0426",
+    "module": 3,
+    "type": "phrase",
+    "term": "sich anmelden",
+    "prompt": "to register",
+    "example": "Wir müssen uns beim Amt anmelden.",
+    "explanation": "trennbar: meldet sich an, hat sich angemeldet",
+    "example_form": "anmelden"
+  },
+  {
+    "id": "v0427",
+    "module": 3,
+    "type": "phrase",
+    "term": "sich abmelden",
+    "prompt": "to deregister",
+    "example": "Wir wollen uns nächste Woche abmelden.",
+    "explanation": "trennbar: meldet sich ab, hat sich abgemeldet",
+    "example_form": "abmelden"
+  },
+  {
+    "id": "v0428",
+    "module": 3,
+    "type": "phrase",
+    "term": "ausziehen",
+    "prompt": "to move out",
+    "example": "Die Familie will im Sommer ausziehen.",
+    "explanation": "trennbar: zieht aus, ist ausgezogen"
+  },
+  {
+    "id": "v0429",
+    "module": 3,
+    "type": "phrase",
+    "term": "einziehen",
+    "prompt": "to move in",
+    "example": "Wir können am Freitag einziehen.",
+    "explanation": "trennbar: zieht ein, ist eingezogen"
+  },
+  {
+    "id": "v0430",
+    "module": 3,
+    "type": "phrase",
+    "term": "umziehen",
+    "prompt": "to move (house)",
+    "example": "Wir müssen bald umziehen.",
+    "explanation": "trennbar: zieht um, ist umgezogen"
+  },
+  {
+    "id": "v0431",
+    "module": 3,
+    "type": "phrase",
+    "term": "renovieren",
+    "prompt": "to renovate",
+    "example": "Die Handwerker sollen die Küche renovieren.",
+    "explanation": "renoviert, hat renoviert"
+  },
+  {
+    "id": "v0432",
+    "module": 3,
+    "type": "phrase",
+    "term": "einrichten",
+    "prompt": "to furnish",
+    "example": "Wir wollen das Wohnzimmer neu einrichten.",
+    "explanation": "trennbar: richtet ein, hat eingerichtet"
+  },
+  {
+    "id": "v0433",
+    "module": 3,
+    "type": "phrase",
+    "term": "mieten",
+    "prompt": "to rent",
+    "example": "Wir möchten die Wohnung mieten.",
+    "explanation": "mietet, hat gemietet"
+  },
+  {
+    "id": "v0434",
+    "module": 3,
+    "type": "phrase",
+    "term": "vermieten",
+    "prompt": "to let / rent out",
+    "example": "Die Eigentümerin will die Wohnung vermieten.",
+    "explanation": "vermietet, hat vermietet"
+  },
+  {
+    "id": "v0435",
+    "module": 3,
+    "type": "phrase",
+    "term": "kündigen",
+    "prompt": "to terminate",
+    "example": "Der Mieter muss den Vertrag kündigen.",
+    "explanation": "kündigt, hat gekündigt"
+  },
+  {
+    "id": "v0436",
+    "module": 3,
+    "type": "phrase",
+    "term": "einen Vertrag abschließen",
+    "prompt": "to sign a contract",
+    "example": "Wir müssen einen Vertrag abschließen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0437",
+    "module": 3,
+    "type": "phrase",
+    "term": "die Miete zahlen",
+    "prompt": "to pay the rent",
+    "example": "Wir müssen die Miete zahlen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0438",
+    "module": 3,
+    "type": "phrase",
+    "term": "einen Schaden melden",
+    "prompt": "to report damage",
+    "example": "Der Mieter soll einen Schaden melden.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0439",
+    "module": 3,
+    "type": "verb",
+    "term": "reparieren",
+    "prompt": "to repair",
+    "example": "Der Vermieter soll die Heizung reparieren.",
+    "explanation": "repariert, hat repariert"
+  },
+  {
+    "id": "v0440",
+    "module": 3,
+    "type": "verb",
+    "term": "aufräumen",
+    "prompt": "to tidy up",
+    "example": "Bitte heute das Wohnzimmer aufräumen.",
+    "explanation": "räumt auf, hat aufgeräumt"
+  },
+  {
+    "id": "v0441",
+    "module": 3,
+    "type": "verb",
+    "term": "putzen",
+    "prompt": "to clean",
+    "example": "Wir müssen die Fenster putzen.",
+    "explanation": "putzt, hat geputzt"
+  },
+  {
+    "id": "v0442",
+    "module": 3,
+    "type": "verb",
+    "term": "waschen",
+    "prompt": "to wash",
+    "example": "Die Maschine muss die Wäsche waschen.",
+    "explanation": "wäscht, hat gewaschen"
+  },
+  {
+    "id": "v0443",
+    "module": 3,
+    "type": "verb",
+    "term": "kochen",
+    "prompt": "to cook",
+    "example": "Ich möchte heute Abend kochen.",
+    "explanation": "kocht, hat gekocht"
+  },
+  {
+    "id": "v0444",
+    "module": 3,
+    "type": "verb",
+    "term": "backen",
+    "prompt": "to bake",
+    "example": "Wir wollen einen Kuchen backen.",
+    "explanation": "backt, hat gebacken"
+  },
+  {
+    "id": "v0445",
+    "module": 3,
+    "type": "verb",
+    "term": "heizen",
+    "prompt": "to heat",
+    "example": "Wir müssen im Winter stark heizen.",
+    "explanation": "heizt, hat geheizt"
+  },
+  {
+    "id": "v0446",
+    "module": 3,
+    "type": "verb",
+    "term": "lüften",
+    "prompt": "to air",
+    "example": "Bitte die Zimmer regelmäßig lüften.",
+    "explanation": "lüftet, hat gelüftet"
+  },
+  {
+    "id": "v0447",
+    "module": 3,
+    "type": "verb",
+    "term": "schließen",
+    "prompt": "to close",
+    "example": "Der Mieter soll die Tür schließen.",
+    "explanation": "schließt, hat geschlossen"
+  },
+  {
+    "id": "v0448",
+    "module": 3,
+    "type": "verb",
+    "term": "öffnen",
+    "prompt": "to open",
+    "example": "Wir müssen die Fenster öffnen.",
+    "explanation": "öffnet, hat geöffnet"
+  },
+  {
+    "id": "v0449",
+    "module": 3,
+    "type": "verb",
+    "term": "hängen",
+    "prompt": "to hang",
+    "example": "Der Schrank kann an der Wand hängen.",
+    "explanation": "hängt, hat gehangen"
+  },
+  {
+    "id": "v0450",
+    "module": 3,
+    "type": "verb",
+    "term": "stellen",
+    "prompt": "to put / place",
+    "example": "Bitte die Kisten in den Keller stellen.",
+    "explanation": "stellt, hat gestellt"
+  },
+  {
+    "id": "v0451",
+    "module": 3,
+    "type": "verb",
+    "term": "legen",
+    "prompt": "to lay",
+    "example": "Wir müssen den Teppich ins Zimmer legen.",
+    "explanation": "legt, hat gelegt"
+  },
+  {
+    "id": "v0452",
+    "module": 3,
+    "type": "verb",
+    "term": "tragen",
+    "prompt": "to carry",
+    "example": "Die Nachbarn wollen beim Umzug tragen helfen.",
+    "explanation": "trägt, hat getragen"
+  },
+  {
+    "id": "v0453",
+    "module": 3,
+    "type": "verb",
+    "term": "klingeln",
+    "prompt": "to ring",
+    "example": "Der Handwerker muss an der Tür klingeln.",
+    "explanation": "klingelt, hat geklingelt"
+  },
+  {
+    "id": "v0454",
+    "module": 3,
+    "type": "verb",
+    "term": "grüßen",
+    "prompt": "to greet",
+    "example": "Die Nachbarn sollen freundlich grüßen.",
+    "explanation": "grüßt, hat gegrüßt"
+  },
+  {
+    "id": "v0455",
+    "module": 3,
+    "type": "verb",
+    "term": "stören",
+    "prompt": "to disturb",
+    "example": "Der Lärm kann die Nachbarn stören.",
+    "explanation": "stört, hat gestört"
+  },
+  {
+    "id": "v0456",
+    "module": 3,
+    "type": "verb",
+    "term": "melden",
+    "prompt": "to report (report or register)",
+    "example": "Der Mieter muss den Schaden melden.",
+    "explanation": "meldet, hat gemeldet"
+  },
+  {
+    "id": "v0457",
+    "module": 3,
+    "type": "verb",
+    "term": "überweisen",
+    "prompt": "to transfer",
+    "example": "Die Bank soll die Miete überweisen.",
+    "explanation": "überweist, hat überwiesen"
+  },
+  {
+    "id": "v0458",
+    "module": 3,
+    "type": "verb",
+    "term": "sparen",
+    "prompt": "to save",
+    "example": "Wir können für die Kaution sparen.",
+    "explanation": "spart, hat gespart"
+  },
+  {
+    "id": "v0459",
+    "module": 3,
+    "type": "verb",
+    "term": "besichtigen",
+    "prompt": "to view",
+    "example": "Wir wollen die Wohnung morgen besichtigen.",
+    "explanation": "besichtigt, hat besichtigt"
+  },
+  {
+    "id": "v0460",
+    "module": 3,
+    "type": "verb",
+    "term": "anbieten",
+    "prompt": "to offer",
+    "example": "Die Vermieterin kann die Wohnung anbieten.",
+    "explanation": "bietet an, hat angeboten"
+  },
+  {
+    "id": "v0461",
+    "module": 3,
+    "type": "verb",
+    "term": "berechnen",
+    "prompt": "to calculate / charge",
+    "example": "Die Firma will die Nebenkosten berechnen.",
+    "explanation": "berechnet, hat berechnet"
+  },
+  {
+    "id": "v0462",
+    "module": 3,
+    "type": "verb",
+    "term": "gehören",
+    "prompt": "to belong",
+    "example": "Die Garage soll zur Wohnung gehören.",
+    "explanation": "gehört, hat gehört"
+  },
+  {
+    "id": "v0463",
+    "module": 3,
+    "type": "verb",
+    "term": "bestehen",
+    "prompt": "to exist / pass",
+    "example": "Der Mietvertrag soll weiter bestehen.",
+    "explanation": "besteht, hat bestanden"
+  },
+  {
+    "id": "v0464",
+    "module": 3,
+    "type": "verb",
+    "term": "verlassen",
+    "prompt": "to leave",
+    "example": "Die Mieter wollen die Wohnung verlassen.",
+    "explanation": "verlässt, hat verlassen"
+  },
+  {
+    "id": "v0465",
+    "module": 3,
+    "type": "verb",
+    "term": "passen",
+    "prompt": "to fit",
+    "example": "Die Möbel sollen in das Zimmer passen.",
+    "explanation": "passt, hat gepasst"
+  },
+  {
+    "id": "v0466",
+    "module": 3,
+    "type": "adjective",
+    "term": "hell",
+    "prompt": "bright",
+    "example": "Das Zimmer ist sehr hell.",
+    "explanation": "hell (heller, am hellsten)"
+  },
+  {
+    "id": "v0467",
+    "module": 3,
+    "type": "adjective",
+    "term": "dunkel",
+    "prompt": "dark",
+    "example": "Der Flur ist zu dunkel.",
+    "explanation": "dunkel (dunkler, am dunkelsten)"
+  },
+  {
+    "id": "v0468",
+    "module": 3,
+    "type": "adjective",
+    "term": "geräumig",
+    "prompt": "spacious",
+    "example": "Die Wohnung ist überraschend geräumig.",
+    "explanation": "geräumig (geräumiger, am geräumigsten)"
+  },
+  {
+    "id": "v0469",
+    "module": 3,
+    "type": "adjective",
+    "term": "gemütlich",
+    "prompt": "cozy",
+    "example": "Das Wohnzimmer ist sehr gemütlich.",
+    "explanation": "gemütlich (gemütlicher, am gemütlichsten)"
+  },
+  {
+    "id": "v0470",
+    "module": 3,
+    "type": "adjective",
+    "term": "modern",
+    "prompt": "modern",
+    "example": "Die Küche ist modern.",
+    "explanation": "modern (moderner, am modernsten)"
+  },
+  {
+    "id": "v0471",
+    "module": 3,
+    "type": "adjective",
+    "term": "altmodisch",
+    "prompt": "old-fashioned",
+    "example": "Die Einrichtung wirkt altmodisch.",
+    "explanation": "altmodisch (altmodischer, am altmodischsten)"
+  },
+  {
+    "id": "v0472",
+    "module": 3,
+    "type": "adjective",
+    "term": "zentral",
+    "prompt": "central",
+    "example": "Die Lage ist sehr zentral.",
+    "explanation": "zentral (zentraler, am zentralsten)"
+  },
+  {
+    "id": "v0473",
+    "module": 3,
+    "type": "adjective",
+    "term": "laut",
+    "prompt": "loud",
+    "example": "Der Nachbar ist manchmal laut.",
+    "explanation": "laut (lauter, am lautesten)"
+  },
+  {
+    "id": "v0474",
+    "module": 3,
+    "type": "adjective",
+    "term": "sauber",
+    "prompt": "clean",
+    "example": "Die Wohnung ist sauber.",
+    "explanation": "sauber (sauberer, am saubersten)"
+  },
+  {
+    "id": "v0475",
+    "module": 3,
+    "type": "adjective",
+    "term": "schmutzig",
+    "prompt": "dirty",
+    "example": "Der Keller ist schmutzig.",
+    "explanation": "schmutzig (schmutziger, am schmutzigsten)"
+  },
+  {
+    "id": "v0476",
+    "module": 3,
+    "type": "adjective",
+    "term": "kaputt",
+    "prompt": "broken",
+    "example": "Die Heizung ist kaputt.",
+    "explanation": "kaputt (keine Steigerung)"
+  },
+  {
+    "id": "v0477",
+    "module": 3,
+    "type": "adjective",
+    "term": "möbliert",
+    "prompt": "furnished",
+    "example": "Das Zimmer ist möbliert.",
+    "explanation": "möbliert (keine Steigerung)"
+  },
+  {
+    "id": "v0478",
+    "module": 3,
+    "type": "adjective",
+    "term": "unmöbliert",
+    "prompt": "unfurnished",
+    "example": "Die Wohnung ist unmöbliert.",
+    "explanation": "unmöbliert (keine Steigerung)"
+  },
+  {
+    "id": "v0479",
+    "module": 3,
+    "type": "adverb",
+    "term": "fristgerecht",
+    "prompt": "in time / by the deadline",
+    "example": "Die Kündigung wurde fristgerecht eingereicht.",
+    "explanation": "fristgerecht (Adverb)"
+  },
+  {
+    "id": "v0480",
+    "module": 3,
+    "type": "adjective",
+    "term": "schriftlich",
+    "prompt": "in writing",
+    "example": "Die Kündigung muss schriftlich erfolgen.",
+    "explanation": "schriftlich (keine Steigerung)"
+  },
+  {
+    "id": "v0481",
+    "module": 3,
+    "type": "adjective",
+    "term": "mündlich",
+    "prompt": "oral",
+    "example": "Die Zusage war nur mündlich.",
+    "explanation": "mündlich (keine Steigerung)"
+  },
+  {
+    "id": "v0482",
+    "module": 3,
+    "type": "adjective",
+    "term": "verfügbar",
+    "prompt": "available",
+    "example": "Die Wohnung ist sofort verfügbar.",
+    "explanation": "verfügbar (verfügbarer, am verfügbarsten)"
+  },
+  {
+    "id": "v0483",
+    "module": 3,
+    "type": "adjective",
+    "term": "bezahlbar",
+    "prompt": "affordable",
+    "example": "Die Miete ist noch bezahlbar.",
+    "explanation": "bezahlbar (bezahlbarer, am bezahlbarsten)"
+  },
+  {
+    "id": "v0484",
+    "module": 3,
+    "type": "adjective",
+    "term": "lagebedingt",
+    "prompt": "due to location",
+    "example": "Der Preis ist lagebedingt hoch.",
+    "explanation": "lagebedingt (Adjektiv)"
+  },
+  {
+    "id": "v0485",
+    "module": 3,
+    "type": "adjective",
+    "term": "ordentlich",
+    "prompt": "tidy",
+    "example": "Die Wohnung ist ordentlich.",
+    "explanation": "ordentlich (ordentlicher, am ordentlichsten)"
+  },
+  {
+    "id": "v0486",
+    "module": 3,
+    "type": "adverb",
+    "term": "drinnen",
+    "prompt": "inside",
+    "example": "Drinnen ist es warm.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0487",
+    "module": 3,
+    "type": "adverb",
+    "term": "draußen",
+    "prompt": "outside",
+    "example": "Draußen ist es kalt.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0488",
+    "module": 3,
+    "type": "adverb",
+    "term": "oben",
+    "prompt": "upstairs",
+    "example": "Oben ist die Wohnung größer.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0489",
+    "module": 3,
+    "type": "adverb",
+    "term": "unten",
+    "prompt": "downstairs",
+    "example": "Unten ist der Briefkasten.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0490",
+    "module": 3,
+    "type": "adverb",
+    "term": "links",
+    "prompt": "left",
+    "example": "Links ist die Küche.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0491",
+    "module": 3,
+    "type": "adverb",
+    "term": "rechts",
+    "prompt": "right",
+    "example": "Rechts ist das Schlafzimmer.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0492",
+    "module": 3,
+    "type": "adverb",
+    "term": "gegenüber",
+    "prompt": "opposite",
+    "example": "Gegenüber ist ein Supermarkt.",
+    "explanation": "Präposition/Adverb"
+  },
+  {
+    "id": "v0493",
+    "module": 3,
+    "type": "adverb",
+    "term": "nebenan",
+    "prompt": "next door",
+    "example": "Nebenan wohnt eine Familie.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0494",
+    "module": 3,
+    "type": "adverb",
+    "term": "überall",
+    "prompt": "everywhere",
+    "example": "In der Wohnung liegt überall Staub.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0495",
+    "module": 3,
+    "type": "adverb",
+    "term": "nirgendwo",
+    "prompt": "nowhere",
+    "example": "Nirgendwo ist ein Handwerker zu finden.",
+    "explanation": "Ortsadverb"
+  },
+  {
+    "id": "v0496",
+    "module": 3,
+    "type": "adverb",
+    "term": "gleich",
+    "prompt": "right away",
+    "example": "Der Handwerker kommt gleich.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0497",
+    "module": 3,
+    "type": "adverb",
+    "term": "meistens",
+    "prompt": "mostly",
+    "example": "Meistens ist das Treppenhaus ruhig.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0498",
+    "module": 3,
+    "type": "function",
+    "term": "wegen",
+    "prompt": "because of",
+    "example": "Wegen des Lärms haben wir uns beschwert.",
+    "explanation": "Präposition + Genitiv"
+  },
+  {
+    "id": "v0499",
+    "module": 3,
+    "type": "function",
+    "term": "trotz",
+    "prompt": "despite",
+    "example": "Trotz des Regens war der Umzug okay.",
+    "explanation": "Präposition + Genitiv"
+  },
+  {
+    "id": "v0500",
+    "module": 3,
+    "type": "function",
+    "term": "außerhalb",
+    "prompt": "outside of",
+    "example": "Außerhalb der Stadt ist die Miete billiger.",
+    "explanation": "Präposition + Genitiv"
+  },
+  {
+    "id": "v0501",
+    "module": 3,
+    "type": "function",
+    "term": "innerhalb",
+    "prompt": "within",
+    "example": "Innerhalb der Frist müssen wir zahlen.",
+    "explanation": "Präposition + Genitiv"
+  }
+]

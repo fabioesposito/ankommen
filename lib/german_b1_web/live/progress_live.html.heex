@@ -8,12 +8,8 @@
         und deine tägliche Routine auf einen Blick.
       </p>
     </div>
-    <div class="day-badge">Tag {@dashboard.day} / 90</div>
+    <div class="day-badge">Tag {@dashboard.day}</div>
   </header>
-
-  <p :if={@dashboard.target_passed} class="target-note">
-    Zielzeitraum erreicht — weiter üben. Dein Fortschritt bleibt erhalten.
-  </p>
 
   <section class="stat-grid" aria-label="Fortschritt">
     <div class="stat-card">
@@ -42,11 +38,10 @@
     <div class="panel-head">
       <div>
         <p class="eyebrow">Kategorien</p>
-        <h2>Behörde, Arbeit, Alltag, Sprache</h2>
+        <h2>Wortschatz, Behörde, Arbeit, Alltag, Sprache</h2>
       </div>
       <p class="muted">
-        Ziel: <span class="mono">{format_date(@dashboard.settings.target_date)}</span>
-        · noch {@dashboard.days_remaining} Tage
+        Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
       </p>
     </div>
 
@@ -54,7 +49,9 @@
       <div :for={track <- @dashboard.tracks} class="track-row">
         <.track_badge track={track.track} />
         <.progress_bar value={track.seen} total={track.total} label={track.label} />
-        <span class="mono track-count">{track.seen} / {track.total}</span>
+        <span class="mono track-count">
+          {track.seen} / {track.total} {if track.unit == :items, do: "Wörter", else: "Karten"}
+        </span>
       </div>
     </div>
   </section>
@@ -63,10 +60,66 @@
     <section class="panel">
       <div class="panel-head">
         <div>
-          <p class="eyebrow">Wochen</p>
-          <h2>12-Wochen-Plan</h2>
+          <p class="eyebrow">Wortschatz</p>
+          <h2>Vokabeln</h2>
         </div>
-        <p class="muted">Gelernt / 25 pro Woche</p>
+        <span class="mono muted">
+          {@dashboard.vocab.items_seen} / {@dashboard.vocab.items_total}
+        </span>
+      </div>
+
+      <p class="muted">
+        Aktive Wörter: {(@dashboard.vocab.items_seen / max(@dashboard.vocab.items_total, 1) * 100)
+        |> round()} %
+        · reif {@dashboard.vocab.items_mature}
+      </p>
+      <.progress_bar
+        value={@dashboard.vocab.items_seen}
+        total={@dashboard.vocab.items_total}
+        label="Wortschatz gesehen"
+      />
+
+      <div class="track-list" style="margin-top: 16px;">
+        <div :for={skill <- @dashboard.vocab.skills} class="track-row">
+          <span class="mono">{skill.label}</span>
+          <.progress_bar value={skill.seen} total={skill.total} label={skill.label} />
+          <span class="mono track-count">
+            {skill.seen} / {skill.total} · reif {skill.mature}
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Grammatik</p>
+          <h2>Themen &amp; Übungen</h2>
+        </div>
+        <span class="mono muted">
+          {@dashboard.grammar.topics_started} / {@dashboard.grammar.topics_total} Themen
+        </span>
+      </div>
+
+      <p class="muted">
+        Übungen gesehen: {@dashboard.grammar.exercises_seen} / {@dashboard.grammar.exercises_total} · reif {@dashboard.grammar.exercises_mature}
+      </p>
+      <.progress_bar
+        value={@dashboard.grammar.exercises_seen}
+        total={@dashboard.grammar.exercises_total}
+        label="Grammatikübungen gesehen"
+      />
+    </section>
+  </div>
+
+  <div class="progress-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Module</p>
+          <h2>12 Module</h2>
+        </div>
+        <p class="muted">Gelernt / Karten pro Modul</p>
       </div>
 
       <div class="week-grid">
@@ -75,9 +128,9 @@
           class={[
             "week-cell",
             week.seen > 0 && "is-seen",
-            week.seen >= week.total && "is-complete"
+            week.total > 0 && week.seen >= week.total && "is-complete"
           ]}
-          title={"Woche #{week.week}: #{week.seen} von #{week.total} Karten gesehen"}
+          title={"Modul #{week.week} – #{week.title}: #{week.seen} von #{week.total} Karten gesehen"}
         >
           <strong>{week.seen}</strong>
           <span>W{week.week}</span>
@@ -85,7 +138,7 @@
       </div>
 
       <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
-        Aktuell: Woche {@dashboard.current_week} · {@dashboard.week_title}
+        Jedes Modul zeigt gelernte Karten / Gesamtkarten im Modul.
       </p>
     </section>
 
@@ -99,7 +152,7 @@
       </div>
 
       <p class="muted">
-        Eigene Karten zählen separat und verändern die 300er-Planwerte nicht.
+        Eigene Karten zählen separat und verändern die Planwerte nicht.
       </p>
       <.progress_bar
         value={@dashboard.custom_seen}

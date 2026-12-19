@@ -298,4 +298,244 @@ defmodule GermanB1Web.StudyLiveTest do
     refute html =~ "Runde beendet"
     assert Repo.aggregate(Review, :count, :id) == 0
   end
+
+  describe "listen, speak and filtered sessions" do
+    setup do
+      previous = System.get_env("DEEPSEEK_API_KEY")
+
+      on_exit(fn ->
+        if previous,
+          do: System.put_env("DEEPSEEK_API_KEY", previous),
+          else: System.delete_env("DEEPSEEK_API_KEY")
+      end)
+
+      :ok
+    end
+
+    defp listen_card(id, attrs \\ %{}) do
+      seed_card(id, %{
+        "kind" => "listen",
+        "prompt" => "Höre und schreibe den Satz.",
+        "answer" => "Die Frist läuft am Freitag ab.",
+        "example" => "Die Frist läuft am Freitag ab.",
+        "track" => "wortschatz",
+        "item_key" => "v0001"
+      })
+      |> Map.merge(attrs)
+    end
+
+    test "listen session renders controls and auto-rates correct dictation as Good", %{conn: conn} do
+      Study.get_settings(Date.utc_today())
+      {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
+
+      {:ok, view, html} = live(conn, ~p"/hoeren")
+
+      assert html =~ "Hören"
+      assert html =~ "Höre und schreibe den Satz."
+      assert html =~ "Abspielen"
+      assert html =~ "Prüfen"
+      assert html =~ "Antwort zeigen"
+      assert html =~ ~s(phx-hook="StudyKeys")
+      assert html =~ ~s(data-speak="Die Frist läuft am Freitag ab.")
+      refute html =~ "Nochmal"
+
+      html =
+        render_submit(view, "check_listen", %{"answer" => " die frist läuft am freitag ab! "})
+
+      assert html =~ "Höre und schreibe den Satz."
+      assert html =~ "1 heute wiederholt"
+      assert [%Review{rating: 3, prev_state: :new}] = Repo.all(Review)
+      assert Repo.aggregate(Review, :count, :id) == 1
+    end
+
+    test "wrong dictation shows diff and Again button and records one Again only after confirm",
+         %{
+           conn: conn
+         } do
+      Study.get_settings(Date.utc_today())
+      {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
+
+      {:ok, view, _html} = live(conn, ~p"/hoeren")
+
+      html = render_submit(view, "check_listen", %{"answer" => "Die Frist laeuft ab."})
+
+      assert html =~ "Die Frist läuft am Freitag ab."
+      assert html =~ "Nicht ganz"
+      assert html =~ "Nochmal"
+      assert html =~ "diff-del"
+      assert html =~ "diff-ins"
+      assert Repo.aggregate(Review, :count, :id) == 0
+
+      html = render_click(view, "rate", %{"rating" => "1"})
+      assert [%Review{rating: 1, prev_state: :new}] = Repo.all(Review)
+      assert html =~ "Höre und schreibe den Satz."
+      assert Repo.aggregate(Review, :count, :id) == 1
+    end
+
+    test "listen skip reveal shows rating grid and records the chosen rating", %{conn: conn} do
+      Study.get_settings(Date.utc_today())
+      {:ok, _} = Study.import_seed([listen_card("v0001-listen")])
+
+      {:ok, view, _html} = live(conn, ~p"/hoeren")
+      html = render_click(view, "reveal")
+
+      assert html =~ "Nochmal"
+      assert html =~ "Gut"
+      assert html =~ "Die Frist läuft am Freitag ab."
+
+      render_click(view, "rate", %{"rating" => "3"})
+      assert [%Review{rating: 3}] = Repo.all(Review)
+    end
+
+    test "speak tab shows setup hint when ASR is unconfigured", %{conn: conn} do
+      System.delete_env("DEEPSEEK_API_KEY")
+      Study.get_settings(Date.utc_today())
+
+      {:ok, _view, html} = live(conn, ~p"/sprechen")
+
+      assert html =~ "Sprechen"
+      assert html =~ "speak-setup"
+      assert html =~ "Sprechen ist nicht aktiviert"
+      assert html =~ "DEEPSEEK_API_KEY"
+      assert html =~ "./run.sh"
+      refute html =~ "data-mic-button"
+    end
+
+    test "speak session handles transcript, blank check, hint, self-rating and voice errors", %{
+      conn: conn
+    } do
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      Study.get_settings(Date.utc_today())
+
+      {:ok, _} =
+        Study.import_seed([
+          seed_card("v0001-speak", %{
+            "kind" => "speak",
+            "prompt" => "Can you help me? (formal)",
+            "answer" => "Können Sie mir helfen?",
+            "example" => "Können Sie mir bitte helfen?",
+            "track" => "wortschatz",
+            "item_key" => "v0001"
+          })
+        ])
+
+      {:ok, view, html} = live(conn, ~p"/sprechen")
+
+      assert html =~ "Can you help me? (formal)"
+      assert html =~ ~s(phx-hook="VoiceInput")
+      assert html =~ "data-mic-button"
+      assert html =~ "data-voice-status"
+      assert html =~ "Prüfen"
+      assert html =~ "Antwort zeigen"
+
+      html =
+        view
+        |> element("#speak-card")
+        |> render_hook("transcript", %{"text" => "Können Sie mir helfen"})
+
+      assert html =~ "Können Sie mir helfen"
+
+      html = render_submit(view, "check_speak", %{"transcript" => "   "})
+      assert html =~ "Bitte nimm zuerst etwas auf."
+      refute html =~ "Empfehlung:"
+      assert Repo.aggregate(Review, :count, :id) == 0
+
+      html = render_submit(view, "check_speak", %{"transcript" => "Können Sie mir helfen"})
+      assert html =~ "Können Sie mir helfen?"
+      assert html =~ "Empfehlung: Gut"
+      assert html =~ "speak-matched"
+      assert Repo.aggregate(Review, :count, :id) == 0
+
+      render_click(view, "rate", %{"rating" => "3"})
+      assert [%Review{rating: 3, prev_state: :new}] = Repo.all(Review)
+    end
+
+    test "speak missing words suggestion is Again and voice errors stay on the card", %{
+      conn: conn
+    } do
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      Study.get_settings(Date.utc_today())
+
+      {:ok, _} =
+        Study.import_seed([
+          seed_card("v0001-speak", %{
+            "kind" => "speak",
+            "prompt" => "Can you help me? (formal)",
+            "answer" => "Können Sie mir helfen?",
+            "track" => "wortschatz",
+            "item_key" => "v0001"
+          })
+        ])
+
+      {:ok, view, _html} = live(conn, ~p"/sprechen")
+
+      view
+      |> element("#speak-card")
+      |> render_hook("voice_error", %{"message" => "Bitte Mikrofonzugriff erlauben."})
+
+      html = render(view)
+      assert html =~ "Bitte Mikrofonzugriff erlauben."
+      assert html =~ "Can you help me? (formal)"
+
+      html = render_submit(view, "check_speak", %{"transcript" => "Können Sie"})
+      assert html =~ "Empfehlung: Nochmal"
+      assert html =~ "Können Sie mir helfen?"
+      assert Repo.aggregate(Review, :count, :id) == 0
+    end
+
+    test "main and filtered sessions include speak only when configured, and grammar filter works",
+         %{
+           conn: conn
+         } do
+      System.delete_env("DEEPSEEK_API_KEY")
+      Study.get_settings(Date.utc_today())
+
+      {:ok, _} =
+        Study.import_seed([
+          seed_card("v0001-produce", %{
+            "prompt" => "die Frist",
+            "track" => "wortschatz",
+            "item_key" => "v0001"
+          }),
+          seed_card("v0001-speak", %{
+            "kind" => "speak",
+            "prompt" => "Speak card prompt",
+            "answer" => "die Frist",
+            "track" => "wortschatz",
+            "item_key" => "v0001"
+          }),
+          seed_card("g-perfekt-01", %{
+            "prompt" => "Perfekt Übung",
+            "grammar_topic" => "perfekt",
+            "track" => "sprache"
+          })
+        ])
+
+      {:ok, _view, html} = live(conn, ~p"/lernen")
+      refute html =~ "Speak card prompt"
+      assert html =~ "Noch 2 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?grammatik=perfekt")
+      assert html =~ "Perfekt Übung"
+      refute html =~ "die Frist"
+      assert html =~ "Grammatik"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?grammatik=unbekannt")
+      assert html =~ "Runde beendet"
+      refute html =~ "Perfekt Übung"
+
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      {:ok, _view, html} = live(conn, ~p"/lernen")
+      assert html =~ "Noch 3 Karten"
+    end
+
+    test "layout navigation includes Hören, Sprechen and Grammatik", %{conn: conn} do
+      Study.get_settings(Date.utc_today())
+      {:ok, _view, html} = live(conn, ~p"/")
+
+      assert html =~ ~s(href="/hoeren")
+      assert html =~ ~s(href="/sprechen")
+      assert html =~ ~s(href="/grammatik")
+    end
+  end
 end

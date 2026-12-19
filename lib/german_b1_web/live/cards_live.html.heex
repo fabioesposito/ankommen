@@ -40,16 +40,48 @@
           </div>
 
           <div class="field">
-            <label for="filter-week">Woche</label>
+            <label for="filter-kind">Kartenart</label>
+            <select id="filter-kind" name="filters[kind]">
+              <option value="all" selected={@filters["kind"] == "all"}>Alle Arten</option>
+              <option value="produce" selected={@filters["kind"] == "produce"}>
+                Produzieren
+              </option>
+              <option value="listen" selected={@filters["kind"] == "listen"}>Hören</option>
+              <option value="speak" selected={@filters["kind"] == "speak"}>Sprechen</option>
+              <option value="cloze" selected={@filters["kind"] == "cloze"}>Lücke</option>
+              <option value="recognize" selected={@filters["kind"] == "recognize"}>
+                Erkennen
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-grammar-topic">Grammatikthema</label>
+            <select id="filter-grammar-topic" name="filters[grammar_topic]">
+              <option value="all" selected={@filters["grammar_topic"] == "all"}>
+                Alle Themen
+              </option>
+              <option
+                :for={topic <- @grammar_topics}
+                value={topic["id"]}
+                selected={@filters["grammar_topic"] == topic["id"]}
+              >
+                {topic["title"]}
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-week">Modul</label>
             <select id="filter-week" name="filters[week]">
-              <option value="all" selected={@filters["week"] == "all"}>Alle Wochen</option>
+              <option value="all" selected={@filters["week"] == "all"}>Alle Module</option>
               <option value="0" selected={@filters["week"] == "0"}>Eigene Karten</option>
               <option
                 :for={week <- 1..12}
                 value={week}
                 selected={@filters["week"] == Integer.to_string(week)}
               >
-                Woche {week}
+                Modul {week}
               </option>
             </select>
           </div>
@@ -83,7 +115,7 @@
             <.track_badge track={card.track} />
             <.kind_badge kind={card.kind} />
             <span class="badge badge-kind">
-              {if card.week == 0, do: "Eigene", else: "Woche #{card.week}"}
+              {if card.week == 0, do: "Eigene", else: "Modul #{card.week}"}
             </span>
           </div>
           <p class="card-row-prompt">{card.prompt}</p>
@@ -203,7 +235,7 @@
       </form>
 
       <p class="muted">
-        Eigene Karten landen in Woche 0 und kommen damit vor dem Curriculum dran.
+        Eigene Karten landen in Modul 0 und kommen damit vor dem Curriculum dran.
       </p>
     </aside>
   </div>

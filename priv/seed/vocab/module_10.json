@@ -1,0 +1,1509 @@
+[
+  {
+    "id": "v1503",
+    "module": 10,
+    "type": "noun",
+    "term": "die Debatte",
+    "prompt": "the debate",
+    "example": "Die Debatte im Team war lang.",
+    "explanation": "die Debatte, -n"
+  },
+  {
+    "id": "v1504",
+    "module": 10,
+    "type": "noun",
+    "term": "die Telefonkonferenz",
+    "prompt": "the phone conference",
+    "example": "Die Telefonkonferenz beginnt gleich.",
+    "explanation": "die Telefonkonferenz, -en"
+  },
+  {
+    "id": "v1505",
+    "module": 10,
+    "type": "noun",
+    "term": "das Telefonat",
+    "prompt": "the phone call",
+    "example": "Das Telefonat war sehr kurz.",
+    "explanation": "das Telefonat, -e"
+  },
+  {
+    "id": "v1506",
+    "module": 10,
+    "type": "noun",
+    "term": "die Unterhaltung",
+    "prompt": "the conversation (chat)",
+    "example": "Die Unterhaltung war angenehm.",
+    "explanation": "die Unterhaltung, -en"
+  },
+  {
+    "id": "v1507",
+    "module": 10,
+    "type": "noun",
+    "term": "die Gegenmeinung",
+    "prompt": "the opposing opinion",
+    "example": "Die Gegenmeinung ist verständlich.",
+    "explanation": "die Gegenmeinung, -en"
+  },
+  {
+    "id": "v1508",
+    "module": 10,
+    "type": "noun",
+    "term": "der Einwand",
+    "prompt": "the objection (objection or remark)",
+    "example": "Der Einwand muss der Chef prüfen.",
+    "explanation": "der Einwand, ¨-e"
+  },
+  {
+    "id": "v1509",
+    "module": 10,
+    "type": "noun",
+    "term": "das Thema",
+    "prompt": "the topic",
+    "example": "Das Thema ist noch nicht abgeschlossen.",
+    "explanation": "das Thema, -en"
+  },
+  {
+    "id": "v1510",
+    "module": 10,
+    "type": "noun",
+    "term": "die Fragestellung",
+    "prompt": "the question / issue",
+    "example": "Die Fragestellung ist präzise.",
+    "explanation": "die Fragestellung, -en"
+  },
+  {
+    "id": "v1511",
+    "module": 10,
+    "type": "noun",
+    "term": "der Kompromissvorschlag",
+    "prompt": "the compromise proposal",
+    "example": "Der Kompromissvorschlag kam vom Chef.",
+    "explanation": "der Kompromissvorschlag, ¨-e"
+  },
+  {
+    "id": "v1512",
+    "module": 10,
+    "type": "noun",
+    "term": "die Sitzung",
+    "prompt": "the session",
+    "example": "Die Sitzung dauert länger als geplant.",
+    "explanation": "die Sitzung, -en"
+  },
+  {
+    "id": "v1513",
+    "module": 10,
+    "type": "noun",
+    "term": "die Pause",
+    "prompt": "the break",
+    "example": "Die Pause ist nach dem Vortrag.",
+    "explanation": "die Pause, -n"
+  },
+  {
+    "id": "v1514",
+    "module": 10,
+    "type": "noun",
+    "term": "der Redner",
+    "prompt": "the speaker",
+    "example": "Der Redner spricht sehr ruhig.",
+    "explanation": "der Redner, -"
+  },
+  {
+    "id": "v1515",
+    "module": 10,
+    "type": "noun",
+    "term": "die Rede",
+    "prompt": "the speech",
+    "example": "Die Rede war gut vorbereitet.",
+    "explanation": "die Rede, -n"
+  },
+  {
+    "id": "v1516",
+    "module": 10,
+    "type": "noun",
+    "term": "die Diskussionsrunde",
+    "prompt": "the discussion panel",
+    "example": "Die Diskussionsrunde beginnt um elf Uhr.",
+    "explanation": "die Diskussionsrunde, -n"
+  },
+  {
+    "id": "v1517",
+    "module": 10,
+    "type": "noun",
+    "term": "die Videokonferenz",
+    "prompt": "the video conference",
+    "example": "Die Videokonferenz läuft stabil.",
+    "explanation": "die Videokonferenz, -en"
+  },
+  {
+    "id": "v1518",
+    "module": 10,
+    "type": "noun",
+    "term": "die Leitung",
+    "prompt": "the line (phone line)",
+    "example": "Die Leitung ist besetzt.",
+    "explanation": "die Leitung, -en"
+  },
+  {
+    "id": "v1519",
+    "module": 10,
+    "type": "noun",
+    "term": "das Telefon",
+    "prompt": "the phone",
+    "example": "Das Telefon klingelt im Flur.",
+    "explanation": "das Telefon, -e"
+  },
+  {
+    "id": "v1520",
+    "module": 10,
+    "type": "noun",
+    "term": "der Anruf",
+    "prompt": "the call",
+    "example": "Der Anruf kam aus dem Ausland.",
+    "explanation": "der Anruf, -e"
+  },
+  {
+    "id": "v1521",
+    "module": 10,
+    "type": "noun",
+    "term": "der Rückruf",
+    "prompt": "the call back",
+    "example": "Der Rückruf ist für zwölf Uhr geplant.",
+    "explanation": "der Rückruf, -e"
+  },
+  {
+    "id": "v1522",
+    "module": 10,
+    "type": "noun",
+    "term": "der Anrufbeantworter",
+    "prompt": "the answering machine",
+    "example": "Der Anrufbeantworter ist nicht eingerichtet.",
+    "explanation": "der Anrufbeantworter, -"
+  },
+  {
+    "id": "v1523",
+    "module": 10,
+    "type": "noun",
+    "term": "die Mailbox",
+    "prompt": "the voicemail",
+    "example": "Die Mailbox ist voll.",
+    "explanation": "die Mailbox, -s"
+  },
+  {
+    "id": "v1524",
+    "module": 10,
+    "type": "noun",
+    "term": "die Nummer",
+    "prompt": "the number (number (identifier))",
+    "example": "Die Nummer ist falsch.",
+    "explanation": "die Nummer, -n"
+  },
+  {
+    "id": "v1525",
+    "module": 10,
+    "type": "noun",
+    "term": "die Vorwahl",
+    "prompt": "the area code",
+    "example": "Die Vorwahl fehlt in der Nummer.",
+    "explanation": "die Vorwahl, -en"
+  },
+  {
+    "id": "v1526",
+    "module": 10,
+    "type": "noun",
+    "term": "die Durchwahl",
+    "prompt": "the extension",
+    "example": "Die Durchwahl lautet 204.",
+    "explanation": "die Durchwahl, -en"
+  },
+  {
+    "id": "v1527",
+    "module": 10,
+    "type": "noun",
+    "term": "der Apparat",
+    "prompt": "the extension / device",
+    "example": "Der Apparat ist besetzt.",
+    "explanation": "der Apparat, -e"
+  },
+  {
+    "id": "v1528",
+    "module": 10,
+    "type": "noun",
+    "term": "der Hörer",
+    "prompt": "the receiver",
+    "example": "Der Hörer ist noch aufgelegt.",
+    "explanation": "der Hörer, -"
+  },
+  {
+    "id": "v1529",
+    "module": 10,
+    "type": "noun",
+    "term": "die Warteschleife",
+    "prompt": "the hold loop",
+    "example": "Die Warteschleife war sehr lang.",
+    "explanation": "die Warteschleife, -n"
+  },
+  {
+    "id": "v1530",
+    "module": 10,
+    "type": "noun",
+    "term": "die Zentrale",
+    "prompt": "the switchboard",
+    "example": "Die Zentrale verbindet Sie weiter.",
+    "explanation": "die Zentrale, -n"
+  },
+  {
+    "id": "v1531",
+    "module": 10,
+    "type": "noun",
+    "term": "der Empfang",
+    "prompt": "the reception (reception or welcome)",
+    "example": "Der Empfang ist im Erdgeschoss.",
+    "explanation": "der Empfang, ¨-e"
+  },
+  {
+    "id": "v1532",
+    "module": 10,
+    "type": "noun",
+    "term": "der Termin",
+    "prompt": "the appointment",
+    "example": "Der Termin ist um 14 Uhr.",
+    "explanation": "der Termin, -e"
+  },
+  {
+    "id": "v1533",
+    "module": 10,
+    "type": "noun",
+    "term": "die Sprechzeit",
+    "prompt": "the office hour",
+    "example": "Die Sprechzeit ist nur vormittags.",
+    "explanation": "die Sprechzeit, -en"
+  },
+  {
+    "id": "v1534",
+    "module": 10,
+    "type": "noun",
+    "term": "die Bürgerservice-Stelle",
+    "prompt": "the citizen service desk",
+    "example": "Die Bürgerservice-Stelle ist am Rathaus.",
+    "explanation": "die Stelle, -n"
+  },
+  {
+    "id": "v1535",
+    "module": 10,
+    "type": "noun",
+    "term": "das Bürgerbüro",
+    "prompt": "the citizen office",
+    "example": "Das Bürgerbüro ist umgezogen.",
+    "explanation": "das Bürgerbüro, -s"
+  },
+  {
+    "id": "v1536",
+    "module": 10,
+    "type": "noun",
+    "term": "die Polizei",
+    "prompt": "the police",
+    "example": "Die Polizei war schnell vor Ort.",
+    "explanation": "die Polizei, -"
+  },
+  {
+    "id": "v1537",
+    "module": 10,
+    "type": "noun",
+    "term": "die Feuerwehr",
+    "prompt": "the fire department",
+    "example": "Die Feuerwehr kam mit zwei Fahrzeugen.",
+    "explanation": "die Feuerwehr, -n"
+  },
+  {
+    "id": "v1538",
+    "module": 10,
+    "type": "noun",
+    "term": "der Arztnotdienst",
+    "prompt": "the medical emergency service",
+    "example": "Der Arztnotdienst hilft am Wochenende.",
+    "explanation": "der Arztnotdienst, -e"
+  },
+  {
+    "id": "v1539",
+    "module": 10,
+    "type": "noun",
+    "term": "die Handwerksfirma",
+    "prompt": "the trade company",
+    "example": "Die Handwerksfirma war zu teuer.",
+    "explanation": "die Handwerksfirma, -en"
+  },
+  {
+    "id": "v1540",
+    "module": 10,
+    "type": "noun",
+    "term": "das Ordnungsamt",
+    "prompt": "the public order office",
+    "example": "Das Ordnungsamt ist für die Straße zuständig.",
+    "explanation": "das Ordnungsamt, ¨-er"
+  },
+  {
+    "id": "v1541",
+    "module": 10,
+    "type": "noun",
+    "term": "das Finanzamt",
+    "prompt": "the tax office",
+    "example": "Das Finanzamt hat mir geschrieben.",
+    "explanation": "das Finanzamt, ¨-er"
+  },
+  {
+    "id": "v1542",
+    "module": 10,
+    "type": "noun",
+    "term": "die Steuer",
+    "prompt": "the tax",
+    "example": "Die Steuer muss bis Ende Mai gezahlt werden.",
+    "explanation": "die Steuer, -n"
+  },
+  {
+    "id": "v1543",
+    "module": 10,
+    "type": "noun",
+    "term": "die Steuererklärung",
+    "prompt": "the tax return",
+    "example": "Die Steuererklärung ist fast fertig.",
+    "explanation": "die Steuererklärung, -en"
+  },
+  {
+    "id": "v1544",
+    "module": 10,
+    "type": "noun",
+    "term": "die Stadtverwaltung",
+    "prompt": "the city administration",
+    "example": "Die Stadtverwaltung ist im Rathaus.",
+    "explanation": "die Stadtverwaltung, -en"
+  },
+  {
+    "id": "v1545",
+    "module": 10,
+    "type": "noun",
+    "term": "das Rathaus",
+    "prompt": "the town hall",
+    "example": "Das Rathaus liegt am Marktplatz.",
+    "explanation": "das Rathaus, ¨-er"
+  },
+  {
+    "id": "v1546",
+    "module": 10,
+    "type": "noun",
+    "term": "die Wartenummer",
+    "prompt": "the queue number",
+    "example": "Die Wartenummer wird aufgerufen.",
+    "explanation": "die Wartenummer, -n"
+  },
+  {
+    "id": "v1547",
+    "module": 10,
+    "type": "noun",
+    "term": "der Wartebereich",
+    "prompt": "the waiting area (waiting area (facility))",
+    "example": "Der Wartebereich ist überfüllt.",
+    "explanation": "der Wartebereich, -e"
+  },
+  {
+    "id": "v1548",
+    "module": 10,
+    "type": "noun",
+    "term": "der Aufruf",
+    "prompt": "the call (call or appeal)",
+    "example": "Der Aufruf kommt über Lautsprecher.",
+    "explanation": "der Aufruf, -e"
+  },
+  {
+    "id": "v1549",
+    "module": 10,
+    "type": "noun",
+    "term": "der Lautsprecher",
+    "prompt": "the loudspeaker",
+    "example": "Der Lautsprecher ist zu leise.",
+    "explanation": "der Lautsprecher, -"
+  },
+  {
+    "id": "v1550",
+    "module": 10,
+    "type": "noun",
+    "term": "der Widerspruchsfristbeginn",
+    "prompt": "the start of the objection period",
+    "example": "Der Widerspruchsfristbeginn ist im Bescheid genannt.",
+    "explanation": "der Beginn, -"
+  },
+  {
+    "id": "v1551",
+    "module": 10,
+    "type": "noun",
+    "term": "der Bescheid",
+    "prompt": "the decision letter",
+    "example": "Der Bescheid ist da.",
+    "explanation": "der Bescheid, -e"
+  },
+  {
+    "id": "v1552",
+    "module": 10,
+    "type": "noun",
+    "term": "der Beamte",
+    "prompt": "the official",
+    "example": "Der Beamte war sehr freundlich.",
+    "explanation": "der Beamte, -n"
+  },
+  {
+    "id": "v1553",
+    "module": 10,
+    "type": "noun",
+    "term": "die Beamtin",
+    "prompt": "the official (female)",
+    "example": "Die Beamtin prüft den Antrag.",
+    "explanation": "die Beamtin, -nen"
+  },
+  {
+    "id": "v1554",
+    "module": 10,
+    "type": "noun",
+    "term": "der Sachbearbeiter",
+    "prompt": "the case worker",
+    "example": "Der Sachbearbeiter antwortet per Mail.",
+    "explanation": "der Sachbearbeiter, -"
+  },
+  {
+    "id": "v1555",
+    "module": 10,
+    "type": "noun",
+    "term": "die Aktennummer",
+    "prompt": "the file number",
+    "example": "Die Aktennummer steht im Brief.",
+    "explanation": "die Aktennummer, -n"
+  },
+  {
+    "id": "v1556",
+    "module": 10,
+    "type": "noun",
+    "term": "die Vorgangsnummer",
+    "prompt": "the case number",
+    "example": "Die Vorgangsnummer fehlt.",
+    "explanation": "die Vorgangsnummer, -n"
+  },
+  {
+    "id": "v1557",
+    "module": 10,
+    "type": "noun",
+    "term": "die Kopie",
+    "prompt": "the copy",
+    "example": "Die Kopie ist beglaubigt.",
+    "explanation": "die Kopie, -n"
+  },
+  {
+    "id": "v1558",
+    "module": 10,
+    "type": "noun",
+    "term": "das Original",
+    "prompt": "the original",
+    "example": "Das Original ist nicht lesbar.",
+    "explanation": "das Original, -e"
+  },
+  {
+    "id": "v1559",
+    "module": 10,
+    "type": "noun",
+    "term": "die Beglaubigung",
+    "prompt": "the certification",
+    "example": "Die Beglaubigung kostet eine Gebühr.",
+    "explanation": "die Beglaubigung, -en"
+  },
+  {
+    "id": "v1560",
+    "module": 10,
+    "type": "noun",
+    "term": "die Eingangsbestätigung",
+    "prompt": "the acknowledgement",
+    "example": "Die Eingangsbestätigung fehlt.",
+    "explanation": "die Eingangsbestätigung, -en"
+  },
+  {
+    "id": "v1561",
+    "module": 10,
+    "type": "noun",
+    "term": "der Brief",
+    "prompt": "the letter (letter (mail))",
+    "example": "Der Brief kam heute Morgen.",
+    "explanation": "der Brief, -e"
+  },
+  {
+    "id": "v1562",
+    "module": 10,
+    "type": "noun",
+    "term": "die Abholung",
+    "prompt": "the collection (pickup)",
+    "example": "Die Abholung ist erst morgen.",
+    "explanation": "die Abholung, -en"
+  },
+  {
+    "id": "v1563",
+    "module": 10,
+    "type": "noun",
+    "term": "die Benachrichtigungskarte",
+    "prompt": "the notification card",
+    "example": "Die Benachrichtigungskarte liegt im Kasten.",
+    "explanation": "die Benachrichtigungskarte, -n"
+  },
+  {
+    "id": "v1564",
+    "module": 10,
+    "type": "noun",
+    "term": "der Zusteller",
+    "prompt": "the delivery person",
+    "example": "Der Zusteller hat alles korrekt zugestellt.",
+    "explanation": "der Zusteller, -"
+  },
+  {
+    "id": "v1565",
+    "module": 10,
+    "type": "noun",
+    "term": "die Lieferfrist",
+    "prompt": "the delivery time",
+    "example": "Die Lieferfrist beträgt drei Tage.",
+    "explanation": "die Lieferfrist, -en"
+  },
+  {
+    "id": "v1566",
+    "module": 10,
+    "type": "noun",
+    "term": "die Beschwerde-Hotline",
+    "prompt": "the complaint hotline",
+    "example": "Die Beschwerde-Hotline ist überlastet.",
+    "explanation": "die Hotline, -s"
+  },
+  {
+    "id": "v1567",
+    "module": 10,
+    "type": "noun",
+    "term": "das Hindernis",
+    "prompt": "the obstacle",
+    "example": "Das Hindernis ist bürokratisch.",
+    "explanation": "das Hindernis, -se"
+  },
+  {
+    "id": "v1568",
+    "module": 10,
+    "type": "noun",
+    "term": "der Umstand",
+    "prompt": "the circumstance",
+    "example": "Der Umstand ist leider nicht änderbar.",
+    "explanation": "der Umstand, ¨-e"
+  },
+  {
+    "id": "v1569",
+    "module": 10,
+    "type": "noun",
+    "term": "die Ausrede",
+    "prompt": "the excuse",
+    "example": "Die Ausrede war nicht glaubwürdig.",
+    "explanation": "die Ausrede, -n"
+  },
+  {
+    "id": "v1570",
+    "module": 10,
+    "type": "noun",
+    "term": "die Wut",
+    "prompt": "the anger",
+    "example": "Die Wut war deutlich zu spüren.",
+    "explanation": "die Wut, -"
+  },
+  {
+    "id": "v1571",
+    "module": 10,
+    "type": "noun",
+    "term": "die Aufregung",
+    "prompt": "the agitation",
+    "example": "Die Aufregung war unnötig.",
+    "explanation": "die Aufregung, -en"
+  },
+  {
+    "id": "v1572",
+    "module": 10,
+    "type": "noun",
+    "term": "die Verwirrung",
+    "prompt": "the confusion",
+    "example": "Die Verwirrung war groß.",
+    "explanation": "die Verwirrung, -en"
+  },
+  {
+    "id": "v1573",
+    "module": 10,
+    "type": "noun",
+    "term": "die Beschwerdestelle",
+    "prompt": "the complaint office",
+    "example": "Die Beschwerdestelle prüft den Fall.",
+    "explanation": "die Beschwerdestelle, -n"
+  },
+  {
+    "id": "v1574",
+    "module": 10,
+    "type": "noun",
+    "term": "die Verbraucherzentrale",
+    "prompt": "the consumer advice center",
+    "example": "Die Verbraucherzentrale berät kostenlos.",
+    "explanation": "die Verbraucherzentrale, -n"
+  },
+  {
+    "id": "v1575",
+    "module": 10,
+    "type": "noun",
+    "term": "die Anzeige",
+    "prompt": "the report / advertisement",
+    "example": "Die Anzeige bei der Polizei ist Pflicht.",
+    "explanation": "die Anzeige, -n"
+  },
+  {
+    "id": "v1576",
+    "module": 10,
+    "type": "noun",
+    "term": "das Attest",
+    "prompt": "the certificate",
+    "example": "Das Attest ist nicht nötig.",
+    "explanation": "das Attest, -e"
+  },
+  {
+    "id": "v1577",
+    "module": 10,
+    "type": "noun",
+    "term": "die Klausel",
+    "prompt": "the clause",
+    "example": "Die Klausel ist ungültig.",
+    "explanation": "die Klausel, -n"
+  },
+  {
+    "id": "v1578",
+    "module": 10,
+    "type": "noun",
+    "term": "die Laufzeit",
+    "prompt": "the term",
+    "example": "Die Laufzeit beträgt zwei Jahre.",
+    "explanation": "die Laufzeit, -en"
+  },
+  {
+    "id": "v1579",
+    "module": 10,
+    "type": "noun",
+    "term": "der Betrag",
+    "prompt": "the amount",
+    "example": "Der Betrag ist falsch.",
+    "explanation": "der Betrag, ¨-e"
+  },
+  {
+    "id": "v1580",
+    "module": 10,
+    "type": "noun",
+    "term": "die Rückzahlung",
+    "prompt": "the refund",
+    "example": "Die Rückzahlung dauert vier Wochen.",
+    "explanation": "die Rückzahlung, -en"
+  },
+  {
+    "id": "v1581",
+    "module": 10,
+    "type": "phrase",
+    "term": "Antwort erhalten",
+    "prompt": "to receive a reply",
+    "example": "Wir müssen bis morgen Antwort erhalten.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1582",
+    "module": 10,
+    "type": "phrase",
+    "term": "Kontakt aufnehmen",
+    "prompt": "to get in contact",
+    "example": "Bitte Kontakt aufnehmen zum Kundenservice.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1583",
+    "module": 10,
+    "type": "phrase",
+    "term": "zum Ausdruck bringen",
+    "prompt": "to express",
+    "example": "Ich möchte mein Bedauern zum Ausdruck bringen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1584",
+    "module": 10,
+    "type": "phrase",
+    "term": "Stellung nehmen",
+    "prompt": "to comment",
+    "example": "Die Firma muss zur Beschwerde Stellung nehmen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1585",
+    "module": 10,
+    "type": "phrase",
+    "term": "in Kontakt bleiben",
+    "prompt": "to stay in touch",
+    "example": "Wir sollen in Kontakt bleiben.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1586",
+    "module": 10,
+    "type": "phrase",
+    "term": "sich erkundigen nach",
+    "prompt": "to inquire about",
+    "example": "Ich möchte mich nach dem Stand erkundigen.",
+    "explanation": "Redemittel",
+    "example_form": "erkundigen"
+  },
+  {
+    "id": "v1587",
+    "module": 10,
+    "type": "phrase",
+    "term": "Auskunft geben",
+    "prompt": "to provide information",
+    "example": "Können Sie mir Auskunft geben?",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1588",
+    "module": 10,
+    "type": "phrase",
+    "term": "um Auskunft bitten",
+    "prompt": "to ask for information",
+    "example": "Ich möchte um Auskunft bitten.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1589",
+    "module": 10,
+    "type": "phrase",
+    "term": "zurück in Verbindung setzen",
+    "prompt": "to get back in touch",
+    "example": "Wir wollen uns zurück in Verbindung setzen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1590",
+    "module": 10,
+    "type": "phrase",
+    "term": "am Apparat sein",
+    "prompt": "to be on the line",
+    "example": "Herr Klein muss am Apparat sein.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1591",
+    "module": 10,
+    "type": "phrase",
+    "term": "auflegen",
+    "prompt": "to hang up",
+    "example": "Bitte nicht auflegen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1592",
+    "module": 10,
+    "type": "phrase",
+    "term": "in der Leitung sein",
+    "prompt": "to be on hold",
+    "example": "Ich bin lange in der Leitung.",
+    "explanation": "Redemittel",
+    "example_form": "in der Leitung"
+  },
+  {
+    "id": "v1593",
+    "module": 10,
+    "type": "phrase",
+    "term": "um Verständnis bitten",
+    "prompt": "to ask for understanding",
+    "example": "Wir bitten um Ihr Verständnis.",
+    "explanation": "Redemittel",
+    "example_form": "bitten um"
+  },
+  {
+    "id": "v1594",
+    "module": 10,
+    "type": "phrase",
+    "term": "um Geduld bitten",
+    "prompt": "to ask for patience",
+    "example": "Wir bitten um Geduld.",
+    "explanation": "Redemittel",
+    "example_form": "bitten um"
+  },
+  {
+    "id": "v1595",
+    "module": 10,
+    "type": "phrase",
+    "term": "sich entschuldigen für",
+    "prompt": "to apologize for",
+    "example": "Wir entschuldigen uns für die Unannehmlichkeiten.",
+    "explanation": "Redemittel",
+    "example_form": "entschuldigen"
+  },
+  {
+    "id": "v1596",
+    "module": 10,
+    "type": "phrase",
+    "term": "darauf hinweisen, dass",
+    "prompt": "to point out that",
+    "example": "Wir weisen darauf hin, dass die Frist endet.",
+    "explanation": "Redemittel",
+    "example_form": "weisen darauf hin, dass"
+  },
+  {
+    "id": "v1597",
+    "module": 10,
+    "type": "phrase",
+    "term": "in Kauf nehmen",
+    "prompt": "to accept (put up with)",
+    "example": "Der Verzug ist in Kauf zu nehmen.",
+    "explanation": "Redemittel",
+    "example_form": "in Kauf"
+  },
+  {
+    "id": "v1598",
+    "module": 10,
+    "type": "phrase",
+    "term": "zur Diskussion stellen",
+    "prompt": "to put up for discussion",
+    "example": "Wir wollen den Vorschlag zur Diskussion stellen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v1599",
+    "module": 10,
+    "type": "verb",
+    "term": "debattieren",
+    "prompt": "to debate",
+    "example": "Das Team will über den Vorschlag debattieren.",
+    "explanation": "debattiert, hat debattiert"
+  },
+  {
+    "id": "v1600",
+    "module": 10,
+    "type": "verb",
+    "term": "einwenden",
+    "prompt": "to object",
+    "example": "Ich möchte einwenden, dass die Frist fehlt.",
+    "explanation": "wendet ein, hat eingewendet"
+  },
+  {
+    "id": "v1601",
+    "module": 10,
+    "type": "verb",
+    "term": "zuhören",
+    "prompt": "to listen",
+    "example": "Bitte dem Kunden zuhören.",
+    "explanation": "hört zu, hat zugehört"
+  },
+  {
+    "id": "v1602",
+    "module": 10,
+    "type": "verb",
+    "term": "erwähnen",
+    "prompt": "to mention",
+    "example": "Darf ich das Problem kurz erwähnen?",
+    "explanation": "erwähnt, hat erwähnt"
+  },
+  {
+    "id": "v1603",
+    "module": 10,
+    "type": "verb",
+    "term": "betonen",
+    "prompt": "to emphasize",
+    "example": "Der Chef möchte die Frist betonen.",
+    "explanation": "betont, hat betont"
+  },
+  {
+    "id": "v1604",
+    "module": 10,
+    "type": "verb",
+    "term": "bezweifeln",
+    "prompt": "to doubt (doubt something (transitive))",
+    "example": "Ich muss das Ergebnis bezweifeln.",
+    "explanation": "bezweifelt, hat bezweifelt"
+  },
+  {
+    "id": "v1605",
+    "module": 10,
+    "type": "verb",
+    "term": "vermitteln",
+    "prompt": "to mediate",
+    "example": "Die Kollegin soll zwischen den Teams vermitteln.",
+    "explanation": "vermittelt, hat vermittelt"
+  },
+  {
+    "id": "v1606",
+    "module": 10,
+    "type": "verb",
+    "term": "telefonieren",
+    "prompt": "to phone",
+    "example": "Ich muss mit dem Amt telefonieren.",
+    "explanation": "telefoniert, hat telefoniert"
+  },
+  {
+    "id": "v1607",
+    "module": 10,
+    "type": "verb",
+    "term": "beschweren",
+    "prompt": "to complain (complain (general))",
+    "example": "Der Kunde will sich beim Chef beschweren.",
+    "explanation": "beschwert, hat beschwert"
+  },
+  {
+    "id": "v1608",
+    "module": 10,
+    "type": "verb",
+    "term": "abgeben",
+    "prompt": "to hand in",
+    "example": "Bitte die Unterlagen am Schalter abgeben.",
+    "explanation": "gibt ab, hat abgegeben"
+  },
+  {
+    "id": "v1609",
+    "module": 10,
+    "type": "phrase",
+    "term": "entscheiden über",
+    "prompt": "to decide on",
+    "example": "Das Amt muss über den Antrag entscheiden.",
+    "explanation": "Redemittel",
+    "example_form": "entscheiden"
+  },
+  {
+    "id": "v1610",
+    "module": 10,
+    "type": "verb",
+    "term": "bescheiden",
+    "prompt": "to decide formally",
+    "example": "Die Behörde kann den Antrag bescheiden.",
+    "explanation": "bescheidet, hat beschieden"
+  },
+  {
+    "id": "v1611",
+    "module": 10,
+    "type": "verb",
+    "term": "protokollieren",
+    "prompt": "to take minutes",
+    "example": "Die Kollegin soll das Gespräch protokollieren.",
+    "explanation": "protokolliert, hat protokolliert"
+  },
+  {
+    "id": "v1612",
+    "module": 10,
+    "type": "verb",
+    "term": "zusammenfassen",
+    "prompt": "to summarize",
+    "example": "Bitte die Ergebnisse zusammenfassen.",
+    "explanation": "fasst zusammen, hat zusammengefasst"
+  },
+  {
+    "id": "v1613",
+    "module": 10,
+    "type": "verb",
+    "term": "zurückkommen",
+    "prompt": "to come back",
+    "example": "Wir wollen auf das Thema zurückkommen.",
+    "explanation": "kommt zurück, ist zurückgekommen"
+  },
+  {
+    "id": "v1614",
+    "module": 10,
+    "type": "verb",
+    "term": "unterbrechen",
+    "prompt": "to interrupt",
+    "example": "Darf ich das Gespräch kurz unterbrechen?",
+    "explanation": "unterbricht, hat unterbrochen"
+  },
+  {
+    "id": "v1615",
+    "module": 10,
+    "type": "verb",
+    "term": "fortsetzen",
+    "prompt": "to continue",
+    "example": "Wir wollen die Besprechung fortsetzen.",
+    "explanation": "setzt fort, hat fortgesetzt"
+  },
+  {
+    "id": "v1616",
+    "module": 10,
+    "type": "verb",
+    "term": "nachhaken",
+    "prompt": "to follow up (follow up or press)",
+    "example": "Ich muss beim Amt nachhaken.",
+    "explanation": "hakt nach, hat nachgehakt"
+  },
+  {
+    "id": "v1617",
+    "module": 10,
+    "type": "verb",
+    "term": "wahrnehmen",
+    "prompt": "to attend",
+    "example": "Der Kunde soll den Termin wahrnehmen.",
+    "explanation": "nimmt wahr, hat wahrgenommen"
+  },
+  {
+    "id": "v1618",
+    "module": 10,
+    "type": "verb",
+    "term": "überschreiten",
+    "prompt": "to exceed",
+    "example": "Die Kosten dürfen das Budget nicht überschreiten.",
+    "explanation": "überschreitet, hat überschritten"
+  },
+  {
+    "id": "v1619",
+    "module": 10,
+    "type": "verb",
+    "term": "vertreten",
+    "prompt": "to represent",
+    "example": "Die Kollegin kann mich vertreten.",
+    "explanation": "vertritt, hat vertreten"
+  },
+  {
+    "id": "v1620",
+    "module": 10,
+    "type": "verb",
+    "term": "reagieren",
+    "prompt": "to react",
+    "example": "Der Support muss schnell reagieren.",
+    "explanation": "reagiert, hat reagiert"
+  },
+  {
+    "id": "v1621",
+    "module": 10,
+    "type": "verb",
+    "term": "sich verhalten",
+    "prompt": "to behave",
+    "example": "Der Mitarbeiter soll sich ruhig verhalten.",
+    "explanation": "verhält sich, hat sich verhalten",
+    "example_form": "verhalten"
+  },
+  {
+    "id": "v1622",
+    "module": 10,
+    "type": "verb",
+    "term": "verhalten",
+    "prompt": "to behave (behave (general))",
+    "example": "Bitte verhalten Sie sich ruhig.",
+    "explanation": "verhält, hat verhalten"
+  },
+  {
+    "id": "v1623",
+    "module": 10,
+    "type": "verb",
+    "term": "sich gedulden",
+    "prompt": "to be patient (be patient (reflexive))",
+    "example": "Die Kunden müssen sich gedulden.",
+    "explanation": "gedulden sich, hat sich geduldet",
+    "example_form": "gedulden"
+  },
+  {
+    "id": "v1624",
+    "module": 10,
+    "type": "verb",
+    "term": "aushalten",
+    "prompt": "to bear",
+    "example": "Die Wartezeit kann man kaum aushalten.",
+    "explanation": "hält aus, hat ausgehalten"
+  },
+  {
+    "id": "v1625",
+    "module": 10,
+    "type": "verb",
+    "term": "betreten",
+    "prompt": "to enter",
+    "example": "Bitte den Raum nicht betreten.",
+    "explanation": "betritt, hat betreten"
+  },
+  {
+    "id": "v1626",
+    "module": 10,
+    "type": "verb",
+    "term": "hinweisen",
+    "prompt": "to point out",
+    "example": "Wir müssen auf die Frist hinweisen.",
+    "explanation": "weist hin, hat hingewiesen"
+  },
+  {
+    "id": "v1627",
+    "module": 10,
+    "type": "verb",
+    "term": "auffordern",
+    "prompt": "to request",
+    "example": "Die Behörde kann zur Zahlung auffordern.",
+    "explanation": "fordert auf, hat aufgefordert"
+  },
+  {
+    "id": "v1628",
+    "module": 10,
+    "type": "verb",
+    "term": "drohen",
+    "prompt": "to threaten",
+    "example": "Die Firma kann mit einer Klage drohen.",
+    "explanation": "droht, hat gedroht"
+  },
+  {
+    "id": "v1629",
+    "module": 10,
+    "type": "verb",
+    "term": "klagen",
+    "prompt": "to sue",
+    "example": "Der Kunde will gegen die Firma klagen.",
+    "explanation": "klagt, hat geklagt"
+  },
+  {
+    "id": "v1630",
+    "module": 10,
+    "type": "verb",
+    "term": "anerkennen",
+    "prompt": "to recognize (acknowledge officially)",
+    "example": "Die Versicherung muss den Schaden anerkennen.",
+    "explanation": "erkennt an, hat anerkannt"
+  },
+  {
+    "id": "v1631",
+    "module": 10,
+    "type": "verb",
+    "term": "zurückzahlen",
+    "prompt": "to pay back",
+    "example": "Die Firma will den Betrag zurückzahlen.",
+    "explanation": "zahlt zurück, hat zurückgezahlt"
+  },
+  {
+    "id": "v1632",
+    "module": 10,
+    "type": "verb",
+    "term": "zugestehen",
+    "prompt": "to admit",
+    "example": "Der Chef will den Fehler zugestehen.",
+    "explanation": "gesteht zu, hat zugestanden"
+  },
+  {
+    "id": "v1633",
+    "module": 10,
+    "type": "verb",
+    "term": "verzeihen",
+    "prompt": "to forgive",
+    "example": "Bitte verzeihen Sie die Verspätung.",
+    "explanation": "verzeiht, hat verziehen"
+  },
+  {
+    "id": "v1634",
+    "module": 10,
+    "type": "verb",
+    "term": "bedauern",
+    "prompt": "to regret",
+    "example": "Wir bedauern die Umstände sehr.",
+    "explanation": "bedauert, hat bedauert"
+  },
+  {
+    "id": "v1635",
+    "module": 10,
+    "type": "verb",
+    "term": "lassen",
+    "prompt": "to let",
+    "example": "Bitte lassen Sie mich ausreden.",
+    "explanation": "lässt, hat gelassen"
+  },
+  {
+    "id": "v1636",
+    "module": 10,
+    "type": "verb",
+    "term": "ausreden",
+    "prompt": "to finish speaking",
+    "example": "Bitte ausreden lassen.",
+    "explanation": "redet aus, hat ausgeredet"
+  },
+  {
+    "id": "v1637",
+    "module": 10,
+    "type": "verb",
+    "term": "erwidern",
+    "prompt": "to reply",
+    "example": "Er wollte etwas erwidern, aber der Chef unterbrach.",
+    "explanation": "erwidert, hat erwidert"
+  },
+  {
+    "id": "v1638",
+    "module": 10,
+    "type": "verb",
+    "term": "einlenken",
+    "prompt": "to give in",
+    "example": "Nach langem Streit wollte niemand einlenken.",
+    "explanation": "lenkt ein, hat eingelenkt"
+  },
+  {
+    "id": "v1639",
+    "module": 10,
+    "type": "verb",
+    "term": "nachgeben",
+    "prompt": "to give in (give way)",
+    "example": "Der Chef wollte bei der Frist nicht nachgeben.",
+    "explanation": "gibt nach, hat nachgegeben"
+  },
+  {
+    "id": "v1640",
+    "module": 10,
+    "type": "verb",
+    "term": "beharren",
+    "prompt": "to insist",
+    "example": "Er beharrt auf seiner Meinung.",
+    "explanation": "beharrt, hat beharrt",
+    "example_form": "beharrt"
+  },
+  {
+    "id": "v1641",
+    "module": 10,
+    "type": "verb",
+    "term": "abwägen",
+    "prompt": "to weigh up",
+    "example": "Der Chef soll die Vor- und Nachteile abwägen.",
+    "explanation": "wägt ab, hat abgewogen"
+  },
+  {
+    "id": "v1642",
+    "module": 10,
+    "type": "adjective",
+    "term": "sachlich",
+    "prompt": "objective",
+    "example": "Die Kritik war sachlich.",
+    "explanation": "sachlich (sachlicher, am sachlichsten)"
+  },
+  {
+    "id": "v1643",
+    "module": 10,
+    "type": "adjective",
+    "term": "undeutlich",
+    "prompt": "unclear (indistinct)",
+    "example": "Die Durchsage war undeutlich.",
+    "explanation": "undeutlich (undeutlicher, am undeutlichsten)"
+  },
+  {
+    "id": "v1644",
+    "module": 10,
+    "type": "adjective",
+    "term": "verständlich",
+    "prompt": "understandable",
+    "example": "Die Erklärung ist verständlich.",
+    "explanation": "verständlich (verständlicher, am verständlichsten)"
+  },
+  {
+    "id": "v1645",
+    "module": 10,
+    "type": "adjective",
+    "term": "unverständlich",
+    "prompt": "incomprehensible",
+    "example": "Die Entscheidung ist unverständlich.",
+    "explanation": "unverständlich (unverständlicher, am unverständlichsten)"
+  },
+  {
+    "id": "v1646",
+    "module": 10,
+    "type": "adjective",
+    "term": "berechtigt",
+    "prompt": "justified",
+    "example": "Die Beschwerde ist berechtigt.",
+    "explanation": "berechtigt (berechtigter, am berechtigtsten)"
+  },
+  {
+    "id": "v1647",
+    "module": 10,
+    "type": "adjective",
+    "term": "unberechtigt",
+    "prompt": "unjustified",
+    "example": "Die Reklamation war unberechtigt.",
+    "explanation": "unberechtigt (unberechtigter, am unberechtigtsten)"
+  },
+  {
+    "id": "v1648",
+    "module": 10,
+    "type": "adjective",
+    "term": "dringlich",
+    "prompt": "urgent (pressing or urgent (formal))",
+    "example": "Die Anfrage ist dringlich.",
+    "explanation": "dringlich (dringlicher, am dringlichsten)"
+  },
+  {
+    "id": "v1649",
+    "module": 10,
+    "type": "adjective",
+    "term": "strittig",
+    "prompt": "controversial",
+    "example": "Der Punkt ist strittig.",
+    "explanation": "strittig (strittiger, am strittigsten)"
+  },
+  {
+    "id": "v1650",
+    "module": 10,
+    "type": "adjective",
+    "term": "einig",
+    "prompt": "in agreement",
+    "example": "Das Team ist sich einig.",
+    "explanation": "einig (keine Steigerung)"
+  },
+  {
+    "id": "v1651",
+    "module": 10,
+    "type": "adjective",
+    "term": "uneinig",
+    "prompt": "not in agreement",
+    "example": "Die Kollegen sind uneinig.",
+    "explanation": "uneinig (keine Steigerung)"
+  },
+  {
+    "id": "v1652",
+    "module": 10,
+    "type": "adjective",
+    "term": "telefonisch",
+    "prompt": "by phone",
+    "example": "Die Auskunft ist nur telefonisch möglich.",
+    "explanation": "telefonisch (keine Steigerung)"
+  },
+  {
+    "id": "v1653",
+    "module": 10,
+    "type": "adjective",
+    "term": "gebührenpflichtig",
+    "prompt": "subject to a fee",
+    "example": "Der Anruf ist gebührenpflichtig.",
+    "explanation": "gebührenpflichtig (keine Steigerung)"
+  },
+  {
+    "id": "v1654",
+    "module": 10,
+    "type": "adjective",
+    "term": "kostenfrei",
+    "prompt": "free of charge (free of charge (formal))",
+    "example": "Die Hotline ist kostenfrei.",
+    "explanation": "kostenfrei (keine Steigerung)"
+  },
+  {
+    "id": "v1655",
+    "module": 10,
+    "type": "adjective",
+    "term": "besetzt",
+    "prompt": "busy",
+    "example": "Die Leitung ist besetzt.",
+    "explanation": "besetzt (keine Steigerung)"
+  },
+  {
+    "id": "v1656",
+    "module": 10,
+    "type": "adjective",
+    "term": "unzuständig",
+    "prompt": "not responsible",
+    "example": "Die Stelle ist unzuständig.",
+    "explanation": "unzuständig (keine Steigerung)"
+  },
+  {
+    "id": "v1657",
+    "module": 10,
+    "type": "adverb",
+    "term": "umgehend",
+    "prompt": "promptly",
+    "example": "Wir bitten um umgehende Antwort.",
+    "explanation": "Adverb",
+    "example_form": "umgehende"
+  },
+  {
+    "id": "v1658",
+    "module": 10,
+    "type": "adverb",
+    "term": "eventuell",
+    "prompt": "possibly",
+    "example": "Eventuell kommt die Bestätigung morgen.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1659",
+    "module": 10,
+    "type": "adverb",
+    "term": "ausdrücklich",
+    "prompt": "expressly",
+    "example": "Der Chef hat ausdrücklich widersprochen.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1660",
+    "module": 10,
+    "type": "adverb",
+    "term": "letztendlich",
+    "prompt": "ultimately",
+    "example": "Letztendlich wurde der Antrag genehmigt.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1661",
+    "module": 10,
+    "type": "function",
+    "term": "beziehungsweise",
+    "prompt": "respectively / or rather",
+    "example": "Die Frist gilt für Mai beziehungsweise Juni.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1662",
+    "module": 10,
+    "type": "function",
+    "term": "allerdings",
+    "prompt": "however",
+    "example": "Die Antwort kam, allerdings sehr spät.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1663",
+    "module": 10,
+    "type": "function",
+    "term": "jedenfalls",
+    "prompt": "anyway",
+    "example": "Jedenfalls ist die Frist jetzt bekannt.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1664",
+    "module": 10,
+    "type": "adjective",
+    "term": "fehlend",
+    "prompt": "missing",
+    "example": "Die fehlende Unterschrift wird bemängelt.",
+    "explanation": "fehlend (keine Steigerung)",
+    "example_form": "fehlende"
+  },
+  {
+    "id": "v1665",
+    "module": 10,
+    "type": "adjective",
+    "term": "verspätet",
+    "prompt": "late (delayed)",
+    "example": "Die Antwort kam verspätet.",
+    "explanation": "verspätet (keine Steigerung)"
+  },
+  {
+    "id": "v1666",
+    "module": 10,
+    "type": "adjective",
+    "term": "unnötig",
+    "prompt": "unnecessary",
+    "example": "Der Anruf war unnötig.",
+    "explanation": "unnötig (unnötiger, am unnötigsten)"
+  },
+  {
+    "id": "v1667",
+    "module": 10,
+    "type": "adjective",
+    "term": "hilfreich",
+    "prompt": "helpful (useful or helpful)",
+    "example": "Die Auskunft war hilfreich.",
+    "explanation": "hilfreich (hilfreicher, am hilfreichsten)"
+  },
+  {
+    "id": "v1668",
+    "module": 10,
+    "type": "adjective",
+    "term": "zuvorkommend",
+    "prompt": "attentive",
+    "example": "Die Beamtin war zuvorkommend.",
+    "explanation": "zuvorkommend (zuvorkommender, am zuvorkommendsten)"
+  }
+]

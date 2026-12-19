@@ -225,4 +225,87 @@ defmodule GermanB1Web.CardsLiveTest do
     assert length(Regex.scan(~r/class="card-row"/, html)) == 5
     refute html =~ ">Karte 1<"
   end
+
+  test "filters by kind and grammar topic, shows selects and accepts wortschatz custom cards", %{
+    conn: conn
+  } do
+    Study.get_settings(Date.utc_today())
+
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("w01-arbeit-01", %{"prompt" => "Produce prompt", "answer" => "Produce answer"}),
+        seed_card("v0001-listen", %{
+          "prompt" => "Listen prompt",
+          "answer" => "Listen answer",
+          "kind" => "listen",
+          "track" => "wortschatz",
+          "item_key" => "v0001"
+        }),
+        seed_card("g-perfekt-01", %{
+          "prompt" => "Grammar prompt",
+          "answer" => "Grammar answer",
+          "grammar_topic" => "perfekt",
+          "track" => "sprache"
+        })
+      ])
+
+    {:ok, view, html} = live(conn, ~p"/karten")
+
+    assert html =~ ~s(name="filters[kind]")
+    assert html =~ ~s(name="filters[grammar_topic]")
+    assert html =~ ~s(value="listen")
+    assert html =~ "Perfekt"
+    assert html =~ ~s(value="wortschatz")
+
+    html =
+      render_submit(view, "filter", %{
+        "filters" => %{
+          "q" => "",
+          "track" => "all",
+          "kind" => "listen",
+          "grammar_topic" => "all",
+          "week" => "all",
+          "state" => "all"
+        }
+      })
+
+    assert html =~ "Listen prompt"
+    refute html =~ "Produce prompt"
+    refute html =~ "Grammar prompt"
+
+    html =
+      render_submit(view, "filter", %{
+        "filters" => %{
+          "q" => "",
+          "track" => "all",
+          "kind" => "all",
+          "grammar_topic" => "perfekt",
+          "week" => "all",
+          "state" => "all"
+        }
+      })
+
+    assert html =~ "Grammar prompt"
+    refute html =~ "Listen prompt"
+
+    html = render_click(view, "reset_filters")
+    assert html =~ "Produce prompt"
+    assert html =~ "Listen prompt"
+    assert html =~ "Grammar prompt"
+
+    html =
+      render_submit(view, "save_card", %{
+        "card" => %{
+          "prompt" => "Meine Vokabel",
+          "answer" => "my word",
+          "example" => "Beispiel",
+          "explanation" => "",
+          "track" => "wortschatz"
+        }
+      })
+
+    assert html =~ "Karte hinzugefügt."
+    card = Repo.get_by!(Card, prompt: "Meine Vokabel")
+    assert card.track == :wortschatz
+  end
 end

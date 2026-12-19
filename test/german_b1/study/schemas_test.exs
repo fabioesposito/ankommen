@@ -35,18 +35,32 @@ defmodule GermanB1.Study.SchemasTest do
     end
   end
 
+  test "migrated schema has new card columns and no target_date" do
+    card_columns =
+      Repo.query!("PRAGMA table_info(cards)", []).rows |> Enum.map(&Enum.at(&1, 1))
+
+    assert "item_key" in card_columns
+    assert "grammar_topic" in card_columns
+
+    setting_columns =
+      Repo.query!("PRAGMA table_info(settings)", []).rows |> Enum.map(&Enum.at(&1, 1))
+
+    refute "target_date" in setting_columns
+    assert "start_date" in setting_columns
+  end
+
   describe "Setting.changeset/2" do
-    test "rejects new_per_day outside 0..10" do
-      base = %Setting{start_date: ~D[2026-12-19], target_date: ~D[2027-03-19]}
+    test "rejects new_per_day outside 0..50" do
+      base = %Setting{start_date: ~D[2026-12-19]}
 
       refute Setting.changeset(base, %{"new_per_day" => -1}).valid?
-      refute Setting.changeset(base, %{"new_per_day" => 11}).valid?
+      refute Setting.changeset(base, %{"new_per_day" => 51}).valid?
     end
 
-    test "accepts boundary values 0, 5 and 10" do
-      base = %Setting{start_date: ~D[2026-12-19], target_date: ~D[2027-03-19]}
+    test "accepts boundary values 0, 10 and 50" do
+      base = %Setting{start_date: ~D[2026-12-19]}
 
-      for value <- [0, 5, 10] do
+      for value <- [0, 10, 50] do
         assert Setting.changeset(base, %{"new_per_day" => value}).valid?
       end
     end

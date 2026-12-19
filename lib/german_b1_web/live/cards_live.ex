@@ -1,11 +1,13 @@
 defmodule GermanB1Web.CardsLive do
   use GermanB1Web, :live_view
 
-  alias GermanB1.{Curriculum, Study}
+  alias GermanB1.{Curriculum, Grammar, Study}
 
   @default_filters %{
     "q" => "",
     "track" => "all",
+    "kind" => "all",
+    "grammar_topic" => "all",
     "week" => "all",
     "state" => "all",
     "page" => "1"
@@ -26,6 +28,7 @@ defmodule GermanB1Web.CardsLive do
      |> assign(:filters, @default_filters)
      |> assign(:form, @default_form)
      |> assign(:form_errors, %{})
+     |> assign(:grammar_topics, Grammar.topics())
      |> assign_listing()}
   end
 
@@ -33,7 +36,7 @@ defmodule GermanB1Web.CardsLive do
   def handle_event("filter", %{"filters" => params}, socket) when is_map(params) do
     filters =
       socket.assigns.filters
-      |> Map.merge(Map.take(params, ["q", "track", "week", "state"]))
+      |> Map.merge(Map.take(params, ["q", "track", "kind", "grammar_topic", "week", "state"]))
       |> Map.put("page", "1")
 
     {:noreply, socket |> assign(:filters, filters) |> assign_listing()}

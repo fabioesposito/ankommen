@@ -1,0 +1,1528 @@
+[
+  {
+    "id": "v1835",
+    "module": 12,
+    "type": "noun",
+    "term": "die Umwelt",
+    "prompt": "the environment",
+    "example": "Die Umwelt muss geschützt werden.",
+    "explanation": "die Umwelt, -"
+  },
+  {
+    "id": "v1836",
+    "module": 12,
+    "type": "noun",
+    "term": "der Umweltschutz",
+    "prompt": "the environmental protection",
+    "example": "Der Umweltschutz ist ein wichtiges Thema.",
+    "explanation": "der Umweltschutz, -"
+  },
+  {
+    "id": "v1837",
+    "module": 12,
+    "type": "noun",
+    "term": "der Klimawandel",
+    "prompt": "the climate change",
+    "example": "Der Klimawandel betrifft alle.",
+    "explanation": "der Klimawandel, -"
+  },
+  {
+    "id": "v1838",
+    "module": 12,
+    "type": "noun",
+    "term": "die Energie",
+    "prompt": "the energy",
+    "example": "Die Energie kommt aus erneuerbaren Quellen.",
+    "explanation": "die Energie, -n"
+  },
+  {
+    "id": "v1839",
+    "module": 12,
+    "type": "noun",
+    "term": "das Recycling",
+    "prompt": "the recycling",
+    "example": "Das Recycling funktioniert gut.",
+    "explanation": "das Recycling, -"
+  },
+  {
+    "id": "v1840",
+    "module": 12,
+    "type": "noun",
+    "term": "die Verschmutzung",
+    "prompt": "the pollution",
+    "example": "Die Verschmutzung der Flüsse nimmt zu.",
+    "explanation": "die Verschmutzung, -en"
+  },
+  {
+    "id": "v1841",
+    "module": 12,
+    "type": "noun",
+    "term": "die Natur",
+    "prompt": "the nature",
+    "example": "Die Natur ist hier wunderschön.",
+    "explanation": "die Natur, -"
+  },
+  {
+    "id": "v1842",
+    "module": 12,
+    "type": "noun",
+    "term": "der Wald",
+    "prompt": "the forest",
+    "example": "Der Wald ist ein Erholungsort.",
+    "explanation": "der Wald, ¨-er"
+  },
+  {
+    "id": "v1843",
+    "module": 12,
+    "type": "noun",
+    "term": "das Meer",
+    "prompt": "the sea",
+    "example": "Das Meer ist heute ruhig.",
+    "explanation": "das Meer, -e"
+  },
+  {
+    "id": "v1844",
+    "module": 12,
+    "type": "noun",
+    "term": "der See",
+    "prompt": "the lake",
+    "example": "Der See ist im Sommer warm.",
+    "explanation": "der See, -n"
+  },
+  {
+    "id": "v1845",
+    "module": 12,
+    "type": "noun",
+    "term": "der Berg",
+    "prompt": "the mountain",
+    "example": "Der Berg ist über tausend Meter hoch.",
+    "explanation": "der Berg, -e"
+  },
+  {
+    "id": "v1846",
+    "module": 12,
+    "type": "noun",
+    "term": "das Klima",
+    "prompt": "the climate",
+    "example": "Das Klima in Deutschland ist gemäßigt.",
+    "explanation": "das Klima, -s"
+  },
+  {
+    "id": "v1847",
+    "module": 12,
+    "type": "noun",
+    "term": "die Gesellschaft",
+    "prompt": "the society",
+    "example": "Die Gesellschaft wird vielfältiger.",
+    "explanation": "die Gesellschaft, -en"
+  },
+  {
+    "id": "v1848",
+    "module": 12,
+    "type": "noun",
+    "term": "die Bevölkerung",
+    "prompt": "the population",
+    "example": "Die Bevölkerung wächst langsam.",
+    "explanation": "die Bevölkerung, -en"
+  },
+  {
+    "id": "v1849",
+    "module": 12,
+    "type": "noun",
+    "term": "die Kultur",
+    "prompt": "the culture",
+    "example": "Die Kultur ist mir fremd und spannend.",
+    "explanation": "die Kultur, -en"
+  },
+  {
+    "id": "v1850",
+    "module": 12,
+    "type": "noun",
+    "term": "die Tradition",
+    "prompt": "the tradition",
+    "example": "Die Tradition wird gepflegt.",
+    "explanation": "die Tradition, -en"
+  },
+  {
+    "id": "v1851",
+    "module": 12,
+    "type": "noun",
+    "term": "die Religion",
+    "prompt": "the religion",
+    "example": "Die Religion spielt eine Rolle im Alltag.",
+    "explanation": "die Religion, -en"
+  },
+  {
+    "id": "v1852",
+    "module": 12,
+    "type": "noun",
+    "term": "die Politik",
+    "prompt": "the politics",
+    "example": "Die Politik diskutiert neue Gesetze.",
+    "explanation": "die Politik, -en"
+  },
+  {
+    "id": "v1853",
+    "module": 12,
+    "type": "noun",
+    "term": "das Gesetz",
+    "prompt": "the law",
+    "example": "Das Gesetz gilt ab Januar.",
+    "explanation": "das Gesetz, -e"
+  },
+  {
+    "id": "v1854",
+    "module": 12,
+    "type": "noun",
+    "term": "die Regierung",
+    "prompt": "the government",
+    "example": "Die Regierung plant Reformen.",
+    "explanation": "die Regierung, -en"
+  },
+  {
+    "id": "v1855",
+    "module": 12,
+    "type": "noun",
+    "term": "die Demokratie",
+    "prompt": "the democracy",
+    "example": "Die Demokratie braucht Beteiligung.",
+    "explanation": "die Demokratie, -n"
+  },
+  {
+    "id": "v1856",
+    "module": 12,
+    "type": "noun",
+    "term": "die Meinungsfreiheit",
+    "prompt": "the freedom of speech",
+    "example": "Die Meinungsfreiheit ist wichtig.",
+    "explanation": "die Meinungsfreiheit, -"
+  },
+  {
+    "id": "v1857",
+    "module": 12,
+    "type": "noun",
+    "term": "die Gleichberechtigung",
+    "prompt": "the equality",
+    "example": "Die Gleichberechtigung ist noch nicht erreicht.",
+    "explanation": "die Gleichberechtigung, -"
+  },
+  {
+    "id": "v1858",
+    "module": 12,
+    "type": "noun",
+    "term": "die Integration",
+    "prompt": "the integration",
+    "example": "Die Integration klappt in der Stadt gut.",
+    "explanation": "die Integration, -en"
+  },
+  {
+    "id": "v1859",
+    "module": 12,
+    "type": "noun",
+    "term": "die Migration",
+    "prompt": "the migration",
+    "example": "Die Migration prägt die Gesellschaft.",
+    "explanation": "die Migration, -en"
+  },
+  {
+    "id": "v1860",
+    "module": 12,
+    "type": "noun",
+    "term": "die Vielfalt",
+    "prompt": "the diversity",
+    "example": "Die Vielfalt im Team ist ein Vorteil.",
+    "explanation": "die Vielfalt, -"
+  },
+  {
+    "id": "v1861",
+    "module": 12,
+    "type": "noun",
+    "term": "die Bildung",
+    "prompt": "the education",
+    "example": "Die Bildung ist ein hohes Gut.",
+    "explanation": "die Bildung, -"
+  },
+  {
+    "id": "v1862",
+    "module": 12,
+    "type": "noun",
+    "term": "die Ausbildung",
+    "prompt": "the vocational training",
+    "example": "Die Ausbildung dauert drei Jahre.",
+    "explanation": "die Ausbildung, -en"
+  },
+  {
+    "id": "v1863",
+    "module": 12,
+    "type": "noun",
+    "term": "die Universität",
+    "prompt": "the university",
+    "example": "Die Universität ist sehr alt.",
+    "explanation": "die Universität, -en"
+  },
+  {
+    "id": "v1864",
+    "module": 12,
+    "type": "noun",
+    "term": "die Forschung",
+    "prompt": "the research",
+    "example": "Die Forschung macht Fortschritte.",
+    "explanation": "die Forschung, -en"
+  },
+  {
+    "id": "v1865",
+    "module": 12,
+    "type": "noun",
+    "term": "die Wissenschaft",
+    "prompt": "the science",
+    "example": "Die Wissenschaft erklärt die Welt.",
+    "explanation": "die Wissenschaft, -en"
+  },
+  {
+    "id": "v1866",
+    "module": 12,
+    "type": "noun",
+    "term": "die Technik",
+    "prompt": "the technology / engineering",
+    "example": "Die Technik entwickelt sich schnell.",
+    "explanation": "die Technik, -en"
+  },
+  {
+    "id": "v1867",
+    "module": 12,
+    "type": "noun",
+    "term": "die Digitalisierung",
+    "prompt": "the digitalization",
+    "example": "Die Digitalisierung verändert die Arbeit.",
+    "explanation": "die Digitalisierung, -en"
+  },
+  {
+    "id": "v1868",
+    "module": 12,
+    "type": "noun",
+    "term": "das Internet",
+    "prompt": "the internet",
+    "example": "Das Internet ist überall verfügbar.",
+    "explanation": "das Internet, -"
+  },
+  {
+    "id": "v1869",
+    "module": 12,
+    "type": "noun",
+    "term": "die sozialen Medien",
+    "prompt": "social media",
+    "example": "Die sozialen Medien beeinflussen die Meinung.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v1870",
+    "module": 12,
+    "type": "noun",
+    "term": "die Nachrichten",
+    "prompt": "the news",
+    "example": "Die Nachrichten laufen um acht Uhr.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v1871",
+    "module": 12,
+    "type": "noun",
+    "term": "die Zeitung",
+    "prompt": "the newspaper",
+    "example": "Die Zeitung kommt jeden Morgen.",
+    "explanation": "die Zeitung, -en"
+  },
+  {
+    "id": "v1872",
+    "module": 12,
+    "type": "noun",
+    "term": "die Werbung",
+    "prompt": "the advertising",
+    "example": "Die Werbung nervt manchmal.",
+    "explanation": "die Werbung, -en"
+  },
+  {
+    "id": "v1873",
+    "module": 12,
+    "type": "noun",
+    "term": "das Programm",
+    "prompt": "the program",
+    "example": "Das Programm im Fernsehen ist langweilig.",
+    "explanation": "das Programm, -e"
+  },
+  {
+    "id": "v1874",
+    "module": 12,
+    "type": "noun",
+    "term": "der Film",
+    "prompt": "the movie",
+    "example": "Der Film war spannend.",
+    "explanation": "der Film, -e"
+  },
+  {
+    "id": "v1875",
+    "module": 12,
+    "type": "noun",
+    "term": "das Theater",
+    "prompt": "the theater",
+    "example": "Das Theater zeigt ein neues Stück.",
+    "explanation": "das Theater, -"
+  },
+  {
+    "id": "v1876",
+    "module": 12,
+    "type": "noun",
+    "term": "das Konzert",
+    "prompt": "the concert",
+    "example": "Das Konzert war ausverkauft.",
+    "explanation": "das Konzert, -e"
+  },
+  {
+    "id": "v1877",
+    "module": 12,
+    "type": "noun",
+    "term": "die Ausstellung",
+    "prompt": "the exhibition",
+    "example": "Die Ausstellung ist kostenlos.",
+    "explanation": "die Ausstellung, -en"
+  },
+  {
+    "id": "v1878",
+    "module": 12,
+    "type": "noun",
+    "term": "das Museum",
+    "prompt": "the museum",
+    "example": "Das Museum ist am Montag geschlossen.",
+    "explanation": "das Museum, -en"
+  },
+  {
+    "id": "v1879",
+    "module": 12,
+    "type": "noun",
+    "term": "die Musik",
+    "prompt": "the music",
+    "example": "Die Musik gefällt mir sehr.",
+    "explanation": "die Musik, -"
+  },
+  {
+    "id": "v1880",
+    "module": 12,
+    "type": "noun",
+    "term": "die Band",
+    "prompt": "the band",
+    "example": "Die Band spielt ausverkauft.",
+    "explanation": "die Band, -s"
+  },
+  {
+    "id": "v1881",
+    "module": 12,
+    "type": "noun",
+    "term": "der Sport",
+    "prompt": "the sport",
+    "example": "Der Sport hält gesund.",
+    "explanation": "der Sport, -"
+  },
+  {
+    "id": "v1882",
+    "module": 12,
+    "type": "noun",
+    "term": "das Fußballspiel",
+    "prompt": "the football match",
+    "example": "Das Fußballspiel endet unentschieden.",
+    "explanation": "das Fußballspiel, -e"
+  },
+  {
+    "id": "v1883",
+    "module": 12,
+    "type": "noun",
+    "term": "das Fitnessstudio",
+    "prompt": "the gym",
+    "example": "Das Fitnessstudio ist neu.",
+    "explanation": "das Fitnessstudio, -s"
+  },
+  {
+    "id": "v1884",
+    "module": 12,
+    "type": "noun",
+    "term": "die Mannschaft",
+    "prompt": "the team (sports team)",
+    "example": "Die Mannschaft hat gewonnen.",
+    "explanation": "die Mannschaft, -en"
+  },
+  {
+    "id": "v1885",
+    "module": 12,
+    "type": "noun",
+    "term": "der Verein",
+    "prompt": "the club",
+    "example": "Der Verein trifft sich jeden Dienstag.",
+    "explanation": "der Verein, -e"
+  },
+  {
+    "id": "v1886",
+    "module": 12,
+    "type": "noun",
+    "term": "die Freizeit",
+    "prompt": "the free time",
+    "example": "Die Freizeit ist knapp.",
+    "explanation": "die Freizeit, -"
+  },
+  {
+    "id": "v1887",
+    "module": 12,
+    "type": "noun",
+    "term": "das Hobby",
+    "prompt": "the hobby",
+    "example": "Das Hobby kostet viel Zeit.",
+    "explanation": "das Hobby, -s"
+  },
+  {
+    "id": "v1888",
+    "module": 12,
+    "type": "noun",
+    "term": "das Abenteuer",
+    "prompt": "the adventure",
+    "example": "Das Abenteuer beginnt morgen.",
+    "explanation": "das Abenteuer, -"
+  },
+  {
+    "id": "v1889",
+    "module": 12,
+    "type": "noun",
+    "term": "die Reiseversicherung",
+    "prompt": "the travel insurance",
+    "example": "Die Reiseversicherung ist empfehlenswert.",
+    "explanation": "die Reiseversicherung, -en"
+  },
+  {
+    "id": "v1890",
+    "module": 12,
+    "type": "noun",
+    "term": "die Kreditkarte",
+    "prompt": "the credit card",
+    "example": "Die Kreditkarte wurde abgelehnt.",
+    "explanation": "die Kreditkarte, -n"
+  },
+  {
+    "id": "v1891",
+    "module": 12,
+    "type": "noun",
+    "term": "das Bargeld",
+    "prompt": "the cash",
+    "example": "Das Bargeld reicht nicht.",
+    "explanation": "das Bargeld, -"
+  },
+  {
+    "id": "v1892",
+    "module": 12,
+    "type": "noun",
+    "term": "der Automat",
+    "prompt": "the machine / ATM",
+    "example": "Der Automat gibt kein Geld.",
+    "explanation": "der Automat, -en"
+  },
+  {
+    "id": "v1893",
+    "module": 12,
+    "type": "noun",
+    "term": "die Währung",
+    "prompt": "the currency",
+    "example": "Die Währung ist stabil.",
+    "explanation": "die Währung, -en"
+  },
+  {
+    "id": "v1894",
+    "module": 12,
+    "type": "noun",
+    "term": "der Wechselkurs",
+    "prompt": "the exchange rate",
+    "example": "Der Wechselkurs ist heute schlecht.",
+    "explanation": "der Wechselkurs, -e"
+  },
+  {
+    "id": "v1895",
+    "module": 12,
+    "type": "noun",
+    "term": "die Bankkarte",
+    "prompt": "the bank card",
+    "example": "Die Bankkarte ist gesperrt.",
+    "explanation": "die Bankkarte, -n"
+  },
+  {
+    "id": "v1896",
+    "module": 12,
+    "type": "noun",
+    "term": "die Gesundheitsversicherung",
+    "prompt": "the health insurance (health insurance (generic))",
+    "example": "Die Gesundheitsversicherung ist Pflicht.",
+    "explanation": "die Gesundheitsversicherung, -en"
+  },
+  {
+    "id": "v1897",
+    "module": 12,
+    "type": "noun",
+    "term": "die Arbeitslosigkeit",
+    "prompt": "the unemployment",
+    "example": "Die Arbeitslosigkeit ist gesunken.",
+    "explanation": "die Arbeitslosigkeit, -"
+  },
+  {
+    "id": "v1898",
+    "module": 12,
+    "type": "noun",
+    "term": "die Rente",
+    "prompt": "the pension",
+    "example": "Die Rente wird später gezahlt.",
+    "explanation": "die Rente, -n"
+  },
+  {
+    "id": "v1899",
+    "module": 12,
+    "type": "noun",
+    "term": "das Einkommen",
+    "prompt": "the income",
+    "example": "Das Einkommen ist ausreichend.",
+    "explanation": "das Einkommen, ¨-"
+  },
+  {
+    "id": "v1900",
+    "module": 12,
+    "type": "noun",
+    "term": "die Ausgabe",
+    "prompt": "the expense",
+    "example": "Die Ausgabe war zu hoch.",
+    "explanation": "die Ausgabe, -n"
+  },
+  {
+    "id": "v1901",
+    "module": 12,
+    "type": "noun",
+    "term": "die Einnahme",
+    "prompt": "the income / revenue",
+    "example": "Die Einnahme ist gestiegen.",
+    "explanation": "die Einnahme, -n"
+  },
+  {
+    "id": "v1902",
+    "module": 12,
+    "type": "noun",
+    "term": "das Budget",
+    "prompt": "the budget",
+    "example": "Das Budget ist begrenzt.",
+    "explanation": "das Budget, -s"
+  },
+  {
+    "id": "v1903",
+    "module": 12,
+    "type": "noun",
+    "term": "die Schulden",
+    "prompt": "the debts",
+    "example": "Die Schulden sind getilgt.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v1904",
+    "module": 12,
+    "type": "noun",
+    "term": "die Investition",
+    "prompt": "the investment",
+    "example": "Die Investition lohnt sich.",
+    "explanation": "die Investition, -en"
+  },
+  {
+    "id": "v1905",
+    "module": 12,
+    "type": "noun",
+    "term": "die Wirtschaft",
+    "prompt": "the economy",
+    "example": "Die Wirtschaft wächst langsam.",
+    "explanation": "die Wirtschaft, -en"
+  },
+  {
+    "id": "v1906",
+    "module": 12,
+    "type": "noun",
+    "term": "die Industrie",
+    "prompt": "the industry",
+    "example": "Die Industrie braucht Fachkräfte.",
+    "explanation": "die Industrie, -n"
+  },
+  {
+    "id": "v1907",
+    "module": 12,
+    "type": "noun",
+    "term": "der Handel",
+    "prompt": "the trade / commerce",
+    "example": "Der Handel läuft digital.",
+    "explanation": "der Handel, -"
+  },
+  {
+    "id": "v1908",
+    "module": 12,
+    "type": "noun",
+    "term": "die Konkurrenz",
+    "prompt": "the competition",
+    "example": "Die Konkurrenz ist groß.",
+    "explanation": "die Konkurrenz, -en"
+  },
+  {
+    "id": "v1909",
+    "module": 12,
+    "type": "noun",
+    "term": "der Gewinn",
+    "prompt": "the profit",
+    "example": "Der Gewinn ist gestiegen.",
+    "explanation": "der Gewinn, -e"
+  },
+  {
+    "id": "v1910",
+    "module": 12,
+    "type": "noun",
+    "term": "die Krise",
+    "prompt": "the crisis",
+    "example": "Die Krise hat alle getroffen.",
+    "explanation": "die Krise, -n"
+  },
+  {
+    "id": "v1911",
+    "module": 12,
+    "type": "noun",
+    "term": "die Nachhaltigkeit",
+    "prompt": "the sustainability",
+    "example": "Die Nachhaltigkeit ist im Unternehmen wichtig.",
+    "explanation": "die Nachhaltigkeit, -"
+  },
+  {
+    "id": "v1912",
+    "module": 12,
+    "type": "noun",
+    "term": "die Zukunftstechnologie",
+    "prompt": "the future technology",
+    "example": "Die Zukunftstechnologie verändert viel.",
+    "explanation": "die Zukunftstechnologie, -n"
+  },
+  {
+    "id": "v1913",
+    "module": 12,
+    "type": "noun",
+    "term": "die Erfindung",
+    "prompt": "the invention",
+    "example": "Die Erfindung war ein Zufall.",
+    "explanation": "die Erfindung, -en"
+  },
+  {
+    "id": "v1914",
+    "module": 12,
+    "type": "noun",
+    "term": "das Risiko",
+    "prompt": "the risk",
+    "example": "Das Risiko ist bekannt.",
+    "explanation": "das Risiko, -s"
+  },
+  {
+    "id": "v1915",
+    "module": 12,
+    "type": "noun",
+    "term": "die Freiheit",
+    "prompt": "the freedom",
+    "example": "Die Freiheit hat Grenzen.",
+    "explanation": "die Freiheit, -en"
+  },
+  {
+    "id": "v1916",
+    "module": 12,
+    "type": "noun",
+    "term": "die Pflicht",
+    "prompt": "the duty",
+    "example": "Die Pflicht ruft.",
+    "explanation": "die Pflicht, -en"
+  },
+  {
+    "id": "v1917",
+    "module": 12,
+    "type": "noun",
+    "term": "das Recht",
+    "prompt": "the right",
+    "example": "Das Recht auf Bildung ist wichtig.",
+    "explanation": "das Recht, -e"
+  },
+  {
+    "id": "v1918",
+    "module": 12,
+    "type": "noun",
+    "term": "die Gerechtigkeit",
+    "prompt": "the justice",
+    "example": "Die Gerechtigkeit ist ein hohes Ziel.",
+    "explanation": "die Gerechtigkeit, -"
+  },
+  {
+    "id": "v1919",
+    "module": 12,
+    "type": "noun",
+    "term": "die Toleranz",
+    "prompt": "the tolerance",
+    "example": "Die Toleranz muss wachsen.",
+    "explanation": "die Toleranz, -"
+  },
+  {
+    "id": "v1920",
+    "module": 12,
+    "type": "phrase",
+    "term": "ich bin davon überzeugt",
+    "prompt": "I am convinced",
+    "example": "Ich bin davon überzeugt, dass es klappt.",
+    "explanation": "Redemittel",
+    "example_form": "überzeugt"
+  },
+  {
+    "id": "v1921",
+    "module": 12,
+    "type": "phrase",
+    "term": "aus eigener Erfahrung",
+    "prompt": "from my own experience",
+    "example": "Aus eigener Erfahrung weiß ich das.",
+    "explanation": "Redemittel",
+    "example_form": "eigener Erfahrung"
+  },
+  {
+    "id": "v1922",
+    "module": 12,
+    "type": "phrase",
+    "term": "es kommt darauf an",
+    "prompt": "it depends",
+    "example": "Es kommt darauf an, wie viel Zeit wir haben.",
+    "explanation": "Redemittel",
+    "example_form": "kommt darauf an"
+  },
+  {
+    "id": "v1923",
+    "module": 12,
+    "type": "phrase",
+    "term": "ein Beispiel dafür ist",
+    "prompt": "an example of that is",
+    "example": "Ein Beispiel dafür ist der öffentliche Verkehr.",
+    "explanation": "Redemittel",
+    "example_form": "Beispiel"
+  },
+  {
+    "id": "v1924",
+    "module": 12,
+    "type": "phrase",
+    "term": "zusammenfassend kann man sagen",
+    "prompt": "in summary one can say",
+    "example": "Zusammenfassend kann man sagen, dass es gut war.",
+    "explanation": "Redemittel",
+    "example_form": "zusammenfassend"
+  },
+  {
+    "id": "v1925",
+    "module": 12,
+    "type": "phrase",
+    "term": "ich stimme dem zu",
+    "prompt": "I agree with that",
+    "example": "Ich stimme dem Vorschlag zu.",
+    "explanation": "Redemittel",
+    "example_form": "stimme"
+  },
+  {
+    "id": "v1926",
+    "module": 12,
+    "type": "phrase",
+    "term": "ich lehne das ab",
+    "prompt": "I reject that",
+    "example": "Ich lehne den Vorschlag ab.",
+    "explanation": "Redemittel",
+    "example_form": "lehne"
+  },
+  {
+    "id": "v1927",
+    "module": 12,
+    "type": "phrase",
+    "term": "sich eine Meinung bilden",
+    "prompt": "to form an opinion",
+    "example": "Man sollte sich eine Meinung bilden.",
+    "explanation": "Redemittel",
+    "example_form": "Meinung bilden"
+  },
+  {
+    "id": "v1928",
+    "module": 12,
+    "type": "phrase",
+    "term": "Stellung nehmen zu",
+    "prompt": "to comment on",
+    "example": "Der Sprecher nimmt zu dem Thema Stellung.",
+    "explanation": "Redemittel",
+    "example_form": "Stellung"
+  },
+  {
+    "id": "v1929",
+    "module": 12,
+    "type": "phrase",
+    "term": "sich auseinandersetzen mit",
+    "prompt": "to deal with",
+    "example": "Wir müssen uns mit dem Thema auseinandersetzen.",
+    "explanation": "Redemittel",
+    "example_form": "auseinandersetzen"
+  },
+  {
+    "id": "v1930",
+    "module": 12,
+    "type": "phrase",
+    "term": "in Frage stellen",
+    "prompt": "to question",
+    "example": "Man kann den Plan in Frage stellen.",
+    "explanation": "Redemittel",
+    "example_form": "in Frage"
+  },
+  {
+    "id": "v1931",
+    "module": 12,
+    "type": "phrase",
+    "term": "zum Ausdruck kommen",
+    "prompt": "to be expressed",
+    "example": "Das kommt in dem Text zum Ausdruck.",
+    "explanation": "Redemittel",
+    "example_form": "zum Ausdruck"
+  },
+  {
+    "id": "v1932",
+    "module": 12,
+    "type": "phrase",
+    "term": "im Vordergrund stehen",
+    "prompt": "to be in the foreground",
+    "example": "Die Umwelt steht im Vordergrund.",
+    "explanation": "Redemittel",
+    "example_form": "im Vordergrund"
+  },
+  {
+    "id": "v1933",
+    "module": 12,
+    "type": "phrase",
+    "term": "auf etwas verzichten",
+    "prompt": "to do without (do without something)",
+    "example": "Wir können auf das Auto verzichten.",
+    "explanation": "Redemittel",
+    "example_form": "verzichten"
+  },
+  {
+    "id": "v1934",
+    "module": 12,
+    "type": "phrase",
+    "term": "einen Beitrag leisten",
+    "prompt": "to contribute",
+    "example": "Jeder kann einen Beitrag leisten.",
+    "explanation": "Redemittel",
+    "example_form": "Beitrag leisten"
+  },
+  {
+    "id": "v1935",
+    "module": 12,
+    "type": "phrase",
+    "term": "Verantwortung übernehmen",
+    "prompt": "to take responsibility",
+    "example": "Wir müssen Verantwortung übernehmen.",
+    "explanation": "Redemittel",
+    "example_form": "Verantwortung übernehmen"
+  },
+  {
+    "id": "v1936",
+    "module": 12,
+    "type": "verb",
+    "term": "schützen",
+    "prompt": "to protect",
+    "example": "Wir müssen die Umwelt schützen.",
+    "explanation": "schützt, hat geschützt"
+  },
+  {
+    "id": "v1937",
+    "module": 12,
+    "type": "verb",
+    "term": "trennen",
+    "prompt": "to separate",
+    "example": "Wir sollen den Müll trennen.",
+    "explanation": "trennt, hat getrennt"
+  },
+  {
+    "id": "v1938",
+    "module": 12,
+    "type": "verb",
+    "term": "recyceln",
+    "prompt": "to recycle",
+    "example": "Die Firma will Plastik recyceln.",
+    "explanation": "recycelt, hat recycelt"
+  },
+  {
+    "id": "v1939",
+    "module": 12,
+    "type": "verb",
+    "term": "verbrauchen",
+    "prompt": "to consume",
+    "example": "Wir dürfen nicht so viel Strom verbrauchen.",
+    "explanation": "verbraucht, hat verbraucht"
+  },
+  {
+    "id": "v1940",
+    "module": 12,
+    "type": "verb",
+    "term": "beeinflussen",
+    "prompt": "to influence",
+    "example": "Die Medien können die Meinung beeinflussen.",
+    "explanation": "beeinflusst, hat beeinflusst"
+  },
+  {
+    "id": "v1941",
+    "module": 12,
+    "type": "verb",
+    "term": "beteiligen",
+    "prompt": "to involve",
+    "example": "Die Bürger sollen sich beteiligen.",
+    "explanation": "beteiligt, hat beteiligt"
+  },
+  {
+    "id": "v1942",
+    "module": 12,
+    "type": "verb",
+    "term": "sich beteiligen",
+    "prompt": "to participate",
+    "example": "Wir wollen uns an der Diskussion beteiligen.",
+    "explanation": "beteiligt sich, hat sich beteiligt",
+    "example_form": "beteiligen"
+  },
+  {
+    "id": "v1943",
+    "module": 12,
+    "type": "verb",
+    "term": "fordern",
+    "prompt": "to demand (demand as a claim)",
+    "example": "Die Bürger fordern mehr Grünflächen.",
+    "explanation": "fordert, hat gefordert"
+  },
+  {
+    "id": "v1944",
+    "module": 12,
+    "type": "verb",
+    "term": "fördern",
+    "prompt": "to support",
+    "example": "Die Regierung will Projekte fördern.",
+    "explanation": "fördert, hat gefördert"
+  },
+  {
+    "id": "v1945",
+    "module": 12,
+    "type": "verb",
+    "term": "verbieten",
+    "prompt": "to forbid",
+    "example": "man sollte Plastiktüten verbieten.",
+    "explanation": "verbietet, hat verboten"
+  },
+  {
+    "id": "v1946",
+    "module": 12,
+    "type": "verb",
+    "term": "erlauben",
+    "prompt": "to allow",
+    "example": "Die Stadt will das Parken erlauben.",
+    "explanation": "erlaubt, hat erlaubt"
+  },
+  {
+    "id": "v1947",
+    "module": 12,
+    "type": "verb",
+    "term": "veröffentlichen",
+    "prompt": "to publish",
+    "example": "Die Studie wird bald veröffentlicht.",
+    "explanation": "veröffentlicht, hat veröffentlicht",
+    "example_form": "veröffentlicht"
+  },
+  {
+    "id": "v1948",
+    "module": 12,
+    "type": "verb",
+    "term": "schauen",
+    "prompt": "to watch",
+    "example": "Wir schauen abends Nachrichten.",
+    "explanation": "schaut, hat geschaut"
+  },
+  {
+    "id": "v1949",
+    "module": 12,
+    "type": "verb",
+    "term": "teilen",
+    "prompt": "to share",
+    "example": "Die Nutzer teilen viele Artikel.",
+    "explanation": "teilt, hat geteilt"
+  },
+  {
+    "id": "v1950",
+    "module": 12,
+    "type": "verb",
+    "term": "kritisieren",
+    "prompt": "to criticize",
+    "example": "Die Opposition will die Entscheidung kritisieren.",
+    "explanation": "kritisiert, hat kritisiert"
+  },
+  {
+    "id": "v1951",
+    "module": 12,
+    "type": "verb",
+    "term": "loben",
+    "prompt": "to praise",
+    "example": "Die Presse will das Projekt loben.",
+    "explanation": "lobt, hat gelobt"
+  },
+  {
+    "id": "v1952",
+    "module": 12,
+    "type": "verb",
+    "term": "entdecken",
+    "prompt": "to discover",
+    "example": "Touristen wollen die Stadt entdecken.",
+    "explanation": "entdeckt, hat entdeckt"
+  },
+  {
+    "id": "v1953",
+    "module": 12,
+    "type": "verb",
+    "term": "genießen",
+    "prompt": "to enjoy",
+    "example": "Wir wollen den Urlaub genießen.",
+    "explanation": "genießt, hat genossen"
+  },
+  {
+    "id": "v1954",
+    "module": 12,
+    "type": "verb",
+    "term": "erleben",
+    "prompt": "to experience",
+    "example": "Wir wollen ein Abenteuer erleben.",
+    "explanation": "erlebt, hat erlebt"
+  },
+  {
+    "id": "v1955",
+    "module": 12,
+    "type": "verb",
+    "term": "vorausbuchen",
+    "prompt": "to book in advance",
+    "example": "Wir müssen den Flug vorausbuchen.",
+    "explanation": "bucht voraus, hat vorausgebucht"
+  },
+  {
+    "id": "v1956",
+    "module": 12,
+    "type": "verb",
+    "term": "stornieren",
+    "prompt": "to cancel (cancel a booking)",
+    "example": "Sie können das Hotel stornieren.",
+    "explanation": "storniert, hat storniert"
+  },
+  {
+    "id": "v1957",
+    "module": 12,
+    "type": "verb",
+    "term": "investieren",
+    "prompt": "to invest",
+    "example": "Die Firma will in Technik investieren.",
+    "explanation": "investiert, hat investiert"
+  },
+  {
+    "id": "v1958",
+    "module": 12,
+    "type": "verb",
+    "term": "verdienen",
+    "prompt": "to earn",
+    "example": "Sie will mehr Geld verdienen.",
+    "explanation": "verdient, hat verdient"
+  },
+  {
+    "id": "v1959",
+    "module": 12,
+    "type": "verb",
+    "term": "finanzieren",
+    "prompt": "to finance",
+    "example": "Die Eltern wollen das Studium finanzieren.",
+    "explanation": "finanziert, hat finanziert"
+  },
+  {
+    "id": "v1960",
+    "module": 12,
+    "type": "verb",
+    "term": "studieren",
+    "prompt": "to study",
+    "example": "Sie möchte Informatik studieren.",
+    "explanation": "studiert, hat studiert"
+  },
+  {
+    "id": "v1961",
+    "module": 12,
+    "type": "verb",
+    "term": "durchfallen",
+    "prompt": "to fail (fail an exam)",
+    "example": "Niemand möchte durchfallen.",
+    "explanation": "fällt durch, ist durchgefallen"
+  },
+  {
+    "id": "v1962",
+    "module": 12,
+    "type": "verb",
+    "term": "sich einschreiben",
+    "prompt": "to enroll",
+    "example": "Wir müssen uns an der Universität einschreiben.",
+    "explanation": "schreibt sich ein, hat sich eingeschrieben",
+    "example_form": "einschreiben"
+  },
+  {
+    "id": "v1963",
+    "module": 12,
+    "type": "verb",
+    "term": "sich wohlfühlen",
+    "prompt": "to feel comfortable",
+    "example": "Wir wollen uns in der Stadt wohlfühlen.",
+    "explanation": "fühlt sich wohl, hat sich wohlgefühlt",
+    "example_form": "wohlfühlen"
+  },
+  {
+    "id": "v1964",
+    "module": 12,
+    "type": "verb",
+    "term": "sich engagieren",
+    "prompt": "to get involved",
+    "example": "Junge Leute sollen sich engagieren.",
+    "explanation": "engagiert sich, hat sich engagiert",
+    "example_form": "engagieren"
+  },
+  {
+    "id": "v1965",
+    "module": 12,
+    "type": "verb",
+    "term": "sich auseinandersetzen",
+    "prompt": "to deal with (to deal with (reflexive))",
+    "example": "Wir müssen uns mit dem Thema auseinandersetzen.",
+    "explanation": "setzt sich auseinander, hat sich auseinandergesetzt",
+    "example_form": "auseinandersetzen"
+  },
+  {
+    "id": "v1966",
+    "module": 12,
+    "type": "adjective",
+    "term": "sinnvoll",
+    "prompt": "sensible",
+    "example": "Die Maßnahme ist sinnvoll.",
+    "explanation": "sinnvoll (sinnvoller, am sinnvollsten)"
+  },
+  {
+    "id": "v1967",
+    "module": 12,
+    "type": "adjective",
+    "term": "sinnlos",
+    "prompt": "senseless",
+    "example": "Der Streit ist sinnlos.",
+    "explanation": "sinnlos (sinnloser, am sinnlosesten)"
+  },
+  {
+    "id": "v1968",
+    "module": 12,
+    "type": "adjective",
+    "term": "gerecht",
+    "prompt": "fair",
+    "example": "Die Verteilung ist nicht gerecht.",
+    "explanation": "gerecht (gerechter, am gerechtesten)"
+  },
+  {
+    "id": "v1969",
+    "module": 12,
+    "type": "adjective",
+    "term": "ungerecht",
+    "prompt": "unfair",
+    "example": "Das Urteil ist ungerecht.",
+    "explanation": "ungerecht (ungerechter, am ungerechtesten)"
+  },
+  {
+    "id": "v1970",
+    "module": 12,
+    "type": "adjective",
+    "term": "vielfältig",
+    "prompt": "diverse",
+    "example": "Die Stadt ist sehr vielfältig.",
+    "explanation": "vielfältig (vielfältiger, am vielfältigsten)"
+  },
+  {
+    "id": "v1971",
+    "module": 12,
+    "type": "adjective",
+    "term": "kulturell",
+    "prompt": "cultural",
+    "example": "Das kulturelle Angebot ist groß.",
+    "explanation": "kulturell (keine Steigerung)",
+    "example_form": "kulturelle"
+  },
+  {
+    "id": "v1972",
+    "module": 12,
+    "type": "adjective",
+    "term": "politisch",
+    "prompt": "political",
+    "example": "Die politische Lage ist stabil.",
+    "explanation": "politisch (keine Steigerung)",
+    "example_form": "politische"
+  },
+  {
+    "id": "v1973",
+    "module": 12,
+    "type": "adjective",
+    "term": "gesellschaftlich",
+    "prompt": "social",
+    "example": "Die gesellschaftliche Debatte ist wichtig.",
+    "explanation": "gesellschaftlich (keine Steigerung)",
+    "example_form": "gesellschaftliche"
+  },
+  {
+    "id": "v1974",
+    "module": 12,
+    "type": "adjective",
+    "term": "wirtschaftlich",
+    "prompt": "economic",
+    "example": "Die wirtschaftliche Lage ist schwierig.",
+    "explanation": "wirtschaftlich (keine Steigerung)",
+    "example_form": "wirtschaftliche"
+  },
+  {
+    "id": "v1975",
+    "module": 12,
+    "type": "adjective",
+    "term": "technologisch",
+    "prompt": "technological",
+    "example": "Der technologische Fortschritt ist schnell.",
+    "explanation": "technologisch (keine Steigerung)",
+    "example_form": "technologische"
+  },
+  {
+    "id": "v1976",
+    "module": 12,
+    "type": "adjective",
+    "term": "ökologisch",
+    "prompt": "ecological",
+    "example": "Die ökologische Landwirtschaft wächst.",
+    "explanation": "ökologisch (keine Steigerung)",
+    "example_form": "ökologische"
+  },
+  {
+    "id": "v1977",
+    "module": 12,
+    "type": "adjective",
+    "term": "nachhaltig",
+    "prompt": "sustainable",
+    "example": "Die nachhaltige Entwicklung ist das Ziel.",
+    "explanation": "nachhaltig (nachhaltiger, am nachhaltigsten)",
+    "example_form": "nachhaltige"
+  },
+  {
+    "id": "v1978",
+    "module": 12,
+    "type": "adjective",
+    "term": "umweltfreundlich",
+    "prompt": "environmentally friendly",
+    "example": "Der Zug ist umweltfreundlich.",
+    "explanation": "umweltfreundlich (umweltfreundlicher, am umweltfreundlichsten)"
+  },
+  {
+    "id": "v1979",
+    "module": 12,
+    "type": "adjective",
+    "term": "öffentlich",
+    "prompt": "public",
+    "example": "Der öffentliche Verkehr ist günstig.",
+    "explanation": "öffentlich (keine Steigerung)",
+    "example_form": "öffentliche"
+  },
+  {
+    "id": "v1980",
+    "module": 12,
+    "type": "adjective",
+    "term": "privat",
+    "prompt": "private",
+    "example": "Das ist eine private Entscheidung.",
+    "explanation": "privat (privater, am privatesten)",
+    "example_form": "private"
+  },
+  {
+    "id": "v1981",
+    "module": 12,
+    "type": "adjective",
+    "term": "international",
+    "prompt": "international",
+    "example": "Die Konferenz ist international.",
+    "explanation": "international (keine Steigerung)"
+  },
+  {
+    "id": "v1982",
+    "module": 12,
+    "type": "adjective",
+    "term": "regional",
+    "prompt": "regional",
+    "example": "Die Produkte sind regional.",
+    "explanation": "regional (keine Steigerung)"
+  },
+  {
+    "id": "v1983",
+    "module": 12,
+    "type": "adjective",
+    "term": "traditionell",
+    "prompt": "traditional",
+    "example": "Das Fest ist traditionell.",
+    "explanation": "traditionell (traditioneller, am traditionellsten)"
+  },
+  {
+    "id": "v1984",
+    "module": 12,
+    "type": "adjective",
+    "term": "spannend",
+    "prompt": "exciting",
+    "example": "Der Film ist spannend.",
+    "explanation": "spannend (spannender, am spannendsten)"
+  },
+  {
+    "id": "v1985",
+    "module": 12,
+    "type": "adjective",
+    "term": "anspruchsvoll",
+    "prompt": "demanding",
+    "example": "Die Prüfung ist anspruchsvoll.",
+    "explanation": "anspruchsvoll (anspruchsvoller, am anspruchsvollsten)"
+  },
+  {
+    "id": "v1986",
+    "module": 12,
+    "type": "adverb",
+    "term": "weltweit",
+    "prompt": "worldwide",
+    "example": "Das Problem ist weltweit bekannt.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1987",
+    "module": 12,
+    "type": "adverb",
+    "term": "aktuell",
+    "prompt": "currently",
+    "example": "Aktuell läuft eine Umfrage.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1988",
+    "module": 12,
+    "type": "adverb",
+    "term": "derzeit",
+    "prompt": "currently (currently (at present))",
+    "example": "Derzeit ist das Amt geschlossen.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1989",
+    "module": 12,
+    "type": "adverb",
+    "term": "kürzlich",
+    "prompt": "recently",
+    "example": "Kürzlich gab es eine Debatte.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1990",
+    "module": 12,
+    "type": "adverb",
+    "term": "zunehmend",
+    "prompt": "increasingly",
+    "example": "Die Nutzung ist zunehmend digital.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1991",
+    "module": 12,
+    "type": "adverb",
+    "term": "größtenteils",
+    "prompt": "mostly (for the most part)",
+    "example": "Das Publikum ist größtenteils jung.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v1992",
+    "module": 12,
+    "type": "function",
+    "term": "einerseits",
+    "prompt": "on the one hand (on the one hand (connector))",
+    "example": "Einerseits ist es billig, andererseits langsam.",
+    "explanation": "Konnektor"
+  },
+  {
+    "id": "v1993",
+    "module": 12,
+    "type": "function",
+    "term": "andererseits",
+    "prompt": "on the other hand (on the other hand (connector))",
+    "example": "Andererseits ist der Service gut.",
+    "explanation": "Konnektor"
+  },
+  {
+    "id": "v1994",
+    "module": 12,
+    "type": "function",
+    "term": "seitdem",
+    "prompt": "since",
+    "example": "Seitdem ich hier wohne, fühle ich mich wohl.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v1995",
+    "module": 12,
+    "type": "function",
+    "term": "sowohl ... als auch",
+    "prompt": "both ... and",
+    "example": "Das ist sowohl günstig als auch schnell.",
+    "explanation": "Konjunktion",
+    "example_form": "sowohl"
+  },
+  {
+    "id": "v1996",
+    "module": 12,
+    "type": "noun",
+    "term": "die Solidarität",
+    "prompt": "the solidarity",
+    "example": "Die Solidarität im Team ist stark.",
+    "explanation": "die Solidarität, -"
+  },
+  {
+    "id": "v1997",
+    "module": 12,
+    "type": "noun",
+    "term": "der Zusammenhalt",
+    "prompt": "the cohesion",
+    "example": "Der Zusammenhalt in der Gruppe ist groß.",
+    "explanation": "der Zusammenhalt, -"
+  },
+  {
+    "id": "v1998",
+    "module": 12,
+    "type": "noun",
+    "term": "der Austausch",
+    "prompt": "the exchange",
+    "example": "Der Austausch der Erfahrungen hilft.",
+    "explanation": "der Austausch, -e"
+  },
+  {
+    "id": "v1999",
+    "module": 12,
+    "type": "noun",
+    "term": "das Studium",
+    "prompt": "the studies",
+    "example": "Das Studium dauert fünf Jahre.",
+    "explanation": "das Studium, Studien"
+  },
+  {
+    "id": "v2000",
+    "module": 12,
+    "type": "noun",
+    "term": "die Bewerbungsfrist",
+    "prompt": "the application deadline",
+    "example": "Die Bewerbungsfrist endet im Mai.",
+    "explanation": "die Bewerbungsfrist, -en"
+  }
+]

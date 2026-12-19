@@ -1,0 +1,1546 @@
+[
+  {
+    "id": "v0669",
+    "module": 5,
+    "type": "noun",
+    "term": "die Höflichkeit",
+    "prompt": "the politeness",
+    "example": "Die Höflichkeit im Umgang ist wichtig.",
+    "explanation": "die Höflichkeit, -en"
+  },
+  {
+    "id": "v0670",
+    "module": 5,
+    "type": "noun",
+    "term": "die Gewohnheit",
+    "prompt": "the habit",
+    "example": "Die Gewohnheit ändert sich langsam.",
+    "explanation": "die Gewohnheit, -en"
+  },
+  {
+    "id": "v0671",
+    "module": 5,
+    "type": "noun",
+    "term": "die Routine",
+    "prompt": "the routine",
+    "example": "Die Routine am Morgen hilft mir.",
+    "explanation": "die Routine, -n"
+  },
+  {
+    "id": "v0672",
+    "module": 5,
+    "type": "noun",
+    "term": "der Alltag",
+    "prompt": "the everyday life",
+    "example": "Der Alltag ist oft stressig.",
+    "explanation": "der Alltag, -e"
+  },
+  {
+    "id": "v0673",
+    "module": 5,
+    "type": "noun",
+    "term": "der Tagesablauf",
+    "prompt": "the daily routine",
+    "example": "Der Tagesablauf ist gut organisiert.",
+    "explanation": "der Tagesablauf, ¨-e"
+  },
+  {
+    "id": "v0674",
+    "module": 5,
+    "type": "noun",
+    "term": "der Wecker",
+    "prompt": "the alarm clock",
+    "example": "Der Wecker klingelt um sechs Uhr.",
+    "explanation": "der Wecker, -"
+  },
+  {
+    "id": "v0675",
+    "module": 5,
+    "type": "noun",
+    "term": "das Frühstück",
+    "prompt": "the breakfast",
+    "example": "Das Frühstück ist fertig.",
+    "explanation": "das Frühstück, -"
+  },
+  {
+    "id": "v0676",
+    "module": 5,
+    "type": "noun",
+    "term": "die Zahnbürste",
+    "prompt": "the toothbrush",
+    "example": "Die Zahnbürste ist elektrisch.",
+    "explanation": "die Zahnbürste, -n"
+  },
+  {
+    "id": "v0677",
+    "module": 5,
+    "type": "noun",
+    "term": "die Zahnpasta",
+    "prompt": "the toothpaste",
+    "example": "Die Zahnpasta ist fast leer.",
+    "explanation": "die Zahnpasta, -s"
+  },
+  {
+    "id": "v0678",
+    "module": 5,
+    "type": "noun",
+    "term": "die Seife",
+    "prompt": "the soap",
+    "example": "Die Seife liegt am Waschbecken.",
+    "explanation": "die Seife, -n"
+  },
+  {
+    "id": "v0679",
+    "module": 5,
+    "type": "noun",
+    "term": "das Handtuch",
+    "prompt": "the towel",
+    "example": "Das Handtuch hängt am Haken.",
+    "explanation": "das Handtuch, ¨-er"
+  },
+  {
+    "id": "v0680",
+    "module": 5,
+    "type": "noun",
+    "term": "die Kleidung",
+    "prompt": "the clothing",
+    "example": "Die Kleidung muss noch gewaschen werden.",
+    "explanation": "die Kleidung, -"
+  },
+  {
+    "id": "v0681",
+    "module": 5,
+    "type": "noun",
+    "term": "das Hemd",
+    "prompt": "the shirt",
+    "example": "Das Hemd ist zu klein.",
+    "explanation": "das Hemd, -en"
+  },
+  {
+    "id": "v0682",
+    "module": 5,
+    "type": "noun",
+    "term": "die Hose",
+    "prompt": "the trousers",
+    "example": "Die Hose passt gut.",
+    "explanation": "die Hose, -n"
+  },
+  {
+    "id": "v0683",
+    "module": 5,
+    "type": "noun",
+    "term": "die Jacke",
+    "prompt": "the jacket",
+    "example": "Die Jacke hängt im Schrank.",
+    "explanation": "die Jacke, -n"
+  },
+  {
+    "id": "v0684",
+    "module": 5,
+    "type": "noun",
+    "term": "der Mantel",
+    "prompt": "the coat",
+    "example": "Der Mantel ist zu warm.",
+    "explanation": "der Mantel, ¨-"
+  },
+  {
+    "id": "v0685",
+    "module": 5,
+    "type": "noun",
+    "term": "der Schuh",
+    "prompt": "the shoe",
+    "example": "Der Schuh ist zu eng.",
+    "explanation": "der Schuh, -e"
+  },
+  {
+    "id": "v0686",
+    "module": 5,
+    "type": "noun",
+    "term": "die Socke",
+    "prompt": "the sock",
+    "example": "Die Socke ist verloren.",
+    "explanation": "die Socke, -n"
+  },
+  {
+    "id": "v0687",
+    "module": 5,
+    "type": "noun",
+    "term": "der Kaffeeautomat",
+    "prompt": "the coffee machine",
+    "example": "Der Kaffeeautomat ist kaputt.",
+    "explanation": "der Kaffeeautomat, -en"
+  },
+  {
+    "id": "v0688",
+    "module": 5,
+    "type": "noun",
+    "term": "das Spülbecken",
+    "prompt": "the sink (kitchen sink basin)",
+    "example": "Das Spülbecken ist voller Geschirr.",
+    "explanation": "das Spülbecken, -"
+  },
+  {
+    "id": "v0689",
+    "module": 5,
+    "type": "noun",
+    "term": "der Mülleimer",
+    "prompt": "the trash can",
+    "example": "Der Mülleimer muss geleert werden.",
+    "explanation": "der Mülleimer, -"
+  },
+  {
+    "id": "v0690",
+    "module": 5,
+    "type": "noun",
+    "term": "die Wäsche",
+    "prompt": "the laundry",
+    "example": "Die Wäsche trocknet auf dem Balkon.",
+    "explanation": "die Wäsche, -"
+  },
+  {
+    "id": "v0691",
+    "module": 5,
+    "type": "noun",
+    "term": "der Wäschekorb",
+    "prompt": "the laundry basket",
+    "example": "Der Wäschekorb steht im Bad.",
+    "explanation": "der Wäschekorb, ¨-e"
+  },
+  {
+    "id": "v0692",
+    "module": 5,
+    "type": "noun",
+    "term": "die E-Mail",
+    "prompt": "the email",
+    "example": "Die E-Mail ist angekommen.",
+    "explanation": "die E-Mail, -s"
+  },
+  {
+    "id": "v0693",
+    "module": 5,
+    "type": "noun",
+    "term": "der Betreff",
+    "prompt": "the subject line",
+    "example": "Der Betreff fehlt in der E-Mail.",
+    "explanation": "der Betreff, -e"
+  },
+  {
+    "id": "v0694",
+    "module": 5,
+    "type": "noun",
+    "term": "die Anrede",
+    "prompt": "the salutation",
+    "example": "Die Anrede passt zur formellen E-Mail.",
+    "explanation": "die Anrede, -n"
+  },
+  {
+    "id": "v0695",
+    "module": 5,
+    "type": "noun",
+    "term": "die Grußformel",
+    "prompt": "the closing phrase",
+    "example": "Die Grußformel steht am Ende.",
+    "explanation": "die Grußformel, -n"
+  },
+  {
+    "id": "v0696",
+    "module": 5,
+    "type": "noun",
+    "term": "der Anhang",
+    "prompt": "the attachment",
+    "example": "Der Anhang ist zu groß.",
+    "explanation": "der Anhang, ¨-e"
+  },
+  {
+    "id": "v0697",
+    "module": 5,
+    "type": "noun",
+    "term": "die Anlage",
+    "prompt": "the attachment / enclosure",
+    "example": "Die Anlage enthält den Lebenslauf.",
+    "explanation": "die Anlage, -n"
+  },
+  {
+    "id": "v0698",
+    "module": 5,
+    "type": "noun",
+    "term": "der Entwurf",
+    "prompt": "the draft",
+    "example": "Der Entwurf ist noch nicht fertig.",
+    "explanation": "der Entwurf, ¨-e"
+  },
+  {
+    "id": "v0699",
+    "module": 5,
+    "type": "noun",
+    "term": "der Text",
+    "prompt": "the text",
+    "example": "Der Text ist zu lang.",
+    "explanation": "der Text, -e"
+  },
+  {
+    "id": "v0700",
+    "module": 5,
+    "type": "noun",
+    "term": "der Absatz",
+    "prompt": "the paragraph",
+    "example": "Der Absatz ist sehr lang.",
+    "explanation": "der Absatz, ¨-e"
+  },
+  {
+    "id": "v0701",
+    "module": 5,
+    "type": "noun",
+    "term": "die Formulierung",
+    "prompt": "the wording",
+    "example": "Die Formulierung klingt höflich.",
+    "explanation": "die Formulierung, -en"
+  },
+  {
+    "id": "v0702",
+    "module": 5,
+    "type": "noun",
+    "term": "die Bitte",
+    "prompt": "the request",
+    "example": "Die Bitte um Hilfe ist verständlich.",
+    "explanation": "die Bitte, -n"
+  },
+  {
+    "id": "v0703",
+    "module": 5,
+    "type": "noun",
+    "term": "der Dank",
+    "prompt": "the thanks",
+    "example": "Der Dank gilt dem ganzen Team.",
+    "explanation": "der Dank, -"
+  },
+  {
+    "id": "v0704",
+    "module": 5,
+    "type": "noun",
+    "term": "die Entschuldigung",
+    "prompt": "the apology",
+    "example": "Die Entschuldigung kam sofort.",
+    "explanation": "die Entschuldigung, -en"
+  },
+  {
+    "id": "v0705",
+    "module": 5,
+    "type": "noun",
+    "term": "der Gruß",
+    "prompt": "the greeting",
+    "example": "Der Gruß am Anfang ist freundlich.",
+    "explanation": "der Gruß, ¨-e"
+  },
+  {
+    "id": "v0706",
+    "module": 5,
+    "type": "noun",
+    "term": "die Information",
+    "prompt": "the information",
+    "example": "Die Information im Brief ist wichtig.",
+    "explanation": "die Information, -en"
+  },
+  {
+    "id": "v0707",
+    "module": 5,
+    "type": "noun",
+    "term": "die Mitteilung",
+    "prompt": "the notice",
+    "example": "Die Mitteilung hängt am schwarzen Brett.",
+    "explanation": "die Mitteilung, -en"
+  },
+  {
+    "id": "v0708",
+    "module": 5,
+    "type": "noun",
+    "term": "die Anfrage",
+    "prompt": "the inquiry",
+    "example": "Die Anfrage ist dringend.",
+    "explanation": "die Anfrage, -n"
+  },
+  {
+    "id": "v0709",
+    "module": 5,
+    "type": "noun",
+    "term": "die Bestellung",
+    "prompt": "the order",
+    "example": "Die Bestellung ist noch nicht bestätigt.",
+    "explanation": "die Bestellung, -en"
+  },
+  {
+    "id": "v0710",
+    "module": 5,
+    "type": "noun",
+    "term": "die Lieferung",
+    "prompt": "the delivery",
+    "example": "Die Lieferung kommt am Freitag.",
+    "explanation": "die Lieferung, -en"
+  },
+  {
+    "id": "v0711",
+    "module": 5,
+    "type": "noun",
+    "term": "die Sendung",
+    "prompt": "the parcel",
+    "example": "Die Sendung ist unterwegs.",
+    "explanation": "die Sendung, -en"
+  },
+  {
+    "id": "v0712",
+    "module": 5,
+    "type": "noun",
+    "term": "die Briefmarke",
+    "prompt": "the stamp (postage stamp)",
+    "example": "Die Briefmarke fehlt auf dem Umschlag.",
+    "explanation": "die Briefmarke, -n"
+  },
+  {
+    "id": "v0713",
+    "module": 5,
+    "type": "noun",
+    "term": "der Umschlag",
+    "prompt": "the envelope",
+    "example": "Der Umschlag ist schon frankiert.",
+    "explanation": "der Umschlag, ¨-"
+  },
+  {
+    "id": "v0714",
+    "module": 5,
+    "type": "noun",
+    "term": "die Postleitzahl",
+    "prompt": "the postal code",
+    "example": "Die Postleitzahl steht auf dem Brief.",
+    "explanation": "die Postleitzahl, -en"
+  },
+  {
+    "id": "v0715",
+    "module": 5,
+    "type": "noun",
+    "term": "der Briefkasten",
+    "prompt": "the mailbox",
+    "example": "Der Briefkasten ist unten am Haus.",
+    "explanation": "der Briefkasten, ¨-"
+  },
+  {
+    "id": "v0716",
+    "module": 5,
+    "type": "noun",
+    "term": "das Paket",
+    "prompt": "the parcel (package)",
+    "example": "Das Paket kann in der Filiale abgeholt werden.",
+    "explanation": "das Paket, -e"
+  },
+  {
+    "id": "v0717",
+    "module": 5,
+    "type": "noun",
+    "term": "die Filiale",
+    "prompt": "the branch",
+    "example": "Die Filiale schließt um 18 Uhr.",
+    "explanation": "die Filiale, -n"
+  },
+  {
+    "id": "v0718",
+    "module": 5,
+    "type": "noun",
+    "term": "die Post",
+    "prompt": "the post office",
+    "example": "Die Post hat heute lange geöffnet.",
+    "explanation": "die Post, -"
+  },
+  {
+    "id": "v0719",
+    "module": 5,
+    "type": "noun",
+    "term": "die Bank",
+    "prompt": "the bank",
+    "example": "Die Bank ruft den Kunden an.",
+    "explanation": "die Bank, -en"
+  },
+  {
+    "id": "v0720",
+    "module": 5,
+    "type": "noun",
+    "term": "der Schalter",
+    "prompt": "the counter",
+    "example": "Der Schalter für Kredite ist rechts.",
+    "explanation": "der Schalter, -"
+  },
+  {
+    "id": "v0721",
+    "module": 5,
+    "type": "noun",
+    "term": "die Karte",
+    "prompt": "the card",
+    "example": "Die Karte ist gesperrt.",
+    "explanation": "die Karte, -n"
+  },
+  {
+    "id": "v0722",
+    "module": 5,
+    "type": "noun",
+    "term": "die Geheimzahl",
+    "prompt": "the PIN",
+    "example": "Die Geheimzahl darf niemand erfahren.",
+    "explanation": "die Geheimzahl, -en"
+  },
+  {
+    "id": "v0723",
+    "module": 5,
+    "type": "noun",
+    "term": "der Code",
+    "prompt": "the code",
+    "example": "Der Code ist nicht mehr gültig.",
+    "explanation": "der Code, -s"
+  },
+  {
+    "id": "v0724",
+    "module": 5,
+    "type": "noun",
+    "term": "der Antrag",
+    "prompt": "the application (formal application)",
+    "example": "Der Antrag ist eingegangen.",
+    "explanation": "der Antrag, ¨-e"
+  },
+  {
+    "id": "v0725",
+    "module": 5,
+    "type": "noun",
+    "term": "die Gebühr",
+    "prompt": "the fee",
+    "example": "Die Gebühr ist in der Tabelle angegeben.",
+    "explanation": "die Gebühr, -en"
+  },
+  {
+    "id": "v0726",
+    "module": 5,
+    "type": "noun",
+    "term": "der Kredit",
+    "prompt": "the loan",
+    "example": "Der Kredit wird monatlich getilgt.",
+    "explanation": "der Kredit, -e"
+  },
+  {
+    "id": "v0727",
+    "module": 5,
+    "type": "noun",
+    "term": "die Zinsen",
+    "prompt": "the interest",
+    "example": "Die Zinsen sind sehr niedrig.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0728",
+    "module": 5,
+    "type": "noun",
+    "term": "der Dauerauftrag",
+    "prompt": "the standing order",
+    "example": "Der Dauerauftrag zahlt die Miete.",
+    "explanation": "der Dauerauftrag, ¨-e"
+  },
+  {
+    "id": "v0729",
+    "module": 5,
+    "type": "noun",
+    "term": "der Kontoauszug",
+    "prompt": "the bank statement",
+    "example": "Der Kontoauszug kommt jeden Monat.",
+    "explanation": "der Kontoauszug, ¨-e"
+  },
+  {
+    "id": "v0730",
+    "module": 5,
+    "type": "noun",
+    "term": "der Kundenservice",
+    "prompt": "the customer service",
+    "example": "Der Kundenservice antwortet schnell.",
+    "explanation": "der Kundenservice, -"
+  },
+  {
+    "id": "v0731",
+    "module": 5,
+    "type": "noun",
+    "term": "die Hotline",
+    "prompt": "the hotline",
+    "example": "Die Hotline ist rund um die Uhr besetzt.",
+    "explanation": "die Hotline, -s"
+  },
+  {
+    "id": "v0732",
+    "module": 5,
+    "type": "noun",
+    "term": "der Mitarbeiter",
+    "prompt": "the employee",
+    "example": "Der Mitarbeiter prüft bitte die Daten.",
+    "explanation": "der Mitarbeiter, -"
+  },
+  {
+    "id": "v0733",
+    "module": 5,
+    "type": "noun",
+    "term": "der Kunde",
+    "prompt": "the customer",
+    "example": "Der Kunde hat eine Frage.",
+    "explanation": "der Kunde, -n"
+  },
+  {
+    "id": "v0734",
+    "module": 5,
+    "type": "noun",
+    "term": "die Kundin",
+    "prompt": "the customer (female)",
+    "example": "Die Kundin braucht eine Bestätigung.",
+    "explanation": "die Kundin, -nen"
+  },
+  {
+    "id": "v0735",
+    "module": 5,
+    "type": "noun",
+    "term": "der Service",
+    "prompt": "the service",
+    "example": "Der Service ist freundlich.",
+    "explanation": "der Service, -"
+  },
+  {
+    "id": "v0736",
+    "module": 5,
+    "type": "noun",
+    "term": "das Konto",
+    "prompt": "the account",
+    "example": "Das Konto ist neu eröffnet.",
+    "explanation": "das Konto, -en"
+  },
+  {
+    "id": "v0737",
+    "module": 5,
+    "type": "noun",
+    "term": "die Bankverbindung",
+    "prompt": "the bank details",
+    "example": "Die Bankverbindung muss aktuell sein.",
+    "explanation": "die Bankverbindung, -en"
+  },
+  {
+    "id": "v0738",
+    "module": 5,
+    "type": "noun",
+    "term": "die Geldbörse",
+    "prompt": "the wallet",
+    "example": "Die Geldbörse ist im Rucksack.",
+    "explanation": "die Geldbörse, -n"
+  },
+  {
+    "id": "v0739",
+    "module": 5,
+    "type": "noun",
+    "term": "der Rucksack",
+    "prompt": "the backpack",
+    "example": "Der Rucksack ist schwer.",
+    "explanation": "der Rucksack, ¨-e"
+  },
+  {
+    "id": "v0740",
+    "module": 5,
+    "type": "noun",
+    "term": "die Tasche",
+    "prompt": "the bag",
+    "example": "Die Tasche steht neben der Tür.",
+    "explanation": "die Tasche, -n"
+  },
+  {
+    "id": "v0741",
+    "module": 5,
+    "type": "phrase",
+    "term": "danke schön",
+    "prompt": "thank you very much",
+    "example": "Danke schön für die schnelle Antwort.",
+    "explanation": "Höflichkeitsformel"
+  },
+  {
+    "id": "v0742",
+    "module": 5,
+    "type": "phrase",
+    "term": "bitte sehr",
+    "prompt": "you're welcome",
+    "example": "Bitte sehr, gern geschehen.",
+    "explanation": "Höflichkeitsformel"
+  },
+  {
+    "id": "v0743",
+    "module": 5,
+    "type": "phrase",
+    "term": "könnten Sie",
+    "prompt": "could you",
+    "example": "Könnten Sie mir bitte helfen?",
+    "explanation": "Höfliche Bitte"
+  },
+  {
+    "id": "v0744",
+    "module": 5,
+    "type": "phrase",
+    "term": "würden Sie",
+    "prompt": "would you",
+    "example": "Würden Sie das Formular prüfen?",
+    "explanation": "Höfliche Bitte"
+  },
+  {
+    "id": "v0745",
+    "module": 5,
+    "type": "phrase",
+    "term": "ich hätte eine Bitte",
+    "prompt": "I would have a request",
+    "example": "Ich hätte eine Bitte an Sie.",
+    "explanation": "Formelle Redemittel"
+  },
+  {
+    "id": "v0746",
+    "module": 5,
+    "type": "phrase",
+    "term": "es wäre nett",
+    "prompt": "it would be nice",
+    "example": "Es wäre nett, wenn Sie mir schreiben.",
+    "explanation": "Formelle Redemittel"
+  },
+  {
+    "id": "v0747",
+    "module": 5,
+    "type": "phrase",
+    "term": "ich bedanke mich",
+    "prompt": "I would like to thank you",
+    "example": "Ich bedanke mich für Ihre Hilfe.",
+    "explanation": "Formelle Redemittel"
+  },
+  {
+    "id": "v0748",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich bedanken",
+    "prompt": "to thank",
+    "example": "Wir wollen uns herzlich bedanken.",
+    "explanation": "reflexiv + bei/für",
+    "example_form": "bedanken"
+  },
+  {
+    "id": "v0749",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich entschuldigen",
+    "prompt": "to apologize",
+    "example": "Ich muss mich für die Verspätung entschuldigen.",
+    "explanation": "reflexiv + für",
+    "example_form": "entschuldigen"
+  },
+  {
+    "id": "v0750",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich verabschieden",
+    "prompt": "to say goodbye",
+    "example": "Wir müssen uns noch verabschieden.",
+    "explanation": "reflexiv",
+    "example_form": "verabschieden"
+  },
+  {
+    "id": "v0751",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich vorstellen",
+    "prompt": "to introduce oneself",
+    "example": "Ich möchte mich kurz vorstellen.",
+    "explanation": "reflexiv",
+    "example_form": "vorstellen"
+  },
+  {
+    "id": "v0752",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich melden",
+    "prompt": "to get in touch / report",
+    "example": "Bitte melden Sie sich bei mir.",
+    "explanation": "reflexiv",
+    "example_form": "melden"
+  },
+  {
+    "id": "v0753",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich informieren",
+    "prompt": "to find out",
+    "example": "Wir müssen uns über die Öffnungszeiten informieren.",
+    "explanation": "reflexiv + über",
+    "example_form": "informieren"
+  },
+  {
+    "id": "v0754",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich erkundigen",
+    "prompt": "to inquire",
+    "example": "Ich möchte mich nach dem Preis erkundigen.",
+    "explanation": "reflexiv + bei/nach",
+    "example_form": "erkundigen"
+  },
+  {
+    "id": "v0755",
+    "module": 5,
+    "type": "phrase",
+    "term": "zur Kenntnis nehmen",
+    "prompt": "to take note of",
+    "example": "Bitte zur Kenntnis nehmen, dass die Frist endet.",
+    "explanation": "formelle Redemittel"
+  },
+  {
+    "id": "v0756",
+    "module": 5,
+    "type": "phrase",
+    "term": "in Kenntnis setzen",
+    "prompt": "to inform (formally notify)",
+    "example": "Wir müssen die Kunden in Kenntnis setzen.",
+    "explanation": "formelle Redemittel"
+  },
+  {
+    "id": "v0757",
+    "module": 5,
+    "type": "phrase",
+    "term": "einen Termin ausmachen",
+    "prompt": "to arrange an appointment (make an appointment (informal))",
+    "example": "Wir können einen Termin ausmachen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0758",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich bedanken für",
+    "prompt": "to thank for",
+    "example": "Wir möchten uns für die Unterstützung bedanken.",
+    "explanation": "Redemittel",
+    "example_form": "bedanken"
+  },
+  {
+    "id": "v0759",
+    "module": 5,
+    "type": "phrase",
+    "term": "mit freundlichen Grüßen",
+    "prompt": "kind regards",
+    "example": "Mit freundlichen Grüßen, Ihr Team.",
+    "explanation": "E-Mail-Grußformel"
+  },
+  {
+    "id": "v0760",
+    "module": 5,
+    "type": "phrase",
+    "term": "Sehr geehrte Damen und Herren",
+    "prompt": "Dear Sir or Madam",
+    "example": "Sehr geehrte Damen und Herren, ich schreibe wegen meines Antrags.",
+    "explanation": "Formelle Anrede"
+  },
+  {
+    "id": "v0761",
+    "module": 5,
+    "type": "phrase",
+    "term": "ich schreibe wegen",
+    "prompt": "I am writing regarding",
+    "example": "Ich schreibe wegen meiner Bestellung.",
+    "explanation": "Formelle E-Mail"
+  },
+  {
+    "id": "v0762",
+    "module": 5,
+    "type": "phrase",
+    "term": "vielen Dank im Voraus",
+    "prompt": "thank you in advance",
+    "example": "Vielen Dank im Voraus für Ihre Hilfe.",
+    "explanation": "Formelle E-Mail"
+  },
+  {
+    "id": "v0763",
+    "module": 5,
+    "type": "phrase",
+    "term": "ich freue mich auf Ihre Antwort",
+    "prompt": "I look forward to your reply",
+    "example": "Ich freue mich auf Ihre Antwort.",
+    "explanation": "Formelle E-Mail"
+  },
+  {
+    "id": "v0764",
+    "module": 5,
+    "type": "verb",
+    "term": "sich gewöhnen",
+    "prompt": "to get used to",
+    "example": "Wir müssen uns an den Alltag gewöhnen.",
+    "explanation": "gewöhnt sich, hat sich gewöhnt",
+    "example_form": "gewöhnen"
+  },
+  {
+    "id": "v0765",
+    "module": 5,
+    "type": "verb",
+    "term": "sich waschen",
+    "prompt": "to wash oneself",
+    "example": "Ich muss mich noch waschen.",
+    "explanation": "wäscht sich, hat sich gewaschen",
+    "example_form": "waschen"
+  },
+  {
+    "id": "v0766",
+    "module": 5,
+    "type": "verb",
+    "term": "sich anziehen",
+    "prompt": "to get dressed",
+    "example": "Die Kinder sollen sich anziehen.",
+    "explanation": "zieht sich an, hat sich angezogen",
+    "example_form": "anziehen"
+  },
+  {
+    "id": "v0767",
+    "module": 5,
+    "type": "verb",
+    "term": "sich ausziehen",
+    "prompt": "to undress",
+    "example": "Der Patient muss sich ausziehen.",
+    "explanation": "zieht sich aus, hat sich ausgezogen",
+    "example_form": "ausziehen"
+  },
+  {
+    "id": "v0768",
+    "module": 5,
+    "type": "verb",
+    "term": "sich duschen",
+    "prompt": "to shower",
+    "example": "Ich möchte mich kurz duschen.",
+    "explanation": "duscht sich, hat sich geduscht",
+    "example_form": "duschen"
+  },
+  {
+    "id": "v0769",
+    "module": 5,
+    "type": "verb",
+    "term": "sich rasieren",
+    "prompt": "to shave",
+    "example": "Er will sich heute rasieren.",
+    "explanation": "rasiert sich, hat sich rasiert",
+    "example_form": "rasieren"
+  },
+  {
+    "id": "v0770",
+    "module": 5,
+    "type": "verb",
+    "term": "sich setzen",
+    "prompt": "to sit down",
+    "example": "Bitte setzen Sie sich.",
+    "explanation": "setzt sich, hat sich gesetzt",
+    "example_form": "setzen"
+  },
+  {
+    "id": "v0771",
+    "module": 5,
+    "type": "verb",
+    "term": "sich erheben",
+    "prompt": "to rise / stand up (formal)",
+    "example": "Der Patient will sich erheben.",
+    "explanation": "erhebt sich, hat sich erhoben"
+  },
+  {
+    "id": "v0772",
+    "module": 5,
+    "type": "verb",
+    "term": "sich beeilen",
+    "prompt": "to hurry",
+    "example": "Wir müssen uns beeilen.",
+    "explanation": "beeilt sich, hat sich beeilt",
+    "example_form": "beeilen"
+  },
+  {
+    "id": "v0773",
+    "module": 5,
+    "type": "verb",
+    "term": "sich ausruhen",
+    "prompt": "to rest (rest oneself)",
+    "example": "Du solltest dich ausruhen.",
+    "explanation": "ruht sich aus, hat sich ausgeruht",
+    "example_form": "ausruhen"
+  },
+  {
+    "id": "v0774",
+    "module": 5,
+    "type": "verb",
+    "term": "sich erholen",
+    "prompt": "to recover",
+    "example": "Wir wollen uns im Urlaub erholen.",
+    "explanation": "erholt sich, hat sich erholt",
+    "example_form": "erholen"
+  },
+  {
+    "id": "v0775",
+    "module": 5,
+    "type": "verb",
+    "term": "sich kümmern",
+    "prompt": "to take care",
+    "example": "Wir sollen uns um die Bestellung kümmern.",
+    "explanation": "kümmert sich, hat sich gekümmert",
+    "example_form": "kümmern"
+  },
+  {
+    "id": "v0776",
+    "module": 5,
+    "type": "verb",
+    "term": "sich interessieren",
+    "prompt": "to be interested",
+    "example": "Sie müssen sich für die Stelle interessieren.",
+    "explanation": "interessiert sich, hat sich interessiert",
+    "example_form": "interessieren"
+  },
+  {
+    "id": "v0777",
+    "module": 5,
+    "type": "verb",
+    "term": "sich erinnern",
+    "prompt": "to remember (sich an + Akkusativ)",
+    "example": "Wir können uns an den Termin erinnern.",
+    "explanation": "erinnert sich, hat sich erinnert",
+    "example_form": "erinnern"
+  },
+  {
+    "id": "v0778",
+    "module": 5,
+    "type": "verb",
+    "term": "sich entscheiden",
+    "prompt": "to decide (make up one's mind)",
+    "example": "Wir müssen uns heute entscheiden.",
+    "explanation": "entscheidet sich, hat sich entschieden",
+    "example_form": "entscheiden"
+  },
+  {
+    "id": "v0779",
+    "module": 5,
+    "type": "verb",
+    "term": "sich treffen",
+    "prompt": "to meet",
+    "example": "Wir wollen uns um acht Uhr treffen.",
+    "explanation": "trifft sich, hat sich getroffen",
+    "example_form": "treffen"
+  },
+  {
+    "id": "v0780",
+    "module": 5,
+    "type": "verb",
+    "term": "sich unterhalten",
+    "prompt": "to chat",
+    "example": "Wir können uns beim Kaffee unterhalten.",
+    "explanation": "unterhält sich, hat sich unterhalten",
+    "example_form": "unterhalten"
+  },
+  {
+    "id": "v0781",
+    "module": 5,
+    "type": "verb",
+    "term": "sich verstehen",
+    "prompt": "to get along",
+    "example": "Die Kollegen sollen sich gut verstehen.",
+    "explanation": "versteht sich, hat sich verstanden",
+    "example_form": "verstehen"
+  },
+  {
+    "id": "v0782",
+    "module": 5,
+    "type": "verb",
+    "term": "sich streiten",
+    "prompt": "to argue",
+    "example": "Wir müssen uns nicht ständig streiten.",
+    "explanation": "streitet sich, hat sich gestritten",
+    "example_form": "streiten"
+  },
+  {
+    "id": "v0783",
+    "module": 5,
+    "type": "verb",
+    "term": "sich umziehen",
+    "prompt": "to change clothes",
+    "example": "Ich möchte mich schnell umziehen.",
+    "explanation": "zieht sich um, hat sich umgezogen",
+    "example_form": "umziehen"
+  },
+  {
+    "id": "v0784",
+    "module": 5,
+    "type": "verb",
+    "term": "sich hinlegen",
+    "prompt": "to lie down",
+    "example": "Er will sich kurz hinlegen.",
+    "explanation": "legt sich hin, hat sich hingelegt",
+    "example_form": "hinlegen"
+  },
+  {
+    "id": "v0785",
+    "module": 5,
+    "type": "verb",
+    "term": "sich hinsetzen",
+    "prompt": "to sit down (sit down (colloquial))",
+    "example": "Bitte hinsetzen und warten.",
+    "explanation": "setzt sich hin, hat sich hingesetzt",
+    "example_form": "hinsetzen"
+  },
+  {
+    "id": "v0786",
+    "module": 5,
+    "type": "verb",
+    "term": "sich aufsetzen",
+    "prompt": "to sit up",
+    "example": "Der Patient soll sich aufsetzen.",
+    "explanation": "setzt sich auf, hat sich aufgesetzt",
+    "example_form": "aufsetzen"
+  },
+  {
+    "id": "v0787",
+    "module": 5,
+    "type": "verb",
+    "term": "wegräumen",
+    "prompt": "to put away",
+    "example": "Bitte die Sachen wegräumen.",
+    "explanation": "räumt weg, hat weggeräumt"
+  },
+  {
+    "id": "v0788",
+    "module": 5,
+    "type": "verb",
+    "term": "sich fertig machen",
+    "prompt": "to get ready",
+    "example": "Wir müssen uns fertig machen.",
+    "explanation": "macht sich fertig, hat sich fertig gemacht",
+    "example_form": "fertig machen"
+  },
+  {
+    "id": "v0789",
+    "module": 5,
+    "type": "verb",
+    "term": "sich ausdenken",
+    "prompt": "to think up",
+    "example": "Wir sollen uns einen Plan ausdenken.",
+    "explanation": "denkt sich aus, hat sich ausgedacht",
+    "example_form": "ausdenken"
+  },
+  {
+    "id": "v0790",
+    "module": 5,
+    "type": "verb",
+    "term": "sich überlegen",
+    "prompt": "to think over",
+    "example": "Ich will mir das noch überlegen.",
+    "explanation": "überlegt sich, hat sich überlegt",
+    "example_form": "überlegen"
+  },
+  {
+    "id": "v0791",
+    "module": 5,
+    "type": "verb",
+    "term": "sich vornehmen",
+    "prompt": "to plan / resolve",
+    "example": "Wir nehmen uns vor, pünktlich zu sein.",
+    "explanation": "nimmt sich vor, hat sich vorgenommen",
+    "example_form": "nehmen uns vor"
+  },
+  {
+    "id": "v0792",
+    "module": 5,
+    "type": "phrase",
+    "term": "sich gewöhnen an",
+    "prompt": "to get used to something (an + Akkusativ)",
+    "example": "Wir müssen uns an die neue Software gewöhnen.",
+    "explanation": "Redemittel",
+    "example_form": "gewöhnen"
+  },
+  {
+    "id": "v0793",
+    "module": 5,
+    "type": "verb",
+    "term": "beantworten",
+    "prompt": "to answer (answer a question)",
+    "example": "Wir müssen die Anfrage schnell beantworten.",
+    "explanation": "beantwortet, hat beantwortet"
+  },
+  {
+    "id": "v0794",
+    "module": 5,
+    "type": "verb",
+    "term": "weiterleiten",
+    "prompt": "to forward",
+    "example": "Die Kollegin soll die Mail weiterleiten.",
+    "explanation": "leitet weiter, hat weitergeleitet"
+  },
+  {
+    "id": "v0795",
+    "module": 5,
+    "type": "verb",
+    "term": "anhängen",
+    "prompt": "to attach",
+    "example": "Bitte den Lebenslauf anhängen.",
+    "explanation": "hängt an, hat angehängt"
+  },
+  {
+    "id": "v0796",
+    "module": 5,
+    "type": "verb",
+    "term": "abholen",
+    "prompt": "to pick up",
+    "example": "Ich will das Paket abholen.",
+    "explanation": "holt ab, hat abgeholt"
+  },
+  {
+    "id": "v0797",
+    "module": 5,
+    "type": "verb",
+    "term": "einwerfen",
+    "prompt": "to drop in",
+    "example": "Bitte den Brief in den Kasten einwerfen.",
+    "explanation": "wirft ein, hat eingeworfen"
+  },
+  {
+    "id": "v0798",
+    "module": 5,
+    "type": "verb",
+    "term": "frankieren",
+    "prompt": "to stamp",
+    "example": "Wir müssen den Umschlag frankieren.",
+    "explanation": "frankiert, hat frankiert"
+  },
+  {
+    "id": "v0799",
+    "module": 5,
+    "type": "verb",
+    "term": "ausdrucken",
+    "prompt": "to print out",
+    "example": "Bitte das Formular ausdrucken.",
+    "explanation": "druckt aus, hat ausgedruckt"
+  },
+  {
+    "id": "v0800",
+    "module": 5,
+    "type": "verb",
+    "term": "kopieren",
+    "prompt": "to copy",
+    "example": "Sie sollen den Ausweis kopieren.",
+    "explanation": "kopiert, hat kopiert"
+  },
+  {
+    "id": "v0801",
+    "module": 5,
+    "type": "verb",
+    "term": "abheben",
+    "prompt": "to withdraw",
+    "example": "Ich möchte Geld am Automaten abheben.",
+    "explanation": "hebt ab, hat abgehoben"
+  },
+  {
+    "id": "v0802",
+    "module": 5,
+    "type": "verb",
+    "term": "einzahlen",
+    "prompt": "to deposit",
+    "example": "Wir müssen das Geld einzahlen.",
+    "explanation": "zahlt ein, hat eingezahlt"
+  },
+  {
+    "id": "v0803",
+    "module": 5,
+    "type": "verb",
+    "term": "sperren",
+    "prompt": "to block",
+    "example": "Die Bank muss die Karte sperren.",
+    "explanation": "sperrt, hat gesperrt"
+  },
+  {
+    "id": "v0804",
+    "module": 5,
+    "type": "verb",
+    "term": "verlängern",
+    "prompt": "to extend",
+    "example": "Wir müssen den Vertrag verlängern.",
+    "explanation": "verlängert, hat verlängert"
+  },
+  {
+    "id": "v0805",
+    "module": 5,
+    "type": "verb",
+    "term": "weiterhelfen",
+    "prompt": "to help further",
+    "example": "Kann der Kundenservice weiterhelfen?",
+    "explanation": "hilft weiter, hat weitergeholfen"
+  },
+  {
+    "id": "v0806",
+    "module": 5,
+    "type": "adjective",
+    "term": "höflich",
+    "prompt": "polite",
+    "example": "Der Mitarbeiter ist sehr höflich.",
+    "explanation": "höflich (höflicher, am höflichsten)"
+  },
+  {
+    "id": "v0807",
+    "module": 5,
+    "type": "adjective",
+    "term": "unhöflich",
+    "prompt": "rude",
+    "example": "Die Antwort war unhöflich.",
+    "explanation": "unhöflich (unhöflicher, am unhöflichsten)"
+  },
+  {
+    "id": "v0808",
+    "module": 5,
+    "type": "adjective",
+    "term": "hilfsbereit",
+    "prompt": "helpful",
+    "example": "Der Nachbar ist sehr hilfsbereit.",
+    "explanation": "hilfsbereit (hilfsbereiter, am hilfsbereitsten)"
+  },
+  {
+    "id": "v0809",
+    "module": 5,
+    "type": "adjective",
+    "term": "geduldig",
+    "prompt": "patient",
+    "example": "Die Sachbearbeiterin ist geduldig.",
+    "explanation": "geduldig (geduldiger, am geduldigsten)"
+  },
+  {
+    "id": "v0810",
+    "module": 5,
+    "type": "adjective",
+    "term": "zuverlässig",
+    "prompt": "reliable",
+    "example": "Der Kollege ist sehr zuverlässig.",
+    "explanation": "zuverlässig (zuverlässiger, am zuverlässigsten)"
+  },
+  {
+    "id": "v0811",
+    "module": 5,
+    "type": "adjective",
+    "term": "regelmäßig",
+    "prompt": "regular",
+    "example": "Der regelmäßige Schlaf ist wichtig.",
+    "explanation": "regelmäßig (regelmäßiger, am regelmäßigsten)",
+    "example_form": "regelmäßige"
+  },
+  {
+    "id": "v0812",
+    "module": 5,
+    "type": "adjective",
+    "term": "täglich",
+    "prompt": "daily",
+    "example": "Die tägliche Routine hilft.",
+    "explanation": "täglich (keine Steigerung)",
+    "example_form": "tägliche"
+  },
+  {
+    "id": "v0813",
+    "module": 5,
+    "type": "adverb",
+    "term": "morgens",
+    "prompt": "in the morning",
+    "example": "Die E-Mails lese ich morgens.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0814",
+    "module": 5,
+    "type": "adverb",
+    "term": "abends",
+    "prompt": "in the evening",
+    "example": "Abends koche ich meistens.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0815",
+    "module": 5,
+    "type": "adjective",
+    "term": "persönlich",
+    "prompt": "personal",
+    "example": "Die persönliche Anrede ist höflich.",
+    "explanation": "persönlich (persönlicher, am persönlichsten)",
+    "example_form": "persönliche"
+  },
+  {
+    "id": "v0816",
+    "module": 5,
+    "type": "adjective",
+    "term": "formell",
+    "prompt": "formal",
+    "example": "Die formelle Anrede ist Pflicht.",
+    "explanation": "formell (formeller, am formellsten)",
+    "example_form": "formelle"
+  },
+  {
+    "id": "v0817",
+    "module": 5,
+    "type": "adjective",
+    "term": "informell",
+    "prompt": "informal",
+    "example": "Die informelle Nachricht war kurz.",
+    "explanation": "informell (informeller, am informellsten)",
+    "example_form": "informelle"
+  },
+  {
+    "id": "v0818",
+    "module": 5,
+    "type": "adjective",
+    "term": "verbindlich",
+    "prompt": "binding",
+    "example": "Eine verbindliche Zusage fehlt.",
+    "explanation": "verbindlich (verbindlicher, am verbindlichsten)",
+    "example_form": "verbindliche"
+  },
+  {
+    "id": "v0819",
+    "module": 5,
+    "type": "adjective",
+    "term": "dringend",
+    "prompt": "urgent",
+    "example": "Die Anfrage ist dringend.",
+    "explanation": "dringend (dringender, am dringendsten)"
+  },
+  {
+    "id": "v0820",
+    "module": 5,
+    "type": "adverb",
+    "term": "mittags",
+    "prompt": "at noon",
+    "example": "Mittags esse ich in der Kantine.",
+    "explanation": "Tageszeit"
+  },
+  {
+    "id": "v0821",
+    "module": 5,
+    "type": "adverb",
+    "term": "nachts",
+    "prompt": "at night",
+    "example": "Nachts schläft die Stadt.",
+    "explanation": "Tageszeit"
+  },
+  {
+    "id": "v0822",
+    "module": 5,
+    "type": "adverb",
+    "term": "normalerweise",
+    "prompt": "normally",
+    "example": "Normalerweise arbeite ich von neun bis fünf.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0823",
+    "module": 5,
+    "type": "adverb",
+    "term": "nie",
+    "prompt": "never",
+    "example": "Ich vergesse nie meinen Ausweis.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0824",
+    "module": 5,
+    "type": "function",
+    "term": "gern",
+    "prompt": "gladly",
+    "example": "Ich helfe Ihnen gern.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0825",
+    "module": 5,
+    "type": "function",
+    "term": "vielen Dank",
+    "prompt": "many thanks",
+    "example": "Vielen Dank für Ihre Nachricht.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0826",
+    "module": 5,
+    "type": "function",
+    "term": "sehr geehrte",
+    "prompt": "dear (formal)",
+    "example": "Sehr geehrte Frau Meier,",
+    "explanation": "Anrede"
+  },
+  {
+    "id": "v0827",
+    "module": 5,
+    "type": "function",
+    "term": "liebe",
+    "prompt": "dear (informal)",
+    "example": "Liebe Anna, wie geht es dir?",
+    "explanation": "Anrede"
+  },
+  {
+    "id": "v0828",
+    "module": 5,
+    "type": "verb",
+    "term": "zurückrufen",
+    "prompt": "to call back",
+    "example": "Der Mitarbeiter soll zurückrufen.",
+    "explanation": "ruft zurück, hat zurückgerufen"
+  },
+  {
+    "id": "v0829",
+    "module": 5,
+    "type": "verb",
+    "term": "verbinden",
+    "prompt": "to connect",
+    "example": "Können Sie mich bitte verbinden?",
+    "explanation": "verbindet, hat verbunden"
+  },
+  {
+    "id": "v0830",
+    "module": 5,
+    "type": "verb",
+    "term": "durchstellen",
+    "prompt": "to put through",
+    "example": "Die Zentrale soll durchstellen.",
+    "explanation": "stellt durch, hat durchgestellt"
+  },
+  {
+    "id": "v0831",
+    "module": 5,
+    "type": "verb",
+    "term": "buchstabieren",
+    "prompt": "to spell",
+    "example": "Können Sie den Namen buchstabieren?",
+    "explanation": "buchstabiert, hat buchstabiert"
+  },
+  {
+    "id": "v0832",
+    "module": 5,
+    "type": "verb",
+    "term": "nennen",
+    "prompt": "to state / name",
+    "example": "Bitte den Namen nennen.",
+    "explanation": "nennt, hat genannt"
+  },
+  {
+    "id": "v0833",
+    "module": 5,
+    "type": "verb",
+    "term": "löschen",
+    "prompt": "to delete",
+    "example": "Wir müssen die alten Daten löschen.",
+    "explanation": "löscht, hat gelöscht"
+  },
+  {
+    "id": "v0834",
+    "module": 5,
+    "type": "verb",
+    "term": "speichern",
+    "prompt": "to save (save data)",
+    "example": "Bitte die Datei speichern.",
+    "explanation": "speichert, hat gespeichert"
+  },
+  {
+    "id": "v0835",
+    "module": 5,
+    "type": "verb",
+    "term": "drucken",
+    "prompt": "to print",
+    "example": "Der Drucker muss das Dokument drucken.",
+    "explanation": "druckt, hat gedruckt"
+  }
+]

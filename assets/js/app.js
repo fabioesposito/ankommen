@@ -288,10 +288,65 @@ const VoiceInput = {
   },
 }
 
+const StudyKeys = {
+  mounted() {
+    this.onKey = (event) => {
+      const target = event.target instanceof Element ? event.target : null
+
+      if (
+        target &&
+        (target.closest("input, textarea, select, button, a, [contenteditable]") ||
+          target.isContentEditable)
+      ) {
+        return
+      }
+
+      if (event.ctrlKey || event.metaKey || event.altKey) return
+
+      if ([" ", "Enter", "1", "2", "3", "4"].includes(event.key)) {
+        event.preventDefault()
+      }
+
+      this.pushEvent("handle_key", {key: event.key})
+    }
+
+    window.addEventListener("keydown", this.onKey)
+  },
+
+  destroyed() {
+    window.removeEventListener("keydown", this.onKey)
+  },
+}
+
+const AutoplaySpeech = {
+  mounted() {
+    this.maybeSpeak()
+  },
+
+  updated() {
+    this.maybeSpeak()
+  },
+
+  maybeSpeak() {
+    const cardId = this.el.getAttribute("data-card-id")
+    if (cardId === this.lastCardId) return
+    this.lastCardId = cardId
+
+    if (!speechSupported) {
+      // No browser TTS: reveal the sentence and rating buttons instead of dead-ending.
+      this.pushEvent("reveal", {})
+      return
+    }
+
+    const text = this.el.getAttribute("data-autoplay")
+    if (text) speakText(text)
+  },
+}
+
 const liveSocket = new LiveSocket("/live", Socket, {
   longPollFallbackMs: 2500,
   params: {_csrf_token: csrfToken},
-  hooks: {VoiceInput},
+  hooks: {VoiceInput, StudyKeys, AutoplaySpeech},
 })
 
 liveSocket.connect()

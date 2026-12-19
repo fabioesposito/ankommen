@@ -1,0 +1,1510 @@
+[
+  {
+    "id": "v0502",
+    "module": 4,
+    "type": "noun",
+    "term": "die Ansicht",
+    "prompt": "the view",
+    "example": "Die Ansicht des Experten ist klar.",
+    "explanation": "die Ansicht, -en"
+  },
+  {
+    "id": "v0503",
+    "module": 4,
+    "type": "noun",
+    "term": "die Überzeugung",
+    "prompt": "the conviction",
+    "example": "Die Überzeugung des Teams ist stark.",
+    "explanation": "die Überzeugung, -en"
+  },
+  {
+    "id": "v0504",
+    "module": 4,
+    "type": "noun",
+    "term": "das Argument",
+    "prompt": "the argument",
+    "example": "Das Argument überzeugt mich.",
+    "explanation": "das Argument, -e"
+  },
+  {
+    "id": "v0505",
+    "module": 4,
+    "type": "noun",
+    "term": "das Gegenargument",
+    "prompt": "the counterargument",
+    "example": "Das Gegenargument ist berechtigt.",
+    "explanation": "das Gegenargument, -e"
+  },
+  {
+    "id": "v0506",
+    "module": 4,
+    "type": "noun",
+    "term": "die Diskussion",
+    "prompt": "the discussion",
+    "example": "Die Diskussion war sehr sachlich.",
+    "explanation": "die Diskussion, -en"
+  },
+  {
+    "id": "v0507",
+    "module": 4,
+    "type": "noun",
+    "term": "die Kommunikation",
+    "prompt": "the communication",
+    "example": "Die Kommunikation im Team ist gut.",
+    "explanation": "die Kommunikation, -en"
+  },
+  {
+    "id": "v0508",
+    "module": 4,
+    "type": "noun",
+    "term": "das Feedback",
+    "prompt": "the feedback (feedback (loanword))",
+    "example": "Das Feedback der Kollegin ist wertvoll.",
+    "explanation": "das Feedback, -s"
+  },
+  {
+    "id": "v0509",
+    "module": 4,
+    "type": "noun",
+    "term": "die Kritik",
+    "prompt": "the criticism",
+    "example": "Die Kritik war konstruktiv.",
+    "explanation": "die Kritik, -en"
+  },
+  {
+    "id": "v0510",
+    "module": 4,
+    "type": "noun",
+    "term": "die Zustimmung",
+    "prompt": "the agreement",
+    "example": "Die Zustimmung des Chefs fehlt noch.",
+    "explanation": "die Zustimmung, -en"
+  },
+  {
+    "id": "v0511",
+    "module": 4,
+    "type": "noun",
+    "term": "die Ablehnung",
+    "prompt": "the rejection",
+    "example": "Die Ablehnung wurde begründet.",
+    "explanation": "die Ablehnung, -en"
+  },
+  {
+    "id": "v0512",
+    "module": 4,
+    "type": "noun",
+    "term": "der Kompromiss",
+    "prompt": "the compromise",
+    "example": "Der Kompromiss war für beide Seiten gut.",
+    "explanation": "der Kompromiss, -e"
+  },
+  {
+    "id": "v0513",
+    "module": 4,
+    "type": "noun",
+    "term": "die Begründung",
+    "prompt": "the reason / justification",
+    "example": "Die Begründung ist im Protokoll notiert.",
+    "explanation": "die Begründung, -en"
+  },
+  {
+    "id": "v0514",
+    "module": 4,
+    "type": "noun",
+    "term": "das Missverständnis",
+    "prompt": "the misunderstanding",
+    "example": "Das Missverständnis ist geklärt.",
+    "explanation": "das Missverständnis, -se"
+  },
+  {
+    "id": "v0515",
+    "module": 4,
+    "type": "noun",
+    "term": "die Rückfrage",
+    "prompt": "the question / query",
+    "example": "Die Rückfrage kam per E-Mail.",
+    "explanation": "die Rückfrage, -n"
+  },
+  {
+    "id": "v0516",
+    "module": 4,
+    "type": "noun",
+    "term": "die Aussage",
+    "prompt": "the statement",
+    "example": "Die Aussage des Zeugen ist wichtig.",
+    "explanation": "die Aussage, -n"
+  },
+  {
+    "id": "v0517",
+    "module": 4,
+    "type": "noun",
+    "term": "die Behauptung",
+    "prompt": "the claim",
+    "example": "Die Behauptung ist nicht belegt.",
+    "explanation": "die Behauptung, -en"
+  },
+  {
+    "id": "v0518",
+    "module": 4,
+    "type": "noun",
+    "term": "die Tatsache",
+    "prompt": "the fact",
+    "example": "Die Tatsache ist eindeutig.",
+    "explanation": "die Tatsache, -n"
+  },
+  {
+    "id": "v0519",
+    "module": 4,
+    "type": "noun",
+    "term": "der Standpunkt",
+    "prompt": "the point of view",
+    "example": "Der Standpunkt der Firma ist klar.",
+    "explanation": "der Standpunkt, -e"
+  },
+  {
+    "id": "v0520",
+    "module": 4,
+    "type": "noun",
+    "term": "das Verständnis",
+    "prompt": "the understanding",
+    "example": "Das Verständnis für das Problem wächst.",
+    "explanation": "das Verständnis, -"
+  },
+  {
+    "id": "v0521",
+    "module": 4,
+    "type": "noun",
+    "term": "die Rücksicht",
+    "prompt": "the consideration",
+    "example": "Die Rücksicht auf die Kollegen fehlt.",
+    "explanation": "die Rücksicht, -"
+  },
+  {
+    "id": "v0522",
+    "module": 4,
+    "type": "noun",
+    "term": "der Respekt",
+    "prompt": "the respect",
+    "example": "Der Respekt im Team ist groß.",
+    "explanation": "der Respekt, -"
+  },
+  {
+    "id": "v0523",
+    "module": 4,
+    "type": "noun",
+    "term": "das Vertrauen",
+    "prompt": "the trust",
+    "example": "Das Vertrauen in den neuen Plan ist da.",
+    "explanation": "das Vertrauen, -"
+  },
+  {
+    "id": "v0524",
+    "module": 4,
+    "type": "noun",
+    "term": "die Geduld",
+    "prompt": "the patience",
+    "example": "Die Geduld bei der Arbeit hilft.",
+    "explanation": "die Geduld, -"
+  },
+  {
+    "id": "v0525",
+    "module": 4,
+    "type": "noun",
+    "term": "das Gefühl",
+    "prompt": "the feeling",
+    "example": "Das Gefühl bei der Präsentation war gut.",
+    "explanation": "das Gefühl, -e"
+  },
+  {
+    "id": "v0526",
+    "module": 4,
+    "type": "noun",
+    "term": "die Freude",
+    "prompt": "the joy",
+    "example": "Die Freude über den Erfolg ist groß.",
+    "explanation": "die Freude, -n"
+  },
+  {
+    "id": "v0527",
+    "module": 4,
+    "type": "noun",
+    "term": "die Angst",
+    "prompt": "the fear",
+    "example": "Die Angst vor dem Gespräch war unnötig.",
+    "explanation": "die Angst, ¨-e"
+  },
+  {
+    "id": "v0528",
+    "module": 4,
+    "type": "noun",
+    "term": "der Stress",
+    "prompt": "the stress",
+    "example": "Der Stress im Büro ist gestiegen.",
+    "explanation": "der Stress, -"
+  },
+  {
+    "id": "v0529",
+    "module": 4,
+    "type": "noun",
+    "term": "die Ruhe",
+    "prompt": "the calm",
+    "example": "Die Ruhe am Abend tut gut.",
+    "explanation": "die Ruhe, -"
+  },
+  {
+    "id": "v0530",
+    "module": 4,
+    "type": "noun",
+    "term": "die Hoffnung",
+    "prompt": "the hope",
+    "example": "Die Hoffnung auf eine Antwort bleibt.",
+    "explanation": "die Hoffnung, -en"
+  },
+  {
+    "id": "v0531",
+    "module": 4,
+    "type": "noun",
+    "term": "die Sorge",
+    "prompt": "the worry / concern",
+    "example": "Die Sorge um den Job war groß.",
+    "explanation": "die Sorge, -n"
+  },
+  {
+    "id": "v0532",
+    "module": 4,
+    "type": "noun",
+    "term": "die Überraschung",
+    "prompt": "the surprise",
+    "example": "Die Überraschung war gelungen.",
+    "explanation": "die Überraschung, -en"
+  },
+  {
+    "id": "v0533",
+    "module": 4,
+    "type": "noun",
+    "term": "die Enttäuschung",
+    "prompt": "the disappointment",
+    "example": "Die Enttäuschung war deutlich.",
+    "explanation": "die Enttäuschung, -en"
+  },
+  {
+    "id": "v0534",
+    "module": 4,
+    "type": "noun",
+    "term": "der Ärger",
+    "prompt": "the annoyance",
+    "example": "Der Ärger über den Fehler war groß.",
+    "explanation": "der Ärger, -"
+  },
+  {
+    "id": "v0535",
+    "module": 4,
+    "type": "noun",
+    "term": "die Zufriedenheit",
+    "prompt": "the satisfaction",
+    "example": "Die Zufriedenheit der Kunden steigt.",
+    "explanation": "die Zufriedenheit, -"
+  },
+  {
+    "id": "v0536",
+    "module": 4,
+    "type": "noun",
+    "term": "die Gesundheit",
+    "prompt": "the health",
+    "example": "Die Gesundheit ist das Wichtigste.",
+    "explanation": "die Gesundheit, -"
+  },
+  {
+    "id": "v0537",
+    "module": 4,
+    "type": "noun",
+    "term": "die Krankheit",
+    "prompt": "the illness",
+    "example": "Die Krankheit dauerte eine Woche.",
+    "explanation": "die Krankheit, -en"
+  },
+  {
+    "id": "v0538",
+    "module": 4,
+    "type": "noun",
+    "term": "die Erkältung",
+    "prompt": "the cold",
+    "example": "Die Erkältung hat mich erwischt.",
+    "explanation": "die Erkältung, -en"
+  },
+  {
+    "id": "v0539",
+    "module": 4,
+    "type": "noun",
+    "term": "das Fieber",
+    "prompt": "the fever",
+    "example": "Das Fieber ist heute gesunken.",
+    "explanation": "das Fieber, -"
+  },
+  {
+    "id": "v0540",
+    "module": 4,
+    "type": "noun",
+    "term": "der Husten",
+    "prompt": "the cough",
+    "example": "Der Husten wird besser.",
+    "explanation": "der Husten, -"
+  },
+  {
+    "id": "v0541",
+    "module": 4,
+    "type": "noun",
+    "term": "die Halsschmerzen",
+    "prompt": "the sore throat",
+    "example": "Die Halsschmerzen sind stark.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0542",
+    "module": 4,
+    "type": "noun",
+    "term": "die Kopfschmerzen",
+    "prompt": "the headache",
+    "example": "Die Kopfschmerzen kommen oft am Abend.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0543",
+    "module": 4,
+    "type": "noun",
+    "term": "die Bauchschmerzen",
+    "prompt": "the stomach ache",
+    "example": "Die Bauchschmerzen müssen geprüft werden.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0544",
+    "module": 4,
+    "type": "noun",
+    "term": "die Schmerzen",
+    "prompt": "the pain",
+    "example": "Die Schmerzen sind nicht mehr schlimm.",
+    "explanation": "Plural"
+  },
+  {
+    "id": "v0545",
+    "module": 4,
+    "type": "noun",
+    "term": "die Medizin",
+    "prompt": "the medicine",
+    "example": "Die Medizin hilft gegen die Schmerzen.",
+    "explanation": "die Medizin, -en"
+  },
+  {
+    "id": "v0546",
+    "module": 4,
+    "type": "noun",
+    "term": "die Tablette",
+    "prompt": "the tablet",
+    "example": "Die Tablette nimmt man nach dem Essen.",
+    "explanation": "die Tablette, -n"
+  },
+  {
+    "id": "v0547",
+    "module": 4,
+    "type": "noun",
+    "term": "die Salbe",
+    "prompt": "the ointment",
+    "example": "Die Salbe kommt auf die Haut.",
+    "explanation": "die Salbe, -n"
+  },
+  {
+    "id": "v0548",
+    "module": 4,
+    "type": "noun",
+    "term": "das Rezept",
+    "prompt": "the prescription",
+    "example": "Das Rezept vom Arzt liegt in der Apotheke.",
+    "explanation": "das Rezept, -e"
+  },
+  {
+    "id": "v0549",
+    "module": 4,
+    "type": "noun",
+    "term": "der Arzt",
+    "prompt": "the doctor",
+    "example": "Der Arzt hat heute Sprechstunde.",
+    "explanation": "der Arzt, ¨-e"
+  },
+  {
+    "id": "v0550",
+    "module": 4,
+    "type": "noun",
+    "term": "die Ärztin",
+    "prompt": "the doctor (female)",
+    "example": "Die Ärztin untersucht den Patienten.",
+    "explanation": "die Ärztin, -nen"
+  },
+  {
+    "id": "v0551",
+    "module": 4,
+    "type": "noun",
+    "term": "die Praxis",
+    "prompt": "the practice",
+    "example": "Die Praxis ist bis 17 Uhr offen.",
+    "explanation": "die Praxis, -en"
+  },
+  {
+    "id": "v0552",
+    "module": 4,
+    "type": "noun",
+    "term": "die Sprechstunde",
+    "prompt": "the consultation hour",
+    "example": "Die Sprechstunde beginnt um acht Uhr.",
+    "explanation": "die Sprechstunde, -n"
+  },
+  {
+    "id": "v0553",
+    "module": 4,
+    "type": "phrase",
+    "term": "der Termin beim Arzt",
+    "prompt": "the doctor's appointment",
+    "example": "Der Termin beim Arzt ist morgen früh.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0554",
+    "module": 4,
+    "type": "noun",
+    "term": "die Untersuchung",
+    "prompt": "the examination",
+    "example": "Die Untersuchung dauert zehn Minuten.",
+    "explanation": "die Untersuchung, -en"
+  },
+  {
+    "id": "v0555",
+    "module": 4,
+    "type": "noun",
+    "term": "die Spritze",
+    "prompt": "the injection",
+    "example": "Die Spritze tut kaum weh.",
+    "explanation": "die Spritze, -n"
+  },
+  {
+    "id": "v0556",
+    "module": 4,
+    "type": "noun",
+    "term": "das Blut",
+    "prompt": "the blood",
+    "example": "Das Blut wird im Labor geprüft.",
+    "explanation": "das Blut, -"
+  },
+  {
+    "id": "v0557",
+    "module": 4,
+    "type": "noun",
+    "term": "das Labor",
+    "prompt": "the laboratory",
+    "example": "Das Labor schickt das Ergebnis am nächsten Tag.",
+    "explanation": "das Labor, -e"
+  },
+  {
+    "id": "v0558",
+    "module": 4,
+    "type": "noun",
+    "term": "der Patient",
+    "prompt": "the patient",
+    "example": "Der Patient wartet im Wartezimmer.",
+    "explanation": "der Patient, -en"
+  },
+  {
+    "id": "v0559",
+    "module": 4,
+    "type": "noun",
+    "term": "die Patientin",
+    "prompt": "the patient (female)",
+    "example": "Die Patientin hat starke Schmerzen.",
+    "explanation": "die Patientin, -nen"
+  },
+  {
+    "id": "v0560",
+    "module": 4,
+    "type": "noun",
+    "term": "das Wartezimmer",
+    "prompt": "the waiting room",
+    "example": "Das Wartezimmer ist gut gefüllt.",
+    "explanation": "das Wartezimmer, -"
+  },
+  {
+    "id": "v0561",
+    "module": 4,
+    "type": "noun",
+    "term": "der Notdienst",
+    "prompt": "the emergency service",
+    "example": "Der Notdienst ist am Wochenende geöffnet.",
+    "explanation": "der Notdienst, -e"
+  },
+  {
+    "id": "v0562",
+    "module": 4,
+    "type": "noun",
+    "term": "die Krankenkasse",
+    "prompt": "the health insurance",
+    "example": "Die Krankenkasse übernimmt die Kosten.",
+    "explanation": "die Krankenkasse, -n"
+  },
+  {
+    "id": "v0563",
+    "module": 4,
+    "type": "noun",
+    "term": "die Versicherung",
+    "prompt": "the insurance",
+    "example": "Die Versicherung braucht die Rechnung.",
+    "explanation": "die Versicherung, -en"
+  },
+  {
+    "id": "v0564",
+    "module": 4,
+    "type": "noun",
+    "term": "die Krankschreibung",
+    "prompt": "the sick note",
+    "example": "Die Krankschreibung muss beim Arbeitgeber vorliegen.",
+    "explanation": "die Krankschreibung, -en"
+  },
+  {
+    "id": "v0565",
+    "module": 4,
+    "type": "noun",
+    "term": "die Diagnose",
+    "prompt": "the diagnosis",
+    "example": "Die Diagnose steht noch aus.",
+    "explanation": "die Diagnose, -n"
+  },
+  {
+    "id": "v0566",
+    "module": 4,
+    "type": "noun",
+    "term": "die Behandlung",
+    "prompt": "the treatment",
+    "example": "Die Behandlung ist kostenlos.",
+    "explanation": "die Behandlung, -en"
+  },
+  {
+    "id": "v0567",
+    "module": 4,
+    "type": "noun",
+    "term": "die Impfung",
+    "prompt": "the vaccination",
+    "example": "Die Impfung wird empfohlen.",
+    "explanation": "die Impfung, -en"
+  },
+  {
+    "id": "v0568",
+    "module": 4,
+    "type": "noun",
+    "term": "das Symptom",
+    "prompt": "the symptom",
+    "example": "Das Symptom ist nicht gefährlich.",
+    "explanation": "das Symptom, -e"
+  },
+  {
+    "id": "v0569",
+    "module": 4,
+    "type": "noun",
+    "term": "das Mittel",
+    "prompt": "the remedy / means",
+    "example": "Das Mittel gegen Husten schmeckt bitter.",
+    "explanation": "das Mittel, -"
+  },
+  {
+    "id": "v0570",
+    "module": 4,
+    "type": "noun",
+    "term": "die Apotheke",
+    "prompt": "the pharmacy",
+    "example": "Die Apotheke ist rund um die Uhr erreichbar.",
+    "explanation": "die Apotheke, -n"
+  },
+  {
+    "id": "v0571",
+    "module": 4,
+    "type": "noun",
+    "term": "das Pflaster",
+    "prompt": "the plaster",
+    "example": "Das Pflaster hält gut.",
+    "explanation": "das Pflaster, -"
+  },
+  {
+    "id": "v0572",
+    "module": 4,
+    "type": "noun",
+    "term": "der Verband",
+    "prompt": "the bandage",
+    "example": "Der Verband muss gewechselt werden.",
+    "explanation": "der Verband, ¨-e"
+  },
+  {
+    "id": "v0573",
+    "module": 4,
+    "type": "noun",
+    "term": "die Wunde",
+    "prompt": "the wound",
+    "example": "Die Wunde ist gut verheilt.",
+    "explanation": "die Wunde, -n"
+  },
+  {
+    "id": "v0574",
+    "module": 4,
+    "type": "noun",
+    "term": "die Allergie",
+    "prompt": "the allergy",
+    "example": "Die Allergie gegen Nüsse ist bekannt.",
+    "explanation": "die Allergie, -n"
+  },
+  {
+    "id": "v0575",
+    "module": 4,
+    "type": "noun",
+    "term": "die Ernährung",
+    "prompt": "the nutrition",
+    "example": "Die Ernährung spielt eine wichtige Rolle.",
+    "explanation": "die Ernährung, -"
+  },
+  {
+    "id": "v0576",
+    "module": 4,
+    "type": "noun",
+    "term": "die Bewegung",
+    "prompt": "the movement / exercise",
+    "example": "Die Bewegung an der frischen Luft hilft.",
+    "explanation": "die Bewegung, -en"
+  },
+  {
+    "id": "v0577",
+    "module": 4,
+    "type": "noun",
+    "term": "die Erholung",
+    "prompt": "the recovery",
+    "example": "Die Erholung nach der Arbeit ist wichtig.",
+    "explanation": "die Erholung, -"
+  },
+  {
+    "id": "v0578",
+    "module": 4,
+    "type": "noun",
+    "term": "die Nebenwirkung",
+    "prompt": "the side effect",
+    "example": "Die Nebenwirkung ist selten.",
+    "explanation": "die Nebenwirkung, -en"
+  },
+  {
+    "id": "v0579",
+    "module": 4,
+    "type": "noun",
+    "term": "der Körper",
+    "prompt": "the body",
+    "example": "Der Körper braucht Schlaf.",
+    "explanation": "der Körper, -"
+  },
+  {
+    "id": "v0580",
+    "module": 4,
+    "type": "phrase",
+    "term": "meiner Meinung nach",
+    "prompt": "in my opinion",
+    "example": "Meiner Meinung nach ist das richtig.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0581",
+    "module": 4,
+    "type": "phrase",
+    "term": "aus meiner Sicht",
+    "prompt": "from my point of view",
+    "example": "Aus meiner Sicht ist das Risiko zu hoch.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0582",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich finde, dass",
+    "prompt": "I think that",
+    "example": "Ich finde, dass wir mehr Zeit brauchen.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0583",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich bin der Meinung, dass",
+    "prompt": "I am of the opinion that",
+    "example": "Ich bin der Meinung, dass der Plan gut ist.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0584",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich stimme zu",
+    "prompt": "I agree",
+    "example": "Ich stimme dem Vorschlag zu.",
+    "explanation": "Redemittel",
+    "example_form": "stimme"
+  },
+  {
+    "id": "v0585",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich stimme nicht zu",
+    "prompt": "I disagree",
+    "example": "Ich stimme dem Vorschlag nicht zu.",
+    "explanation": "Redemittel",
+    "example_form": "stimme"
+  },
+  {
+    "id": "v0586",
+    "module": 4,
+    "type": "phrase",
+    "term": "das stimmt",
+    "prompt": "that's true",
+    "example": "Das stimmt, das habe ich auch gehört.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0587",
+    "module": 4,
+    "type": "phrase",
+    "term": "das stimmt nicht",
+    "prompt": "that's not true",
+    "example": "Das stimmt nicht, die Zahlen sind anders.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0588",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich sehe das anders",
+    "prompt": "I see it differently",
+    "example": "Ich sehe das anders als mein Kollege.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0589",
+    "module": 4,
+    "type": "phrase",
+    "term": "da bin ich mir nicht sicher",
+    "prompt": "I'm not sure about that",
+    "example": "Da bin ich mir nicht sicher.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0590",
+    "module": 4,
+    "type": "phrase",
+    "term": "was hältst du davon?",
+    "prompt": "what do you think about it?",
+    "example": "Was hältst du davon, morgen zu beginnen?",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0591",
+    "module": 4,
+    "type": "phrase",
+    "term": "was meinst du?",
+    "prompt": "what do you mean?",
+    "example": "Was meinst du zu dem Vorschlag?",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0592",
+    "module": 4,
+    "type": "phrase",
+    "term": "ich hätte einen Vorschlag",
+    "prompt": "I would have a suggestion",
+    "example": "Ich hätte einen Vorschlag für das Meeting.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0593",
+    "module": 4,
+    "type": "phrase",
+    "term": "das klingt gut",
+    "prompt": "that sounds good",
+    "example": "Das klingt gut, machen wir das so.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0594",
+    "module": 4,
+    "type": "phrase",
+    "term": "darüber muss ich nachdenken",
+    "prompt": "I have to think about that",
+    "example": "Darüber muss ich nachdenken.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0595",
+    "module": 4,
+    "type": "phrase",
+    "term": "Gute Besserung",
+    "prompt": "get well soon",
+    "example": "Gute Besserung, wir sehen uns nächste Woche.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0596",
+    "module": 4,
+    "type": "phrase",
+    "term": "Was fehlt Ihnen?",
+    "prompt": "What's wrong with you?",
+    "example": "Was fehlt Ihnen, Frau Müller?",
+    "explanation": "Redemittel beim Arzt"
+  },
+  {
+    "id": "v0597",
+    "module": 4,
+    "type": "phrase",
+    "term": "Ich habe Schmerzen.",
+    "prompt": "I am in pain.",
+    "example": "Ich habe Schmerzen im Rücken.",
+    "explanation": "Redemittel beim Arzt"
+  },
+  {
+    "id": "v0598",
+    "module": 4,
+    "type": "verb",
+    "term": "meinen",
+    "prompt": "to mean / think",
+    "example": "Was wollen Sie damit meinen?",
+    "explanation": "meint, hat gemeint"
+  },
+  {
+    "id": "v0599",
+    "module": 4,
+    "type": "verb",
+    "term": "denken",
+    "prompt": "to think",
+    "example": "Wir sollen über den Plan denken.",
+    "explanation": "denkt, hat gedacht"
+  },
+  {
+    "id": "v0600",
+    "module": 4,
+    "type": "verb",
+    "term": "glauben",
+    "prompt": "to believe",
+    "example": "Ich kann das nicht glauben.",
+    "explanation": "glaubt, hat geglaubt"
+  },
+  {
+    "id": "v0601",
+    "module": 4,
+    "type": "verb",
+    "term": "zustimmen",
+    "prompt": "to agree",
+    "example": "Wir können dem Vorschlag zustimmen.",
+    "explanation": "stimmt zu, hat zugestimmt"
+  },
+  {
+    "id": "v0602",
+    "module": 4,
+    "type": "verb",
+    "term": "widersprechen",
+    "prompt": "to contradict",
+    "example": "Ich muss dem Kollegen widersprechen.",
+    "explanation": "widerspricht, hat widersprochen"
+  },
+  {
+    "id": "v0603",
+    "module": 4,
+    "type": "verb",
+    "term": "diskutieren",
+    "prompt": "to discuss (debate or discuss)",
+    "example": "Das Team will über die Lösung diskutieren.",
+    "explanation": "diskutiert, hat diskutiert"
+  },
+  {
+    "id": "v0604",
+    "module": 4,
+    "type": "verb",
+    "term": "begründen",
+    "prompt": "to justify",
+    "example": "Bitte die Entscheidung begründen.",
+    "explanation": "begründet, hat begründet"
+  },
+  {
+    "id": "v0605",
+    "module": 4,
+    "type": "verb",
+    "term": "bewerten",
+    "prompt": "to evaluate",
+    "example": "Der Chef soll die Ergebnisse bewerten.",
+    "explanation": "bewertet, hat bewertet"
+  },
+  {
+    "id": "v0606",
+    "module": 4,
+    "type": "verb",
+    "term": "überzeugen",
+    "prompt": "to convince",
+    "example": "Das Argument kann mich überzeugen.",
+    "explanation": "überzeugt, hat überzeugt"
+  },
+  {
+    "id": "v0607",
+    "module": 4,
+    "type": "verb",
+    "term": "zweifeln",
+    "prompt": "to doubt",
+    "example": "Ich muss an dem Plan zweifeln.",
+    "explanation": "zweifelt, hat gezweifelt"
+  },
+  {
+    "id": "v0608",
+    "module": 4,
+    "type": "verb",
+    "term": "hoffen",
+    "prompt": "to hope",
+    "example": "Wir wollen auf eine Antwort hoffen.",
+    "explanation": "hofft, hat gehofft"
+  },
+  {
+    "id": "v0609",
+    "module": 4,
+    "type": "verb",
+    "term": "sich ärgern",
+    "prompt": "to be annoyed",
+    "example": "Ich muss mich über den Fehler ärgern.",
+    "explanation": "ärgert sich, hat sich geärgert",
+    "example_form": "ärgern"
+  },
+  {
+    "id": "v0610",
+    "module": 4,
+    "type": "verb",
+    "term": "sich freuen",
+    "prompt": "to be glad",
+    "example": "Wir können uns auf das Wochenende freuen.",
+    "explanation": "freut sich, hat sich gefreut",
+    "example_form": "freuen"
+  },
+  {
+    "id": "v0611",
+    "module": 4,
+    "type": "verb",
+    "term": "sich sorgen",
+    "prompt": "to worry",
+    "example": "Die Eltern müssen sich um das Kind sorgen.",
+    "explanation": "sorgt sich, hat sich gesorgt",
+    "example_form": "sorgen"
+  },
+  {
+    "id": "v0612",
+    "module": 4,
+    "type": "verb",
+    "term": "untersuchen",
+    "prompt": "to examine",
+    "example": "Der Arzt muss den Patienten untersuchen.",
+    "explanation": "untersucht, hat untersucht"
+  },
+  {
+    "id": "v0613",
+    "module": 4,
+    "type": "verb",
+    "term": "messen",
+    "prompt": "to measure",
+    "example": "Die Schwester soll das Fieber messen.",
+    "explanation": "misst, hat gemessen"
+  },
+  {
+    "id": "v0614",
+    "module": 4,
+    "type": "verb",
+    "term": "verschreiben",
+    "prompt": "to prescribe",
+    "example": "Der Arzt kann ein Medikament verschreiben.",
+    "explanation": "verschreibt, hat verschrieben"
+  },
+  {
+    "id": "v0615",
+    "module": 4,
+    "type": "verb",
+    "term": "nehmen",
+    "prompt": "to take",
+    "example": "Sie sollen die Tablette nehmen.",
+    "explanation": "nimmt, hat genommen"
+  },
+  {
+    "id": "v0616",
+    "module": 4,
+    "type": "verb",
+    "term": "einnehmen",
+    "prompt": "to take (medicine)",
+    "example": "Der Patient muss die Tablette einnehmen.",
+    "explanation": "nimmt ein, hat eingenommen"
+  },
+  {
+    "id": "v0617",
+    "module": 4,
+    "type": "verb",
+    "term": "schmerzen",
+    "prompt": "to hurt",
+    "example": "Der Rücken kann stark schmerzen.",
+    "explanation": "schmerzt, hat geschmerzt"
+  },
+  {
+    "id": "v0618",
+    "module": 4,
+    "type": "verb",
+    "term": "husten",
+    "prompt": "to cough",
+    "example": "Der Patient muss viel husten.",
+    "explanation": "hustet, hat gehustet"
+  },
+  {
+    "id": "v0619",
+    "module": 4,
+    "type": "verb",
+    "term": "niesen",
+    "prompt": "to sneeze",
+    "example": "Ich muss ständig niesen.",
+    "explanation": "nießt, hat geniest"
+  },
+  {
+    "id": "v0620",
+    "module": 4,
+    "type": "verb",
+    "term": "ruhen",
+    "prompt": "to rest",
+    "example": "Der Patient soll nach der Operation ruhen.",
+    "explanation": "ruht, hat geruht"
+  },
+  {
+    "id": "v0621",
+    "module": 4,
+    "type": "verb",
+    "term": "ausruhen",
+    "prompt": "to rest (take a rest)",
+    "example": "Sie müssen sich gründlich ausruhen.",
+    "explanation": "ruht sich aus, hat sich ausgeruht"
+  },
+  {
+    "id": "v0622",
+    "module": 4,
+    "type": "verb",
+    "term": "bewegen",
+    "prompt": "to move",
+    "example": "Wir sollen uns mehr bewegen.",
+    "explanation": "bewegt, hat bewegt"
+  },
+  {
+    "id": "v0623",
+    "module": 4,
+    "type": "verb",
+    "term": "verletzen",
+    "prompt": "to injure",
+    "example": "Er kann sich beim Sport verletzen.",
+    "explanation": "verletzt, hat verletzt"
+  },
+  {
+    "id": "v0624",
+    "module": 4,
+    "type": "phrase",
+    "term": "besser werden",
+    "prompt": "to get better",
+    "example": "Die Erkältung wird bald besser werden.",
+    "explanation": "Redemittel"
+  },
+  {
+    "id": "v0625",
+    "module": 4,
+    "type": "verb",
+    "term": "spüren",
+    "prompt": "to feel",
+    "example": "Ich kann den Schmerz deutlich spüren.",
+    "explanation": "spürt, hat gespürt"
+  },
+  {
+    "id": "v0626",
+    "module": 4,
+    "type": "verb",
+    "term": "drücken",
+    "prompt": "to press / pinch",
+    "example": "Die Schuhe können am Fuß drücken.",
+    "explanation": "drückt, hat gedrückt"
+  },
+  {
+    "id": "v0627",
+    "module": 4,
+    "type": "verb",
+    "term": "jucken",
+    "prompt": "to itch",
+    "example": "Die Haut kann stark jucken.",
+    "explanation": "juckt, hat gejuckt"
+  },
+  {
+    "id": "v0628",
+    "module": 4,
+    "type": "verb",
+    "term": "bluten",
+    "prompt": "to bleed",
+    "example": "Die Wunde kann leicht bluten.",
+    "explanation": "blutet, hat geblutet"
+  },
+  {
+    "id": "v0629",
+    "module": 4,
+    "type": "verb",
+    "term": "heilen",
+    "prompt": "to heal",
+    "example": "Die Wunde soll schnell heilen.",
+    "explanation": "heilt, ist geheilt"
+  },
+  {
+    "id": "v0630",
+    "module": 4,
+    "type": "verb",
+    "term": "helfen",
+    "prompt": "to help",
+    "example": "Die Medizin kann gegen Kopfschmerzen helfen.",
+    "explanation": "hilft, hat geholfen"
+  },
+  {
+    "id": "v0631",
+    "module": 4,
+    "type": "verb",
+    "term": "raten",
+    "prompt": "to advise",
+    "example": "Der Arzt kann Ihnen zu mehr Schlaf raten.",
+    "explanation": "rät, hat geraten"
+  },
+  {
+    "id": "v0632",
+    "module": 4,
+    "type": "verb",
+    "term": "empfehlen",
+    "prompt": "to recommend",
+    "example": "Die Ärztin kann eine Impfung empfehlen.",
+    "explanation": "empfiehlt, hat empfohlen"
+  },
+  {
+    "id": "v0633",
+    "module": 4,
+    "type": "verb",
+    "term": "terminieren",
+    "prompt": "to schedule",
+    "example": "Wir müssen den Termin neu terminieren.",
+    "explanation": "terminiert, hat terminiert"
+  },
+  {
+    "id": "v0634",
+    "module": 4,
+    "type": "verb",
+    "term": "anmelden",
+    "prompt": "to register (register someone or something)",
+    "example": "Sie müssen sich an der Rezeption anmelden.",
+    "explanation": "meldet an, hat angemeldet"
+  },
+  {
+    "id": "v0635",
+    "module": 4,
+    "type": "verb",
+    "term": "zeigen",
+    "prompt": "to show",
+    "example": "Bitte die Versicherungskarte zeigen.",
+    "explanation": "zeigt, hat gezeigt"
+  },
+  {
+    "id": "v0636",
+    "module": 4,
+    "type": "adjective",
+    "term": "klar",
+    "prompt": "clear",
+    "example": "Die Begründung ist klar.",
+    "explanation": "klar (klarer, am klarsten)"
+  },
+  {
+    "id": "v0637",
+    "module": 4,
+    "type": "adjective",
+    "term": "unklar",
+    "prompt": "unclear",
+    "example": "Die Ursache ist noch unklar.",
+    "explanation": "unklar (unklarer, am unklarsten)"
+  },
+  {
+    "id": "v0638",
+    "module": 4,
+    "type": "adjective",
+    "term": "kritisch",
+    "prompt": "critical",
+    "example": "Die Frage ist kritisch.",
+    "explanation": "kritisch (kritischer, am kritischsten)"
+  },
+  {
+    "id": "v0639",
+    "module": 4,
+    "type": "adjective",
+    "term": "positiv",
+    "prompt": "positive",
+    "example": "Das Feedback war positiv.",
+    "explanation": "positiv (positiver, am positivsten)"
+  },
+  {
+    "id": "v0640",
+    "module": 4,
+    "type": "adjective",
+    "term": "negativ",
+    "prompt": "negative",
+    "example": "Die Antwort war negativ.",
+    "explanation": "negativ (negativer, am negativsten)"
+  },
+  {
+    "id": "v0641",
+    "module": 4,
+    "type": "adjective",
+    "term": "krank",
+    "prompt": "sick",
+    "example": "Der Kollege ist krank.",
+    "explanation": "krank (kränker, am kränksten)"
+  },
+  {
+    "id": "v0642",
+    "module": 4,
+    "type": "adjective",
+    "term": "gesund",
+    "prompt": "healthy",
+    "example": "Die Ernährung ist gesund.",
+    "explanation": "gesund (gesünder, am gesündesten)"
+  },
+  {
+    "id": "v0643",
+    "module": 4,
+    "type": "adjective",
+    "term": "müde",
+    "prompt": "tired",
+    "example": "Ich bin heute sehr müde.",
+    "explanation": "müde (müder, am müdesten)"
+  },
+  {
+    "id": "v0644",
+    "module": 4,
+    "type": "adjective",
+    "term": "schwindelig",
+    "prompt": "dizzy",
+    "example": "Mir ist schwindelig.",
+    "explanation": "schwindelig (Adjektiv)"
+  },
+  {
+    "id": "v0645",
+    "module": 4,
+    "type": "adjective",
+    "term": "erkältet",
+    "prompt": "having a cold",
+    "example": "Mein Sohn ist erkältet.",
+    "explanation": "erkältet (Adjektiv)"
+  },
+  {
+    "id": "v0646",
+    "module": 4,
+    "type": "adjective",
+    "term": "verletzt",
+    "prompt": "injured",
+    "example": "Der Spieler ist leicht verletzt.",
+    "explanation": "verletzt (Adjektiv)"
+  },
+  {
+    "id": "v0647",
+    "module": 4,
+    "type": "adjective",
+    "term": "schmerzhaft",
+    "prompt": "painful",
+    "example": "Die Untersuchung war schmerzhaft.",
+    "explanation": "schmerzhaft (schmerzhafter, am schmerzhaftesten)"
+  },
+  {
+    "id": "v0648",
+    "module": 4,
+    "type": "adjective",
+    "term": "vorsichtig",
+    "prompt": "careful",
+    "example": "Sei vorsichtig mit der Medizin.",
+    "explanation": "vorsichtig (vorsichtiger, am vorsichtigsten)"
+  },
+  {
+    "id": "v0649",
+    "module": 4,
+    "type": "adverb",
+    "term": "vielleicht",
+    "prompt": "maybe",
+    "example": "Vielleicht kommt der Arzt gleich.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0650",
+    "module": 4,
+    "type": "adverb",
+    "term": "wahrscheinlich",
+    "prompt": "probably",
+    "example": "Die Antwort kommt wahrscheinlich morgen.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0651",
+    "module": 4,
+    "type": "adverb",
+    "term": "sicher",
+    "prompt": "certainly / sure",
+    "example": "Das ist sicher die richtige Lösung.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0652",
+    "module": 4,
+    "type": "adverb",
+    "term": "natürlich",
+    "prompt": "of course",
+    "example": "Natürlich helfe ich dir.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0653",
+    "module": 4,
+    "type": "adverb",
+    "term": "eigentlich",
+    "prompt": "actually",
+    "example": "Eigentlich wollte ich früher gehen.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0654",
+    "module": 4,
+    "type": "adverb",
+    "term": "ziemlich",
+    "prompt": "quite",
+    "example": "Die Schmerzen sind ziemlich stark.",
+    "explanation": "Adverb"
+  },
+  {
+    "id": "v0655",
+    "module": 4,
+    "type": "function",
+    "term": "weil",
+    "prompt": "because",
+    "example": "Ich gehe zum Arzt, weil ich Schmerzen habe.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v0656",
+    "module": 4,
+    "type": "function",
+    "term": "dass",
+    "prompt": "that",
+    "example": "Ich finde, dass der Plan gut ist.",
+    "explanation": "Konjunktion"
+  },
+  {
+    "id": "v0657",
+    "module": 4,
+    "type": "noun",
+    "term": "der Kopf",
+    "prompt": "the head",
+    "example": "Der Kopf tut mir weh.",
+    "explanation": "der Kopf, ¨-e"
+  },
+  {
+    "id": "v0658",
+    "module": 4,
+    "type": "noun",
+    "term": "der Bauch",
+    "prompt": "the stomach / belly",
+    "example": "Der Bauch fühlt sich komisch an.",
+    "explanation": "der Bauch, ¨-e"
+  },
+  {
+    "id": "v0659",
+    "module": 4,
+    "type": "noun",
+    "term": "der Rücken",
+    "prompt": "the back",
+    "example": "Der Rücken schmerzt nach langem Sitzen.",
+    "explanation": "der Rücken, -"
+  },
+  {
+    "id": "v0660",
+    "module": 4,
+    "type": "noun",
+    "term": "der Arm",
+    "prompt": "the arm",
+    "example": "Der Arm ist verletzt.",
+    "explanation": "der Arm, -e"
+  },
+  {
+    "id": "v0661",
+    "module": 4,
+    "type": "noun",
+    "term": "das Bein",
+    "prompt": "the leg",
+    "example": "Das Bein tut weh.",
+    "explanation": "das Bein, -e"
+  },
+  {
+    "id": "v0662",
+    "module": 4,
+    "type": "noun",
+    "term": "die Hand",
+    "prompt": "the hand",
+    "example": "Die Hand ist kalt.",
+    "explanation": "die Hand, ¨-e"
+  },
+  {
+    "id": "v0663",
+    "module": 4,
+    "type": "noun",
+    "term": "das Auge",
+    "prompt": "the eye",
+    "example": "Das Auge ist gerötet.",
+    "explanation": "das Auge, -n"
+  },
+  {
+    "id": "v0664",
+    "module": 4,
+    "type": "noun",
+    "term": "das Ohr",
+    "prompt": "the ear",
+    "example": "Das Ohr klingelt.",
+    "explanation": "das Ohr, -en"
+  },
+  {
+    "id": "v0665",
+    "module": 4,
+    "type": "noun",
+    "term": "die Haut",
+    "prompt": "the skin",
+    "example": "Die Haut ist sehr trocken.",
+    "explanation": "die Haut, ¨-e"
+  },
+  {
+    "id": "v0666",
+    "module": 4,
+    "type": "noun",
+    "term": "der Zahn",
+    "prompt": "the tooth",
+    "example": "Der Zahn muss behandelt werden.",
+    "explanation": "der Zahn, ¨-e"
+  },
+  {
+    "id": "v0667",
+    "module": 4,
+    "type": "phrase",
+    "term": "seit wann?",
+    "prompt": "since when?",
+    "example": "Seit wann haben Sie die Beschwerden?",
+    "explanation": "Redemittel beim Arzt"
+  },
+  {
+    "id": "v0668",
+    "module": 4,
+    "type": "phrase",
+    "term": "ein Rezept ausstellen",
+    "prompt": "to issue a prescription",
+    "example": "Der Arzt will ein Rezept ausstellen.",
+    "explanation": "Redemittel"
+  }
+]
