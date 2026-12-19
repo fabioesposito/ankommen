@@ -3,8 +3,10 @@ defmodule GermanB1.Study do
 
   import Ecto.Query
 
-  alias GermanB1.Repo
-  alias GermanB1.Study.{Card, CardState, Setting}
+  alias GermanB1.{Curriculum, Repo, Scheduler}
+  alias GermanB1.Study.{Card, CardState, Review, Setting}
+
+  @day_seconds 86_400
 
   @per_page 50
   @track_strings %{
@@ -240,4 +242,288 @@ defmodule GermanB1.Study do
   end
 
   defp parse_page(_), do: 1
+
+  # QUEUE AND REVIEWS ----------------------------------------------------------
+
+  def build_queue(now \\ DateTime.utc_now()) do
+    now = DateTime.truncate(now, :second)
+    settings = get_settings(DateTime.to_date(now))
+    today = DateTime.to_date(now)
+    day_start = utc_day_start(today)
+    day_end = DateTime.add(day_start, @day_seconds, :second)
+    remaining = max(settings.new_per_day - count_new_introduced(day_start, day_end), 0)
+
+    due =
+      Repo.all(
+        from c in Card,
+          join: s in assoc(c, :state),
+          where: s.state in [:learning, :review] and s.due_at <= ^now,
+          order_by: [asc: s.due_at, asc: c.id],
+          preload: [state: s]
+      )
+
+    new_cards =
+      if remaining > 0 do
+        Repo.all(
+          from c in Card,
+            join: s in assoc(c, :state),
+            where: s.state == :new,
+            order_by: [asc: c.week, asc: c.position, asc: c.id],
+            limit: ^remaining,
+            preload: [state: s]
+        )
+      else
+        []
+      end
+
+    due ++ new_cards
+  end
+
+  def review_card(card_id, rating, now \\ DateTime.utc_now()) do
+    with rating when not is_nil(rating) <- normalize_rating(rating) do
+      now = DateTime.truncate(now, :second)
+
+      result =
+        Repo.transaction(fn ->
+          case Repo.get(Card, card_id) do
+            nil ->
+              Repo.rollback(:not_found)
+
+            card ->
+              case Repo.get_by(CardState, card_id: card.id) do
+                nil -> Repo.rollback(:not_found)
+                state -> apply_review(card, state, rating, now)
+              end
+          end
+        end)
+
+      case result do
+        {:ok, card} -> {:ok, card}
+        {:error, reason} -> {:error, reason}
+      end
+    else
+      _ -> {:error, :invalid_rating}
+    end
+  end
+
+  defp apply_review(card, state, rating, now) do
+    prev_state = state.state
+    next = Scheduler.apply(state, rating, now)
+
+    state_attrs =
+      next
+      |> Map.take([:state, :due_at, :interval_days, :ease, :repetitions, :lapses, :step])
+      |> Map.put(:introduced_at, state.introduced_at || now)
+
+    review_attrs = %{
+      card_id: card.id,
+      rating: Scheduler.rating_value(rating),
+      prev_state: prev_state,
+      new_state: next.state,
+      reviewed_at: now,
+      interval_after: next.interval_days
+    }
+
+    with {:ok, _updated_state} <- state |> CardState.changeset(state_attrs) |> Repo.update(),
+         {:ok, _review} <- Repo.insert(Review.changeset(%Review{}, review_attrs)) do
+      Repo.preload(card, :state, force: true)
+    else
+      {:error, changeset} -> Repo.rollback(changeset)
+    end
+  end
+
+  defp normalize_rating(rating) when rating in [:again, :hard, :good, :easy], do: rating
+  defp normalize_rating(rating) when is_integer(rating), do: Scheduler.rating_from_int(rating)
+  defp normalize_rating(_), do: nil
+
+  # DASHBOARD ------------------------------------------------------------------
+
+  def dashboard(now \\ DateTime.utc_now()) do
+    now = DateTime.truncate(now, :second)
+    today = DateTime.to_date(now)
+    settings = get_settings(today)
+    day_start = utc_day_start(today)
+    day_end = DateTime.add(day_start, @day_seconds, :second)
+
+    day = (Date.diff(today, settings.start_date) + 1) |> max(1) |> min(90)
+    target_passed = Date.compare(today, settings.target_date) != :lt
+    days_remaining = max(Date.diff(settings.target_date, today), 0)
+    current_week = min(div(day - 1, 7) + 1, 12)
+
+    rows =
+      Repo.all(
+        from c in Card,
+          join: s in assoc(c, :state),
+          select: {c.source, c.track, c.week, s.state, s.interval_days, s.due_at}
+      )
+
+    review_rows = Repo.all(from r in Review, select: {r.prev_state, r.reviewed_at})
+
+    new_introduced_today =
+      Enum.count(review_rows, fn {prev, at} ->
+        prev == :new and DateTime.compare(at, day_start) != :lt and
+          DateTime.compare(at, day_end) == :lt
+      end)
+
+    remaining_allowance = max(settings.new_per_day - new_introduced_today, 0)
+
+    new_available =
+      Enum.count(rows, fn {_source, _track, _week, state, _interval, _due} -> state == :new end)
+
+    seed_rows =
+      Enum.filter(rows, fn {source, _track, _week, _state, _interval, _due} -> source == :seed end)
+
+    seed_seen_rows = Enum.reject(seed_rows, fn {_, _, _, state, _, _} -> state == :new end)
+
+    seed_mature =
+      Enum.count(seed_seen_rows, fn {_source, _track, _week, _state, interval, _due} ->
+        interval >= 21
+      end)
+
+    custom_rows =
+      Enum.filter(rows, fn {source, _track, _week, _state, _interval, _due} -> source == :user end)
+
+    custom_seen = Enum.count(custom_rows, fn {_, _, _, state, _, _} -> state != :new end)
+
+    track_seen =
+      Enum.frequencies_by(seed_seen_rows, fn {_source, track, _week, _state, _interval, _due} ->
+        track
+      end)
+
+    tracks =
+      Enum.map(Curriculum.tracks(), fn track ->
+        %{
+          track: track,
+          label: Curriculum.track_label(track),
+          seen: Map.get(track_seen, track, 0),
+          total: Curriculum.track_totals()[track]
+        }
+      end)
+
+    week_seen =
+      Enum.frequencies_by(seed_seen_rows, fn {_source, _track, week, _state, _interval, _due} ->
+        week
+      end)
+
+    weeks =
+      for week <- 1..12 do
+        %{week: week, seen: Map.get(week_seen, week, 0), total: Curriculum.week_total()}
+      end
+
+    learning_due = count_due(rows, :learning, now)
+    review_due = count_due(rows, :review, now)
+
+    due_times =
+      for {_source, _track, _week, state, _interval, %DateTime{} = due} <- rows,
+          state in [:learning, :review],
+          do: due
+
+    review_dates = Enum.map(review_rows, fn {_prev, at} -> DateTime.to_date(at) end)
+    review_counts_by_date = Enum.frequencies(review_dates)
+
+    activity_dates = for offset <- -13..0, do: Date.add(today, offset)
+
+    activity =
+      Enum.map(activity_dates, fn date ->
+        %{
+          date: date,
+          label: Curriculum.weekday_label(Date.day_of_week(date)),
+          count: Map.get(review_counts_by_date, date, 0)
+        }
+      end)
+
+    %{
+      settings: settings,
+      day: day,
+      target_passed: target_passed,
+      days_remaining: days_remaining,
+      current_week: current_week,
+      week_title: Curriculum.week_title(current_week),
+      learning_due: learning_due,
+      review_due: review_due,
+      due_reviews: learning_due + review_due,
+      new_introduced_today: new_introduced_today,
+      new_left: min(remaining_allowance, new_available),
+      reviews_today: Map.get(review_counts_by_date, today, 0),
+      total_reviews: length(review_rows),
+      streak: compute_streak(review_dates, today),
+      seed_seen: length(seed_seen_rows),
+      seed_total: Curriculum.seed_total(),
+      seed_mature: seed_mature,
+      custom_seen: custom_seen,
+      custom_total: length(custom_rows),
+      tracks: tracks,
+      weeks: weeks,
+      forecast: build_forecast(due_times, today),
+      activity: activity
+    }
+  end
+
+  defp count_due(rows, state, now) do
+    Enum.count(rows, fn {_source, _track, _week, row_state, _interval, due} ->
+      row_state == state and match?(%DateTime{}, due) and DateTime.compare(due, now) != :gt
+    end)
+  end
+
+  defp build_forecast(due_times, today) do
+    dates = for offset <- 0..6, do: Date.add(today, offset)
+    counts = Map.new(dates, &{&1, 0})
+
+    counts =
+      Enum.reduce(due_times, counts, fn due, acc ->
+        due_date = DateTime.to_date(due)
+
+        bucket =
+          if Date.compare(due_date, today) == :lt do
+            today
+          else
+            due_date
+          end
+
+        if Map.has_key?(acc, bucket), do: Map.update!(acc, bucket, &(&1 + 1)), else: acc
+      end)
+
+    Enum.map(dates, fn date ->
+      %{
+        date: date,
+        label: Curriculum.weekday_label(Date.day_of_week(date)),
+        count: Map.get(counts, date, 0)
+      }
+    end)
+  end
+
+  defp compute_streak(review_dates, today) do
+    set = MapSet.new(review_dates)
+    yesterday = Date.add(today, -1)
+
+    start =
+      cond do
+        MapSet.member?(set, today) -> today
+        MapSet.member?(set, yesterday) -> yesterday
+        true -> nil
+      end
+
+    case start do
+      nil -> 0
+      date -> count_streak_back(set, date, 0)
+    end
+  end
+
+  defp count_streak_back(set, date, count) do
+    if MapSet.member?(set, date) do
+      count_streak_back(set, Date.add(date, -1), count + 1)
+    else
+      count
+    end
+  end
+
+  defp count_new_introduced(day_start, day_end) do
+    Repo.one(
+      from r in Review,
+        where: r.prev_state == :new and r.reviewed_at >= ^day_start and r.reviewed_at < ^day_end,
+        select: count(r.id)
+    )
+  end
+
+  defp utc_day_start(date), do: DateTime.new!(date, ~T[00:00:00], "Etc/UTC")
 end
