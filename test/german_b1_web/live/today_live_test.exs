@@ -3,39 +3,29 @@ defmodule GermanB1Web.TodayLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias GermanB1.{Repo, Study}
+  alias GermanB1.{Repo, Seed, Study}
   alias GermanB1.Study.Setting
 
-  defp seed_card(id, attrs) do
-    Map.merge(
+  defp phrase_cards(slug, week, id) do
+    Seed.expand_phrase_item(
       %{
         "id" => id,
-        "week" => 1,
-        "track" => "arbeit",
-        "kind" => "produce",
-        "prompt" => "Prompt #{id}",
-        "answer" => "Answer #{id}",
-        "example" => "Example #{id}",
-        "explanation" => "Explanation #{id}"
+        "prompt" => "Cue #{id}",
+        "english" => "Meaning #{id}",
+        "answer" => "Antwort #{id}",
+        "explanation" => "Notiz"
       },
-      attrs
+      slug,
+      week
     )
   end
 
-  test "renders flexible dashboard summary without fixed 90-day or 300-card targets", %{
-    conn: conn
-  } do
+  test "renders scenario-first dashboard, scenario links, Dialoge nav and settings", %{conn: conn} do
     Study.get_settings(Date.utc_today())
+    {:ok, _} = Study.import_seed(phrase_cards("nachbarn", 1, "p-nachbarn-01"))
 
     {:ok, _} =
-      Study.import_seed([
-        seed_card("w01-arbeit-01", %{"track" => "arbeit"}),
-        seed_card("v0001-produce", %{"track" => "wortschatz", "item_key" => "v0001"}),
-        seed_card("g-perfekt-01", %{"track" => "sprache", "grammar_topic" => "perfekt"})
-      ])
-
-    {:ok, _} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "behoerde"})
+      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
 
     {:ok, view, html} = live(conn, ~p"/")
 
@@ -46,13 +36,26 @@ defmodule GermanB1Web.TodayLiveTest do
     refute html =~ "Zielzeitraum erreicht"
     assert html =~ "Dein Weg durch Behörde, Arbeit und Alltag."
     assert html =~ "Lernen starten"
+    assert html =~ "Dialoge üben"
     assert html =~ "Fällige Wiederholungen (7 Tage)"
     assert html =~ "Karten gesehen"
     assert html =~ "0 / 3"
 
-    for label <- ["Wortschatz", "Arbeit", "Alltag", "Behörde", "Sprache"] do
-      assert html =~ label
+    for title <- [
+          "Nachbarn &amp; Hund",
+          "Restaurant, Café &amp; Hotel",
+          "Bürgeramt &amp; Ausländerbehörde",
+          "Fintech-Team"
+        ] do
+      assert html =~ title
     end
+
+    assert html =~ ~s(href="/szenarien/nachbarn")
+    assert html =~ ~s(href="/szenarien/arbeit")
+    assert html =~ ~s(href="/dialoge")
+    refute html =~ ~s(href="/grammatik")
+    refute html =~ "Module &amp; Kategorien"
+    refute html =~ "Vokabeln"
 
     assert html =~ ~s(max="50")
     refute html =~ "Ziel:"
@@ -61,7 +64,7 @@ defmodule GermanB1Web.TodayLiveTest do
       assert render(view) =~ day_label
     end
 
-    for path <- ["/lernen", "/karten", "/fortschritt", "/coach"] do
+    for path <- ["/lernen", "/dialoge", "/szenarien", "/karten", "/fortschritt", "/coach"] do
       assert html =~ ~s(href="#{path}")
     end
   end

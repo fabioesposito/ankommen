@@ -1,129 +1,177 @@
 defmodule GermanB1.Seed do
-  @moduledoc "Loads, expands and validates seed content files."
+  @moduledoc "Loads, expands and validates scenario seed content."
 
-  alias GermanB1.{AnswerCheck, Grammar}
+  alias GermanB1.{AnswerCheck, Study}
 
   @seed_dir Path.join(:code.priv_dir(:german_b1), "seed")
-
+  @scenario_order [:nachbarn, :alltag, :behoerde, :arbeit]
+  @scenario_ids Enum.map(@scenario_order, &Atom.to_string/1)
   @types ~w(noun verb adjective adverb function phrase)
+  @kinds ~w(recognize produce cloze listen speak understand)
+  @item_types ~w(phrase vocab)
   @tracks ~w(wortschatz arbeit alltag behoerde sprache)
-  @kinds ~w(recognize produce cloze listen speak)
-  @module_counts Map.new(for m <- 1..12, do: {m, if(m <= 8, do: 167, else: 166)})
 
-  def load_cards do
-    week_cards =
-      @seed_dir
-      |> Path.join("week_*.json")
-      |> Path.wildcard()
-      |> Enum.sort()
-      |> Enum.flat_map(&read_json_list/1)
+  def scenario_order, do: @scenario_order
 
-    grammar_cards =
-      case File.exists?(Path.join(@seed_dir, "grammar_cards.json")) do
-        true -> Path.join(@seed_dir, "grammar_cards.json") |> read_json_list()
-        false -> []
-      end
-
-    vocab_items =
-      @seed_dir
-      |> Path.join("vocab/module_*.json")
-      |> Path.wildcard()
-      |> Enum.sort()
-      |> Enum.flat_map(&read_json_list/1)
-
-    validate_vocab_items!(vocab_items, check_counts: true)
-    cards = week_cards ++ grammar_cards ++ Enum.flat_map(vocab_items, &expand_vocab_item/1)
-    validate_cards!(cards)
-    cards
+  def load_scenarios(root \\ @seed_dir) do
+    root
+    |> Path.join("scenarios/*.json")
+    |> Path.wildcard()
+    |> Enum.map(fn file -> file |> File.read!() |> Jason.decode!() end)
+    |> Enum.sort_by(fn scenario ->
+      Enum.find_index(@scenario_order, &(Atom.to_string(&1) == scenario["id"])) || 99
+    end)
   end
 
-  def expand_vocab_item(item) do
-    id = item["id"]
+  def get_scenario(slug) when is_binary(slug) do
+    Enum.find(load_scenarios(), &(&1["id"] == slug))
+  end
 
+  def get_scenario(_slug), do: nil
+
+  def get_dialogue(id) when is_binary(id) do
+    Enum.find_value(load_scenarios(), fn scenario ->
+      case Enum.find(scenario["dialogues"] || [], &(&1["id"] == id)) do
+        nil -> nil
+        dialogue -> %{scenario: scenario, dialogue: dialogue}
+      end
+    end)
+  end
+
+  def get_dialogue(_id), do: nil
+
+  def expand_phrase_item(item, scenario, week) do
     common = %{
-      "week" => item["module"],
+      "week" => week,
       "track" => "wortschatz",
-      "item_key" => id,
-      "example" => item["example"],
-      "explanation" => item["explanation"]
+      "item_key" => item["id"],
+      "example" => item["answer"],
+      "explanation" => item["explanation"],
+      "scenario" => scenario,
+      "item_type" => "phrase"
     }
 
     produce =
       Map.merge(common, %{
-        "id" => "#{id}-produce",
+        "id" => "#{item["id"]}-produce",
         "kind" => "produce",
         "prompt" => item["prompt"],
-        "answer" => item["term"]
+        "answer" => item["answer"]
       })
 
-    speak = Map.merge(produce, %{"id" => "#{id}-speak", "kind" => "speak"})
+    speak = Map.merge(produce, %{"id" => "#{item["id"]}-speak", "kind" => "speak"})
+
+    understand =
+      Map.merge(common, %{
+        "id" => "#{item["id"]}-understand",
+        "kind" => "understand",
+        "prompt" => "Höre zu und verstehe: Was bedeutet das?",
+        "answer" => item["english"]
+      })
 
     listen =
       Map.merge(common, %{
-        "id" => "#{id}-listen",
+        "id" => "#{item["id"]}-listen",
         "kind" => "listen",
         "prompt" => "Höre und schreibe den Satz.",
-        "answer" => item["example"]
+        "answer" => item["answer"]
+      })
+
+    [produce, speak, understand, listen]
+  end
+
+  def expand_word_item(word, scenario, week) do
+    common = %{
+      "week" => week,
+      "track" => "wortschatz",
+      "item_key" => word["id"],
+      "example" => word["example"],
+      "explanation" => word["explanation"],
+      "scenario" => scenario,
+      "item_type" => "vocab"
+    }
+
+    produce =
+      Map.merge(common, %{
+        "id" => "#{word["id"]}-produce",
+        "kind" => "produce",
+        "prompt" => word["prompt"],
+        "answer" => word["term"]
+      })
+
+    speak = Map.merge(produce, %{"id" => "#{word["id"]}-speak", "kind" => "speak"})
+
+    listen =
+      Map.merge(common, %{
+        "id" => "#{word["id"]}-listen",
+        "kind" => "listen",
+        "prompt" => "Höre und schreibe den Satz.",
+        "answer" => word["example"]
       })
 
     [produce, speak, listen]
   end
 
-  def validate_vocab_items!(items, opts \\ []) do
-    ensure_unique!(items, "id", "id")
-    ensure_unique!(items, "term", "term")
-    ensure_unique!(items, "prompt", "prompt")
+  def load_cards(root \\ @seed_dir) do
+    scenarios = load_scenarios(root)
+    validate_scenarios!(scenarios)
 
-    for item <- items do
-      id = item["id"] || "unknown"
+    scenarios
+    |> Enum.with_index(1)
+    |> Enum.flat_map(fn {scenario, week} ->
+      phrase_cards =
+        Enum.flat_map(scenario["phrases"], &expand_phrase_item(&1, scenario["id"], week))
 
-      assert_present!(
-        item,
-        ["id", "module", "type", "term", "prompt", "example", "explanation"],
-        id
-      )
+      word_cards =
+        Enum.flat_map(scenario["words"], &expand_word_item(&1, scenario["id"], week))
 
-      unless is_binary(id) and Regex.match?(~r/^v\d{4}$/, id) do
-        raise ArgumentError, "Invalid seed: bad item id #{inspect(id)}"
-      end
+      phrase_cards ++ word_cards
+    end)
+    |> tap(&validate_cards!/1)
+  end
 
-      unless item["module"] in 1..12 do
-        raise ArgumentError, "Invalid seed: #{id} has invalid module #{inspect(item["module"])}"
-      end
+  def seed! do
+    case Study.replace_seed(load_cards()) do
+      {:ok, counts} -> counts
+      {:error, reason} -> raise "Failed to import seed deck: #{inspect(reason)}"
+    end
+  end
 
-      unless item["type"] in @types do
-        raise ArgumentError, "Invalid seed: #{id} has invalid type #{inspect(item["type"])}"
-      end
+  def validate_scenario!(scenario) when is_map(scenario) do
+    slug = scenario["id"]
 
-      if item["type"] == "noun" and
-           not String.starts_with?(item["term"], ["der ", "die ", "das "]) do
-        raise ArgumentError, "Invalid seed: noun #{id} needs an article"
-      end
-
-      if is_binary(item["example_form"]) and String.trim(item["example_form"]) == "" do
-        raise ArgumentError, "Invalid seed: #{id} has blank example_form"
-      end
-
-      target = AnswerCheck.normalize(item["example_form"] || item["term"])
-      example = AnswerCheck.normalize(item["example"])
-
-      unless Regex.match?(~r/(^| )#{Regex.escape(target)}( |$)/u, example) do
-        raise ArgumentError,
-              "Invalid seed: #{id} example must contain target form #{(item["example_form"] || item["term"]) |> inspect()}"
-      end
+    unless slug in @scenario_ids do
+      raise ArgumentError, "Invalid scenario: unknown scenario id #{inspect(slug)}"
     end
 
-    if opts[:check_counts] do
-      counts = Enum.frequencies_by(items, & &1["module"])
+    assert_present!(scenario, ["id", "title", "subtitle", "description"], slug)
+    validate_phrases!(slug, scenario["phrases"])
+    validate_words!(slug, scenario["words"])
+    validate_dialogues!(slug, scenario["dialogues"])
+    :ok
+  end
 
-      for {module, expected} <- @module_counts do
-        if Map.get(counts, module, 0) != expected do
-          raise ArgumentError,
-                "Invalid seed: module #{module} has #{Map.get(counts, module, 0)} items, expected #{expected}"
-        end
-      end
+  def validate_scenarios!(scenarios) when is_list(scenarios) do
+    ids = Enum.map(scenarios, & &1["id"])
+
+    if ids != @scenario_ids do
+      raise ArgumentError,
+            "Invalid scenarios: expected 4 scenarios in order #{inspect(@scenario_ids)}, got #{inspect(ids)}"
     end
 
+    Enum.each(scenarios, &validate_scenario!/1)
+
+    ensure_unique!(Enum.flat_map(scenarios, & &1["phrases"]), "id", "phrase id")
+    ensure_unique!(Enum.flat_map(scenarios, & &1["words"]), "id", "word id")
+    ensure_unique!(Enum.flat_map(scenarios, & &1["dialogues"]), "id", "dialogue id")
+
+    ensure_unique!(
+      Enum.flat_map(scenarios, & &1["phrases"]) ++ Enum.flat_map(scenarios, & &1["words"]),
+      "prompt",
+      "prompt"
+    )
+
+    ensure_unique!(Enum.flat_map(scenarios, & &1["words"]), "term", "word term")
     :ok
   end
 
@@ -132,118 +180,198 @@ defmodule GermanB1.Seed do
 
     for card <- cards do
       id = card["id"] || "unknown"
-      assert_present!(card, ["id", "prompt", "answer", "track", "kind", "week"], id)
 
-      unless card["track"] in @tracks do
-        raise ArgumentError, "Invalid seed: #{id} invalid track"
-      end
+      assert_present!(
+        card,
+        ["id", "prompt", "answer", "track", "kind", "week", "scenario", "item_type", "item_key"],
+        id
+      )
 
-      unless card["kind"] in @kinds do
-        raise ArgumentError, "Invalid seed: #{id} invalid kind"
-      end
+      unless card["track"] in @tracks,
+        do: raise(ArgumentError, "Invalid seed: #{id} invalid track")
 
-      unless card["week"] in 1..12 do
-        raise ArgumentError, "Invalid seed: #{id} invalid module/week"
-      end
+      unless card["kind"] in @kinds, do: raise(ArgumentError, "Invalid seed: #{id} invalid kind")
 
-      validate_cloze!(card, id)
+      unless card["week"] in 1..12,
+        do: raise(ArgumentError, "Invalid seed: #{id} invalid module/week")
 
-      if topic = card["grammar_topic"] do
-        case Grammar.get(topic) do
-          nil ->
-            raise ArgumentError, "Invalid seed: #{id} unknown grammar_topic #{topic}"
+      unless card["scenario"] in @scenario_ids,
+        do: raise(ArgumentError, "Invalid seed: #{id} invalid scenario")
 
-          grammar_topic ->
-            if card["track"] != "sprache" do
-              raise ArgumentError, "Invalid seed: #{id} grammar card must use track sprache"
-            end
-
-            if card["week"] != grammar_topic["module"] do
-              raise ArgumentError,
-                    "Invalid seed: #{id} module #{card["week"]} does not match topic module #{grammar_topic["module"]}"
-            end
-        end
-      end
+      unless card["item_type"] in @item_types,
+        do: raise(ArgumentError, "Invalid seed: #{id} invalid item_type")
     end
 
-    validate_items!(cards)
-    validate_prompts!(cards)
+    groups = Enum.group_by(cards, & &1["item_key"])
+
+    Enum.each(groups, fn {item_key, item_cards} ->
+      validate_item_group!(item_key, item_cards)
+    end)
+
+    prompt_groups =
+      groups
+      |> Enum.map(fn {_key, item_cards} ->
+        Enum.find(item_cards, &(&1["kind"] == "produce"))["prompt"]
+      end)
+      |> Enum.frequencies()
+
+    if Enum.any?(prompt_groups, fn {_prompt, count} -> count > 1 end) do
+      raise ArgumentError, "Invalid seed: duplicate prompt across items"
+    end
+
     :ok
   end
 
-  defp validate_items!(cards) do
-    cards
-    |> Enum.filter(&is_binary(&1["item_key"]))
-    |> Enum.group_by(& &1["item_key"])
-    |> Enum.each(fn {item_key, item_cards} ->
-      kinds = item_cards |> Enum.map(& &1["kind"]) |> Enum.sort()
+  defp validate_phrases!(slug, phrases) do
+    unless is_list(phrases) and length(phrases) == 36 do
+      raise ArgumentError, "Invalid scenario #{slug}: expected 36 phrases"
+    end
 
-      if kinds != ["listen", "produce", "speak"] do
+    for item <- phrases do
+      id = item["id"] || "unknown"
+
+      assert_present!(item, ["id", "prompt", "english", "answer", "explanation"], id)
+
+      unless is_binary(id) and Regex.match?(~r/^p-#{slug}-\d{2}$/, id) do
+        raise ArgumentError, "Invalid scenario #{slug}: bad phrase id #{inspect(id)}"
+      end
+    end
+
+    ensure_unique!(phrases, "id", "phrase id within #{slug}")
+    ensure_unique!(phrases, "prompt", "phrase prompt within #{slug}")
+    ensure_unique!(phrases, "answer", "phrase answer within #{slug}")
+  end
+
+  defp validate_words!(slug, words) do
+    unless is_list(words) and length(words) == 60 do
+      raise ArgumentError, "Invalid scenario #{slug}: expected 60 words"
+    end
+
+    for word <- words do
+      id = word["id"] || "unknown"
+      assert_present!(word, ["id", "type", "term", "prompt", "example", "explanation"], id)
+
+      unless is_binary(id) and Regex.match?(~r/^w-#{slug}-\d{2}$/, id) do
+        raise ArgumentError, "Invalid scenario #{slug}: bad word id #{inspect(id)}"
+      end
+
+      unless word["type"] in @types do
+        raise ArgumentError, "Invalid scenario #{slug}: word #{id} invalid type"
+      end
+
+      if word["type"] == "noun" and
+           not String.starts_with?(word["term"], ["der ", "die ", "das "]) do
+        raise ArgumentError, "Invalid scenario #{slug}: noun #{id} needs an article"
+      end
+
+      if is_binary(word["example_form"]) and String.trim(word["example_form"]) == "" do
+        raise ArgumentError, "Invalid scenario #{slug}: word #{id} blank example_form"
+      end
+
+      target = AnswerCheck.normalize(word["example_form"] || word["term"])
+      example = AnswerCheck.normalize(word["example"])
+
+      unless Regex.match?(~r/(^| )#{Regex.escape(target)}( |$)/u, example) do
         raise ArgumentError,
-              "Invalid seed: item #{item_key} must have produce, speak and listen cards"
+              "Invalid scenario #{slug}: word #{id} example must contain target form as words"
       end
+    end
 
-      if Enum.any?(item_cards, &(&1["track"] != "wortschatz")) do
-        raise ArgumentError, "Invalid seed: item #{item_key} cards must use track wortschatz"
-      end
-
-      produce = Enum.find(item_cards, &(&1["kind"] == "produce"))
-      speak = Enum.find(item_cards, &(&1["kind"] == "speak"))
-      listen = Enum.find(item_cards, &(&1["kind"] == "listen"))
-
-      if produce["prompt"] != speak["prompt"] or produce["answer"] != speak["answer"] do
-        raise ArgumentError, "Invalid seed: item #{item_key} produce/speak mismatch"
-      end
-
-      if listen["answer"] != listen["example"] do
-        raise ArgumentError, "Invalid seed: item #{item_key} listen answer must equal example"
-      end
-    end)
+    ensure_unique!(words, "id", "word id within #{slug}")
+    ensure_unique!(words, "term", "word term within #{slug}")
+    ensure_unique!(words, "prompt", "word prompt within #{slug}")
   end
 
-  defp validate_prompts!(cards) do
-    item_cards = Enum.filter(cards, &is_binary(&1["item_key"]))
-    other_cards = Enum.reject(cards, &is_binary(&1["item_key"]))
-    # listen cards all share one instructional prompt; produce/speak share their item prompt.
-    item_prompts =
-      item_cards
-      |> Enum.reject(&(&1["kind"] == "listen"))
-      |> Enum.map(&{&1["prompt"], &1["item_key"]})
-      |> Enum.uniq()
-      |> Enum.group_by(fn {prompt, _item_key} -> prompt end)
-
-    if Enum.any?(item_prompts, fn {_prompt, entries} -> length(entries) > 1 end) do
-      raise ArgumentError, "Invalid seed: duplicate prompt across vocabulary items"
+  defp validate_dialogues!(slug, dialogues) do
+    unless is_list(dialogues) and length(dialogues) == 3 do
+      raise ArgumentError, "Invalid scenario #{slug}: expected 3 dialogues"
     end
 
-    other_prompts = for card <- other_cards, card["kind"] != "listen", do: card["prompt"]
+    for dialogue <- dialogues do
+      id = dialogue["id"] || "unknown"
+      assert_present!(dialogue, ["id", "title", "goal", "turns"], id)
 
-    if length(Enum.uniq(other_prompts)) != length(other_prompts) do
-      raise ArgumentError, "Invalid seed: duplicate prompt across seed cards"
-    end
+      unless is_binary(id) and Regex.match?(~r/^d-#{slug}-\d{2}$/, id) do
+        raise ArgumentError, "Invalid scenario #{slug}: bad dialogue id #{inspect(id)}"
+      end
 
-    if not MapSet.disjoint?(MapSet.new(Map.keys(item_prompts)), MapSet.new(other_prompts)) do
-      raise ArgumentError, "Invalid seed: duplicate prompt across vocabulary and other cards"
-    end
-  end
+      turns = dialogue["turns"]
 
-  defp validate_cloze!(card, id) do
-    prompt = card["prompt"]
-    answer = card["answer"]
+      unless is_list(turns) and length(turns) == 8 do
+        raise ArgumentError, "Invalid scenario #{slug}: dialogue #{id} needs 8 turns"
+      end
 
-    if String.contains?(answer, "___") do
-      raise ArgumentError, "Invalid seed: #{id} answer contains cloze blank"
-    end
+      Enum.with_index(turns)
+      |> Enum.each(fn {turn, index} ->
+        expected_role = if rem(index, 2) == 0, do: "partner", else: "you"
+        turn_id = "#{id} turn #{index + 1}"
 
-    case card["kind"] do
-      "cloze" ->
-        if length(String.split(prompt, "___")) != 2 do
-          raise ArgumentError, "Invalid seed: #{id} cloze prompt must have exactly one ___"
+        unless turn["role"] == expected_role do
+          raise ArgumentError,
+                "Invalid scenario #{slug}: dialogue #{turn_id} roles must alternate starting with partner"
         end
 
-      _ ->
-        if String.contains?(prompt, "___") do
-          raise ArgumentError, "Invalid seed: #{id} non-cloze prompt contains ___"
+        if expected_role == "partner" do
+          assert_present!(turn, ["de", "en"], turn_id)
+        else
+          assert_present!(turn, ["cue", "de", "en"], turn_id)
+        end
+      end)
+    end
+
+    ensure_unique!(dialogues, "id", "dialogue id within #{slug}")
+  end
+
+  defp validate_item_group!(item_key, item_cards) do
+    item_type = hd(item_cards)["item_type"]
+
+    if Enum.any?(item_cards, &(&1["item_type"] != item_type)) or
+         Enum.any?(item_cards, &(&1["scenario"] != hd(item_cards)["scenario"])) or
+         Enum.any?(item_cards, &(&1["week"] != hd(item_cards)["week"])) do
+      raise ArgumentError, "Invalid seed: item #{item_key} cards have inconsistent metadata"
+    end
+
+    kinds = item_cards |> Enum.map(& &1["kind"]) |> Enum.sort()
+
+    case item_type do
+      "phrase" ->
+        if kinds != ["listen", "produce", "speak", "understand"] do
+          raise ArgumentError, "Invalid seed: phrase item #{item_key} must have exactly 4 kinds"
+        end
+
+        produce = Enum.find(item_cards, &(&1["kind"] == "produce"))
+        speak = Enum.find(item_cards, &(&1["kind"] == "speak"))
+        understand = Enum.find(item_cards, &(&1["kind"] == "understand"))
+        listen = Enum.find(item_cards, &(&1["kind"] == "listen"))
+
+        if produce["prompt"] != speak["prompt"] or produce["answer"] != speak["answer"] do
+          raise ArgumentError, "Invalid seed: phrase item #{item_key} produce/speak mismatch"
+        end
+
+        if understand["example"] != produce["answer"] or
+             String.trim(understand["answer"]) == "" do
+          raise ArgumentError, "Invalid seed: phrase item #{item_key} understand mismatch"
+        end
+
+        if listen["answer"] != listen["example"] or listen["answer"] != produce["answer"] do
+          raise ArgumentError, "Invalid seed: phrase item #{item_key} listen mismatch"
+        end
+
+      "vocab" ->
+        if kinds != ["listen", "produce", "speak"] do
+          raise ArgumentError, "Invalid seed: word item #{item_key} must have exactly 3 kinds"
+        end
+
+        produce = Enum.find(item_cards, &(&1["kind"] == "produce"))
+        speak = Enum.find(item_cards, &(&1["kind"] == "speak"))
+        listen = Enum.find(item_cards, &(&1["kind"] == "listen"))
+
+        if produce["prompt"] != speak["prompt"] or produce["answer"] != speak["answer"] do
+          raise ArgumentError, "Invalid seed: word item #{item_key} produce/speak mismatch"
+        end
+
+        if listen["answer"] != listen["example"] do
+          raise ArgumentError, "Invalid seed: word item #{item_key} listen mismatch"
         end
     end
   end
@@ -264,11 +392,5 @@ defmodule GermanB1.Seed do
         raise ArgumentError, "Invalid seed: #{id} missing #{field}"
       end
     end
-  end
-
-  defp read_json_list(file) do
-    file
-    |> File.read!()
-    |> Jason.decode!()
   end
 end

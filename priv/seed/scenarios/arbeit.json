@@ -1,0 +1,898 @@
+{
+  "id": "arbeit",
+  "title": "Fintech-Team",
+  "subtitle": "Stand-up, Code Review und Incident",
+  "description": "Gib Updates, frag nach Hilfe, review Code und sprich über Zahlungen und Deployments in einem Fintech-Team.",
+  "phrases": [
+    {
+      "id": "p-arbeit-01",
+      "prompt": "Give a short update at the start of stand-up.",
+      "english": "Good morning, I'll give a quick update.",
+      "answer": "Guten Morgen, ich gebe kurz ein Update.",
+      "explanation": "Stand-up-Redemittel."
+    },
+    {
+      "id": "p-arbeit-02",
+      "prompt": "Say you finished the payment interface yesterday.",
+      "english": "Yesterday I finished the payment interface.",
+      "answer": "Gestern habe ich die Zahlungsschnittstelle fertiggestellt.",
+      "explanation": "Perfekt mit haben."
+    },
+    {
+      "id": "p-arbeit-03",
+      "prompt": "Say you are working on transaction checks today.",
+      "english": "Today I am working on the transaction checks.",
+      "answer": "Heute arbeite ich an der Transaktionsprüfung.",
+      "explanation": "arbeiten an + Dativ."
+    },
+    {
+      "id": "p-arbeit-04",
+      "prompt": "Say you currently have a blocker with the deployment.",
+      "english": "I currently have a blocker with the deployment.",
+      "answer": "Ich habe gerade einen Blocker beim Deployment.",
+      "explanation": "Blocker = blocker."
+    },
+    {
+      "id": "p-arbeit-05",
+      "prompt": "Explain that the pipeline is red because a test fails.",
+      "english": "The pipeline is red because a test is failing.",
+      "answer": "Die Pipeline ist rot, weil ein Test fehlschlägt.",
+      "explanation": "weil + Verb am Ende."
+    },
+    {
+      "id": "p-arbeit-06",
+      "prompt": "Ask for support with debugging.",
+      "english": "I need support with finding the bug.",
+      "answer": "Ich brauche Unterstützung bei der Fehlersuche.",
+      "explanation": "Fehlersuche = debugging."
+    },
+    {
+      "id": "p-arbeit-07",
+      "prompt": "Ask a colleague to look at it with you briefly.",
+      "english": "Can you take a quick look at it with me?",
+      "answer": "Kannst du dir das kurz mit mir anschauen?",
+      "explanation": "sich etwas anschauen."
+    },
+    {
+      "id": "p-arbeit-08",
+      "prompt": "Say this is an urgent ticket for customer support.",
+      "english": "This is an urgent ticket for customer support.",
+      "answer": "Das ist ein dringendes Ticket für den Kundensupport.",
+      "explanation": "dringendes Ticket."
+    },
+    {
+      "id": "p-arbeit-09",
+      "prompt": "Say you found a bug in the app.",
+      "english": "I found a bug in the app.",
+      "answer": "Ich habe einen Bug in der App gefunden.",
+      "explanation": "Perfekt: habe ... gefunden."
+    },
+    {
+      "id": "p-arbeit-10",
+      "prompt": "Say the error only occurs with bank transfers.",
+      "english": "The error only occurs with transfers.",
+      "answer": "Der Fehler tritt nur bei Überweisungen auf.",
+      "explanation": "auftreten trennbar."
+    },
+    {
+      "id": "p-arbeit-11",
+      "prompt": "Say you prepared a fix and wrote a test.",
+      "english": "I prepared a fix and wrote a test.",
+      "answer": "Ich habe einen Fix vorbereitet und einen Test geschrieben.",
+      "explanation": "zwei Partizipien am Ende."
+    },
+    {
+      "id": "p-arbeit-12",
+      "prompt": "Ask a colleague to review your pull request.",
+      "english": "Can you please review my pull request?",
+      "answer": "Kannst du bitte meinen Pull Request reviewen?",
+      "explanation": "Denglisch im Team üblich."
+    },
+    {
+      "id": "p-arbeit-13",
+      "prompt": "Say the code looks good but ask a question about the logic.",
+      "english": "The code looks good, but I have a question about the logic.",
+      "answer": "Der Code sieht gut aus, aber ich habe eine Frage zur Logik.",
+      "explanation": "Frage zu + Dativ."
+    },
+    {
+      "id": "p-arbeit-14",
+      "prompt": "Suggest solving it with pair programming.",
+      "english": "Could we solve that with pair programming?",
+      "answer": "Könnten wir das im Pair Programming lösen?",
+      "explanation": "Höflicher Vorschlag."
+    },
+    {
+      "id": "p-arbeit-15",
+      "prompt": "Estimate the effort at about two days.",
+      "english": "I estimate the effort at about two days.",
+      "answer": "Ich schätze den Aufwand auf ungefähr zwei Tage.",
+      "explanation": "Aufwand schätzen auf + Akkusativ."
+    },
+    {
+      "id": "p-arbeit-16",
+      "prompt": "Say the ticket is not done because tests are missing.",
+      "english": "The ticket is not finished yet, tests are still missing.",
+      "answer": "Das Ticket ist noch nicht fertig, es fehlen noch Tests.",
+      "explanation": "es fehlen noch Tests."
+    },
+    {
+      "id": "p-arbeit-17",
+      "prompt": "Say the requirement is not entirely clear yet.",
+      "english": "The requirement is not entirely clear yet.",
+      "answer": "Die Anforderung ist noch nicht ganz klar.",
+      "explanation": "Anforderung = requirement."
+    },
+    {
+      "id": "p-arbeit-18",
+      "prompt": "Ask whether we can discuss the priority.",
+      "english": "Can we discuss the priority?",
+      "answer": "Können wir die Priorität besprechen?",
+      "explanation": "Priorität besprechen."
+    },
+    {
+      "id": "p-arbeit-19",
+      "prompt": "Say the review is delayed because of the deployment.",
+      "english": "The review is delayed because of the deployment.",
+      "answer": "Wegen des Deployments verschiebt sich das Review.",
+      "explanation": "wegen + Genitiv."
+    },
+    {
+      "id": "p-arbeit-20",
+      "prompt": "Say you deployed the change to staging.",
+      "english": "I deployed the change to the staging environment.",
+      "answer": "Ich habe die Änderung in die Staging-Umgebung deployed.",
+      "explanation": "deployed als Partizip."
+    },
+    {
+      "id": "p-arbeit-21",
+      "prompt": "Say the release is planned for Thursday.",
+      "english": "The release is planned for Thursday.",
+      "answer": "Der Release ist für Donnerstag geplant.",
+      "explanation": "geplant für + Akkusativ."
+    },
+    {
+      "id": "p-arbeit-22",
+      "prompt": "Ask the team to check the change before the release.",
+      "english": "Please check the change before the release.",
+      "answer": "Bitte prüft die Änderung vor dem Release.",
+      "explanation": "Imperativ ihr-Form: prüft."
+    },
+    {
+      "id": "p-arbeit-23",
+      "prompt": "Describe the incident about a failed payment.",
+      "english": "The incident was about a failed payment.",
+      "answer": "Im Incident ging es um eine fehlgeschlagene Zahlung.",
+      "explanation": "es geht um + Akkusativ."
+    },
+    {
+      "id": "p-arbeit-24",
+      "prompt": "Say you documented the incident and improved monitoring.",
+      "english": "We documented the incident and improved monitoring.",
+      "answer": "Wir haben den Vorfall dokumentiert und das Monitoring verbessert.",
+      "explanation": "Perfekt mit haben."
+    },
+    {
+      "id": "p-arbeit-25",
+      "prompt": "Say the customer is waiting for feedback on the ticket.",
+      "english": "The customer is waiting for feedback on the ticket.",
+      "answer": "Der Kunde wartet auf eine Rückmeldung zum Ticket.",
+      "explanation": "warten auf + Akkusativ."
+    },
+    {
+      "id": "p-arbeit-26",
+      "prompt": "Say you will get back as soon as you have the result.",
+      "english": "I'll get back to you as soon as I have the result.",
+      "answer": "Ich melde mich, sobald ich das Ergebnis habe.",
+      "explanation": "sobald + Verb am Ende."
+    },
+    {
+      "id": "p-arbeit-27",
+      "prompt": "Suggest briefly discussing it in the daily.",
+      "english": "Let's briefly discuss that in the daily.",
+      "answer": "Lass uns das im Daily kurz besprechen.",
+      "explanation": "Lass uns + Infinitiv."
+    },
+    {
+      "id": "p-arbeit-28",
+      "prompt": "Say we should clarify the risks in planning.",
+      "english": "In planning we should clarify the risks.",
+      "answer": "Im Planning sollten wir die Risiken klären.",
+      "explanation": "sollten = should."
+    },
+    {
+      "id": "p-arbeit-29",
+      "prompt": "Say you will take the task with the database migration.",
+      "english": "I'll take the task with the database migration.",
+      "answer": "Ich übernehme die Aufgabe mit der Datenbankmigration.",
+      "explanation": "übernehmen = take over."
+    },
+    {
+      "id": "p-arbeit-30",
+      "prompt": "Ask a colleague to take the review while you are in a meeting.",
+      "english": "Can you take the review while I'm in a meeting?",
+      "answer": "Kannst du das Review übernehmen, während ich im Meeting bin?",
+      "explanation": "während + Nebensatz."
+    },
+    {
+      "id": "p-arbeit-31",
+      "prompt": "Apologize and ask for a short explanation of the requirement.",
+      "english": "Sorry, I did not understand the requirement. Could you explain it briefly?",
+      "answer": "Entschuldigung, ich habe die Anforderung nicht verstanden. Könntest du sie kurz erklären?",
+      "explanation": "Höflich nachfragen."
+    },
+    {
+      "id": "p-arbeit-32",
+      "prompt": "Say it sounds like a good approach and agree.",
+      "english": "That sounds like a good approach. Let's do it that way.",
+      "answer": "Das klingt nach einem guten Ansatz. Machen wir das so.",
+      "explanation": "Ansatz = approach."
+    },
+    {
+      "id": "p-arbeit-33",
+      "prompt": "Agree but suggest checking the impact on customers.",
+      "english": "I agree, but we should check the impact on customers.",
+      "answer": "Ich stimme dir zu, aber wir sollten die Auswirkungen auf die Kunden prüfen.",
+      "explanation": "Auswirkungen auf + Akkusativ."
+    },
+    {
+      "id": "p-arbeit-34",
+      "prompt": "Say you see a risk with data quality.",
+      "english": "I see a risk with data quality.",
+      "answer": "Da sehe ich ein Risiko bei der Datenqualität.",
+      "explanation": "Risiko bei + Dativ."
+    },
+    {
+      "id": "p-arbeit-35",
+      "prompt": "Say we need to be able to roll back the change.",
+      "english": "We need to be able to roll back the change in case something goes wrong.",
+      "answer": "Wir müssen die Änderung rückgängig machen können, falls etwas schiefgeht.",
+      "explanation": "falls = in case."
+    },
+    {
+      "id": "p-arbeit-36",
+      "prompt": "Thank a colleague for the help.",
+      "english": "Thanks for the help, that helped me a lot.",
+      "answer": "Danke für die Hilfe, das hat mir sehr geholfen.",
+      "explanation": "Dank im Team."
+    }
+  ],
+  "words": [
+    {
+      "id": "w-arbeit-01",
+      "type": "noun",
+      "term": "die Zahlung",
+      "prompt": "the payment",
+      "example": "Die Zahlung ist noch nicht bestätigt.",
+      "explanation": "die Zahlung, -en"
+    },
+    {
+      "id": "w-arbeit-02",
+      "type": "noun",
+      "term": "die Überweisung",
+      "prompt": "the bank transfer",
+      "example": "Die Überweisung wurde abgelehnt.",
+      "explanation": "die Überweisung, -en"
+    },
+    {
+      "id": "w-arbeit-03",
+      "type": "noun",
+      "term": "die Transaktion",
+      "prompt": "the transaction",
+      "example": "Die Transaktion dauert ein paar Sekunden.",
+      "explanation": "die Transaktion, -en"
+    },
+    {
+      "id": "w-arbeit-04",
+      "type": "noun",
+      "term": "die Schnittstelle",
+      "prompt": "the interface",
+      "example": "Die Schnittstelle ist gut dokumentiert.",
+      "explanation": "die Schnittstelle, -n"
+    },
+    {
+      "id": "w-arbeit-05",
+      "type": "noun",
+      "term": "die API",
+      "prompt": "the API",
+      "example": "Die API liefert die Kontodaten.",
+      "explanation": "die API, -s"
+    },
+    {
+      "id": "w-arbeit-06",
+      "type": "noun",
+      "term": "die Datenbank",
+      "prompt": "the database",
+      "example": "Die Datenbank läuft stabil.",
+      "explanation": "die Datenbank, -en"
+    },
+    {
+      "id": "w-arbeit-07",
+      "type": "noun",
+      "term": "die App",
+      "prompt": "the app",
+      "example": "Die App zeigt den Kontostand an.",
+      "explanation": "die App, -s"
+    },
+    {
+      "id": "w-arbeit-08",
+      "type": "noun",
+      "term": "das Backend",
+      "prompt": "the backend",
+      "example": "Das Backend verarbeitet die Zahlungen.",
+      "explanation": "das Backend, -s"
+    },
+    {
+      "id": "w-arbeit-09",
+      "type": "noun",
+      "term": "die Pipeline",
+      "prompt": "the pipeline",
+      "example": "Die Pipeline baut die neue Version.",
+      "explanation": "die Pipeline, -n"
+    },
+    {
+      "id": "w-arbeit-10",
+      "type": "noun",
+      "term": "das Deployment",
+      "prompt": "the deployment",
+      "example": "Das Deployment ist für morgen geplant.",
+      "explanation": "das Deployment, -s"
+    },
+    {
+      "id": "w-arbeit-11",
+      "type": "noun",
+      "term": "der Release",
+      "prompt": "the release",
+      "example": "Der Release enthält drei neue Funktionen.",
+      "explanation": "der Release, -s"
+    },
+    {
+      "id": "w-arbeit-12",
+      "type": "noun",
+      "term": "der Test",
+      "prompt": "the test",
+      "example": "Der Test deckt den Fehler ab.",
+      "explanation": "der Test, -e"
+    },
+    {
+      "id": "w-arbeit-13",
+      "type": "noun",
+      "term": "die Testabdeckung",
+      "prompt": "the test coverage",
+      "example": "Die Testabdeckung ist noch zu niedrig.",
+      "explanation": "die Testabdeckung, -en"
+    },
+    {
+      "id": "w-arbeit-14",
+      "type": "noun",
+      "term": "der Bug",
+      "prompt": "the bug",
+      "example": "Der Bug tritt nur selten auf.",
+      "explanation": "der Bug, -s"
+    },
+    {
+      "id": "w-arbeit-15",
+      "type": "noun",
+      "term": "der Fehler",
+      "prompt": "the error",
+      "example": "Der Fehler ist im Log sichtbar.",
+      "explanation": "der Fehler, -"
+    },
+    {
+      "id": "w-arbeit-16",
+      "type": "noun",
+      "term": "das Ticket",
+      "prompt": "the ticket",
+      "example": "Das Ticket ist noch offen.",
+      "explanation": "das Ticket, -s"
+    },
+    {
+      "id": "w-arbeit-17",
+      "type": "noun",
+      "term": "die Anforderung",
+      "prompt": "the requirement",
+      "example": "Die Anforderung ist noch nicht eindeutig.",
+      "explanation": "die Anforderung, -en"
+    },
+    {
+      "id": "w-arbeit-18",
+      "type": "noun",
+      "term": "die Aufgabe",
+      "prompt": "the task",
+      "example": "Die Aufgabe ist für zwei Tage geschätzt.",
+      "explanation": "die Aufgabe, -n"
+    },
+    {
+      "id": "w-arbeit-19",
+      "type": "noun",
+      "term": "die Priorität",
+      "prompt": "the priority",
+      "example": "Die Priorität liegt auf der Zahlung.",
+      "explanation": "die Priorität, -en"
+    },
+    {
+      "id": "w-arbeit-20",
+      "type": "noun",
+      "term": "der Sprint",
+      "prompt": "the sprint",
+      "example": "Der Sprint endet am Freitag.",
+      "explanation": "der Sprint, -s"
+    },
+    {
+      "id": "w-arbeit-21",
+      "type": "noun",
+      "term": "das Stand-up",
+      "prompt": "the stand-up meeting",
+      "example": "Das Stand-up beginnt um neun Uhr.",
+      "explanation": "das Stand-up, -s"
+    },
+    {
+      "id": "w-arbeit-22",
+      "type": "noun",
+      "term": "das Meeting",
+      "prompt": "the meeting",
+      "example": "Das Meeting dauert eine halbe Stunde.",
+      "explanation": "das Meeting, -s"
+    },
+    {
+      "id": "w-arbeit-23",
+      "type": "noun",
+      "term": "das Review",
+      "prompt": "the review",
+      "example": "Das Review hat zwei Kommentare.",
+      "explanation": "das Review, -s"
+    },
+    {
+      "id": "w-arbeit-24",
+      "type": "noun",
+      "term": "der Code",
+      "prompt": "the code",
+      "example": "Der Code ist gut lesbar.",
+      "explanation": "der Code, -s"
+    },
+    {
+      "id": "w-arbeit-25",
+      "type": "noun",
+      "term": "der Vorfall",
+      "prompt": "the incident",
+      "example": "Der Vorfall wurde dokumentiert.",
+      "explanation": "der Vorfall, ¨-e"
+    },
+    {
+      "id": "w-arbeit-26",
+      "type": "noun",
+      "term": "die Rückmeldung",
+      "prompt": "the feedback",
+      "example": "Die Rückmeldung vom Kunden fehlt noch.",
+      "explanation": "die Rückmeldung, -en"
+    },
+    {
+      "id": "w-arbeit-27",
+      "type": "verb",
+      "term": "deployen",
+      "prompt": "to deploy",
+      "example": "Wir müssen die Änderung deployen.",
+      "explanation": "deployt, hat deployed"
+    },
+    {
+      "id": "w-arbeit-28",
+      "type": "verb",
+      "term": "testen",
+      "prompt": "to test",
+      "example": "Wir sollen die neue Funktion testen.",
+      "explanation": "testet, hat getestet"
+    },
+    {
+      "id": "w-arbeit-29",
+      "type": "verb",
+      "term": "reviewen",
+      "prompt": "to review",
+      "example": "Kannst du meinen Code reviewen?",
+      "explanation": "reviewt, hat reviewt"
+    },
+    {
+      "id": "w-arbeit-30",
+      "type": "verb",
+      "term": "mergen",
+      "prompt": "to merge",
+      "example": "Wir können den Branch mergen.",
+      "explanation": "mergt, hat gemergt"
+    },
+    {
+      "id": "w-arbeit-31",
+      "type": "verb",
+      "term": "fixen",
+      "prompt": "to fix",
+      "example": "Ich muss den Bug fixen.",
+      "explanation": "fixt, hat gefixt"
+    },
+    {
+      "id": "w-arbeit-32",
+      "type": "verb",
+      "term": "beheben",
+      "prompt": "to fix (an error)",
+      "example": "Wir müssen den Fehler beheben.",
+      "explanation": "behebt, hat behoben"
+    },
+    {
+      "id": "w-arbeit-33",
+      "type": "verb",
+      "term": "analysieren",
+      "prompt": "to analyze",
+      "example": "Wir sollen den Vorfall analysieren.",
+      "explanation": "analysiert, hat analysiert"
+    },
+    {
+      "id": "w-arbeit-34",
+      "type": "verb",
+      "term": "dokumentieren",
+      "prompt": "to document",
+      "example": "Bitte die Änderung dokumentieren.",
+      "explanation": "dokumentiert, hat dokumentiert"
+    },
+    {
+      "id": "w-arbeit-35",
+      "type": "verb",
+      "term": "schätzen",
+      "prompt": "to estimate",
+      "example": "Wir müssen den Aufwand schätzen.",
+      "explanation": "schätzt, hat geschätzt"
+    },
+    {
+      "id": "w-arbeit-36",
+      "type": "verb",
+      "term": "priorisieren",
+      "prompt": "to prioritize",
+      "example": "Das Team soll die Tickets priorisieren.",
+      "explanation": "priorisiert, hat priorisiert"
+    },
+    {
+      "id": "w-arbeit-37",
+      "type": "verb",
+      "term": "abstimmen",
+      "prompt": "to coordinate",
+      "example": "Wir wollen die Termine abstimmen.",
+      "explanation": "stimmt ab, hat abgestimmt"
+    },
+    {
+      "id": "w-arbeit-38",
+      "type": "verb",
+      "term": "erstellen",
+      "prompt": "to create",
+      "example": "Ich soll einen Test erstellen.",
+      "explanation": "erstellt, hat erstellt"
+    },
+    {
+      "id": "w-arbeit-39",
+      "type": "verb",
+      "term": "verbessern",
+      "prompt": "to improve",
+      "example": "Wir können die Pipeline verbessern.",
+      "explanation": "verbessert, hat verbessert"
+    },
+    {
+      "id": "w-arbeit-40",
+      "type": "verb",
+      "term": "melden",
+      "prompt": "to report",
+      "example": "Bitte den Vorfall sofort melden.",
+      "explanation": "meldet, hat gemeldet"
+    },
+    {
+      "id": "w-arbeit-41",
+      "type": "adjective",
+      "term": "technisch",
+      "prompt": "technical",
+      "example": "Das ist ein technisches Problem.",
+      "explanation": "technisch (keine Steigerung)",
+      "example_form": "technisches"
+    },
+    {
+      "id": "w-arbeit-42",
+      "type": "adjective",
+      "term": "kritisch",
+      "prompt": "critical",
+      "example": "Der Fehler ist kritisch.",
+      "explanation": "kritisch (kritischer, am kritischsten)"
+    },
+    {
+      "id": "w-arbeit-43",
+      "type": "adjective",
+      "term": "stabil",
+      "prompt": "stable",
+      "example": "Der Dienst läuft stabil.",
+      "explanation": "stabil (stabiler, am stabilsten)"
+    },
+    {
+      "id": "w-arbeit-44",
+      "type": "adjective",
+      "term": "komplex",
+      "prompt": "complex",
+      "example": "Die Transaktion ist komplex.",
+      "explanation": "komplex (komplexer, am komplexesten)"
+    },
+    {
+      "id": "w-arbeit-45",
+      "type": "adjective",
+      "term": "unklar",
+      "prompt": "unclear",
+      "example": "Die Anforderung ist noch unklar.",
+      "explanation": "unklar (unklarer, am unklarsten)"
+    },
+    {
+      "id": "w-arbeit-46",
+      "type": "adjective",
+      "term": "zuverlässig",
+      "prompt": "reliable",
+      "example": "Die Pipeline ist sehr zuverlässig.",
+      "explanation": "zuverlässig (zuverlässiger, am zuverlässigsten)"
+    },
+    {
+      "id": "w-arbeit-47",
+      "type": "adjective",
+      "term": "verfügbar",
+      "prompt": "available",
+      "example": "Der Service ist wieder verfügbar.",
+      "explanation": "verfügbar (verfügbarer, am verfügbarsten)"
+    },
+    {
+      "id": "w-arbeit-48",
+      "type": "adjective",
+      "term": "schnell",
+      "prompt": "fast",
+      "example": "Die API ist heute sehr schnell.",
+      "explanation": "schnell (schneller, am schnellsten)"
+    },
+    {
+      "id": "w-arbeit-49",
+      "type": "adverb",
+      "term": "gestern",
+      "prompt": "yesterday",
+      "example": "Gestern habe ich den Test geschrieben.",
+      "explanation": "Zeitadverb"
+    },
+    {
+      "id": "w-arbeit-50",
+      "type": "adverb",
+      "term": "morgen",
+      "prompt": "tomorrow",
+      "example": "Morgen ist das Deployment geplant.",
+      "explanation": "Zeitadverb"
+    },
+    {
+      "id": "w-arbeit-51",
+      "type": "adverb",
+      "term": "aktuell",
+      "prompt": "currently",
+      "example": "Aktuell laufen zwei Tickets.",
+      "explanation": "Zeitadverb"
+    },
+    {
+      "id": "w-arbeit-52",
+      "type": "adverb",
+      "term": "kurzfristig",
+      "prompt": "at short notice",
+      "example": "Die Besprechung wurde kurzfristig verschoben.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-arbeit-53",
+      "type": "phrase",
+      "term": "ein Update geben",
+      "prompt": "to give an update",
+      "example": "Ich möchte ein Update geben.",
+      "explanation": "Stand-up-Redemittel"
+    },
+    {
+      "id": "w-arbeit-54",
+      "type": "phrase",
+      "term": "einen Blocker melden",
+      "prompt": "to report a blocker",
+      "example": "Wir müssen einen Blocker melden.",
+      "explanation": "Stand-up-Redemittel"
+    },
+    {
+      "id": "w-arbeit-55",
+      "type": "phrase",
+      "term": "einen Pull Request öffnen",
+      "prompt": "to open a pull request",
+      "example": "Ich möchte einen Pull Request öffnen.",
+      "explanation": "Code-Review-Redemittel"
+    },
+    {
+      "id": "w-arbeit-56",
+      "type": "phrase",
+      "term": "einen Test schreiben",
+      "prompt": "to write a test",
+      "example": "Wir müssen noch einen Test schreiben.",
+      "explanation": "Entwicklungs-Redemittel"
+    },
+    {
+      "id": "w-arbeit-57",
+      "type": "phrase",
+      "term": "das Ticket schließen",
+      "prompt": "to close the ticket",
+      "example": "Wir können das Ticket schließen.",
+      "explanation": "Ticket-Redemittel"
+    },
+    {
+      "id": "w-arbeit-58",
+      "type": "phrase",
+      "term": "im Meeting sein",
+      "prompt": "to be in a meeting",
+      "example": "Ich muss um zehn Uhr im Meeting sein.",
+      "explanation": "Alltags-Redemittel im Büro"
+    },
+    {
+      "id": "w-arbeit-59",
+      "type": "phrase",
+      "term": "das Review übernehmen",
+      "prompt": "to take the review",
+      "example": "Kannst du das Review übernehmen?",
+      "explanation": "Code-Review-Redemittel"
+    },
+    {
+      "id": "w-arbeit-60",
+      "type": "phrase",
+      "term": "den Kunden informieren",
+      "prompt": "to inform the customer",
+      "example": "Wir müssen den Kunden informieren.",
+      "explanation": "Support-Redemittel"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d-arbeit-01",
+      "title": "Im Daily",
+      "goal": "Gib ein Update, nenne einen Blocker und bitte um Hilfe.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Morgen! Wie war dein Stand gestern?",
+          "en": "Good morning! What was your status yesterday?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you finished the payment interface yesterday.",
+          "de": "Gestern habe ich die Zahlungsschnittstelle fertiggestellt.",
+          "en": "Yesterday I finished the payment interface."
+        },
+        {
+          "role": "partner",
+          "de": "Und woran arbeitest du heute?",
+          "en": "And what are you working on today?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you are working on transaction checks and have a blocker with the deployment.",
+          "de": "Heute arbeite ich an der Transaktionsprüfung. Ich habe gerade einen Blocker beim Deployment.",
+          "en": "Today I am working on the transaction checks. I currently have a blocker with the deployment."
+        },
+        {
+          "role": "partner",
+          "de": "Was ist das Problem?",
+          "en": "What is the problem?"
+        },
+        {
+          "role": "you",
+          "cue": "Explain that the pipeline is red and ask for help debugging.",
+          "de": "Die Pipeline ist rot, weil ein Test fehlschlägt. Kannst du mir bei der Fehlersuche helfen?",
+          "en": "The pipeline is red because a test is failing. Can you help me debug?"
+        },
+        {
+          "role": "partner",
+          "de": "Klar, schauen wir uns das nach dem Daily kurz an.",
+          "en": "Sure, let's take a quick look after the daily."
+        },
+        {
+          "role": "you",
+          "cue": "Thank him and say you'll send the pull request link.",
+          "de": "Danke! Ich schicke dir gleich den Link zum Pull Request.",
+          "en": "Thanks! I'll send you the pull request link right away."
+        }
+      ]
+    },
+    {
+      "id": "d-arbeit-02",
+      "title": "Im Code Review",
+      "goal": "Bitte um Review, stelle eine Frage und einigt euch auf einen Test.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Hallo! Du wolltest, dass ich mir deinen Pull Request anschaue?",
+          "en": "Hi! You wanted me to look at your pull request?"
+        },
+        {
+          "role": "you",
+          "cue": "Say yes and ask for feedback on the payment logic.",
+          "de": "Ja, genau. Kannst du mir bitte Feedback zur Zahlungslogik geben?",
+          "en": "Yes, exactly. Could you give me feedback on the payment logic?"
+        },
+        {
+          "role": "partner",
+          "de": "Der Code sieht gut aus. Aber ich habe eine Frage zur Logik bei Überweisungen.",
+          "en": "The code looks good. But I have a question about the logic for transfers."
+        },
+        {
+          "role": "you",
+          "cue": "Say you see a risk with duplicate transactions and ask what he suggests.",
+          "de": "Ich sehe ein Risiko bei doppelten Transaktionen. Was schlägst du vor?",
+          "en": "I see a risk with duplicate transactions. What do you suggest?"
+        },
+        {
+          "role": "partner",
+          "de": "Wir sollten einen Test für diesen Fall schreiben.",
+          "en": "We should write a test for this case."
+        },
+        {
+          "role": "you",
+          "cue": "Agree and say you'll add the test today.",
+          "de": "Gute Idee, ich schreibe den Test heute noch.",
+          "en": "Good idea, I'll write the test today."
+        },
+        {
+          "role": "partner",
+          "de": "Super. Kannst du danach noch einmal um Review bitten?",
+          "en": "Great. Can you ask for review again afterwards?"
+        },
+        {
+          "role": "you",
+          "cue": "Say of course and thank him for the review.",
+          "de": "Natürlich. Danke für das Review!",
+          "en": "Of course. Thanks for the review!"
+        }
+      ]
+    },
+    {
+      "id": "d-arbeit-03",
+      "title": "Incident: fehlgeschlagene Zahlung",
+      "goal": "Erkläre den Vorfall, analysiere die Ursache und sprich über den Fix.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Hallo, wir haben einen Vorfall: Eine Zahlung ist fehlgeschlagen.",
+          "en": "Hi, we have an incident: a payment failed."
+        },
+        {
+          "role": "you",
+          "cue": "Say you will look at the logs and ask whether the customer was informed.",
+          "de": "Ich schaue mir die Logs an. Wurde der Kunde schon informiert?",
+          "en": "I'll look at the logs. Was the customer already informed?"
+        },
+        {
+          "role": "partner",
+          "de": "Noch nicht. Der Kunde wartet auf eine Rückmeldung.",
+          "en": "Not yet. The customer is waiting for feedback."
+        },
+        {
+          "role": "you",
+          "cue": "Say you will inform the customer as soon as you know more.",
+          "de": "Ich informiere den Kunden, sobald ich mehr weiß.",
+          "en": "I'll inform the customer as soon as I know more."
+        },
+        {
+          "role": "partner",
+          "de": "Hast du schon eine Ursache gefunden?",
+          "en": "Have you found a cause yet?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you found a bug in the transaction check and prepared a fix with a test.",
+          "de": "Ja, ich habe einen Bug in der Transaktionsprüfung gefunden. Ich habe einen Fix und einen Test vorbereitet.",
+          "en": "Yes, I found a bug in the transaction check. I prepared a fix and a test."
+        },
+        {
+          "role": "partner",
+          "de": "Können wir das schnell deployen und im Zweifel zurückrollen?",
+          "en": "Can we deploy it quickly and roll back if in doubt?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you'll get approval and deploy immediately.",
+          "de": "Ich hole noch die Freigabe und deploye die Änderung sofort.",
+          "en": "I'll get approval and deploy the change right away."
+        }
+      ]
+    }
+  ]
+}

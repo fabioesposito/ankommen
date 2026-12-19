@@ -13,6 +13,7 @@ defmodule GermanB1Web.CardsLiveTest do
         "week" => 1,
         "track" => "arbeit",
         "kind" => "produce",
+        "scenario" => "nachbarn",
         "prompt" => "Prompt #{id}",
         "answer" => "Answer #{id}",
         "example" => "Example #{id}",
@@ -226,7 +227,7 @@ defmodule GermanB1Web.CardsLiveTest do
     refute html =~ ">Karte 1<"
   end
 
-  test "filters by kind and grammar topic, shows selects and accepts wortschatz custom cards", %{
+  test "filters by kind, shows selects and accepts wortschatz custom cards", %{
     conn: conn
   } do
     Study.get_settings(Date.utc_today())
@@ -234,28 +235,21 @@ defmodule GermanB1Web.CardsLiveTest do
     {:ok, _} =
       Study.import_seed([
         seed_card("w01-arbeit-01", %{"prompt" => "Produce prompt", "answer" => "Produce answer"}),
-        seed_card("v0001-listen", %{
+        seed_card("p-nachbarn-01-listen", %{
           "prompt" => "Listen prompt",
           "answer" => "Listen answer",
           "kind" => "listen",
           "track" => "wortschatz",
-          "item_key" => "v0001"
-        }),
-        seed_card("g-perfekt-01", %{
-          "prompt" => "Grammar prompt",
-          "answer" => "Grammar answer",
-          "grammar_topic" => "perfekt",
-          "track" => "sprache"
+          "item_key" => "p-nachbarn-01"
         })
       ])
 
     {:ok, view, html} = live(conn, ~p"/karten")
 
     assert html =~ ~s(name="filters[kind]")
-    assert html =~ ~s(name="filters[grammar_topic]")
     assert html =~ ~s(value="listen")
-    assert html =~ "Perfekt"
     assert html =~ ~s(value="wortschatz")
+    refute html =~ "filters[grammar_topic]"
 
     html =
       render_submit(view, "filter", %{
@@ -263,7 +257,6 @@ defmodule GermanB1Web.CardsLiveTest do
           "q" => "",
           "track" => "all",
           "kind" => "listen",
-          "grammar_topic" => "all",
           "week" => "all",
           "state" => "all"
         }
@@ -271,27 +264,10 @@ defmodule GermanB1Web.CardsLiveTest do
 
     assert html =~ "Listen prompt"
     refute html =~ "Produce prompt"
-    refute html =~ "Grammar prompt"
-
-    html =
-      render_submit(view, "filter", %{
-        "filters" => %{
-          "q" => "",
-          "track" => "all",
-          "kind" => "all",
-          "grammar_topic" => "perfekt",
-          "week" => "all",
-          "state" => "all"
-        }
-      })
-
-    assert html =~ "Grammar prompt"
-    refute html =~ "Listen prompt"
 
     html = render_click(view, "reset_filters")
     assert html =~ "Produce prompt"
     assert html =~ "Listen prompt"
-    assert html =~ "Grammar prompt"
 
     html =
       render_submit(view, "save_card", %{
@@ -307,5 +283,101 @@ defmodule GermanB1Web.CardsLiveTest do
     assert html =~ "Karte hinzugefügt."
     card = Repo.get_by!(Card, prompt: "Meine Vokabel")
     assert card.track == :wortschatz
+  end
+
+  test "filters by scenario and item_type and shows scenario labels", %{conn: conn} do
+    Study.get_settings(Date.utc_today())
+
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("p-nachbarn-01-produce", %{
+          "prompt" => "Phrase prompt",
+          "answer" => "Phrase answer",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase",
+          "item_key" => "p-nachbarn-01"
+        }),
+        seed_card("w-alltag-01-produce", %{
+          "prompt" => "Word prompt",
+          "answer" => "Word answer",
+          "scenario" => "alltag",
+          "item_type" => "vocab",
+          "item_key" => "w-alltag-01"
+        }),
+        seed_card("p-nachbarn-01-understand", %{
+          "prompt" => "Höre zu und verstehe: Was bedeutet das?",
+          "answer" => "How was the weekend?",
+          "example" => "Wie war das Wochenende?",
+          "kind" => "understand",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase",
+          "item_key" => "p-nachbarn-01"
+        })
+      ])
+
+    {:ok, _} =
+      Study.create_card(%{"prompt" => "Custom card", "answer" => "own", "track" => "alltag"})
+
+    {:ok, view, html} = live(conn, ~p"/karten")
+
+    assert html =~ ~s(name="filters[scenario]")
+    assert html =~ ~s(name="filters[item_type]")
+    assert html =~ ~s(value="understand")
+    assert html =~ "Verstehen"
+    refute html =~ "Modul 0"
+    refute html =~ "filter-week"
+    assert html =~ "Szenario: Nachbarn &amp; Hund"
+    assert html =~ "Szenario: Restaurant, Café &amp; Hotel"
+    assert html =~ "Sätze"
+    assert html =~ "Wortschatz"
+
+    html =
+      render_submit(view, "filter", %{
+        "filters" => %{
+          "q" => "",
+          "track" => "all",
+          "kind" => "all",
+          "scenario" => "nachbarn",
+          "item_type" => "all",
+          "week" => "all",
+          "state" => "all"
+        }
+      })
+
+    assert html =~ "Phrase prompt"
+    refute html =~ "Word prompt"
+    refute html =~ "Custom card"
+
+    html =
+      render_submit(view, "filter", %{
+        "filters" => %{
+          "q" => "",
+          "track" => "all",
+          "kind" => "all",
+          "scenario" => "all",
+          "item_type" => "vocab",
+          "week" => "all",
+          "state" => "all"
+        }
+      })
+
+    assert html =~ "Word prompt"
+    refute html =~ "Phrase prompt"
+    refute html =~ "Custom card"
+
+    html =
+      render_submit(view, "filter", %{
+        "filters" => %{
+          "q" => "",
+          "track" => "all",
+          "kind" => "understand",
+          "scenario" => "all",
+          "item_type" => "all",
+          "state" => "all"
+        }
+      })
+
+    assert html =~ "How was the weekend?"
+    refute html =~ "Phrase prompt"
   end
 end

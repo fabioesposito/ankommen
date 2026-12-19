@@ -1,13 +1,14 @@
 defmodule GermanB1Web.CardsLive do
   use GermanB1Web, :live_view
 
-  alias GermanB1.{Curriculum, Grammar, Study}
+  alias GermanB1.{Curriculum, Seed, Study}
 
   @default_filters %{
     "q" => "",
     "track" => "all",
     "kind" => "all",
-    "grammar_topic" => "all",
+    "scenario" => "all",
+    "item_type" => "all",
     "week" => "all",
     "state" => "all",
     "page" => "1"
@@ -28,7 +29,7 @@ defmodule GermanB1Web.CardsLive do
      |> assign(:filters, @default_filters)
      |> assign(:form, @default_form)
      |> assign(:form_errors, %{})
-     |> assign(:grammar_topics, Grammar.topics())
+     |> assign(:scenarios, Seed.load_scenarios())
      |> assign_listing()}
   end
 
@@ -36,7 +37,9 @@ defmodule GermanB1Web.CardsLive do
   def handle_event("filter", %{"filters" => params}, socket) when is_map(params) do
     filters =
       socket.assigns.filters
-      |> Map.merge(Map.take(params, ["q", "track", "kind", "grammar_topic", "week", "state"]))
+      |> Map.merge(
+        Map.take(params, ["q", "track", "kind", "scenario", "item_type", "week", "state"])
+      )
       |> Map.put("page", "1")
 
     {:noreply, socket |> assign(:filters, filters) |> assign_listing()}
@@ -118,4 +121,16 @@ defmodule GermanB1Web.CardsLive do
   defp state_label(:review), do: "Wiederholen"
 
   defp format_due(due_at), do: Calendar.strftime(due_at, "%d.%m.%Y %H:%M")
+
+  defp scenario_title(scenario, scenarios) do
+    slug = Atom.to_string(scenario)
+
+    Enum.find_value(scenarios, slug, fn item ->
+      if item["id"] == slug, do: item["title"]
+    end)
+  end
+
+  defp item_type_label(:phrase), do: "Sätze"
+  defp item_type_label(:vocab), do: "Wortschatz"
+  defp item_type_label(_), do: nil
 end

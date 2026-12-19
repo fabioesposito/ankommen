@@ -18,15 +18,8 @@ defmodule GermanB1.Release do
   end
 
   def seed! do
-    cards = GermanB1.Seed.load_cards()
-
-    case GermanB1.Study.import_seed(cards) do
-      {:ok, _counts} ->
-        :ok
-
-      {:error, changeset} ->
-        raise "Failed to import seed deck: #{inspect(changeset.errors)}"
-    end
+    _counts = GermanB1.Seed.seed!()
+    :ok
   end
 
   defp repos, do: Application.fetch_env!(@app, :ecto_repos)

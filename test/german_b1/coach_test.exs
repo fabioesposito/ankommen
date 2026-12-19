@@ -46,9 +46,16 @@ defmodule GermanB1.CoachTest do
       assert Coach.configured?()
     end
 
-    test "exposes the three scenarios with roleplay prompts" do
+    test "exposes the four day-to-day scenarios with roleplay prompts" do
       scenarios = Coach.scenarios()
-      assert Enum.map(scenarios, & &1.id) == ["behoerde", "arbeit", "alltag"]
+      assert Enum.map(scenarios, & &1.id) == ["nachbarn", "alltag", "behoerde", "arbeit"]
+
+      assert Enum.map(scenarios, & &1.title) == [
+               "Nachbarn & Hund",
+               "Alltag",
+               "Bürgeramt & Ausländerbehörde",
+               "Fintech-Team"
+             ]
 
       for scenario <- scenarios do
         assert scenario.title != ""
@@ -60,6 +67,8 @@ defmodule GermanB1.CoachTest do
         assert prompt =~ "German"
         assert String.downcase(prompt) =~ "roleplay"
         assert prompt =~ "Korrektur"
+        assert prompt =~ "day-to-day"
+        assert prompt =~ "follow-up question"
       end
 
       assert Coach.get_scenario("arbeit").id == "arbeit"

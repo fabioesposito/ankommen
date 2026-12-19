@@ -37,111 +37,59 @@
   <section class="panel">
     <div class="panel-head">
       <div>
-        <p class="eyebrow">Kategorien</p>
-        <h2>Wortschatz, Behörde, Arbeit, Alltag, Sprache</h2>
+        <p class="eyebrow">Szenarien</p>
+        <h2>Dein Alltag auf Deutsch</h2>
       </div>
       <p class="muted">
         Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
       </p>
     </div>
 
-    <div class="track-list">
-      <div :for={track <- @dashboard.tracks} class="track-row">
-        <.track_badge track={track.track} />
-        <.progress_bar value={track.seen} total={track.total} label={track.label} />
-        <span class="mono track-count">
-          {track.seen} / {track.total} {if track.unit == :items, do: "Wörter", else: "Karten"}
-        </span>
-      </div>
+    <div class="scenario-grid">
+      <article
+        :for={scenario <- @dashboard.scenarios}
+        class="scenario-card scenario-progress-card"
+      >
+        <p class="eyebrow">Szenario</p>
+        <h3>{scenario.title}</h3>
+
+        <div class="track-list">
+          <div class="track-row">
+            <span class="mono">Sätze</span>
+            <.progress_bar
+              value={scenario.phrase_seen}
+              total={scenario.phrase_total}
+              label={"#{scenario.title} Sätze"}
+            />
+            <span class="mono track-count">
+              {scenario.phrase_seen} / {scenario.phrase_total} · reif {scenario.phrase_mature}
+            </span>
+          </div>
+          <div class="track-row">
+            <span class="mono">Wörter</span>
+            <.progress_bar
+              value={scenario.word_seen}
+              total={scenario.word_total}
+              label={"#{scenario.title} Wörter"}
+            />
+            <span class="mono track-count">
+              {scenario.word_seen} / {scenario.word_total} · reif {scenario.word_mature}
+            </span>
+          </div>
+        </div>
+
+        <div class="scenario-skills">
+          <p :for={skill <- scenario.skills} class="mono muted">
+            {skill.label}: {skill.seen} / {skill.total} · reif {skill.mature}
+          </p>
+        </div>
+
+        <a href={"/szenarien/#{scenario.slug}"} class="text-link">Szenario öffnen →</a>
+      </article>
     </div>
   </section>
 
   <div class="progress-grid">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Wortschatz</p>
-          <h2>Vokabeln</h2>
-        </div>
-        <span class="mono muted">
-          {@dashboard.vocab.items_seen} / {@dashboard.vocab.items_total}
-        </span>
-      </div>
-
-      <p class="muted">
-        Aktive Wörter: {(@dashboard.vocab.items_seen / max(@dashboard.vocab.items_total, 1) * 100)
-        |> round()} %
-        · reif {@dashboard.vocab.items_mature}
-      </p>
-      <.progress_bar
-        value={@dashboard.vocab.items_seen}
-        total={@dashboard.vocab.items_total}
-        label="Wortschatz gesehen"
-      />
-
-      <div class="track-list" style="margin-top: 16px;">
-        <div :for={skill <- @dashboard.vocab.skills} class="track-row">
-          <span class="mono">{skill.label}</span>
-          <.progress_bar value={skill.seen} total={skill.total} label={skill.label} />
-          <span class="mono track-count">
-            {skill.seen} / {skill.total} · reif {skill.mature}
-          </span>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Grammatik</p>
-          <h2>Themen &amp; Übungen</h2>
-        </div>
-        <span class="mono muted">
-          {@dashboard.grammar.topics_started} / {@dashboard.grammar.topics_total} Themen
-        </span>
-      </div>
-
-      <p class="muted">
-        Übungen gesehen: {@dashboard.grammar.exercises_seen} / {@dashboard.grammar.exercises_total} · reif {@dashboard.grammar.exercises_mature}
-      </p>
-      <.progress_bar
-        value={@dashboard.grammar.exercises_seen}
-        total={@dashboard.grammar.exercises_total}
-        label="Grammatikübungen gesehen"
-      />
-    </section>
-  </div>
-
-  <div class="progress-grid">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Module</p>
-          <h2>12 Module</h2>
-        </div>
-        <p class="muted">Gelernt / Karten pro Modul</p>
-      </div>
-
-      <div class="week-grid">
-        <div
-          :for={week <- @dashboard.weeks}
-          class={[
-            "week-cell",
-            week.seen > 0 && "is-seen",
-            week.total > 0 && week.seen >= week.total && "is-complete"
-          ]}
-          title={"Modul #{week.week} – #{week.title}: #{week.seen} von #{week.total} Karten gesehen"}
-        >
-          <strong>{week.seen}</strong>
-          <span>W{week.week}</span>
-        </div>
-      </div>
-
-      <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
-        Jedes Modul zeigt gelernte Karten / Gesamtkarten im Modul.
-      </p>
-    </section>
-
     <section class="panel">
       <div class="panel-head">
         <div>
@@ -160,9 +108,7 @@
         label="Eigene Karten gesehen"
       />
     </section>
-  </div>
 
-  <div class="progress-grid">
     <section class="panel">
       <div class="panel-head">
         <div>
@@ -179,32 +125,32 @@
         </div>
       </div>
     </section>
-
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Aktivität</p>
-          <h2>Letzte 14 Tage</h2>
-        </div>
-      </div>
-
-      <div class="bar-chart" aria-label="Wiederholungen der letzten 14 Tage">
-        <div
-          :for={{day, index} <- Enum.with_index(@dashboard.activity)}
-          class={"bar #{if index == 13, do: "is-today"}"}
-          title={"#{day.label}: #{day.count} Wiederholungen"}
-        >
-          <span class="bar-count">{day.count}</span>
-          <div class="bar-track">
-            <div
-              class="bar-fill"
-              style={"height: #{bar_height(day.count, @max_activity)}"}
-            >
-            </div>
-          </div>
-          <span class="bar-label">{day.label}</span>
-        </div>
-      </div>
-    </section>
   </div>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Aktivität</p>
+        <h2>Letzte 14 Tage</h2>
+      </div>
+    </div>
+
+    <div class="bar-chart" aria-label="Wiederholungen der letzten 14 Tage">
+      <div
+        :for={{day, index} <- Enum.with_index(@dashboard.activity)}
+        class={"bar #{if index == 13, do: "is-today"}"}
+        title={"#{day.label}: #{day.count} Wiederholungen"}
+      >
+        <span class="bar-count">{day.count}</span>
+        <div class="bar-track">
+          <div
+            class="bar-fill"
+            style={"height: #{bar_height(day.count, @max_activity)}"}
+          >
+          </div>
+        </div>
+        <span class="bar-label">{day.label}</span>
+      </div>
+    </div>
+  </section>
 </Layouts.app>

@@ -1,7 +1,7 @@
 defmodule GermanB1.StudyDashboardTest do
   use GermanB1.DataCase, async: false
 
-  alias GermanB1.{Grammar, Repo, Study}
+  alias GermanB1.{Repo, Seed, Study}
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
   @now ~U[2026-12-19 10:00:00Z]
@@ -23,14 +23,45 @@ defmodule GermanB1.StudyDashboardTest do
       %{
         "id" => id,
         "week" => 1,
-        "track" => "arbeit",
+        "track" => "wortschatz",
         "kind" => "produce",
+        "scenario" => "nachbarn",
+        "item_type" => "phrase",
         "prompt" => "Prompt #{id}",
         "answer" => "Answer #{id}",
         "example" => "Example #{id}",
         "explanation" => "Explanation #{id}"
       },
       attrs
+    )
+  end
+
+  defp phrase_cards(slug, week, id) do
+    Seed.expand_phrase_item(
+      %{
+        "id" => id,
+        "prompt" => "Cue #{id}",
+        "english" => "Meaning #{id}",
+        "answer" => "Antwort #{id}",
+        "explanation" => "Notiz"
+      },
+      slug,
+      week
+    )
+  end
+
+  defp word_cards(slug, week, id) do
+    Seed.expand_word_item(
+      %{
+        "id" => id,
+        "type" => "noun",
+        "term" => "die Sache #{id}",
+        "prompt" => "the thing #{id}",
+        "example" => "Die Sache #{id} ist gut.",
+        "explanation" => "die Sache, -n"
+      },
+      slug,
+      week
     )
   end
 
@@ -42,18 +73,7 @@ defmodule GermanB1.StudyDashboardTest do
     Repo.update!(Ecto.Changeset.change(state, attrs))
   end
 
-  defp insert_review(card_id, reviewed_at, prev_state \\ :review, new_state \\ :review) do
-    Repo.insert!(%Review{
-      card_id: card_id,
-      rating: 3,
-      prev_state: prev_state,
-      new_state: new_state,
-      reviewed_at: reviewed_at,
-      interval_after: 0
-    })
-  end
-
-  test "fresh database returns elapsed day defaults without target fields" do
+  test "fresh database returns scenario-first defaults without old deck fields" do
     Study.get_settings(~D[2026-12-19])
     dashboard = Study.dashboard(@now)
 
@@ -68,35 +88,23 @@ defmodule GermanB1.StudyDashboardTest do
     assert dashboard.due_reviews == 0
     assert dashboard.streak == 0
 
-    assert Enum.map(dashboard.tracks, &{&1.track, &1.unit, &1.seen, &1.total}) == [
-             {:wortschatz, :items, 0, 0},
-             {:arbeit, :cards, 0, 0},
-             {:alltag, :cards, 0, 0},
-             {:behoerde, :cards, 0, 0},
-             {:sprache, :cards, 0, 0}
-           ]
+    assert Enum.map(dashboard.scenarios, & &1.slug) == [:nachbarn, :alltag, :behoerde, :arbeit]
+    assert hd(dashboard.scenarios).title == "Nachbarn & Hund"
 
-    assert Enum.map(dashboard.weeks, &{&1.week, &1.seen, &1.total}) ==
-             for(week <- 1..12, do: {week, 0, 0})
+    for scenario <- dashboard.scenarios do
+      assert scenario.phrase_total == 0
+      assert scenario.word_total == 0
+      assert Enum.map(scenario.skills, & &1.kind) == [:produce, :speak, :understand, :listen]
+    end
 
-    assert hd(dashboard.weeks).title == "Ankommen & Grundlagen"
-    assert dashboard.vocab.items_seen == 0
-    assert dashboard.vocab.items_total == 0
-    assert dashboard.vocab.items_mature == 0
-
-    assert Enum.map(dashboard.vocab.skills, &{&1.kind, &1.label}) == [
-             {:listen, "Hören"},
-             {:speak, "Sprechen"}
-           ]
-
-    assert dashboard.grammar.topics_started == 0
-    assert dashboard.grammar.topics_total == 35
-    assert dashboard.grammar.exercises_total == 0
     assert length(dashboard.forecast) == 7
     assert length(dashboard.activity) == 14
     refute Map.has_key?(dashboard, :target_passed)
     refute Map.has_key?(dashboard, :days_remaining)
-    refute Map.has_key?(dashboard, :current_week)
+    refute Map.has_key?(dashboard, :grammar)
+    refute Map.has_key?(dashboard, :vocab)
+    refute Map.has_key?(dashboard, :tracks)
+    refute Map.has_key?(dashboard, :weeks)
   end
 
   test "settings accept 0..50 and reject out-of-range or blank values" do
@@ -121,84 +129,42 @@ defmodule GermanB1.StudyDashboardTest do
     assert Study.dashboard(@now).day == 121
   end
 
-  test "computes dynamic seed, vocab, grammar, track and module metrics with custom cards separate" do
+  test "computes scenario metrics, skills and custom cards separately" do
     System.put_env("DEEPSEEK_API_KEY", "sk-test")
     Study.get_settings(~D[2026-12-19])
 
-    {:ok, _} =
-      Study.import_seed([
-        seed_card("v0001-produce", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "produce"
-        }),
-        seed_card("v0001-listen", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "listen"
-        }),
-        seed_card("v0001-speak", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "speak"
-        }),
-        seed_card("v0002-produce", %{
-          "week" => 2,
-          "track" => "wortschatz",
-          "item_key" => "v0002"
-        }),
-        seed_card("v0002-listen", %{
-          "week" => 2,
-          "track" => "wortschatz",
-          "item_key" => "v0002",
-          "kind" => "listen"
-        }),
-        seed_card("v0002-speak", %{
-          "week" => 2,
-          "track" => "wortschatz",
-          "item_key" => "v0002",
-          "kind" => "speak"
-        }),
-        seed_card("g-perfekt-01", %{
-          "week" => 2,
-          "track" => "sprache",
-          "grammar_topic" => "perfekt"
-        }),
-        seed_card("g-perfekt-02", %{
-          "week" => 2,
-          "track" => "sprache",
-          "grammar_topic" => "perfekt"
-        }),
-        seed_card("w01-arbeit-01", %{"track" => "arbeit"})
-      ])
+    cards =
+      phrase_cards("nachbarn", 1, "p-nachbarn-01") ++
+        word_cards("nachbarn", 1, "w-nachbarn-01") ++
+        word_cards("alltag", 2, "w-alltag-01")
+
+    {:ok, _} = Study.import_seed(cards)
 
     {:ok, _custom} =
       Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
 
-    set_state("v0001-produce",
+    set_state("p-nachbarn-01-produce",
       state: :review,
       interval_days: 25,
       due_at: DateTime.add(@now, 30 * 86_400, :second)
     )
 
-    set_state("v0001-listen",
+    set_state("p-nachbarn-01-listen",
       state: :learning,
       step: 0,
       due_at: DateTime.add(@now, -3600, :second)
     )
 
-    set_state("v0001-speak",
+    set_state("p-nachbarn-01-speak",
       state: :review,
       interval_days: 3,
       due_at: DateTime.add(@now, 86_400, :second)
     )
 
-    set_state("g-perfekt-01", state: :learning, due_at: DateTime.add(@now, 600, :second))
-
-    set_state("w01-arbeit-01",
-      state: :review,
-      interval_days: 30,
-      due_at: DateTime.add(@now, 5 * 86_400, :second)
+    set_state("w-nachbarn-01-produce",
+      state: :learning,
+      interval_days: 0,
+      due_at: DateTime.add(@now, 600, :second)
     )
 
     custom = Repo.get_by!(Card, source: :user)
@@ -210,125 +176,101 @@ defmodule GermanB1.StudyDashboardTest do
     dashboard = Study.dashboard(@now)
 
     assert dashboard.day == 1
-    assert dashboard.seed_total == 9
-    assert dashboard.seed_seen == 5
-    assert dashboard.seed_mature == 2
+    assert dashboard.seed_total == 10
+    assert dashboard.seed_seen == 4
+    assert dashboard.seed_mature == 1
     assert dashboard.custom_total == 1
     assert dashboard.custom_seen == 1
     assert dashboard.learning_due == 1
     assert dashboard.review_due == 0
     assert dashboard.due_reviews == 1
-    assert dashboard.new_left == 4
+    assert dashboard.new_left == 6
 
-    assert Enum.map(dashboard.tracks, &{&1.track, &1.unit, &1.seen, &1.total}) == [
-             {:wortschatz, :items, 1, 2},
-             {:arbeit, :cards, 1, 1},
-             {:alltag, :cards, 0, 0},
-             {:behoerde, :cards, 0, 0},
-             {:sprache, :cards, 1, 2}
+    nachbarn = Enum.find(dashboard.scenarios, &(&1.slug == :nachbarn))
+    assert nachbarn.title == "Nachbarn & Hund"
+    assert {nachbarn.phrase_seen, nachbarn.phrase_total, nachbarn.phrase_mature} == {1, 1, 0}
+    assert {nachbarn.word_seen, nachbarn.word_total, nachbarn.word_mature} == {1, 1, 0}
+
+    assert Enum.map(nachbarn.skills, &{&1.kind, &1.seen, &1.mature, &1.total}) == [
+             {:produce, 1, 1, 1},
+             {:speak, 1, 0, 1},
+             {:understand, 0, 0, 1},
+             {:listen, 1, 0, 1}
            ]
 
-    assert %{seen: 4, total: 4} = Enum.find(dashboard.weeks, &(&1.week == 1))
-    assert %{seen: 1, total: 5} = Enum.find(dashboard.weeks, &(&1.week == 2))
-
-    assert dashboard.vocab.items_seen == 1
-    assert dashboard.vocab.items_total == 2
-    assert dashboard.vocab.items_mature == 1
-
-    assert [listen, speak] = dashboard.vocab.skills
-    assert {listen.kind, listen.seen, listen.mature, listen.total} == {:listen, 1, 0, 2}
-    assert {speak.kind, speak.seen, speak.mature, speak.total} == {:speak, 1, 0, 2}
-
-    assert dashboard.grammar == %{
-             topics_started: 1,
-             topics_total: length(Grammar.topics()),
-             exercises_seen: 1,
-             exercises_total: 2,
-             exercises_mature: 0
-           }
-
+    alltag = Enum.find(dashboard.scenarios, &(&1.slug == :alltag))
+    assert {alltag.phrase_seen, alltag.phrase_total} == {0, 0}
+    assert {alltag.word_seen, alltag.word_total} == {0, 1}
     assert hd(dashboard.forecast).date == DateTime.to_date(@now)
     assert hd(dashboard.forecast).count == 2
   end
 
-  test "speak cards are dormant in every dashboard metric when unconfigured and return when configured" do
+  test "speak cards are dormant in scenario metrics when unconfigured and restore with key" do
     Study.get_settings(~D[2026-12-19])
+    {:ok, _} = Study.import_seed(phrase_cards("nachbarn", 1, "p-nachbarn-01"))
 
-    {:ok, _} =
-      Study.import_seed([
-        seed_card("v0001-produce", %{"track" => "wortschatz", "item_key" => "v0001"}),
-        seed_card("v0001-listen", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "listen"
-        }),
-        seed_card("v0001-speak", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "speak"
-        })
-      ])
+    for id <- ["p-nachbarn-01-produce", "p-nachbarn-01-listen", "p-nachbarn-01-understand"] do
+      set_state(id,
+        state: :review,
+        interval_days: 25,
+        due_at: DateTime.add(@now, 86_400, :second)
+      )
+    end
 
-    {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
-
-    dashboard = Study.dashboard(@now)
-    dormant_speak = Enum.find(dashboard.vocab.skills, &(&1.kind == :speak))
-
-    assert dashboard.seed_total == 2
-    assert dashboard.new_left == 2
-    assert dormant_speak.total == 0
-    assert dashboard.due_reviews == 0
-
-    System.put_env("DEEPSEEK_API_KEY", "sk-test")
-    configured = Study.dashboard(@now)
-    speak = Enum.find(configured.vocab.skills, &(&1.kind == :speak))
-
-    assert configured.seed_total == 3
-    assert speak.total == 1
-
-    speak_card = card_by_external("v0001-speak")
-
-    set_state("v0001-speak",
-      state: :review,
-      interval_days: 5,
+    set_state("p-nachbarn-01-speak",
+      state: :learning,
+      interval_days: 0,
       due_at: DateTime.add(@now, -60, :second)
     )
 
-    assert Study.dashboard(@now).due_reviews == 1
-    insert_review(speak_card.id, @now, :new, :review)
-
-    System.delete_env("DEEPSEEK_API_KEY")
     dormant = Study.dashboard(@now)
+    dormant_s = Enum.find(dormant.scenarios, &(&1.slug == :nachbarn))
 
-    assert dormant.seed_total == 2
+    assert dormant.seed_total == 3
     assert dormant.due_reviews == 0
-    assert dormant.new_introduced_today == 0
-    assert hd(dormant.forecast).count == 0
-    assert dormant.seed_mature == 0
+    assert Enum.find(dormant_s.skills, &(&1.kind == :speak)).total == 0
+    assert dormant_s.phrase_mature == 1
 
     System.put_env("DEEPSEEK_API_KEY", "sk-test")
-    restored = Study.dashboard(@now)
+    configured = Study.dashboard(@now)
+    configured_s = Enum.find(configured.scenarios, &(&1.slug == :nachbarn))
 
-    assert restored.seed_total == 3
-    assert restored.due_reviews == 1
-    assert hd(restored.forecast).count == 1
+    assert configured.seed_total == 4
+    assert configured.due_reviews == 1
+    assert Enum.find(configured_s.skills, &(&1.kind == :speak)).total == 1
+    assert configured_s.phrase_mature == 0
   end
 
-  test "caps new_left by active unseen cards and tracks streak/activity" do
+  test "caps new_left by unseen active cards and tracks streak/activity" do
     Study.get_settings(~D[2026-12-19])
 
     {:ok, _} =
       Study.import_seed([
-        seed_card("w01-arbeit-01", %{"prompt" => "One"}),
-        seed_card("w01-arbeit-02", %{"prompt" => "Two"}),
-        seed_card("w01-arbeit-03", %{"prompt" => "Three"})
+        seed_card("a-1", %{"prompt" => "One"}),
+        seed_card("a-2", %{"prompt" => "Two"}),
+        seed_card("a-3", %{"prompt" => "Three"})
       ])
 
     {:ok, _} = Study.update_settings(%{"new_per_day" => "2"})
-    card = card_by_external("w01-arbeit-01")
+    card = card_by_external("a-1")
 
-    insert_review(card.id, DateTime.add(@now, -86_400, :second))
-    insert_review(card.id, @now)
+    Repo.insert!(%Review{
+      card_id: card.id,
+      rating: 3,
+      prev_state: :new,
+      new_state: :learning,
+      reviewed_at: DateTime.add(@now, -86_400, :second),
+      interval_after: 0
+    })
+
+    Repo.insert!(%Review{
+      card_id: card.id,
+      rating: 3,
+      prev_state: :learning,
+      new_state: :learning,
+      reviewed_at: @now,
+      interval_after: 0
+    })
 
     dashboard = Study.dashboard(@now)
 

@@ -1,0 +1,899 @@
+{
+  "id": "alltag",
+  "title": "Restaurant, Café & Hotel",
+  "subtitle": "Bestellen, bezahlen und entspannt reisen",
+  "description": "Tisch reservieren, Essen und Getränke bestellen, im Hotel einchecken und kleine Probleme lösen.",
+  "phrases": [
+    {
+      "id": "p-alltag-01",
+      "prompt": "Ask for a table for two in a café.",
+      "english": "A table for two, please.",
+      "answer": "Einen Tisch für zwei, bitte.",
+      "explanation": "Akkusativ: einen Tisch."
+    },
+    {
+      "id": "p-alltag-02",
+      "prompt": "Ask whether a table by the window is free.",
+      "english": "Is the table by the window free?",
+      "answer": "Ist der Tisch am Fenster noch frei?",
+      "explanation": "nach dem Weg/Platz fragen."
+    },
+    {
+      "id": "p-alltag-03",
+      "prompt": "Order a coffee and a croissant.",
+      "english": "I'd like a coffee and a croissant, please.",
+      "answer": "Ich hätte gern einen Kaffee und ein Croissant.",
+      "explanation": "Ich hätte gern = I would like."
+    },
+    {
+      "id": "p-alltag-04",
+      "prompt": "Ask what the waiter recommends today.",
+      "english": "What do you recommend today?",
+      "answer": "Was empfehlen Sie heute?",
+      "explanation": "Höfliche Frage an den Kellner."
+    },
+    {
+      "id": "p-alltag-05",
+      "prompt": "Ask for the menu.",
+      "english": "Could we have the menu, please?",
+      "answer": "Könnten wir bitte die Speisekarte haben?",
+      "explanation": "Konjunktiv II: könnten."
+    },
+    {
+      "id": "p-alltag-06",
+      "prompt": "Ask whether the dish contains nuts.",
+      "english": "Does the dish contain nuts?",
+      "answer": "Enthält das Gericht Nüsse?",
+      "explanation": "Allergie-Frage."
+    },
+    {
+      "id": "p-alltag-07",
+      "prompt": "Say you are vegetarian.",
+      "english": "I am vegetarian.",
+      "answer": "Ich bin Vegetarier.",
+      "explanation": "Vegetarierin für Frauen."
+    },
+    {
+      "id": "p-alltag-08",
+      "prompt": "Order the soup as a starter.",
+      "english": "I'll have the soup as a starter.",
+      "answer": "Ich nehme die Suppe als Vorspeise.",
+      "explanation": "Ich nehme = I'll have."
+    },
+    {
+      "id": "p-alltag-09",
+      "prompt": "Order the fish as the main course.",
+      "english": "I'll have the fish as my main course.",
+      "answer": "Ich nehme den Fisch als Hauptspeise.",
+      "explanation": "Akkusativ: den Fisch."
+    },
+    {
+      "id": "p-alltag-10",
+      "prompt": "Ask for a side salad instead of fries.",
+      "english": "A side salad instead of fries, please.",
+      "answer": "Lieber einen Beilagensalat statt Pommes.",
+      "explanation": "lieber = rather."
+    },
+    {
+      "id": "p-alltag-11",
+      "prompt": "Ask how the dish is prepared.",
+      "english": "How is the dish prepared?",
+      "answer": "Wie wird das Gericht zubereitet?",
+      "explanation": "Passiv-Frage."
+    },
+    {
+      "id": "p-alltag-12",
+      "prompt": "Ask for a glass of sparkling water.",
+      "english": "A glass of sparkling water, please.",
+      "answer": "Ein Glas Wasser mit Kohlensäure, bitte.",
+      "explanation": "mit Kohlensäure = sparkling."
+    },
+    {
+      "id": "p-alltag-13",
+      "prompt": "Ask for the bill politely.",
+      "english": "Could we have the bill, please?",
+      "answer": "Die Rechnung, bitte.",
+      "explanation": "Akkusativ: die Rechnung."
+    },
+    {
+      "id": "p-alltag-14",
+      "prompt": "Ask to pay by card.",
+      "english": "Can I pay by card?",
+      "answer": "Kann ich mit Karte zahlen?",
+      "explanation": "mit Karte zahlen."
+    },
+    {
+      "id": "p-alltag-15",
+      "prompt": "Ask to pay together.",
+      "english": "We would like to pay together.",
+      "answer": "Wir möchten zusammen bezahlen.",
+      "explanation": "zusammen bezahlen."
+    },
+    {
+      "id": "p-alltag-16",
+      "prompt": "Ask to pay separately.",
+      "english": "We would like to pay separately.",
+      "answer": "Wir möchten getrennt bezahlen.",
+      "explanation": "getrennt bezahlen."
+    },
+    {
+      "id": "p-alltag-17",
+      "prompt": "Ask about the tip.",
+      "english": "Is the tip included?",
+      "answer": "Ist das Trinkgeld schon enthalten?",
+      "explanation": "Trinkgeld = tip."
+    },
+    {
+      "id": "p-alltag-18",
+      "prompt": "Book a table for Friday evening.",
+      "english": "I'd like to book a table for Friday evening.",
+      "answer": "Ich möchte einen Tisch für Freitagabend reservieren.",
+      "explanation": "reservieren = to book."
+    },
+    {
+      "id": "p-alltag-19",
+      "prompt": "Book a double room for two nights.",
+      "english": "We would like to book a double room for two nights.",
+      "answer": "Wir möchten ein Doppelzimmer für zwei Nächte buchen.",
+      "explanation": "Doppelzimmer = double room."
+    },
+    {
+      "id": "p-alltag-20",
+      "prompt": "Ask about the price per night.",
+      "english": "How much is the room per night?",
+      "answer": "Was kostet das Zimmer pro Nacht?",
+      "explanation": "Was kostet...?"
+    },
+    {
+      "id": "p-alltag-21",
+      "prompt": "Ask whether breakfast is included.",
+      "english": "Is breakfast included?",
+      "answer": "Ist das Frühstück inbegriffen?",
+      "explanation": "inbegriffen = included."
+    },
+    {
+      "id": "p-alltag-22",
+      "prompt": "Ask what time breakfast is served.",
+      "english": "What time is breakfast served?",
+      "answer": "Wann wird das Frühstück serviert?",
+      "explanation": "wird ... serviert = passive."
+    },
+    {
+      "id": "p-alltag-23",
+      "prompt": "Ask what time check-out is.",
+      "english": "What time is check-out?",
+      "answer": "Um wie viel Uhr ist der Check-out?",
+      "explanation": "Uhrzeit erfragen."
+    },
+    {
+      "id": "p-alltag-24",
+      "prompt": "Check in at the hotel.",
+      "english": "Hello, I have a reservation under the name Weber.",
+      "answer": "Guten Tag, ich habe eine Reservierung auf den Namen Weber.",
+      "explanation": "auf den Namen + Akkusativ."
+    },
+    {
+      "id": "p-alltag-25",
+      "prompt": "Ask where the lift is.",
+      "english": "Where is the lift?",
+      "answer": "Wo ist der Aufzug?",
+      "explanation": "Wo ist...?"
+    },
+    {
+      "id": "p-alltag-26",
+      "prompt": "Say the room is too loud.",
+      "english": "The room is too loud.",
+      "answer": "Das Zimmer ist zu laut.",
+      "explanation": "zu laut = too loud."
+    },
+    {
+      "id": "p-alltag-27",
+      "prompt": "Say the heating does not work.",
+      "english": "The heating is not working.",
+      "answer": "Die Heizung funktioniert nicht.",
+      "explanation": "funktioniert nicht."
+    },
+    {
+      "id": "p-alltag-28",
+      "prompt": "Ask for a different room.",
+      "english": "Could we get a different room?",
+      "answer": "Könnten wir ein anderes Zimmer bekommen?",
+      "explanation": "anderes Zimmer."
+    },
+    {
+      "id": "p-alltag-29",
+      "prompt": "Ask for more towels.",
+      "english": "Could we have more towels, please?",
+      "answer": "Könnten wir bitte mehr Handtücher haben?",
+      "explanation": "Handtücher = towels."
+    },
+    {
+      "id": "p-alltag-30",
+      "prompt": "Say the shower is broken.",
+      "english": "The shower is broken.",
+      "answer": "Die Dusche ist kaputt.",
+      "explanation": "kaputt = broken."
+    },
+    {
+      "id": "p-alltag-31",
+      "prompt": "Ask someone to call a taxi.",
+      "english": "Could you call us a taxi, please?",
+      "answer": "Könnten Sie uns bitte ein Taxi rufen?",
+      "explanation": "jemandem etwas rufen."
+    },
+    {
+      "id": "p-alltag-32",
+      "prompt": "Ask for the Wi-Fi password.",
+      "english": "What is the Wi-Fi password?",
+      "answer": "Wie lautet das WLAN-Passwort?",
+      "explanation": "lauten = to be/read."
+    },
+    {
+      "id": "p-alltag-33",
+      "prompt": "Ask for the hotel's address.",
+      "english": "Could you give me the hotel address?",
+      "answer": "Könnten Sie mir die Adresse des Hotels geben?",
+      "explanation": "Genitiv: des Hotels."
+    },
+    {
+      "id": "p-alltag-34",
+      "prompt": "Ask whether dogs are allowed in the hotel.",
+      "english": "Are dogs allowed here?",
+      "answer": "Sind Hunde hier erlaubt?",
+      "explanation": "erlaubt = allowed."
+    },
+    {
+      "id": "p-alltag-35",
+      "prompt": "Ask where the nearest pharmacy is.",
+      "english": "Is there a pharmacy nearby?",
+      "answer": "Gibt es hier eine Apotheke in der Nähe?",
+      "explanation": "in der Nähe."
+    },
+    {
+      "id": "p-alltag-36",
+      "prompt": "Say the bill is wrong.",
+      "english": "Excuse me, the bill is not correct.",
+      "answer": "Entschuldigung, die Rechnung stimmt nicht.",
+      "explanation": "stimmt nicht = isn't right."
+    }
+  ],
+  "words": [
+    {
+      "id": "w-alltag-01",
+      "type": "noun",
+      "term": "das Restaurant",
+      "prompt": "the restaurant",
+      "example": "Das Restaurant ist heute voll.",
+      "explanation": "das Restaurant, -s"
+    },
+    {
+      "id": "w-alltag-02",
+      "type": "noun",
+      "term": "das Café",
+      "prompt": "the café",
+      "example": "Das Café liegt an der Ecke.",
+      "explanation": "das Café, -s"
+    },
+    {
+      "id": "w-alltag-03",
+      "type": "noun",
+      "term": "das Hotel",
+      "prompt": "the hotel",
+      "example": "Das Hotel ist sehr zentral.",
+      "explanation": "das Hotel, -s"
+    },
+    {
+      "id": "w-alltag-04",
+      "type": "noun",
+      "term": "der Tisch",
+      "prompt": "the table",
+      "example": "Der Tisch am Fenster ist frei.",
+      "explanation": "der Tisch, -e"
+    },
+    {
+      "id": "w-alltag-05",
+      "type": "noun",
+      "term": "die Speisekarte",
+      "prompt": "the menu",
+      "example": "Die Speisekarte liegt auf dem Tisch.",
+      "explanation": "die Speisekarte, -n"
+    },
+    {
+      "id": "w-alltag-06",
+      "type": "noun",
+      "term": "die Vorspeise",
+      "prompt": "the starter",
+      "example": "Die Vorspeise ist leicht.",
+      "explanation": "die Vorspeise, -n"
+    },
+    {
+      "id": "w-alltag-07",
+      "type": "noun",
+      "term": "die Hauptspeise",
+      "prompt": "the main course",
+      "example": "Die Hauptspeise ist sehr lecker.",
+      "explanation": "die Hauptspeise, -n"
+    },
+    {
+      "id": "w-alltag-08",
+      "type": "noun",
+      "term": "die Nachspeise",
+      "prompt": "the dessert",
+      "example": "Die Nachspeise ist hausgemacht.",
+      "explanation": "die Nachspeise, -n"
+    },
+    {
+      "id": "w-alltag-09",
+      "type": "noun",
+      "term": "das Gericht",
+      "prompt": "the dish",
+      "example": "Das Gericht schmeckt ausgezeichnet.",
+      "explanation": "das Gericht, -e"
+    },
+    {
+      "id": "w-alltag-10",
+      "type": "noun",
+      "term": "die Beilage",
+      "prompt": "the side dish",
+      "example": "Die Beilage besteht aus Reis.",
+      "explanation": "die Beilage, -n"
+    },
+    {
+      "id": "w-alltag-11",
+      "type": "noun",
+      "term": "die Suppe",
+      "prompt": "the soup",
+      "example": "Die Suppe ist noch heiß.",
+      "explanation": "die Suppe, -n"
+    },
+    {
+      "id": "w-alltag-12",
+      "type": "noun",
+      "term": "der Salat",
+      "prompt": "the salad",
+      "example": "Der Salat ist frisch.",
+      "explanation": "der Salat, -e"
+    },
+    {
+      "id": "w-alltag-13",
+      "type": "noun",
+      "term": "der Fisch",
+      "prompt": "the fish",
+      "example": "Der Fisch ist heute frisch.",
+      "explanation": "der Fisch, -e"
+    },
+    {
+      "id": "w-alltag-14",
+      "type": "noun",
+      "term": "das Fleisch",
+      "prompt": "the meat",
+      "example": "Das Fleisch ist gut durch.",
+      "explanation": "das Fleisch, -"
+    },
+    {
+      "id": "w-alltag-15",
+      "type": "noun",
+      "term": "die Soße",
+      "prompt": "the sauce",
+      "example": "Die Soße ist selbst gemacht.",
+      "explanation": "die Soße, -n"
+    },
+    {
+      "id": "w-alltag-16",
+      "type": "noun",
+      "term": "das Getränk",
+      "prompt": "the drink",
+      "example": "Das Getränk ist schön kalt.",
+      "explanation": "das Getränk, -e"
+    },
+    {
+      "id": "w-alltag-17",
+      "type": "noun",
+      "term": "das Wasser",
+      "prompt": "the water",
+      "example": "Das Wasser ist mit Kohlensäure.",
+      "explanation": "das Wasser, -"
+    },
+    {
+      "id": "w-alltag-18",
+      "type": "noun",
+      "term": "der Wein",
+      "prompt": "the wine",
+      "example": "Der Wein ist trocken.",
+      "explanation": "der Wein, -e"
+    },
+    {
+      "id": "w-alltag-19",
+      "type": "noun",
+      "term": "das Bier",
+      "prompt": "the beer",
+      "example": "Das Bier ist kalt.",
+      "explanation": "das Bier, -e"
+    },
+    {
+      "id": "w-alltag-20",
+      "type": "noun",
+      "term": "die Rechnung",
+      "prompt": "the bill",
+      "example": "Die Rechnung bitte getrennt.",
+      "explanation": "die Rechnung, -en"
+    },
+    {
+      "id": "w-alltag-21",
+      "type": "noun",
+      "term": "das Trinkgeld",
+      "prompt": "the tip",
+      "example": "Das Trinkgeld ist schon enthalten.",
+      "explanation": "das Trinkgeld, ¨-er"
+    },
+    {
+      "id": "w-alltag-22",
+      "type": "noun",
+      "term": "der Kellner",
+      "prompt": "the waiter",
+      "example": "Der Kellner bringt die Karte.",
+      "explanation": "der Kellner, -"
+    },
+    {
+      "id": "w-alltag-23",
+      "type": "noun",
+      "term": "die Reservierung",
+      "prompt": "the reservation",
+      "example": "Die Reservierung gilt für vier Personen.",
+      "explanation": "die Reservierung, -en"
+    },
+    {
+      "id": "w-alltag-24",
+      "type": "noun",
+      "term": "das Doppelzimmer",
+      "prompt": "the double room",
+      "example": "Das Doppelzimmer ist noch frei.",
+      "explanation": "das Doppelzimmer, -"
+    },
+    {
+      "id": "w-alltag-25",
+      "type": "noun",
+      "term": "das Frühstück",
+      "prompt": "the breakfast",
+      "example": "Das Frühstück beginnt um sieben Uhr.",
+      "explanation": "das Frühstück, -"
+    },
+    {
+      "id": "w-alltag-26",
+      "type": "noun",
+      "term": "der Aufzug",
+      "prompt": "the lift",
+      "example": "Der Aufzug fährt in den vierten Stock.",
+      "explanation": "der Aufzug, ¨-e"
+    },
+    {
+      "id": "w-alltag-27",
+      "type": "noun",
+      "term": "die Rezeption",
+      "prompt": "the reception",
+      "example": "Die Rezeption ist rund um die Uhr besetzt.",
+      "explanation": "die Rezeption, -en"
+    },
+    {
+      "id": "w-alltag-28",
+      "type": "noun",
+      "term": "das Handtuch",
+      "prompt": "the towel",
+      "example": "Das Handtuch hängt am Haken.",
+      "explanation": "das Handtuch, ¨-er"
+    },
+    {
+      "id": "w-alltag-29",
+      "type": "verb",
+      "term": "bestellen",
+      "prompt": "to order",
+      "example": "Ich möchte das Menü bestellen.",
+      "explanation": "bestellt, hat bestellt"
+    },
+    {
+      "id": "w-alltag-30",
+      "type": "verb",
+      "term": "empfehlen",
+      "prompt": "to recommend",
+      "example": "Können Sie das Gericht empfehlen?",
+      "explanation": "empfiehlt, hat empfohlen"
+    },
+    {
+      "id": "w-alltag-31",
+      "type": "verb",
+      "term": "probieren",
+      "prompt": "to try",
+      "example": "Sie sollten die Nachspeise probieren.",
+      "explanation": "probiert, hat probiert"
+    },
+    {
+      "id": "w-alltag-32",
+      "type": "verb",
+      "term": "bezahlen",
+      "prompt": "to pay",
+      "example": "Wir müssen die Rechnung bezahlen.",
+      "explanation": "bezahlt, hat bezahlt"
+    },
+    {
+      "id": "w-alltag-33",
+      "type": "verb",
+      "term": "reservieren",
+      "prompt": "to reserve",
+      "example": "Wir möchten einen Tisch reservieren.",
+      "explanation": "reserviert, hat reserviert"
+    },
+    {
+      "id": "w-alltag-34",
+      "type": "verb",
+      "term": "buchen",
+      "prompt": "to book",
+      "example": "Wir wollen das Hotel buchen.",
+      "explanation": "bucht, hat gebucht"
+    },
+    {
+      "id": "w-alltag-35",
+      "type": "verb",
+      "term": "schmecken",
+      "prompt": "to taste",
+      "example": "Die Suppe soll gut schmecken.",
+      "explanation": "schmeckt, hat geschmeckt"
+    },
+    {
+      "id": "w-alltag-36",
+      "type": "verb",
+      "term": "essen",
+      "prompt": "to eat",
+      "example": "Wir wollen heute im Restaurant essen.",
+      "explanation": "isst, hat gegessen"
+    },
+    {
+      "id": "w-alltag-37",
+      "type": "verb",
+      "term": "trinken",
+      "prompt": "to drink",
+      "example": "Möchtest du einen Wein trinken?",
+      "explanation": "trinkt, hat getrunken"
+    },
+    {
+      "id": "w-alltag-38",
+      "type": "verb",
+      "term": "zahlen",
+      "prompt": "to pay at the till",
+      "example": "Bitte an der Kasse zahlen.",
+      "explanation": "zahlt, hat gezahlt"
+    },
+    {
+      "id": "w-alltag-39",
+      "type": "verb",
+      "term": "nehmen",
+      "prompt": "to have/take",
+      "example": "Ich nehme den Fisch als Hauptspeise.",
+      "explanation": "nimmt, hat genommen",
+      "example_form": "nehme"
+    },
+    {
+      "id": "w-alltag-40",
+      "type": "verb",
+      "term": "kosten",
+      "prompt": "to cost",
+      "example": "Was soll das kosten?",
+      "explanation": "kostet, hat gekostet"
+    },
+    {
+      "id": "w-alltag-41",
+      "type": "verb",
+      "term": "warten",
+      "prompt": "to wait",
+      "example": "Wir müssen kurz auf den Tisch warten.",
+      "explanation": "wartet, hat gewartet"
+    },
+    {
+      "id": "w-alltag-42",
+      "type": "verb",
+      "term": "stornieren",
+      "prompt": "to cancel",
+      "example": "Sie können die Reservierung stornieren.",
+      "explanation": "storniert, hat storniert"
+    },
+    {
+      "id": "w-alltag-43",
+      "type": "verb",
+      "term": "funktionieren",
+      "prompt": "to work",
+      "example": "Die Heizung muss funktionieren.",
+      "explanation": "funktioniert, hat funktioniert"
+    },
+    {
+      "id": "w-alltag-44",
+      "type": "verb",
+      "term": "bringen",
+      "prompt": "to bring",
+      "example": "Kannst du mir mehr Wasser bringen?",
+      "explanation": "bringt, hat gebracht"
+    },
+    {
+      "id": "w-alltag-45",
+      "type": "verb",
+      "term": "öffnen",
+      "prompt": "to open",
+      "example": "Wann öffnet das Frühstücksbuffet?",
+      "explanation": "öffnet, hat geöffnet",
+      "example_form": "öffnet"
+    },
+    {
+      "id": "w-alltag-46",
+      "type": "adjective",
+      "term": "lecker",
+      "prompt": "tasty",
+      "example": "Das Essen ist sehr lecker.",
+      "explanation": "lecker (leckerer, am leckersten)"
+    },
+    {
+      "id": "w-alltag-47",
+      "type": "adjective",
+      "term": "frisch",
+      "prompt": "fresh",
+      "example": "Der Salat ist ganz frisch.",
+      "explanation": "frisch (frischer, am frischesten)"
+    },
+    {
+      "id": "w-alltag-48",
+      "type": "adjective",
+      "term": "scharf",
+      "prompt": "spicy",
+      "example": "Die Soße ist mir zu scharf.",
+      "explanation": "scharf (schärfer, am schärfsten)"
+    },
+    {
+      "id": "w-alltag-49",
+      "type": "adjective",
+      "term": "herzhaft",
+      "prompt": "savory",
+      "example": "Die Suppe ist sehr herzhaft.",
+      "explanation": "herzhaft (herzhafter, am herzhaftesten)"
+    },
+    {
+      "id": "w-alltag-50",
+      "type": "adjective",
+      "term": "kalt",
+      "prompt": "cold",
+      "example": "Das Getränk ist schön kalt.",
+      "explanation": "kalt (kälter, am kältesten)"
+    },
+    {
+      "id": "w-alltag-51",
+      "type": "adjective",
+      "term": "warm",
+      "prompt": "warm",
+      "example": "Die Suppe ist noch warm.",
+      "explanation": "warm (wärmer, am wärmsten)"
+    },
+    {
+      "id": "w-alltag-52",
+      "type": "adjective",
+      "term": "teuer",
+      "prompt": "expensive",
+      "example": "Das Hotel ist zu teuer.",
+      "explanation": "teuer (teurer, am teuersten)"
+    },
+    {
+      "id": "w-alltag-53",
+      "type": "adjective",
+      "term": "günstig",
+      "prompt": "cheap",
+      "example": "Das Menü ist günstig.",
+      "explanation": "günstig (günstiger, am günstigsten)"
+    },
+    {
+      "id": "w-alltag-54",
+      "type": "adverb",
+      "term": "bitte",
+      "prompt": "please",
+      "example": "Die Rechnung bitte.",
+      "explanation": "Höflichkeitswort"
+    },
+    {
+      "id": "w-alltag-55",
+      "type": "adverb",
+      "term": "zusammen",
+      "prompt": "together",
+      "example": "Wir bezahlen zusammen.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-alltag-56",
+      "type": "adverb",
+      "term": "getrennt",
+      "prompt": "separately",
+      "example": "Wir möchten getrennt bezahlen.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-alltag-57",
+      "type": "adverb",
+      "term": "drinnen",
+      "prompt": "inside",
+      "example": "Drinnen ist noch ein Tisch frei.",
+      "explanation": "Ortsadverb"
+    },
+    {
+      "id": "w-alltag-58",
+      "type": "adverb",
+      "term": "hinten",
+      "prompt": "at the back",
+      "example": "Hinten kann man schön sitzen.",
+      "explanation": "Ortsadverb"
+    },
+    {
+      "id": "w-alltag-59",
+      "type": "phrase",
+      "term": "Guten Appetit",
+      "prompt": "enjoy your meal",
+      "example": "Guten Appetit, das Essen sieht lecker aus.",
+      "explanation": "Wunsch vor dem Essen"
+    },
+    {
+      "id": "w-alltag-60",
+      "type": "phrase",
+      "term": "Die Rechnung, bitte",
+      "prompt": "the bill, please",
+      "example": "Die Rechnung, bitte!",
+      "explanation": "Restaurant-Redemittel"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d-alltag-01",
+      "title": "Im Café",
+      "goal": "Bestelle ein Getränk und etwas zu essen und frage nach der Rechnung.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Tag! Was darf ich Ihnen bringen?",
+          "en": "Good day! What can I bring you?"
+        },
+        {
+          "role": "you",
+          "cue": "Order a coffee and a croissant.",
+          "de": "Ich hätte gern einen Kaffee und ein Croissant, bitte.",
+          "en": "I'd like a coffee and a croissant, please."
+        },
+        {
+          "role": "partner",
+          "de": "Natürlich. Möchten Sie den Kaffee mit Milch?",
+          "en": "Of course. Would you like the coffee with milk?"
+        },
+        {
+          "role": "you",
+          "cue": "Say yes and ask whether the croissant is fresh.",
+          "de": "Ja, bitte mit Milch. Ist das Croissant frisch?",
+          "en": "Yes, with milk please. Is the croissant fresh?"
+        },
+        {
+          "role": "partner",
+          "de": "Ja, es ist heute Morgen gebacken. Sonst noch etwas?",
+          "en": "Yes, it was baked this morning. Anything else?"
+        },
+        {
+          "role": "you",
+          "cue": "Say no, thank you, and ask for the bill.",
+          "de": "Nein, danke. Die Rechnung, bitte.",
+          "en": "No, thank you. The bill, please."
+        },
+        {
+          "role": "partner",
+          "de": "Zusammen oder getrennt?",
+          "en": "Together or separately?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you would like to pay by card.",
+          "de": "Bitte zusammen. Kann ich mit Karte zahlen?",
+          "en": "Together, please. Can I pay by card?"
+        }
+      ]
+    },
+    {
+      "id": "d-alltag-02",
+      "title": "Im Restaurant",
+      "goal": "Frage nach dem Gericht, bestelle Hauptgerichte und bezahle.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Abend! Haben Sie schon gewählt?",
+          "en": "Good evening! Have you chosen yet?"
+        },
+        {
+          "role": "you",
+          "cue": "Ask what the waiter recommends today.",
+          "de": "Was empfehlen Sie heute?",
+          "en": "What do you recommend today?"
+        },
+        {
+          "role": "partner",
+          "de": "Heute empfehle ich den Fisch mit Salat.",
+          "en": "Today I recommend the fish with salad."
+        },
+        {
+          "role": "you",
+          "cue": "Ask whether the dish contains nuts.",
+          "de": "Enthält das Gericht Nüsse?",
+          "en": "Does the dish contain nuts?"
+        },
+        {
+          "role": "partner",
+          "de": "Nein, keine Nüsse. Und die Soße ist ohne Sahne.",
+          "en": "No, no nuts. And the sauce is without cream."
+        },
+        {
+          "role": "you",
+          "cue": "Say you'll take the fish, and ask for sparkling water.",
+          "de": "Dann nehme ich den Fisch. Und ein Glas Wasser mit Kohlensäure, bitte.",
+          "en": "Then I'll have the fish. And a glass of sparkling water, please."
+        },
+        {
+          "role": "partner",
+          "de": "Sehr gern. Sonst noch etwas?",
+          "en": "Very good. Anything else?"
+        },
+        {
+          "role": "you",
+          "cue": "Ask for the bill and say you want to pay separately.",
+          "de": "Die Rechnung, bitte. Wir möchten getrennt bezahlen.",
+          "en": "The bill, please. We would like to pay separately."
+        }
+      ]
+    },
+    {
+      "id": "d-alltag-03",
+      "title": "Im Hotel",
+      "goal": "Checke ein, frage nach Frühstück und melde ein Problem im Zimmer.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Tag! Haben Sie eine Reservierung?",
+          "en": "Good day! Do you have a reservation?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you have a reservation under the name Weber for two nights.",
+          "de": "Ja, ich habe eine Reservierung auf den Namen Weber für zwei Nächte.",
+          "en": "Yes, I have a reservation under the name Weber for two nights."
+        },
+        {
+          "role": "partner",
+          "de": "Willkommen! Möchten Sie ein Doppelzimmer oder ein Einzelzimmer?",
+          "en": "Welcome! Would you like a double room or a single room?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you booked a double room with breakfast.",
+          "de": "Wir haben ein Doppelzimmer mit Frühstück gebucht.",
+          "en": "We booked a double room with breakfast."
+        },
+        {
+          "role": "partner",
+          "de": "Perfekt. Das Zimmer ist im dritten Stock. Der Aufzug ist dort drüben.",
+          "en": "Perfect. The room is on the third floor. The lift is over there."
+        },
+        {
+          "role": "you",
+          "cue": "Ask what time breakfast is served and whether Wi-Fi is free.",
+          "de": "Wann wird das Frühstück serviert und ist das WLAN kostenlos?",
+          "en": "What time is breakfast served and is Wi-Fi free?"
+        },
+        {
+          "role": "partner",
+          "de": "Das Frühstück gibt es von sieben bis zehn Uhr. Das WLAN ist kostenlos.",
+          "en": "Breakfast is from seven to ten. Wi-Fi is free."
+        },
+        {
+          "role": "you",
+          "cue": "Say the room is too loud and ask for another room.",
+          "de": "Das Zimmer ist leider zu laut. Könnten wir ein anderes Zimmer bekommen?",
+          "en": "Unfortunately the room is too loud. Could we get a different room?"
+        }
+      ]
+    }
+  ]
+}

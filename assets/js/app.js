@@ -27,7 +27,7 @@ function pickGermanVoice() {
   )
 }
 
-function speakText(text) {
+function speakText(text, rate = 0.95) {
   if (!speechSupported || !text) return
 
   try {
@@ -42,7 +42,7 @@ function speakText(text) {
       utterance.lang = "de-DE"
     }
 
-    utterance.rate = 0.95
+    utterance.rate = rate
     window.speechSynthesis.speak(utterance)
   } catch (_error) {
     // Speech synthesis is best effort; ignore browser voice errors.
@@ -57,7 +57,9 @@ document.addEventListener("click", (event) => {
   if (!text) return
 
   event.preventDefault()
-  speakText(text)
+  const rateAttr = target.getAttribute("data-rate")
+  const rate = rateAttr ? Number.parseFloat(rateAttr) : 0.95
+  speakText(text, rate)
 })
 
 // STT: push-to-talk microphone for the Coach chat.

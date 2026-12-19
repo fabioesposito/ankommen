@@ -3,50 +3,52 @@ defmodule GermanB1Web.ProgressLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias GermanB1.{Repo, Study}
+  alias GermanB1.{Repo, Seed, Study}
   alias GermanB1.Study.{Card, Setting}
 
-  defp seed_card(id, attrs) do
-    Map.merge(
+  defp phrase_cards(slug, week, id) do
+    Seed.expand_phrase_item(
       %{
         "id" => id,
-        "week" => 1,
-        "track" => "arbeit",
-        "kind" => "produce",
-        "prompt" => "Prompt #{id}",
-        "answer" => "Answer #{id}",
-        "example" => "Example #{id}",
-        "explanation" => "Explanation #{id}"
+        "prompt" => "Cue #{id}",
+        "english" => "Meaning #{id}",
+        "answer" => "Antwort #{id}",
+        "explanation" => "Notiz"
       },
-      attrs
+      slug,
+      week
     )
   end
 
-  test "renders dynamic progress metrics, vocab, grammar, modules and labels", %{conn: conn} do
+  defp word_cards(slug, week, id) do
+    Seed.expand_word_item(
+      %{
+        "id" => id,
+        "type" => "noun",
+        "term" => "die Sache #{id}",
+        "prompt" => "the thing #{id}",
+        "example" => "Die Sache #{id} ist gut.",
+        "explanation" => "die Sache, -n"
+      },
+      slug,
+      week
+    )
+  end
+
+  test "renders scenario progress, skills, custom cards, forecast and activity", %{conn: conn} do
     Study.get_settings(Date.utc_today())
 
     {:ok, _} =
-      Study.import_seed([
-        seed_card("w01-arbeit-01", %{"prompt" => "Guten Morgen", "track" => "arbeit"}),
-        seed_card("w01-alltag-01", %{"prompt" => "Der Termin", "track" => "alltag"}),
-        seed_card("v0001-produce", %{"track" => "wortschatz", "item_key" => "v0001"}),
-        seed_card("v0001-listen", %{
-          "track" => "wortschatz",
-          "item_key" => "v0001",
-          "kind" => "listen",
-          "prompt" => "Höre und schreibe den Satz."
-        }),
-        seed_card("g-perfekt-01", %{
-          "track" => "sprache",
-          "grammar_topic" => "perfekt",
-          "prompt" => "Perfekt 1"
-        })
-      ])
+      Study.import_seed(
+        phrase_cards("nachbarn", 1, "p-nachbarn-01") ++
+          word_cards("nachbarn", 1, "w-nachbarn-01") ++
+          word_cards("alltag", 2, "w-alltag-01")
+      )
 
     {:ok, _custom} =
-      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "arbeit"})
+      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
 
-    card = Repo.get_by!(Card, external_id: "w01-arbeit-01")
+    card = Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")
     {:ok, _} = Study.review_card(card.id, :good, DateTime.utc_now() |> DateTime.truncate(:second))
 
     {:ok, _view, html} = live(conn, ~p"/fortschritt")
@@ -57,7 +59,10 @@ defmodule GermanB1Web.ProgressLiveTest do
     refute html =~ "300er"
     refute html =~ "Zielzeitraum erreicht"
     refute html =~ "Ziel:"
-    assert html =~ "1 / 5"
+    refute html =~ "Grammatik"
+    refute html =~ "12 Module"
+    refute html =~ "Wochen-Plan"
+    assert html =~ "1 / 7"
     assert html =~ "Karten gesehen"
     assert html =~ "Eigene Karten"
     assert html =~ "Heute wiederholt"
@@ -66,25 +71,22 @@ defmodule GermanB1Web.ProgressLiveTest do
     assert html =~ "Fällige Wiederholungen (7 Tage)"
 
     for label <- [
-          "Wortschatz",
-          "Arbeit",
-          "Alltag",
-          "Behörde",
-          "Sprache",
-          "Vokabeln",
-          "Hören",
+          "Nachbarn &amp; Hund",
+          "Restaurant, Café &amp; Hotel",
+          "Bürgeramt &amp; Ausländerbehörde",
+          "Fintech-Team",
+          "Sätze",
+          "Wörter",
+          "Produzieren",
           "Sprechen",
-          "Grammatik"
+          "Verstehen",
+          "Hören"
         ] do
       assert html =~ label
     end
 
+    assert html =~ ~s(href="/szenarien/nachbarn")
     assert html =~ "0 / 1"
-    assert html =~ "0 / 35"
-    assert html =~ "W1"
-    assert html =~ "W12"
-    assert html =~ "Module"
-    refute html =~ "Wochen-Plan"
 
     for day_label <- ~w(Mo Di Mi Do Fr Sa So) do
       assert html =~ day_label

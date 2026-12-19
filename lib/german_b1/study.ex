@@ -3,7 +3,7 @@ defmodule GermanB1.Study do
 
   import Ecto.Query
 
-  alias GermanB1.{Curriculum, Grammar, Repo, Scheduler, Speech}
+  alias GermanB1.{Curriculum, Repo, Scheduler, Seed, Speech}
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
   @day_seconds 86_400
@@ -21,9 +21,18 @@ defmodule GermanB1.Study do
     "produce" => :produce,
     "cloze" => :cloze,
     "listen" => :listen,
-    "speak" => :speak
+    "speak" => :speak,
+    "understand" => :understand
   }
+  @active_scenarios [:nachbarn, :alltag, :behoerde, :arbeit]
   @state_strings %{"new" => :new, "learning" => :learning, "review" => :review}
+  @scenario_strings %{
+    "nachbarn" => :nachbarn,
+    "alltag" => :alltag,
+    "behoerde" => :behoerde,
+    "arbeit" => :arbeit
+  }
+  @item_type_strings %{"phrase" => :phrase, "vocab" => :vocab}
 
   # SETTINGS -------------------------------------------------------------------
 
@@ -92,6 +101,58 @@ defmodule GermanB1.Study do
     end
   end
 
+  def replace_seed(cards) when is_list(cards) do
+    get_settings()
+
+    result =
+      Repo.transaction(fn ->
+        acc =
+          cards
+          |> Enum.with_index()
+          |> Enum.reduce(%{inserted: 0, updated: 0}, fn {card, index}, acc ->
+            attrs = normalize_seed_attrs(card, index)
+
+            case find_seed_card(attrs.external_id) do
+              nil -> insert_seed_card(attrs, acc)
+              existing -> update_seed_card(existing, attrs, acc)
+            end
+          end)
+
+        keep_ids =
+          cards
+          |> Enum.map(&(seed_get(&1, "id") || seed_get(&1, "external_id")))
+          |> Enum.reject(&is_nil/1)
+
+        stale_query =
+          from c in Card,
+            where:
+              c.source == :seed and (is_nil(c.external_id) or c.external_id not in ^keep_ids),
+            select: c.id
+
+        stale_ids = Repo.all(stale_query)
+
+        if stale_ids != [] do
+          Repo.delete_all(from r in Review, where: r.card_id in ^stale_ids)
+          Repo.delete_all(from s in CardState, where: s.card_id in ^stale_ids)
+          Repo.delete_all(from c in Card, where: c.id in ^stale_ids)
+        end
+
+        Map.put(acc, :removed, length(stale_ids))
+      end)
+
+    case result do
+      {:ok, %{inserted: inserted, updated: updated, removed: removed}} ->
+        {:ok,
+         %{inserted: inserted, updated: updated, total: inserted + updated, removed: removed}}
+
+      {:error, %Ecto.Changeset{} = changeset} ->
+        {:error, changeset}
+
+      {:error, other} ->
+        {:error, other}
+    end
+  end
+
   defp normalize_seed_attrs(card, index) do
     %{
       external_id: seed_get(card, "id") || seed_get(card, "external_id"),
@@ -103,7 +164,8 @@ defmodule GermanB1.Study do
       kind: seed_get(card, "kind"),
       week: seed_get(card, "week"),
       item_key: seed_get(card, "item_key"),
-      grammar_topic: seed_get(card, "grammar_topic"),
+      scenario: seed_get(card, "scenario"),
+      item_type: seed_get(card, "item_type"),
       position: index,
       source: :seed
     }
@@ -136,6 +198,107 @@ defmodule GermanB1.Study do
       {:error, changeset} -> Repo.rollback(changeset)
     end
   end
+
+  def scenario_progress do
+    configured? = Speech.configured?()
+
+    rows =
+      Repo.all(
+        from c in Card,
+          join: s in assoc(c, :state),
+          where: c.scenario in ^@active_scenarios,
+          select: {c.scenario, c.item_type, c.kind, c.item_key, s.state, s.interval_days}
+      )
+      |> then(fn rows ->
+        if configured?, do: rows, else: Enum.reject(rows, fn row -> elem(row, 2) == :speak end)
+      end)
+
+    Map.new(@active_scenarios, fn slug ->
+      slug_rows = Enum.filter(rows, &(elem(&1, 0) == slug))
+      phrase_rows = Enum.filter(slug_rows, &(elem(&1, 1) == :phrase))
+      word_rows = Enum.filter(slug_rows, &(elem(&1, 1) == :vocab))
+
+      skills =
+        for kind <- [:produce, :speak, :understand, :listen] do
+          kind_rows = Enum.filter(phrase_rows, &(elem(&1, 2) == kind))
+
+          %{
+            kind: kind,
+            label: skill_label(kind),
+            seen: Enum.count(kind_rows, fn row -> elem(row, 4) != :new end),
+            mature:
+              Enum.count(kind_rows, fn row ->
+                elem(row, 4) != :new and elem(row, 5) >= 21
+              end),
+            total: length(kind_rows)
+          }
+        end
+
+      phrase_groups = Enum.group_by(phrase_rows, &elem(&1, 3))
+      word_groups = Enum.group_by(word_rows, &elem(&1, 3))
+
+      {slug,
+       %{
+         phrase_total: map_size(phrase_groups),
+         phrase_seen:
+           Enum.count(phrase_groups, fn {_key, cards} ->
+             Enum.any?(cards, fn row -> elem(row, 4) != :new end)
+           end),
+         phrase_mature:
+           Enum.count(phrase_groups, fn {_key, cards} ->
+             Enum.all?(cards, fn row -> elem(row, 4) != :new and elem(row, 5) >= 21 end)
+           end),
+         word_total: map_size(word_groups),
+         word_seen:
+           Enum.count(word_groups, fn {_key, cards} ->
+             card = Enum.find(cards, &(elem(&1, 2) == :produce))
+             card != nil and elem(card, 4) != :new
+           end),
+         word_mature:
+           Enum.count(word_groups, fn {_key, cards} ->
+             card = Enum.find(cards, &(elem(&1, 2) == :produce))
+             card != nil and elem(card, 4) != :new and elem(card, 5) >= 21
+           end),
+         skills: skills
+       }}
+    end)
+  end
+
+  def scenario_item_states(slug) when is_atom(slug) do
+    configured? = Speech.configured?()
+
+    rows =
+      Repo.all(
+        from c in Card,
+          join: s in assoc(c, :state),
+          where: c.scenario == ^slug and not is_nil(c.item_key),
+          select: {c.item_key, c.kind, s.state}
+      )
+      |> then(fn rows ->
+        if configured?, do: rows, else: Enum.reject(rows, fn row -> elem(row, 1) == :speak end)
+      end)
+
+    rows
+    |> Enum.group_by(&elem(&1, 0))
+    |> Map.new(fn {item_key, cards} ->
+      total = length(cards)
+      seen = Enum.count(cards, fn row -> elem(row, 2) != :new end)
+
+      label =
+        cond do
+          seen == 0 -> "Neu"
+          seen < total -> "Lernen"
+          true -> "Wiederholt"
+        end
+
+      {item_key, %{seen: seen, total: total, label: label}}
+    end)
+  end
+
+  defp skill_label(:produce), do: "Produzieren"
+  defp skill_label(:speak), do: "Sprechen"
+  defp skill_label(:understand), do: "Verstehen"
+  defp skill_label(:listen), do: "Hören"
 
   # CUSTOM CARDS ---------------------------------------------------------------
 
@@ -196,7 +359,8 @@ defmodule GermanB1.Study do
       q: filters |> Map.get("q", "") |> to_string() |> String.trim(),
       track: parse_track(Map.get(filters, "track", "all")),
       kind: parse_kind(Map.get(filters, "kind", "all")),
-      grammar_topic: parse_grammar_topic(Map.get(filters, "grammar_topic", "all")),
+      scenario: parse_scenario(Map.get(filters, "scenario", "all")),
+      item_type: parse_item_type(Map.get(filters, "item_type", "all")),
       week: parse_week(Map.get(filters, "week", "all")),
       state: parse_state(Map.get(filters, "state", "all")),
       page: parse_page(Map.get(filters, "page", "1"))
@@ -210,7 +374,8 @@ defmodule GermanB1.Study do
     |> filter_search(filters.q)
     |> filter_track(filters.track)
     |> filter_kind(filters.kind)
-    |> filter_grammar_topic(filters.grammar_topic)
+    |> filter_scenario(filters.scenario)
+    |> filter_item_type(filters.item_type)
     |> filter_week(filters.week)
     |> filter_state(filters.state)
   end
@@ -232,10 +397,13 @@ defmodule GermanB1.Study do
   defp filter_kind(query, nil), do: query
   defp filter_kind(query, kind), do: from(c in query, where: c.kind == ^kind)
 
-  defp filter_grammar_topic(query, nil), do: query
+  defp filter_scenario(query, nil), do: query
+  defp filter_scenario(query, scenario), do: from(c in query, where: c.scenario == ^scenario)
 
-  defp filter_grammar_topic(query, topic),
-    do: from(c in query, where: c.grammar_topic == ^topic)
+  defp filter_item_type(query, nil), do: query
+
+  defp filter_item_type(query, item_type),
+    do: from(c in query, where: c.item_type == ^item_type)
 
   defp filter_week(query, nil), do: query
   defp filter_week(query, week), do: from(c in query, where: c.week == ^week)
@@ -251,15 +419,17 @@ defmodule GermanB1.Study do
   defp parse_kind(value) when is_binary(value), do: Map.get(@kind_strings, value)
   defp parse_kind(_), do: nil
 
-  defp parse_grammar_topic(value) when is_binary(value) do
-    case String.trim(value) do
-      "" -> nil
-      "all" -> nil
-      topic -> topic
-    end
-  end
+  defp parse_scenario(value) when is_atom(value),
+    do: Map.get(@scenario_strings, Atom.to_string(value))
 
-  defp parse_grammar_topic(_), do: nil
+  defp parse_scenario(value) when is_binary(value), do: Map.get(@scenario_strings, value)
+  defp parse_scenario(_), do: nil
+
+  defp parse_item_type(value) when is_atom(value),
+    do: Map.get(@item_type_strings, Atom.to_string(value))
+
+  defp parse_item_type(value) when is_binary(value), do: Map.get(@item_type_strings, value)
+  defp parse_item_type(_), do: nil
 
   defp parse_state(value) when is_atom(value), do: Map.get(@state_strings, Atom.to_string(value))
   defp parse_state(value) when is_binary(value), do: Map.get(@state_strings, value)
@@ -334,14 +504,23 @@ defmodule GermanB1.Study do
       end
 
     query =
-      case Keyword.get(opts, :kind) do
-        nil -> query
-        kind -> from(c in query, where: c.kind == ^kind)
+      case Keyword.get(opts, :scenario) do
+        nil ->
+          from(c in query, where: c.source == :user or c.scenario in ^@active_scenarios)
+
+        scenario ->
+          from(c in query, where: c.scenario == ^scenario)
       end
 
-    case Keyword.get(opts, :grammar_topic) do
+    query =
+      case Keyword.get(opts, :item_type) do
+        nil -> query
+        item_type -> from(c in query, where: c.item_type == ^item_type)
+      end
+
+    case Keyword.get(opts, :kind) do
       nil -> query
-      topic -> from(c in query, where: c.grammar_topic == ^topic)
+      kind -> from(c in query, where: c.kind == ^kind)
     end
   end
 
@@ -418,12 +597,11 @@ defmodule GermanB1.Study do
       Repo.all(
         from c in Card,
           join: s in assoc(c, :state),
-          select:
-            {c.source, c.track, c.kind, c.week, c.grammar_topic, c.item_key, s.state,
-             s.interval_days, s.due_at}
+          where: c.source == :user or c.scenario in ^@active_scenarios,
+          select: {c.source, c.kind, s.state, s.interval_days, s.due_at}
       )
       |> then(fn rows ->
-        if configured?, do: rows, else: Enum.reject(rows, fn row -> elem(row, 2) == :speak end)
+        if configured?, do: rows, else: Enum.reject(rows, fn row -> elem(row, 1) == :speak end)
       end)
 
     review_rows =
@@ -431,6 +609,7 @@ defmodule GermanB1.Study do
         from r in Review,
           join: c in Card,
           on: c.id == r.card_id,
+          where: c.source == :user or c.scenario in ^@active_scenarios,
           select: {r.prev_state, r.reviewed_at, c.kind}
       )
       |> then(fn rows ->
@@ -444,87 +623,38 @@ defmodule GermanB1.Study do
       end)
 
     remaining_allowance = max(settings.new_per_day - new_introduced_today, 0)
-    new_available = Enum.count(rows, fn {_, _, _, _, _, _, state, _, _} -> state == :new end)
 
-    seed_rows =
-      Enum.filter(rows, fn {source, _, _, _, _, _, _, _, _} -> source == :seed end)
+    new_available =
+      Enum.count(rows, fn {_source, _kind, state, _interval, _due} -> state == :new end)
 
-    seed_seen_rows =
-      Enum.reject(seed_rows, fn {_, _, _, _, _, _, state, _, _} -> state == :new end)
+    seed_rows = Enum.filter(rows, fn {source, _, _, _, _} -> source == :seed end)
+    seed_seen_rows = Enum.reject(seed_rows, fn {_, _, state, _, _} -> state == :new end)
+    seed_mature = Enum.count(seed_seen_rows, fn {_, _, _, interval, _} -> interval >= 21 end)
+    custom_rows = Enum.filter(rows, fn {source, _, _, _, _} -> source == :user end)
+    custom_seen = Enum.count(custom_rows, fn {_, _, state, _, _} -> state != :new end)
 
-    seed_mature =
-      Enum.count(seed_seen_rows, fn {_, _, _, _, _, _, _, interval, _} -> interval >= 21 end)
+    progress = scenario_progress()
 
-    custom_rows =
-      Enum.filter(rows, fn {source, _, _, _, _, _, _, _, _} -> source == :user end)
+    scenarios =
+      for slug <- @active_scenarios do
+        prog = Map.get(progress, slug, empty_scenario_progress())
 
-    custom_seen =
-      Enum.count(custom_rows, fn {_, _, _, _, _, _, state, _, _} -> state != :new end)
-
-    vocab_rows =
-      Enum.filter(seed_rows, fn {_, track, _, _, _, item_key, _, _, _} ->
-        track == :wortschatz and not is_nil(item_key)
-      end)
-
-    produce_rows =
-      Enum.filter(vocab_rows, fn {_, _, kind, _, _, _, _, _, _} -> kind == :produce end)
-
-    items_total = vocab_rows |> Enum.map(&elem(&1, 5)) |> Enum.uniq() |> length()
-    items_seen = count_seen_item_keys(produce_rows)
-    items_mature = count_mature_item_keys(produce_rows)
-
-    vocab = %{
-      items_seen: items_seen,
-      items_total: items_total,
-      items_mature: items_mature,
-      skills: [
-        skill_metrics(vocab_rows, :listen, "Hören"),
-        skill_metrics(vocab_rows, :speak, "Sprechen")
-      ]
-    }
-
-    grammar_rows =
-      Enum.filter(seed_rows, fn {_, _, _, _, grammar_topic, _, _, _, _} ->
-        not is_nil(grammar_topic)
-      end)
-
-    grammar_seen_rows =
-      Enum.reject(grammar_rows, fn {_, _, _, _, _, _, state, _, _} -> state == :new end)
-
-    grammar = %{
-      topics_started: grammar_seen_rows |> Enum.map(&elem(&1, 4)) |> Enum.uniq() |> length(),
-      topics_total: length(Grammar.topics()),
-      exercises_seen: length(grammar_seen_rows),
-      exercises_total: length(grammar_rows),
-      exercises_mature:
-        Enum.count(grammar_seen_rows, fn {_, _, _, _, _, _, _, interval, _} -> interval >= 21 end)
-    }
-
-    tracks =
-      Enum.map(Curriculum.tracks(), fn track ->
-        label = Curriculum.track_label(track)
-
-        if track == :wortschatz do
-          %{track: track, label: label, seen: items_seen, total: items_total, unit: :items}
-        else
-          track_rows = Enum.filter(seed_rows, fn {_, t, _, _, _, _, _, _, _} -> t == track end)
-
-          seen =
-            Enum.count(track_rows, fn {_, _, _, _, _, _, state, _, _} -> state != :new end)
-
-          %{track: track, label: label, seen: seen, total: length(track_rows), unit: :cards}
-        end
-      end)
-
-    weeks =
-      for week <- 1..12 do
-        week_rows = Enum.filter(seed_rows, fn {_, _, _, w, _, _, _, _, _} -> w == week end)
+        title =
+          case Seed.get_scenario(Atom.to_string(slug)) do
+            nil -> Atom.to_string(slug)
+            data -> data["title"]
+          end
 
         %{
-          week: week,
-          seen: Enum.count(week_rows, fn {_, _, _, _, _, _, state, _, _} -> state != :new end),
-          total: length(week_rows),
-          title: Curriculum.week_title(week)
+          slug: slug,
+          title: title,
+          phrase_seen: prog.phrase_seen,
+          phrase_total: prog.phrase_total,
+          phrase_mature: prog.phrase_mature,
+          word_seen: prog.word_seen,
+          word_total: prog.word_total,
+          word_mature: prog.word_mature,
+          skills: prog.skills
         }
       end
 
@@ -532,14 +662,12 @@ defmodule GermanB1.Study do
     review_due = count_due(rows, :review, now)
 
     due_times =
-      for {_source, _track, _kind, _week, _grammar, _item, state, _interval, %DateTime{} = due} <-
-            rows,
+      for {_source, _kind, state, _interval, %DateTime{} = due} <- rows,
           state in [:learning, :review],
           do: due
 
     review_dates = Enum.map(review_rows, fn {_prev, at, _kind} -> DateTime.to_date(at) end)
     review_counts_by_date = Enum.frequencies(review_dates)
-
     activity_dates = for offset <- -13..0, do: Date.add(today, offset)
 
     activity =
@@ -567,51 +695,26 @@ defmodule GermanB1.Study do
       seed_mature: seed_mature,
       custom_seen: custom_seen,
       custom_total: length(custom_rows),
-      tracks: tracks,
-      weeks: weeks,
-      vocab: vocab,
-      grammar: grammar,
+      scenarios: scenarios,
       forecast: build_forecast(due_times, today),
       activity: activity
     }
   end
 
-  defp count_seen_item_keys(rows) do
-    rows
-    |> Enum.filter(fn {_, _, _, _, _, _, state, _, _} -> state != :new end)
-    |> Enum.map(&elem(&1, 5))
-    |> Enum.uniq()
-    |> length()
-  end
-
-  defp count_mature_item_keys(rows) do
-    rows
-    |> Enum.filter(fn {_, _, _, _, _, _, state, interval, _} ->
-      state != :new and interval >= 21
-    end)
-    |> Enum.map(&elem(&1, 5))
-    |> Enum.uniq()
-    |> length()
-  end
-
-  defp skill_metrics(rows, kind, label) do
-    kind_rows = Enum.filter(rows, fn {_, _, k, _, _, _, _, _, _} -> k == kind end)
-
+  defp empty_scenario_progress do
     %{
-      kind: kind,
-      label: label,
-      seen: Enum.count(kind_rows, fn {_, _, _, _, _, _, state, _, _} -> state != :new end),
-      mature:
-        Enum.count(kind_rows, fn {_, _, _, _, _, _, state, interval, _} ->
-          state != :new and interval >= 21
-        end),
-      total: length(kind_rows)
+      phrase_seen: 0,
+      phrase_total: 0,
+      phrase_mature: 0,
+      word_seen: 0,
+      word_total: 0,
+      word_mature: 0,
+      skills: []
     }
   end
 
   defp count_due(rows, state, now) do
-    Enum.count(rows, fn {_source, _track, _kind, _week, _grammar, _item, row_state, _interval,
-                         due} ->
+    Enum.count(rows, fn {_source, _kind, row_state, _interval, due} ->
       row_state == state and match?(%DateTime{}, due) and DateTime.compare(due, now) != :gt
     end)
   end
@@ -673,7 +776,9 @@ defmodule GermanB1.Study do
       from(r in Review,
         join: c in Card,
         on: c.id == r.card_id,
-        where: r.prev_state == :new and r.reviewed_at >= ^day_start and r.reviewed_at < ^day_end
+        where:
+          r.prev_state == :new and r.reviewed_at >= ^day_start and r.reviewed_at < ^day_end and
+            (c.source == :user or c.scenario in ^@active_scenarios)
       )
 
     query =
@@ -684,23 +789,6 @@ defmodule GermanB1.Study do
       end
 
     Repo.one(from([r, _c] in query, select: count(r.id)))
-  end
-
-  def grammar_progress do
-    from(c in Card,
-      join: s in assoc(c, :state),
-      where: not is_nil(c.grammar_topic),
-      select: {c.grammar_topic, s.state}
-    )
-    |> Repo.all()
-    |> Enum.reduce(%{}, fn {topic, state}, acc ->
-      entry = Map.get(acc, topic, %{seen: 0, total: 0})
-
-      Map.put(acc, topic, %{
-        seen: entry.seen + if(state == :new, do: 0, else: 1),
-        total: entry.total + 1
-      })
-    end)
   end
 
   defp utc_day_start(date), do: DateTime.new!(date, ~T[00:00:00], "Etc/UTC")

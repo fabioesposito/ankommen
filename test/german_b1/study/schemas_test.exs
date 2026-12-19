@@ -40,7 +40,9 @@ defmodule GermanB1.Study.SchemasTest do
       Repo.query!("PRAGMA table_info(cards)", []).rows |> Enum.map(&Enum.at(&1, 1))
 
     assert "item_key" in card_columns
-    assert "grammar_topic" in card_columns
+    assert "scenario" in card_columns
+    assert "item_type" in card_columns
+    refute "grammar_topic" in card_columns
 
     setting_columns =
       Repo.query!("PRAGMA table_info(settings)", []).rows |> Enum.map(&Enum.at(&1, 1))

@@ -1,18 +1,20 @@
 defmodule GermanB1Web.StudyLive do
   use GermanB1Web, :live_view
 
-  alias GermanB1.{AnswerCheck, Grammar, Scheduler, Speech, Study}
+  alias GermanB1.{AnswerCheck, Scheduler, Seed, Speech, Study}
 
   @impl true
   def mount(params, _session, socket) do
     action = Map.get(socket.assigns, :live_action, :study)
     scope = resolve_scope(action, params)
-    {page_title, scope_label, header_title, active_nav} = scope_labels(scope)
+    filters = parse_filters(params)
+    {page_title, scope_label, header_title, active_nav} = scope_labels(scope, filters)
 
     socket =
       socket
       |> assign(:page_title, page_title)
       |> assign(:scope, scope)
+      |> assign(:filters, filters)
       |> assign(:scope_label, scope_label)
       |> assign(:header_title, header_title)
       |> assign(:active_nav, active_nav)
@@ -142,39 +144,92 @@ defmodule GermanB1Web.StudyLive do
   defp resolve_scope(:listen, _params), do: {:kind, :listen}
   defp resolve_scope(:speak, _params), do: {:kind, :speak}
 
-  defp resolve_scope(_action, %{"grammatik" => slug}) when is_binary(slug) and slug != "" do
-    {:grammar_topic, slug}
-  end
-
   defp resolve_scope(_action, _params), do: :all
 
-  defp scope_labels(:all), do: {"Lernen", "Lernen", "Heute üben", :study}
-  defp scope_labels({:kind, :listen}), do: {"Hören", "Hören", "Hören üben", :listen}
-  defp scope_labels({:kind, :speak}), do: {"Sprechen", "Sprechen", "Sprechen üben", :speak}
-
-  defp scope_labels({:grammar_topic, slug}) do
-    title =
-      case Grammar.get(slug) do
-        nil -> slug
-        topic -> topic["title"]
+  defp parse_filters(params) do
+    scenario =
+      case Map.get(params, "scenario") do
+        nil -> nil
+        "" -> nil
+        "nachbarn" -> :nachbarn
+        "alltag" -> :alltag
+        "behoerde" -> :behoerde
+        "arbeit" -> :arbeit
+        _unknown -> :unknown
       end
 
-    {"Grammatik", "Grammatik", "Grammatik: #{title}", :study}
+    item_type =
+      case Map.get(params, "item_type") do
+        "phrase" -> :phrase
+        "vocab" -> :vocab
+        _ -> nil
+      end
+
+    %{scenario: scenario, item_type: item_type}
   end
 
-  defp queue_opts(:all), do: []
+  defp scope_labels(scope, %{scenario: scenario}) when scenario not in [nil] do
+    title =
+      case scenario do
+        :unknown ->
+          "Unbekannt"
 
-  defp queue_opts({:kind, kind}), do: [kind: kind]
-  defp queue_opts({:grammar_topic, slug}), do: [grammar_topic: slug]
+        slug ->
+          case Seed.get_scenario(Atom.to_string(slug)) do
+            nil -> Atom.to_string(slug)
+            data -> data["title"]
+          end
+      end
+
+    active =
+      case scope do
+        {:kind, :listen} -> :listen
+        {:kind, :speak} -> :speak
+        _ -> :study
+      end
+
+    {"Szenario", "Szenario", "Szenario: #{title}", active}
+  end
+
+  defp scope_labels(:all, _filters), do: {"Lernen", "Lernen", "Heute üben", :study}
+  defp scope_labels({:kind, :listen}, _filters), do: {"Hören", "Hören", "Hören üben", :listen}
+
+  defp scope_labels({:kind, :speak}, _filters),
+    do: {"Sprechen", "Sprechen", "Sprechen üben", :speak}
+
+  defp queue_opts(scope, filters) do
+    base =
+      case scope do
+        {:kind, kind} -> [kind: kind]
+        _ -> []
+      end
+
+    base =
+      if filters.scenario in [:nachbarn, :alltag, :behoerde, :arbeit] do
+        base ++ [scenario: filters.scenario]
+      else
+        base
+      end
+
+    if filters.item_type do
+      base ++ [item_type: filters.item_type]
+    else
+      base
+    end
+  end
 
   defp assign_queue(socket) do
     now = DateTime.utc_now() |> DateTime.truncate(:second)
 
     queue =
-      Study.build_queue(now, queue_opts(socket.assigns.scope))
-      |> Enum.map(fn card ->
-        %{card: card, previews: Scheduler.preview(card.state, now)}
-      end)
+      if socket.assigns.filters.scenario == :unknown do
+        []
+      else
+        Study.build_queue(now, queue_opts(socket.assigns.scope, socket.assigns.filters))
+        |> Enum.map(fn card ->
+          %{card: card, previews: Scheduler.preview(card.state, now)}
+        end)
+      end
 
     assign(socket,
       queue: queue,
@@ -191,7 +246,8 @@ defmodule GermanB1Web.StudyLive do
   defp handle_rate(rating_string, socket) do
     with true <- socket.assigns.revealed,
          %{} = current <- socket.assigns.current,
-         rating when not is_nil(rating) <- Scheduler.rating_from_string(rating_string) do
+         rating when not is_nil(rating) <- Scheduler.rating_from_string(rating_string),
+         true <- socket.assigns.listen_miss == nil or rating == :again do
       {:noreply, rate_current(current, rating, socket)}
     else
       _ -> {:noreply, socket}
@@ -237,6 +293,15 @@ defmodule GermanB1Web.StudyLive do
           :error,
           "Die Antwort konnte nicht gespeichert werden. Bitte versuche es erneut."
         )
+    end
+  end
+
+  defp card_scenario_title(%{scenario: scenario}) do
+    slug = Atom.to_string(scenario)
+
+    case Seed.get_scenario(slug) do
+      nil -> slug
+      data -> data["title"]
     end
   end
 

@@ -31,6 +31,7 @@
       <span :if={ready?(@dashboard)} class="btn btn-disabled" aria-disabled="true">
         Für heute geschafft
       </span>
+      <a href="/dialoge" class="btn btn-secondary">Dialoge üben</a>
     </div>
   </section>
 
@@ -57,37 +58,43 @@
     </div>
   </section>
 
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Szenarien</p>
+        <h2>Dein Alltag auf Deutsch</h2>
+      </div>
+      <a href="/szenarien" class="text-link">Alle Szenarien →</a>
+    </div>
+
+    <div class="scenario-grid">
+      <a
+        :for={scenario <- @dashboard.scenarios}
+        href={"/szenarien/#{scenario.slug}"}
+        class="scenario-card scenario-card-mini"
+      >
+        <p class="eyebrow">Szenario</p>
+        <h3>{scenario.title}</h3>
+        <p class="mono muted">
+          Sätze {scenario.phrase_seen} / {scenario.phrase_total} · Wörter {scenario.word_seen} / {scenario.word_total}
+        </p>
+        <.progress_bar
+          value={scenario.phrase_seen}
+          total={scenario.phrase_total}
+          label={"#{scenario.title} Sätze"}
+        />
+      </a>
+    </div>
+  </section>
+
   <div class="two-col">
-    <section class="panel">
-      <div class="panel-head">
-        <div>
-          <p class="eyebrow">Dein Plan</p>
-          <h2>Module &amp; Kategorien</h2>
-        </div>
-        <a href="/fortschritt" class="text-link">Fortschritt ansehen →</a>
-      </div>
-
-      <div class="track-list">
-        <div :for={track <- @dashboard.tracks} class="track-row">
-          <.track_badge track={track.track} />
-          <.progress_bar value={track.seen} total={track.total} label={track.label} />
-          <span class="mono track-count">
-            {track.seen} / {track.total} {if track.unit == :items, do: "Wörter", else: "Karten"}
-          </span>
-        </div>
-      </div>
-
-      <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
-        Vokabeln {@dashboard.vocab.items_seen} / {@dashboard.vocab.items_total} · Grammatik {@dashboard.grammar.topics_started} / {@dashboard.grammar.topics_total} Themen
-      </p>
-    </section>
-
     <section class="panel">
       <div class="panel-head">
         <div>
           <p class="eyebrow">Ausblick</p>
           <h2>Fällige Wiederholungen (7 Tage)</h2>
         </div>
+        <a href="/fortschritt" class="text-link">Fortschritt ansehen →</a>
       </div>
 
       <div class="forecast">
@@ -98,31 +105,31 @@
         </div>
       </div>
     </section>
-  </div>
 
-  <section class="panel settings-panel">
-    <div class="panel-head">
-      <div>
-        <p class="eyebrow">Dein Tempo</p>
-        <h2>Einstellungen</h2>
+    <section class="panel settings-panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Dein Tempo</p>
+          <h2>Einstellungen</h2>
+        </div>
+        <p class="muted">
+          Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
+        </p>
       </div>
-      <p class="muted">
-        Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
-      </p>
-    </div>
 
-    <form id="settings-form" phx-submit="save_settings" class="settings-form">
-      <label for="new_per_day">Neue Karten pro Tag</label>
-      <input
-        id="new_per_day"
-        name="new_per_day"
-        type="number"
-        min="0"
-        max="50"
-        value={@dashboard.settings.new_per_day}
-      />
-      <button type="submit" class="btn btn-secondary">Speichern</button>
-      <span class="muted">0 pausiert nur neue Karten; Wiederholungen laufen weiter.</span>
-    </form>
-  </section>
+      <form id="settings-form" phx-submit="save_settings" class="settings-form">
+        <label for="new_per_day">Neue Karten pro Tag</label>
+        <input
+          id="new_per_day"
+          name="new_per_day"
+          type="number"
+          min="0"
+          max="50"
+          value={@dashboard.settings.new_per_day}
+        />
+        <button type="submit" class="btn btn-secondary">Speichern</button>
+        <span class="muted">0 pausiert nur neue Karten; Wiederholungen laufen weiter.</span>
+      </form>
+    </section>
+  </div>
 </Layouts.app>

@@ -8,12 +8,13 @@ defmodule GermanB1Web.Layouts do
   @nav [
     %{key: :today, href: "/", label: "Heute", num: "01"},
     %{key: :study, href: "/lernen", label: "Lernen", num: "02"},
-    %{key: :listen, href: "/hoeren", label: "Hören", num: "03"},
-    %{key: :speak, href: "/sprechen", label: "Sprechen", num: "04"},
-    %{key: :grammar, href: "/grammatik", label: "Grammatik", num: "05"},
-    %{key: :cards, href: "/karten", label: "Karten", num: "06"},
-    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "07"},
-    %{key: :coach, href: "/coach", label: "Coach", num: "08"}
+    %{key: :dialogues, href: "/dialoge", label: "Dialoge", num: "03"},
+    %{key: :szenarien, href: "/szenarien", label: "Szenarien", num: "04"},
+    %{key: :listen, href: "/hoeren", label: "Hören", num: "05"},
+    %{key: :speak, href: "/sprechen", label: "Sprechen", num: "06"},
+    %{key: :cards, href: "/karten", label: "Karten", num: "07"},
+    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "08"},
+    %{key: :coach, href: "/coach", label: "Coach", num: "09"}
   ]
 
   attr :flash, :map, required: true
@@ -30,7 +31,7 @@ defmodule GermanB1Web.Layouts do
           <span class="brand-mark">B1</span>
           <span class="brand-text">
             <strong>B1 Kompass</strong>
-            <small>Dein Weg bis B1</small>
+            <small>Deutsch für jeden Tag</small>
           </span>
         </a>
 

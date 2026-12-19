@@ -40,6 +40,31 @@
           </div>
 
           <div class="field">
+            <label for="filter-scenario">Szenario</label>
+            <select id="filter-scenario" name="filters[scenario]">
+              <option value="all" selected={@filters["scenario"] == "all"}>Alle Szenarien</option>
+              <option
+                :for={scenario <- @scenarios}
+                value={scenario["id"]}
+                selected={@filters["scenario"] == scenario["id"]}
+              >
+                {scenario["title"]}
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="filter-item-type">Inhalt</label>
+            <select id="filter-item-type" name="filters[item_type]">
+              <option value="all" selected={@filters["item_type"] == "all"}>Alles</option>
+              <option value="phrase" selected={@filters["item_type"] == "phrase"}>Sätze</option>
+              <option value="vocab" selected={@filters["item_type"] == "vocab"}>
+                Wortschatz
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
             <label for="filter-kind">Kartenart</label>
             <select id="filter-kind" name="filters[kind]">
               <option value="all" selected={@filters["kind"] == "all"}>Alle Arten</option>
@@ -48,40 +73,12 @@
               </option>
               <option value="listen" selected={@filters["kind"] == "listen"}>Hören</option>
               <option value="speak" selected={@filters["kind"] == "speak"}>Sprechen</option>
+              <option value="understand" selected={@filters["kind"] == "understand"}>
+                Verstehen
+              </option>
               <option value="cloze" selected={@filters["kind"] == "cloze"}>Lücke</option>
               <option value="recognize" selected={@filters["kind"] == "recognize"}>
                 Erkennen
-              </option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="filter-grammar-topic">Grammatikthema</label>
-            <select id="filter-grammar-topic" name="filters[grammar_topic]">
-              <option value="all" selected={@filters["grammar_topic"] == "all"}>
-                Alle Themen
-              </option>
-              <option
-                :for={topic <- @grammar_topics}
-                value={topic["id"]}
-                selected={@filters["grammar_topic"] == topic["id"]}
-              >
-                {topic["title"]}
-              </option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="filter-week">Modul</label>
-            <select id="filter-week" name="filters[week]">
-              <option value="all" selected={@filters["week"] == "all"}>Alle Module</option>
-              <option value="0" selected={@filters["week"] == "0"}>Eigene Karten</option>
-              <option
-                :for={week <- 1..12}
-                value={week}
-                selected={@filters["week"] == Integer.to_string(week)}
-              >
-                Modul {week}
               </option>
             </select>
           </div>
@@ -114,14 +111,14 @@
           <div class="card-row-top">
             <.track_badge track={card.track} />
             <.kind_badge kind={card.kind} />
-            <span class="badge badge-kind">
-              {if card.week == 0, do: "Eigene", else: "Modul #{card.week}"}
-            </span>
+            <span :if={card.week == 0} class="badge badge-kind">Eigene</span>
           </div>
           <p class="card-row-prompt">{card.prompt}</p>
           <p class="card-row-answer">{card.answer}</p>
           <p :if={card.example} class="card-row-example">{card.example}</p>
           <div class="card-row-meta">
+            <span :if={card.scenario}>Szenario: {scenario_title(card.scenario, @scenarios)}</span>
+            <span :if={card.item_type}>{item_type_label(card.item_type)}</span>
             <span>Status: {state_label(card.state.state)}</span>
             <span :if={card.state.due_at}>Fällig: {format_due(card.state.due_at)}</span>
             <span>#{card.id}</span>
@@ -235,7 +232,7 @@
       </form>
 
       <p class="muted">
-        Eigene Karten landen in Modul 0 und kommen damit vor dem Curriculum dran.
+        Eigene Karten kommen zusätzlich zum Szenario-Deck dran.
       </p>
     </aside>
   </div>

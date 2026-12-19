@@ -1,0 +1,230 @@
+<Layouts.app flash={@flash} active={:dialogues}>
+  <%= if @not_found do %>
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Dialoge</p>
+        <h1>Nicht gefunden</h1>
+      </div>
+    </header>
+
+    <section class="panel">
+      <p>Dialog nicht gefunden.</p>
+      <a href="/dialoge" class="btn btn-ghost">Zu den Dialogen</a>
+    </section>
+  <% else %>
+    <%= if assigns[:dialogue] do %>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">{@scenario["title"]}</p>
+          <h1>{@dialogue["title"]}</h1>
+          <p class="lede">{@dialogue["goal"]}</p>
+        </div>
+        <a href="/dialoge" class="btn btn-ghost btn-small">Alle Dialoge</a>
+      </header>
+
+      <%= if @completed do %>
+        <section class="completion" id="dialogue-complete">
+          <div class="completion-mark" aria-hidden="true">✓</div>
+          <h2>Dialog beendet</h2>
+          <p class="muted">Gut gemacht! Du kannst den Dialog noch einmal üben.</p>
+          <div class="completion-actions">
+            <a href="/dialoge" class="btn btn-ghost">Zu den Dialogen</a>
+            <a href={"/szenarien/#{@scenario["id"]}"} class="btn btn-ghost">Zum Szenario</a>
+            <button type="button" class="btn btn-secondary" phx-click="restart">
+              Nochmal starten
+            </button>
+          </div>
+        </section>
+      <% else %>
+        <section class="panel dialogue-panel">
+          <div class="panel-head">
+            <div>
+              <p class="eyebrow">Gespräch</p>
+              <h2>Turn {@turn_index + 1} von {length(@dialogue["turns"])}</h2>
+            </div>
+          </div>
+
+          <div class="dialogue-history">
+            <div
+              :for={{turn, index} <- Enum.with_index(@dialogue["turns"])}
+              :if={index < @turn_index}
+              class="dialogue-history-row"
+            >
+              <strong>{if turn["role"] == "partner", do: "Gegenüber", else: "Du"}:</strong>
+              <span>{turn["de"]}</span>
+            </div>
+          </div>
+
+          <% turn = Enum.at(@dialogue["turns"], @turn_index) %>
+
+          <%= if turn["role"] == "partner" do %>
+            <div class="dialogue-current">
+              <p class="eyebrow">Gegenüber</p>
+              <div
+                id={"dialogue-partner-#{@turn_index}"}
+                phx-hook="AutoplaySpeech"
+                data-autoplay={turn["de"]}
+                data-card-id={"#{@dialogue["id"]}-#{@turn_index}"}
+              >
+              </div>
+
+              <div class="card-audio">
+                <button type="button" class="btn btn-ghost" data-speak={turn["de"]}>
+                  Abspielen
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost"
+                  data-speak={turn["de"]}
+                  data-rate="0.7"
+                >
+                  Langsam
+                </button>
+                <button type="button" class="btn btn-ghost btn-small" phx-click="toggle_text">
+                  {if @show_text, do: "Text verbergen", else: "Text anzeigen"}
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-ghost btn-small"
+                  phx-click="toggle_translation"
+                >
+                  {if @show_translation, do: "Übersetzung verbergen", else: "Übersetzung"}
+                </button>
+              </div>
+
+              <p :if={@show_text} class="card-prompt">{turn["de"]}</p>
+              <p :if={@show_translation} class="muted">{turn["en"]}</p>
+
+              <div class="card-audio">
+                <button type="button" class="btn btn-primary" phx-click="next_turn">
+                  Weiter
+                </button>
+              </div>
+            </div>
+          <% else %>
+            <div class="dialogue-current">
+              <p class="eyebrow">Du</p>
+              <p class="card-prompt">{turn["cue"]}</p>
+
+              <%= if @feedback do %>
+                <div class="dialogue-feedback">
+                  <p class="card-answer">{turn["de"]}</p>
+                  <p class="card-example">{turn["en"]}</p>
+                  <p :if={@feedback.matched != []} class="speak-matched">
+                    Erkannt: {Enum.join(@feedback.matched, ", ")}
+                  </p>
+                  <p :if={@feedback.missing != []} class="speak-missing">
+                    Fehlt: {Enum.join(@feedback.missing, ", ")}
+                  </p>
+                  <p :if={@feedback.all_matched} class="speak-matched">Gut gemacht!</p>
+                  <div class="card-audio">
+                    <button type="button" class="btn btn-primary" phx-click="next_turn">
+                      Weiter
+                    </button>
+                  </div>
+                </div>
+              <% else %>
+                <%= if @asr_configured do %>
+                  <div id="dialogue-voice" phx-hook="VoiceInput" class="speak-card">
+                    <div class="speak-mic-row">
+                      <button
+                        type="button"
+                        class="btn btn-ghost mic-btn"
+                        data-mic-button
+                        aria-label="Antwort aufnehmen"
+                        hidden
+                      >
+                        Aufnehmen
+                      </button>
+                      <span class="voice-status" data-voice-status aria-live="polite"></span>
+                    </div>
+                    <form
+                      id="dialogue-form"
+                      phx-submit="check_answer"
+                      phx-change="transcript_change"
+                      class="speak-form"
+                    >
+                      <label class="sr-only" for="dialogue-transcript">Antwort auf Deutsch</label>
+                      <textarea
+                        id="dialogue-transcript"
+                        name="transcript"
+                        rows="3"
+                        placeholder="Antwort auf Deutsch …"
+                      >{@input}</textarea>
+                      <div class="card-audio">
+                        <button type="submit" class="btn btn-primary">Prüfen</button>
+                        <button type="button" class="btn btn-ghost" phx-click="reveal_answer">
+                          Antwort zeigen
+                        </button>
+                      </div>
+                    </form>
+                  </div>
+                <% else %>
+                  <p class="muted">
+                    Mikrofon benötigt DEEPSEEK_API_KEY — du kannst tippen.
+                  </p>
+                  <form
+                    id="dialogue-form"
+                    phx-submit="check_answer"
+                    phx-change="transcript_change"
+                    class="speak-form"
+                  >
+                    <label class="sr-only" for="dialogue-transcript">Antwort auf Deutsch</label>
+                    <textarea
+                      id="dialogue-transcript"
+                      name="transcript"
+                      rows="3"
+                      placeholder="Antwort auf Deutsch …"
+                    >{@input}</textarea>
+                    <div class="card-audio">
+                      <button type="submit" class="btn btn-primary">Prüfen</button>
+                      <button type="button" class="btn btn-ghost" phx-click="reveal_answer">
+                        Antwort zeigen
+                      </button>
+                    </div>
+                  </form>
+                <% end %>
+              <% end %>
+            </div>
+          <% end %>
+        </section>
+      <% end %>
+    <% else %>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Dialoge</p>
+          <h1>Gespräche üben</h1>
+          <p class="lede">
+            Höre zuerst zu, antworte dann auf Deutsch und vergleiche mit der Musterantwort.
+          </p>
+        </div>
+      </header>
+
+      <section :for={scenario <- @scenarios} class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Szenario</p>
+            <h2>{scenario["title"]}</h2>
+          </div>
+          <a href={"/szenarien/#{scenario["id"]}"} class="btn btn-ghost btn-small">
+            Zum Szenario
+          </a>
+        </div>
+
+        <div class="scenario-dialogue-list">
+          <a
+            :for={dialogue <- scenario["dialogues"]}
+            href={"/dialoge/#{dialogue["id"]}"}
+            class="scenario-row"
+          >
+            <span>
+              <strong>{dialogue["title"]}</strong>
+              <span class="muted">{dialogue["goal"]}</span>
+            </span>
+            <span class="mono muted">Öffnen →</span>
+          </a>
+        </div>
+      </section>
+    <% end %>
+  <% end %>
+</Layouts.app>

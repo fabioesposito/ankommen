@@ -68,4 +68,5 @@ defmodule GermanB1Web.StudyComponents do
   defp kind_label(:cloze), do: "Lücke"
   defp kind_label(:listen), do: "Hören"
   defp kind_label(:speak), do: "Sprechen"
+  defp kind_label(:understand), do: "Verstehen"
 end

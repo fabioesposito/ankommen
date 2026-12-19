@@ -13,6 +13,7 @@ defmodule GermanB1.StudyQueueTest do
         "week" => 1,
         "track" => "arbeit",
         "kind" => "produce",
+        "scenario" => "nachbarn",
         "prompt" => "Prompt #{id}",
         "answer" => "Answer #{id}",
         "example" => "Example #{id}",
@@ -224,40 +225,55 @@ defmodule GermanB1.StudyQueueTest do
       :ok
     end
 
-    test "filters due and new cards by kind and grammar topic" do
+    test "filters due and new cards by kind, scenario and item_type" do
       cards = [
-        seed_card("w01-arbeit-01", %{"kind" => "produce", "prompt" => "Produce"}),
-        seed_card("w01-arbeit-02", %{"kind" => "listen", "prompt" => "Listen"}),
-        seed_card("w01-arbeit-03", %{
+        seed_card("p-nachbarn-01-produce", %{
           "kind" => "produce",
-          "prompt" => "Grammar",
-          "grammar_topic" => "perfekt"
+          "prompt" => "Produce",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase"
+        }),
+        seed_card("p-nachbarn-01-listen", %{
+          "kind" => "listen",
+          "prompt" => "Listen",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase"
+        }),
+        seed_card("w-alltag-01", %{
+          "kind" => "produce",
+          "prompt" => "Alltag",
+          "scenario" => "alltag",
+          "item_type" => "vocab"
         })
       ]
 
       {:ok, _} = Study.import_seed(cards)
       {:ok, _} = Study.update_settings(%{"new_per_day" => "10"})
 
+      {:ok, _} =
+        Study.create_card(%{"prompt" => "Custom", "answer" => "own", "track" => "alltag"})
+
       assert Enum.map(Study.build_queue(@now, kind: :listen), & &1.prompt) == ["Listen"]
 
-      assert Enum.map(Study.build_queue(@now, grammar_topic: "perfekt"), & &1.prompt) == [
-               "Grammar"
-             ]
+      assert Enum.map(Study.build_queue(@now, scenario: :nachbarn), & &1.prompt) |> Enum.sort() ==
+               ["Listen", "Produce"]
 
-      assert Study.build_queue(@now, grammar_topic: "unbekannt") == []
+      assert Enum.map(Study.build_queue(@now, item_type: :vocab), & &1.prompt) == ["Alltag"]
+
+      assert Enum.any?(Study.build_queue(@now), &(&1.prompt == "Custom"))
+      refute Enum.any?(Study.build_queue(@now, scenario: :nachbarn), &(&1.prompt == "Custom"))
+      assert Study.build_queue(@now, scenario: :arbeit) == []
 
       [listen | _] = Study.build_queue(@now, kind: :listen)
       {:ok, _} = Study.review_card(listen.id, :good, @now)
       {:ok, _} = Study.update_settings(%{"new_per_day" => "1"})
 
+      assert Study.build_queue(@now, kind: :listen) == []
+
       assert Enum.map(
                Study.build_queue(DateTime.add(@now, 20 * 60, :second), kind: :listen),
                & &1.prompt
-             ) ==
-               ["Listen"]
-
-      # New-card allowance is shared with other kinds: no new cards remain today.
-      assert Study.build_queue(DateTime.add(@now, 1, :second), kind: :listen) == []
+             ) == ["Listen"]
     end
 
     test "hides speak cards when unconfigured and restores them with state when configured" do

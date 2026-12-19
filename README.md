@@ -1,12 +1,15 @@
 # B1 Kompass
 
-A local Phoenix LiveView app for reaching a practical German B1 level at your own pace. It focuses on three situations plus systematic vocabulary, grammar, listening and speaking:
+A local Phoenix LiveView app for getting comfortable **speaking and understanding German in everyday situations**. It focuses on finding the words when you need them and understanding what people say back.
 
-- **Behörde** — an appointment at the immigration office
-- **Arbeit** — software-engineering meetings (stand-up, planning, code review, incidents)
-- **Alltag** — everyday life in Germany (doctor, pharmacy, housing, shopping, bank)
+Four scenarios drive the whole study plan:
 
-The deck contains **2,000 active vocabulary items**, **35 B1 grammar topics** with short lessons and exercises, and the original **300 curated situation cards**. Each vocabulary item expands into three independently scheduled cards: written recall (`produce`), spoken recall (`speak`) and sentence dictation (`listen`). Cards are scheduled with an Anki-style SM-2 variant and all progress is stored in SQLite.
+- **Nachbarn & Hund** — small talk with neighbours, the weather, your dog and life in the building
+- **Alltag** — restaurant, café and hotel: ordering, asking questions, booking, paying and small problems
+- **Bürgeramt & Ausländerbehörde** — appointments, registration, documents, residence permit and polite follow-up questions
+- **Fintech-Team** — stand-up, code review, deployments and incidents in a software team
+
+The seed deck has **1,296 cards**: 144 practical sentence/chunk items (each expanding to four scheduled cards: `produce`, `speak`, `understand`, `listen`), 240 scenario words (three cards each) and 12 guided dialogues (3 per scenario, 8 turns each). The old formal-B1 deck and grammar pages have been removed completely. Cards are scheduled with an Anki-style SM-2 variant and all progress is stored in SQLite.
 
 ## Quick start
 
@@ -16,16 +19,16 @@ Requirements: Elixir 1.18+ with Erlang/OTP (tested with Elixir 1.20.5 / OTP 29).
 ./run.sh
 ```
 
-Open <http://localhost:4000>. The first run fetches dependencies, creates `data/german_b1_dev.db`, runs migrations, imports the seed deck (2,000 vocabulary items = 6,000 skill cards, 35 grammar topics with 280 exercise cards, plus the 300 situation cards) and builds assets. Later runs reuse the same database.
+Open <http://localhost:4000>. The first run fetches dependencies, creates `data/german_b1_dev.db`, runs migrations, imports the scenario seed deck and builds assets. Later runs reuse the same database. Seeding replaces stale seed cards (old exam-deck cards and their states/reviews are deleted automatically) while keeping your own custom cards and their history.
 
 To use a different port: `PORT=4001 ./run.sh`.
 
 ### Docker Compose
 
-A production-style image is included. It builds the Elixir release, installs `ffmpeg` for Coach/Sprechen voice input, runs migrations and seeds on start, and keeps SQLite in the named volume `b1_data`.
+A production-style image is included. It builds the Elixir release, installs `ffmpeg` for Coach/Dialog voice input, runs migrations and seeds on start, and keeps SQLite in the named volume `b1_data`.
 
 ```bash
-cp .env.example .env   # optional: add DEEPSEEK_API_KEY for Coach/Sprechen voice
+cp .env.example .env   # optional: add DEEPSEEK_API_KEY for Coach/Dialog voice
 docker compose up --build -d
 ```
 
@@ -37,7 +40,7 @@ docker compose down          # stop (keeps progress in the volume)
 docker compose down -v       # stop AND delete the data volume (resets progress)
 ```
 
-Makefile shortcuts wrap the same commands:
+Makefile shortcuts:
 
 | Target | What it does |
 |---|---|
@@ -51,53 +54,46 @@ Makefile shortcuts wrap the same commands:
 Notes:
 
 - `SECRET_KEY_BASE` falls back to a local-only fixed default in `compose.yml`; set your own (`mix phx.gen.secret`) if you ever expose the app beyond localhost.
-- `ffmpeg` is installed in the image, so Coach and Sprechen microphone input works in Docker without host setup.
+- `ffmpeg` is installed in the image, so Coach and dialogue microphone input works in Docker without host setup.
 - To back up, stop the container first (`docker compose stop app`), then copy `/app/data/german_b1_prod.db` out of the container (`docker compose cp app:/app/data/german_b1_prod.db ./backup.db`), then `docker compose start app`.
 
 ## Daily use
 
-1. **Heute** shows the elapsed day (`Tag N`, no fixed deadline), cards due today, new cards left, your streak, vocab/grammar summary and the 7-day due forecast. Click **Lernen starten**.
+1. **Heute** shows the elapsed day (`Tag N`, no fixed deadline), due cards, new cards left, your streak, the four scenarios with phrase/word progress, the 7-day due forecast and settings. Click **Lernen starten** or **Dialoge üben**.
 2. **Lernen** shows one card at a time from the unified queue:
-   - `Leertaste` or `Enter` reveals the answer.
-   - `1` Nochmal · `2` Schwer · `3` Gut · `4` Einfach rates the card.
-   - Buttons work with the mouse too; the next interval is shown on each button.
-   - Learning cards come back later in the same session; finished cards leave the queue.
-   - Keyboard shortcuts are ignored while focus is in a text field.
-3. **Hören** runs a focused session of `listen` dictation cards: a German sentence is played with browser TTS; type what you hear. Correct dictation (ignoring case, punctuation and extra spaces; umlauts and ß must be spelled correctly) automatically records `Gut`; wrong or skipped answers show the completed sentence and record `Nochmal`.
-4. **Sprechen** runs a focused session of `speak` cards: say the German answer, the microphone records it, DeepSeek transcribes it into an editable box, and `Prüfen` highlights matched/missing words before you rate yourself. Blank recordings never submit a review. Requires `DEEPSEEK_API_KEY`; without it the tab explains setup and speak cards are dormant everywhere (not counted or queued).
-5. **Grammatik** lists all 35 topics by module with lesson pages (rules and German/English examples) and an **Üben** button that starts a topic-filtered session.
-6. **Karten** lets you search/filter all cards by text, track, kind, grammar topic, module and state, and add your own. Custom cards go to module 0 and are introduced before the curriculum.
-7. **Fortschritt** shows plan progress (seed cards only): dynamic card totals, vocabulary items seen/mature, Hören/Sprechen skill counts, grammar topics/exercises, per-track and per-module coverage, the 7-day due-review forecast and a 14-day activity chart. Custom cards are counted separately.
-8. Set **Neue Karten pro Tag** on Heute (0–50, default 10). `0` pauses only new cards; due reviews continue. There is no cap on due reviews — a backlog after missed days is worked through at your own pace.
+   - `Leertaste` or `Enter` reveals the answer; `1` Nochmal · `2` Schwer · `3` Gut · `4` Einfach rates the card.
+   - Kinds: `produce` (English/context cue → German), `speak` (say the answer aloud), `understand` (hear a German sentence, then check its meaning) and `listen` (dictation of a German sentence).
+   - Learning cards come back later in the same session; finished cards leave the queue. Keyboard shortcuts are ignored while typing in a field or focused button.
+3. **Dialoge** runs short guided conversations grouped by scenario (12 dialogues, 8 turns each):
+   - Partner turns are **audio-first**: the German line plays via browser TTS with replay, slow replay (`Langsam`, rate 0.7), "Text anzeigen" and "Übersetzung" toggles.
+   - Your turns show an English cue, then you answer by microphone (if `DEEPSEEK_API_KEY` is set) or by typing. `Prüfen` compares content words, shows what matched/missed and reveals the model German answer + English translation before you continue with **Weiter**.
+   - Dialogues never write reviews or card states. Without a key, typed answers work fully; microphone setup is explained inline.
+4. **Szenarien** lists all four scenarios with progress and links to detail pages containing the phrase list, dialogues, vocabulary list and quick actions: **Ganze Szene üben**, **Sätze üben**, **Wortschatz üben**.
+5. **Hören** and **Sprechen** run focused sessions over `listen` and `speak` cards; both accept `?scenario=<slug>` (e.g. `/hoeren?scenario=nachbarn`). Speak cards are dormant when no DeepSeek key is configured.
+6. **Karten** lets you search/filter all cards by text, track, kind, scenario, content type (Sätze/Wortschatz), module and state, and add your own cards.
+7. **Fortschritt** shows scenario-first plan progress: per-scenario phrase/word coverage, skill breakdown (Produzieren, Sprechen, Verstehen, Hören), mature counts, custom cards separately, the 7-day due-review forecast and a 14-day activity chart.
+8. **Coach** offers optional DeepSeek roleplay for the same four scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team) with short replies and gentle `Korrektur:` hints.
+9. Set **Neue Karten pro Tag** on Heute (0–50, default 10). `0` pauses only new cards; due reviews continue with no cap.
 
-Day boundaries use UTC. `Tag N` is the elapsed days since `start_date` and keeps counting; there is no target date or frozen 90-day counter.
+Day boundaries and `Tag N` use UTC; `Tag N` is elapsed days since `start_date` and keeps counting.
 
-## Curriculum
+## Curriculum and seed files
 
-12 ordered modules (themes: *Ankommen & Grundlagen* through *Prüfungs- & Alltagssimulation*):
+Scenario order is fixed: `nachbarn` → `alltag` → `behoerde` → `arbeit`.
 
-| Strand | Items / cards |
-|---|---:|
-| Wortschatz (2,000 active items, 3 cards each: produce/speak/listen) | 2,000 items / 6,000 cards |
-| Grammatik (35 topics with lesson + 8 exercises each) | 35 topics / 280 exercises |
-| Situative Redemittel (original 300 cards: Arbeit 96, Alltag 96, Behörde 60, Sprache 48) | 300 cards |
+| Strand | Per scenario | Total |
+|---|---:|---:|
+| Phrases (full utterances/chunks; 4 cards each: produce/speak/understand/listen) | 36 items | 144 items = 576 cards |
+| Words (3 cards each: produce/speak/listen) | 60 items | 240 items = 720 cards |
+| Dialogues (8 turns: 4 partner + 4 learner) | 3 dialogues | 12 dialogues |
 
-Vocabulary modules 1–8 contain 167 items each, modules 9–12 contain 166 items each. Each item has a German term (nouns with article and plural; verbs with principal forms), an English/context prompt, a natural German example and an explanation. Every item generates three independently scheduled sibling cards sharing an `item_key`: `produce` (English/context → German), `speak` (same prompt, spoken) and `listen` (dictation of the example sentence).
+Every scenario card uses `week` = scenario order (1–4); scenario UI shows the scenario title. Seed files live in `priv/seed/scenarios/<slug>.json` with metadata, inline `words`, `phrases` and `dialogues`. Each dialogue learner turn has a `cue` (shown before answering) and `en` (model translation shown after check/reveal).
 
-The legacy 300 situation cards keep their external ids, review history and scheduling state; the original 48 `sprache` cards remain as they were and are not part of grammar-topic counts.
+Validation is strict: exactly four scenarios, 36 phrases + 60 words + 3 dialogues each, globally unique ids/terms/prompts, noun articles and example target forms, derivation rules for phrase/word card groups, and dialogue role/cue/en structure. Editing the JSON files and restarting `./run.sh` updates seed cards without touching review history or custom cards; seed cards whose ids disappear are removed along with their states/reviews.
 
-Seed files live in `priv/seed/`:
+## Optional AI features
 
-- `week_01.json` … `week_12.json` — original 300 situation cards
-- `vocab/module_01.json` … `module_12.json` — item-centric vocabulary entries expanded by `GermanB1.Seed` into 3 cards each
-- `grammar_topics.json` — the 35 lessons (rules + examples)
-- `grammar_cards.json` — grammar exercise cards tagged with `grammar_topic`
-
-Editing them and restarting `./run.sh` updates seed cards in place without touching review history or custom cards.
-
-## Optional AI Coach
-
-The **Coach** tab runs short roleplays for Behörde, Arbeit and Alltag using DeepSeek. It is optional; learning, cards, progress, grammar, Hören and all non-speaking stats work fully without it.
+Both **Dialoge** microphones and **Coach** use DeepSeek via `DEEPSEEK_API_KEY`. Everything else — learning, Hören, typed Dialoge, scenarios, cards, progress — works without a key.
 
 ```bash
 cp .env.example .env
@@ -107,29 +103,28 @@ cp .env.example .env
 
 - `DEEPSEEK_MODEL` defaults to `deepseek-flash` (you can set `deepseek-v4-pro`).
 - The API key stays in the server process and is never sent to the browser, logged or stored in the database.
-- Chat is not saved; reloading the page starts fresh.
+- Coach chat is not saved; reloading the page starts fresh.
 - Corrections are practice hints, not exam grading. The app shows a friendly error if the API is unreachable or the key is rejected.
 
-## Sprache: Hören & Sprechen
+## Hören & Sprechen
 
 ### Hören (TTS)
 
-Listening controls use your browser/OS German voice via `window.speechSynthesis` — free, local, no API key. They are hidden automatically if the browser has no speech synthesis.
+Listening controls use your browser/OS German voice via `window.speechSynthesis` — free, local, no API key. They are hidden automatically if the browser has no speech synthesis; understand/dialogue cards then reveal text instead of dead-ending.
 
-- **Lernen / Hören:** `listen` cards play the German example sentence and show a replay button; `recognize` cards offer `Prompt hören`, `produce`/`cloze`/`speak` offer `Antwort hören` after reveal, and `Beispiel hören` plays the German example sentence. English answers and blanked cloze prompts are never spoken.
-- **Coach:** assistant roleplay replies have a `Vorlesen` button; it speaks the German reply, not the `Korrektur:` note.
-- Speech uses rate `0.95`, prefers a `de-DE` German voice (on macOS: Anna), and cancels any previous utterance when you press another listen button. Voice quality and availability depend on your browser and OS.
+- `listen` cards play the German sentence for dictation; `understand` cards play the German audio and reveal the English meaning only after reveal; `recognize` cards offer `Prompt hören`; `produce`/`cloze`/`speak` offer `Antwort hören` after reveal.
+- Speech uses rate `0.95` (slow dialogue replay `0.7`), prefers a `de-DE` German voice (on macOS: Anna), and cancels any previous utterance when you press another listen button.
 
 ### Sprechen (STT, optional)
 
-In **Sprechen** (`/sprechen`) and the Coach chat, a microphone button (`Aufnehmen` / `Stoppen`) records up to 60 seconds and sends the clip to DeepSeek's speech-to-text endpoint (`POST /v1/tools/asr`) using the same `DEEPSEEK_API_KEY`. In Sprechen the transcript lands in an editable box for review — it is **never sent automatically** and never auto-rates.
+Microphone buttons in **Sprechen**, **Dialoge** and **Coach** record up to 60 seconds and send the clip to DeepSeek's speech-to-text endpoint (`POST /v1/tools/asr`) using `DEEPSEEK_API_KEY`. Transcripts go to an editable box for review; they are **never sent automatically** and never auto-rate.
 
 - Requires `DEEPSEEK_API_KEY` (`.env`) and `ffmpeg` installed on the server for audio conversion (`brew install ffmpeg`; already present on this Mac).
-- Browser requirements: `MediaRecorder` and `getUserMedia` (Chrome, Edge, Firefox, Safari). Microphone access needs a secure context; `http://localhost` counts, but access from another machine over plain HTTP would not. Allow microphone permission when prompted; if access is denied, the app shows `Bitte Mikrofonzugriff erlauben.`
+- Browser requirements: `MediaRecorder` and `getUserMedia` (Chrome, Edge, Firefox, Safari). Microphone access needs a secure context; `http://localhost` counts, but plain HTTP from another machine would not. If access is denied, the app shows `Bitte Mikrofonzugriff erlauben.`
 - Server flow: upload (≤ 10 MB) → `ffmpeg` converts to 16 kHz mono 16-bit PCM WAV → DeepSeek ASR (German supported, auto-detected, batch/no streaming, ≤ 120 s per request) → transcript appended/returned to the UI. Temporary files are deleted after each request.
-- DeepSeek ASR cost at the time of writing: **$0.116 per hour of audio** list price ($0.058 limited-time), billed per second. A daily 2-minute spoken answer is roughly $0.12/month at list price.
+- DeepSeek ASR cost at the time of writing: **$0.116 per hour of audio** list price ($0.058 limited-time), billed per second.
 - **Privacy:** TTS stays in your browser/OS. Recordings are sent to DeepSeek for transcription and are not stored by the app; the same trust boundary applies as the text Coach. Use a local option like whisper.cpp if you want audio to stay on the machine.
-- No pronunciation scoring or phoneme feedback: STT only gives a transcript; the speaking hint compares content words and you rate yourself. Missing mic, unsupported browser, denied permission, empty/short clips, conversion failures and ASR errors are handled with visible messages.
+- No pronunciation scoring or phoneme feedback: STT only gives a transcript; the app compares words and you rate yourself. Missing mic, unsupported browser, denied permission, empty/short clips, conversion failures and ASR errors are handled with visible messages.
 
 ## Data and backup
 
@@ -144,31 +139,29 @@ mix compile --warnings-as-errors
 mix assets.build
 ```
 
-Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so no network or API key is needed. Seed content tests validate all 2,000 vocabulary items, 6,000 derived cards, 35 grammar topics, 280 exercises and the preserved 300 situation cards.
+Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so no network or API key is needed. Seed tests validate all four scenario files, the 1,296 derived cards, strict dialogue/phrase/word rules and seed replacement that removes stale seed cards while preserving custom cards.
 
 ## Project layout
 
-- `lib/german_b1/study.ex` — settings, seeding, custom cards, browsing, queue filters, reviews, dashboard and grammar progress
+- `lib/german_b1/study.ex` — settings, seeding, custom cards, browsing, queue filters, reviews, dashboard and scenario progress
 - `lib/german_b1/scheduler.ex` — pure SM-2 variant scheduler
-- `lib/german_b1/seed.ex` — loads seed JSON files and expands vocabulary items into produce/speak/listen cards
-- `lib/german_b1/curriculum.ex` — fixed 12-module metadata (themes, tracks, weekdays)
-- `lib/german_b1/grammar.ex` — static grammar topics and lessons
+- `lib/german_b1/seed.ex` — scenario loader, validation, phrase/word expansion and seed replacement entrypoint
+- `lib/german_b1/curriculum.ex` — track labels and weekday helpers
 - `lib/german_b1/answer_check.ex` — dictation normalization/diff and speaking content-word hints
-- `lib/german_b1/coach.ex` — optional DeepSeek chat client
+- `lib/german_b1/coach.ex` — optional DeepSeek chat client with four day-to-day scenarios
 - `lib/german_b1/speech.ex` — DeepSeek speech-to-text (ASR) client
 - `lib/german_b1/audio.ex` — ffmpeg conversion to 16 kHz mono WAV
 - `lib/german_b1_web/controllers/transcribe_controller.ex` — `POST /api/transcribe` upload endpoint
-- `lib/german_b1_web/live/` — Today, Study (Lernen/Hören/Sprechen), Grammar, Cards, Progress, Coach LiveViews
+- `lib/german_b1_web/live/` — Today, Study (Lernen/Hören/Sprechen), Dialogue, Scenario, Cards, Progress, Coach LiveViews
 - `assets/js/app.js` — LiveSocket plus browser TTS, study keyboard hook, autoplay and push-to-talk voice hook
 - `priv/static/assets/css/app.css` — hand-written design system
-- `priv/seed/` — legacy weekly JSON files, item-centric vocab module files and grammar files
+- `priv/seed/scenarios/` — the four scenario JSON files
 - `docs/superpowers/specs/` — design docs; `docs/superpowers/plans/` — implementation plans
 
 ## Honest limits
 
-- ~2,000 vocabulary items are a curated core B1 inventory, not every word on an official list; the app makes no exam guarantee and never labels you "B1 ready".
-- The deck's ~6,580 scheduled cards are intentional: three skill cards per vocabulary item and independent SRS states. Daily workload is controlled by the new-card allowance; due reviews can be large.
-- Listening uses browser/OS TTS dictation and checks spelling only; no audio history. TTS voice quality depends on your OS/browser.
-- Speaking is transcript-based self-assessment via DeepSeek ASR; no pronunciation scoring or accent feedback. Without `DEEPSEEK_API_KEY`, Sprechen and speak cards are dormant while the rest of the app remains fully usable.
-- The original 300 situation cards and 48 Sprache cards are preserved for continuity, so some grammar subject matter overlaps with the new grammar exercises.
+- 384 scenario items / 1,296 cards are a practical core for the four situations, not exhaustive coverage. Custom cards let you add your own phrases.
+- Browser TTS is synthetic, not real human dialogue audio; voice quality depends on OS/browser. Listening to real speakers outside the app still matters.
+- Speaking is transcript-based practice/self-assessment, not pronunciation scoring. Without `DEEPSEEK_API_KEY`, microphones and speak cards are dormant while Dialoge work with typed answers.
+- The old formal-B1 exam deck and grammar pages are removed; there is no archive or restore toggle.
 - Single-user local app with no login; it binds to localhost. Do not expose it to a network.

@@ -1778,3 +1778,81 @@ kbd {
     flex-direction: column;
   }
 }
+
+.badge-kind-understand {
+  background: #dfe6f0;
+  color: #334a66;
+}
+
+.scenario-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.scenario-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.scenario-dialogue-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dialogue-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dialogue-history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  opacity: 0.8;
+}
+
+.dialogue-history-row {
+  font-size: 0.95rem;
+}
+
+.dialogue-current {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(40, 36, 30, 0.12);
+}
+
+.dialogue-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.scenario-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  background: rgba(40, 36, 30, 0.03);
+}
+
+.scenario-row span:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}

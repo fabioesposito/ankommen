@@ -37,7 +37,10 @@
         <div class="card-meta">
           <.track_badge track={@current.card.track} />
           <.kind_badge kind={@current.card.kind} />
-          <span class="mono muted">Modul {@current.card.week}</span>
+          <span :if={@current.card.scenario} class="mono muted">
+            Szenario: {card_scenario_title(@current.card)}
+          </span>
+          <span :if={is_nil(@current.card.scenario)} class="mono muted">Eigene Karte</span>
         </div>
 
         <p class="card-prompt">{@current.card.prompt}</p>
@@ -112,7 +115,15 @@
                 Satz hören
               </button>
               <button
-                :if={@current.card.example && @current.card.kind != :listen}
+                :if={@current.card.kind == :understand}
+                type="button"
+                class="btn btn-ghost btn-small"
+                data-speak={@current.card.example}
+              >
+                Nochmal hören
+              </button>
+              <button
+                :if={@current.card.example && @current.card.kind not in [:listen, :understand]}
                 type="button"
                 class="btn btn-ghost btn-small"
                 data-speak={@current.card.example}
@@ -207,6 +218,27 @@
                   </button>
                 </div>
               </form>
+            </div>
+          <% @current.card.kind == :understand -> %>
+            <div class="card-divider"></div>
+            <div
+              id="understand-card"
+              phx-hook="AutoplaySpeech"
+              data-autoplay={@current.card.example}
+              data-card-id={@current.card.id}
+            >
+            </div>
+            <div class="card-audio">
+              <button
+                type="button"
+                class="btn btn-ghost btn-small"
+                data-speak={@current.card.example}
+              >
+                Abspielen
+              </button>
+              <button type="button" class="btn btn-primary" phx-click="reveal">
+                Antwort zeigen
+              </button>
             </div>
           <% true -> %>
             <div class="card-divider"></div>

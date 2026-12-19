@@ -1,0 +1,160 @@
+<Layouts.app flash={@flash} active={:szenarien}>
+  <%= if @not_found do %>
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Szenarien</p>
+        <h1>Nicht gefunden</h1>
+      </div>
+    </header>
+
+    <section class="panel">
+      <p>Szenario nicht gefunden.</p>
+      <a href="/szenarien" class="btn btn-ghost">Zur Szenario-Übersicht</a>
+    </section>
+  <% else %>
+    <%= if @scenario do %>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Szenario</p>
+          <h1>{@scenario["title"]}</h1>
+          <p class="lede">{@scenario["subtitle"]}</p>
+        </div>
+        <a href="/szenarien" class="btn btn-ghost btn-small">Alle Szenarien</a>
+      </header>
+
+      <section class="panel">
+        <p>{@scenario["description"]}</p>
+        <div class="scenario-actions">
+          <a href={"/lernen?scenario=#{@scenario["id"]}"} class="btn btn-primary">
+            Ganze Szene üben
+          </a>
+          <a
+            href={"/lernen?scenario=#{@scenario["id"]}&item_type=phrase"}
+            class="btn btn-secondary"
+          >
+            Sätze üben
+          </a>
+          <a
+            href={"/lernen?scenario=#{@scenario["id"]}&item_type=vocab"}
+            class="btn btn-secondary"
+          >
+            Wortschatz üben
+          </a>
+          <a href="/dialoge" class="btn btn-ghost">Dialoge</a>
+        </div>
+        <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
+          Sätze: {@progress.phrase_seen} / {@progress.phrase_total} gesehen · reif {@progress.phrase_mature} · Wörter: {@progress.word_seen} / {@progress.word_total} gesehen · reif {@progress.word_mature}
+        </p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Dialoge</p>
+            <h2>Gespräche üben</h2>
+          </div>
+        </div>
+        <div class="scenario-dialogue-list">
+          <a
+            :for={dialogue <- @scenario["dialogues"]}
+            href={"/dialoge/#{dialogue["id"]}"}
+            class="scenario-row"
+          >
+            <span>
+              <strong>{dialogue["title"]}</strong>
+              <span class="muted">{dialogue["goal"]}</span>
+            </span>
+            <span class="mono muted">Öffnen →</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Sätze</p>
+            <h2>{length(@scenario["phrases"])} nützliche Sätze</h2>
+          </div>
+        </div>
+        <form id="phrase-search" phx-change="search" class="filters">
+          <div class="field">
+            <label for="phrase-search-input">Sätze durchsuchen</label>
+            <input
+              id="phrase-search-input"
+              type="search"
+              name="q"
+              value={@search}
+              placeholder="Deutsch oder Englisch …"
+            />
+          </div>
+        </form>
+        <div class="card-list">
+          <article
+            :for={phrase <- filtered_phrases(@scenario["phrases"], @search)}
+            class="card-row"
+          >
+            <div class="card-row-top">
+              <span class="badge badge-kind">
+                {phrase_state(@phrase_states, phrase["id"]).label}
+              </span>
+              <span class="mono muted">
+                {phrase_state(@phrase_states, phrase["id"]).seen} / {phrase_state(
+                  @phrase_states,
+                  phrase["id"]
+                ).total}
+              </span>
+            </div>
+            <p class="card-row-prompt">{phrase["answer"]}</p>
+            <p class="card-row-answer">{phrase["english"]}</p>
+            <p class="card-row-example">{phrase["prompt"]}</p>
+            <p class="card-row-meta">{phrase["explanation"]}</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Wortschatz</p>
+            <h2>{length(@scenario["words"])} Wörter</h2>
+          </div>
+        </div>
+        <div class="card-list">
+          <article :for={word <- @scenario["words"]} class="card-row">
+            <p class="card-row-prompt">{word["term"]}</p>
+            <p class="card-row-answer">{word["prompt"]}</p>
+            <p class="card-row-example">{word["example"]}</p>
+            <p class="card-row-meta">{word["explanation"]}</p>
+          </article>
+        </div>
+      </section>
+    <% else %>
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Szenarien</p>
+          <h1>Dein Alltag auf Deutsch</h1>
+          <p class="lede">
+            Übe Sprechen und Verstehen für die Situationen, die dir wirklich begegnen.
+          </p>
+        </div>
+        <a href="/dialoge" class="btn btn-secondary">Zu den Dialogen</a>
+      </header>
+
+      <div class="scenario-grid">
+        <a
+          :for={item <- @items}
+          href={"/szenarien/#{item.scenario["id"]}"}
+          class="panel scenario-card"
+        >
+          <p class="eyebrow">Szenario</p>
+          <h2>{item.scenario["title"]}</h2>
+          <p class="muted">{item.scenario["subtitle"]}</p>
+          <p>{item.scenario["description"]}</p>
+          <p class="mono muted">
+            Sätze {item.progress.phrase_seen} / {item.progress.phrase_total} · Wörter {item.progress.word_seen} / {item.progress.word_total}
+          </p>
+        </a>
+      </div>
+    <% end %>
+  <% end %>
+</Layouts.app>

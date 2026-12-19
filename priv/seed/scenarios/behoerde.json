@@ -1,0 +1,898 @@
+{
+  "id": "behoerde",
+  "title": "Bürgeramt & Ausländerbehörde",
+  "subtitle": "Termine, Unterlagen und freundlich nachfragen",
+  "description": "Melde dich an, verlängere deinen Aufenthaltstitel, frage nach Unterlagen und bitte um Wiederholung.",
+  "phrases": [
+    {
+      "id": "p-behoerde-01",
+      "prompt": "Ask where the Bürgeramt is.",
+      "english": "Excuse me, where is the Bürgeramt?",
+      "answer": "Entschuldigung, wo ist das Bürgeramt?",
+      "explanation": "Bürgeramt = citizen registration office."
+    },
+    {
+      "id": "p-behoerde-02",
+      "prompt": "Say you have an appointment for registration.",
+      "english": "I have an appointment for the registration.",
+      "answer": "Ich habe einen Termin für die Anmeldung.",
+      "explanation": "Termin für + Akkusativ."
+    },
+    {
+      "id": "p-behoerde-03",
+      "prompt": "Say you are new here and need to register.",
+      "english": "I am new here and need to register.",
+      "answer": "Ich bin neu hier und muss mich anmelden.",
+      "explanation": "sich anmelden = to register."
+    },
+    {
+      "id": "p-behoerde-04",
+      "prompt": "Ask which documents you need.",
+      "english": "Which documents do I need for the registration?",
+      "answer": "Welche Unterlagen brauche ich für die Anmeldung?",
+      "explanation": "Unterlagen = documents."
+    },
+    {
+      "id": "p-behoerde-05",
+      "prompt": "Say you brought your passport and rental contract.",
+      "english": "I have my passport and the rental contract with me.",
+      "answer": "Ich habe meinen Reisepass und den Mietvertrag dabei.",
+      "explanation": "dabei haben = to have with you."
+    },
+    {
+      "id": "p-behoerde-06",
+      "prompt": "Ask whether you need a form for the change of address.",
+      "english": "Do I need a form for the change of address?",
+      "answer": "Brauche ich ein Formular für die Ummeldung?",
+      "explanation": "Ummeldung = change of address."
+    },
+    {
+      "id": "p-behoerde-07",
+      "prompt": "Politely ask for the form.",
+      "english": "Could you give me the form, please?",
+      "answer": "Könnten Sie mir bitte das Formular geben?",
+      "explanation": "Höfliche Bitte mit könnten."
+    },
+    {
+      "id": "p-behoerde-08",
+      "prompt": "Say you have already filled out the form.",
+      "english": "I have already filled out the form.",
+      "answer": "Ich habe das Formular schon ausgefüllt.",
+      "explanation": "ausfüllen trennbar."
+    },
+    {
+      "id": "p-behoerde-09",
+      "prompt": "Ask where you need to sign.",
+      "english": "Where do I need to sign here?",
+      "answer": "Wo muss ich hier unterschreiben?",
+      "explanation": "unterschreiben = to sign."
+    },
+    {
+      "id": "p-behoerde-10",
+      "prompt": "Say you are missing the registration certificate.",
+      "english": "I am still missing the registration certificate.",
+      "answer": "Mir fehlt noch die Meldebescheinigung.",
+      "explanation": "fehlen mit Dativ: mir fehlt."
+    },
+    {
+      "id": "p-behoerde-11",
+      "prompt": "Ask whether a copy of the ID is enough.",
+      "english": "Is a copy of the ID enough?",
+      "answer": "Reicht eine Kopie vom Ausweis?",
+      "explanation": "reichen = to be enough."
+    },
+    {
+      "id": "p-behoerde-12",
+      "prompt": "Ask to arrange an appointment at the Bürgeramt.",
+      "english": "I would like to arrange an appointment at the Bürgeramt.",
+      "answer": "Ich möchte einen Termin beim Bürgeramt vereinbaren.",
+      "explanation": "vereinbaren = to arrange."
+    },
+    {
+      "id": "p-behoerde-13",
+      "prompt": "Ask when the next free appointment is.",
+      "english": "When is the next free appointment?",
+      "answer": "Wann haben Sie den nächsten freien Termin?",
+      "explanation": "nächster freier Termin."
+    },
+    {
+      "id": "p-behoerde-14",
+      "prompt": "Ask whether you can come without an appointment.",
+      "english": "Can I also come without an appointment?",
+      "answer": "Kann ich auch ohne Termin vorbeikommen?",
+      "explanation": "vorbeikommen = to come by."
+    },
+    {
+      "id": "p-behoerde-15",
+      "prompt": "Say you want to extend your residence permit.",
+      "english": "I would like to extend my residence permit.",
+      "answer": "Ich möchte meinen Aufenthaltstitel verlängern.",
+      "explanation": "Aufenthaltstitel = residence permit."
+    },
+    {
+      "id": "p-behoerde-16",
+      "prompt": "Ask which documents you need for the residence permit.",
+      "english": "Which documents do I need for the residence permit?",
+      "answer": "Welche Unterlagen brauche ich für den Aufenthaltstitel?",
+      "explanation": "für + Akkusativ."
+    },
+    {
+      "id": "p-behoerde-17",
+      "prompt": "Say your passport is still valid.",
+      "english": "My passport is still valid until next year.",
+      "answer": "Mein Reisepass ist noch bis nächstes Jahr gültig.",
+      "explanation": "gültig = valid."
+    },
+    {
+      "id": "p-behoerde-18",
+      "prompt": "Ask how long processing takes.",
+      "english": "How long does processing take?",
+      "answer": "Wie lange dauert die Bearbeitung?",
+      "explanation": "Bearbeitung = processing."
+    },
+    {
+      "id": "p-behoerde-19",
+      "prompt": "Ask what the fee costs.",
+      "english": "What does the fee cost?",
+      "answer": "Was kostet die Gebühr?",
+      "explanation": "Gebühr = fee."
+    },
+    {
+      "id": "p-behoerde-20",
+      "prompt": "Ask whether you can pay the fee by card.",
+      "english": "Can I pay the fee by card?",
+      "answer": "Kann ich die Gebühr mit Karte bezahlen?",
+      "explanation": "mit Karte bezahlen."
+    },
+    {
+      "id": "p-behoerde-21",
+      "prompt": "Say you unfortunately need to cancel the appointment.",
+      "english": "I unfortunately need to cancel my appointment.",
+      "answer": "Ich muss meinen Termin leider absagen.",
+      "explanation": "absagen = to cancel."
+    },
+    {
+      "id": "p-behoerde-22",
+      "prompt": "Ask to arrange a new appointment.",
+      "english": "Could we arrange a new appointment?",
+      "answer": "Könnten wir einen neuen Termin vereinbaren?",
+      "explanation": "Höflicher Vorschlag."
+    },
+    {
+      "id": "p-behoerde-23",
+      "prompt": "Apologize that you will be a little late.",
+      "english": "I'm sorry, I'll be a little late.",
+      "answer": "Es tut mir leid, ich komme ein bisschen zu spät.",
+      "explanation": "sich verspäten/zu spät kommen."
+    },
+    {
+      "id": "p-behoerde-24",
+      "prompt": "Ask politely to extend the deadline.",
+      "english": "Could you extend the deadline, please?",
+      "answer": "Können Sie die Frist bitte verlängern?",
+      "explanation": "Frist verlängern."
+    },
+    {
+      "id": "p-behoerde-25",
+      "prompt": "Ask about the status of your application.",
+      "english": "What is the status of my application?",
+      "answer": "Wie ist der Stand meines Antrags?",
+      "explanation": "Stand = status."
+    },
+    {
+      "id": "p-behoerde-26",
+      "prompt": "Ask who the responsible case worker is.",
+      "english": "Who is the responsible case worker?",
+      "answer": "Wer ist die zuständige Sachbearbeiterin?",
+      "explanation": "zuständig = responsible."
+    },
+    {
+      "id": "p-behoerde-27",
+      "prompt": "Ask for a confirmation.",
+      "english": "Could you give me a confirmation?",
+      "answer": "Könnten Sie mir eine Bestätigung geben?",
+      "explanation": "Bestätigung = confirmation."
+    },
+    {
+      "id": "p-behoerde-28",
+      "prompt": "Ask where you can have a copy certified.",
+      "english": "Where can I have the copy certified?",
+      "answer": "Wo kann ich die Kopie beglaubigen lassen?",
+      "explanation": "beglaubigen lassen = have certified."
+    },
+    {
+      "id": "p-behoerde-29",
+      "prompt": "Ask whether you need a certificate from your employer.",
+      "english": "Do I need a certificate from my employer?",
+      "answer": "Brauche ich eine Bescheinigung von meinem Arbeitgeber?",
+      "explanation": "Bescheinigung = certificate."
+    },
+    {
+      "id": "p-behoerde-30",
+      "prompt": "Ask whether the health insurance card is enough.",
+      "english": "Is the health insurance card enough?",
+      "answer": "Reicht die Krankenversicherungskarte?",
+      "explanation": "Krankenversicherungskarte = health insurance card."
+    },
+    {
+      "id": "p-behoerde-31",
+      "prompt": "Ask where you get a queue number.",
+      "english": "Where do I get a queue number?",
+      "answer": "Wo ziehe ich eine Wartenummer?",
+      "explanation": "Wartenummer ziehen."
+    },
+    {
+      "id": "p-behoerde-32",
+      "prompt": "Ask how long you still have to wait.",
+      "english": "How long do I still have to wait?",
+      "answer": "Wie lange muss ich noch warten?",
+      "explanation": "noch warten."
+    },
+    {
+      "id": "p-behoerde-33",
+      "prompt": "Ask which counter you need to go to.",
+      "english": "Which counter do I need to go to?",
+      "answer": "Zu welchem Schalter muss ich gehen?",
+      "explanation": "Schalter = counter."
+    },
+    {
+      "id": "p-behoerde-34",
+      "prompt": "Say you did not quite understand.",
+      "english": "Sorry, I did not quite understand that.",
+      "answer": "Entschuldigung, ich habe das nicht ganz verstanden.",
+      "explanation": "nicht ganz verstanden."
+    },
+    {
+      "id": "p-behoerde-35",
+      "prompt": "Ask to repeat it more slowly.",
+      "english": "Could you repeat that more slowly, please?",
+      "answer": "Könnten Sie das bitte langsamer wiederholen?",
+      "explanation": "wiederholen = to repeat."
+    },
+    {
+      "id": "p-behoerde-36",
+      "prompt": "Thank the clerk for the help.",
+      "english": "Thank you very much for your help.",
+      "answer": "Vielen Dank für Ihre Hilfe.",
+      "explanation": "Höflicher Dank."
+    }
+  ],
+  "words": [
+    {
+      "id": "w-behoerde-01",
+      "type": "noun",
+      "term": "die Behörde",
+      "prompt": "the public authority",
+      "example": "Die Behörde ist heute geschlossen.",
+      "explanation": "die Behörde, -n"
+    },
+    {
+      "id": "w-behoerde-02",
+      "type": "noun",
+      "term": "das Amt",
+      "prompt": "the public office",
+      "example": "Das Amt öffnet um acht Uhr.",
+      "explanation": "das Amt, ¨-er"
+    },
+    {
+      "id": "w-behoerde-03",
+      "type": "noun",
+      "term": "das Bürgeramt",
+      "prompt": "the citizen registration office",
+      "example": "Das Bürgeramt ist im Rathaus.",
+      "explanation": "das Bürgeramt, ¨-er"
+    },
+    {
+      "id": "w-behoerde-04",
+      "type": "noun",
+      "term": "die Ausländerbehörde",
+      "prompt": "the immigration office",
+      "example": "Die Ausländerbehörde ist in Raum 204.",
+      "explanation": "die Ausländerbehörde, -n"
+    },
+    {
+      "id": "w-behoerde-05",
+      "type": "noun",
+      "term": "die Anmeldung",
+      "prompt": "the registration",
+      "example": "Die Anmeldung dauert zwanzig Minuten.",
+      "explanation": "die Anmeldung, -en"
+    },
+    {
+      "id": "w-behoerde-06",
+      "type": "noun",
+      "term": "die Ummeldung",
+      "prompt": "the change of address",
+      "example": "Die Ummeldung ist kostenlos.",
+      "explanation": "die Ummeldung, -en"
+    },
+    {
+      "id": "w-behoerde-07",
+      "type": "noun",
+      "term": "die Meldebescheinigung",
+      "prompt": "the registration certificate",
+      "example": "Die Meldebescheinigung brauche ich für den Job.",
+      "explanation": "die Meldebescheinigung, -en"
+    },
+    {
+      "id": "w-behoerde-08",
+      "type": "noun",
+      "term": "der Aufenthaltstitel",
+      "prompt": "the residence title",
+      "example": "Der Aufenthaltstitel muss verlängert werden.",
+      "explanation": "der Aufenthaltstitel, -"
+    },
+    {
+      "id": "w-behoerde-09",
+      "type": "noun",
+      "term": "der Reisepass",
+      "prompt": "the passport",
+      "example": "Der Reisepass ist noch gültig.",
+      "explanation": "der Reisepass, ¨-e"
+    },
+    {
+      "id": "w-behoerde-10",
+      "type": "noun",
+      "term": "der Ausweis",
+      "prompt": "the ID card",
+      "example": "Der Ausweis liegt auf dem Tisch.",
+      "explanation": "der Ausweis, -e"
+    },
+    {
+      "id": "w-behoerde-11",
+      "type": "noun",
+      "term": "die Bescheinigung",
+      "prompt": "the certificate",
+      "example": "Die Bescheinigung liegt im Ordner.",
+      "explanation": "die Bescheinigung, -en"
+    },
+    {
+      "id": "w-behoerde-12",
+      "type": "noun",
+      "term": "das Formular",
+      "prompt": "the form",
+      "example": "Das Formular muss vollständig sein.",
+      "explanation": "das Formular, -e"
+    },
+    {
+      "id": "w-behoerde-13",
+      "type": "noun",
+      "term": "der Antrag",
+      "prompt": "the application",
+      "example": "Der Antrag ist eingegangen.",
+      "explanation": "der Antrag, ¨-e"
+    },
+    {
+      "id": "w-behoerde-14",
+      "type": "noun",
+      "term": "die Unterlagen",
+      "prompt": "the documents",
+      "example": "Die Unterlagen liegen auf dem Tisch.",
+      "explanation": "Plural: die Unterlagen"
+    },
+    {
+      "id": "w-behoerde-15",
+      "type": "noun",
+      "term": "die Kopie",
+      "prompt": "the copy",
+      "example": "Die Kopie ist leider unscharf.",
+      "explanation": "die Kopie, -n"
+    },
+    {
+      "id": "w-behoerde-16",
+      "type": "noun",
+      "term": "die Unterschrift",
+      "prompt": "the signature",
+      "example": "Die Unterschrift fehlt noch.",
+      "explanation": "die Unterschrift, -en"
+    },
+    {
+      "id": "w-behoerde-17",
+      "type": "noun",
+      "term": "die Frist",
+      "prompt": "the deadline",
+      "example": "Die Frist endet am Freitag.",
+      "explanation": "die Frist, -en"
+    },
+    {
+      "id": "w-behoerde-18",
+      "type": "noun",
+      "term": "die Gebühr",
+      "prompt": "the fee",
+      "example": "Die Gebühr ist nicht hoch.",
+      "explanation": "die Gebühr, -en"
+    },
+    {
+      "id": "w-behoerde-19",
+      "type": "noun",
+      "term": "der Bescheid",
+      "prompt": "the official decision letter",
+      "example": "Der Bescheid kommt per Post.",
+      "explanation": "der Bescheid, -e"
+    },
+    {
+      "id": "w-behoerde-20",
+      "type": "noun",
+      "term": "der Beamte",
+      "prompt": "the civil servant",
+      "example": "Der Beamte ist sehr freundlich.",
+      "explanation": "der Beamte, -n"
+    },
+    {
+      "id": "w-behoerde-21",
+      "type": "noun",
+      "term": "die Wartenummer",
+      "prompt": "the queue number",
+      "example": "Die Wartenummer steht auf dem Zettel.",
+      "explanation": "die Wartenummer, -n"
+    },
+    {
+      "id": "w-behoerde-22",
+      "type": "noun",
+      "term": "der Schalter",
+      "prompt": "the counter",
+      "example": "Der Schalter öffnet um acht Uhr.",
+      "explanation": "der Schalter, -"
+    },
+    {
+      "id": "w-behoerde-23",
+      "type": "noun",
+      "term": "die Verlängerung",
+      "prompt": "the extension",
+      "example": "Die Verlängerung muss beantragt werden.",
+      "explanation": "die Verlängerung, -en"
+    },
+    {
+      "id": "w-behoerde-24",
+      "type": "verb",
+      "term": "anmelden",
+      "prompt": "to register",
+      "example": "Wir müssen uns beim Amt anmelden.",
+      "explanation": "meldet an, hat angemeldet"
+    },
+    {
+      "id": "w-behoerde-25",
+      "type": "verb",
+      "term": "ummelden",
+      "prompt": "to change the address",
+      "example": "Wir wollen unsere Wohnung ummelden.",
+      "explanation": "meldet um, hat umgemeldet"
+    },
+    {
+      "id": "w-behoerde-26",
+      "type": "verb",
+      "term": "beantragen",
+      "prompt": "to apply for",
+      "example": "Sie müssen eine Verlängerung beantragen.",
+      "explanation": "beantragt, hat beantragt"
+    },
+    {
+      "id": "w-behoerde-27",
+      "type": "verb",
+      "term": "einreichen",
+      "prompt": "to submit",
+      "example": "Bitte die Unterlagen fristgerecht einreichen.",
+      "explanation": "reicht ein, hat eingereicht"
+    },
+    {
+      "id": "w-behoerde-28",
+      "type": "verb",
+      "term": "abgeben",
+      "prompt": "to hand in",
+      "example": "Wir müssen den Antrag am Schalter abgeben.",
+      "explanation": "gibt ab, hat abgegeben"
+    },
+    {
+      "id": "w-behoerde-29",
+      "type": "verb",
+      "term": "vorlegen",
+      "prompt": "to present",
+      "example": "Bitte den Ausweis vorlegen.",
+      "explanation": "legt vor, hat vorgelegt"
+    },
+    {
+      "id": "w-behoerde-30",
+      "type": "verb",
+      "term": "unterschreiben",
+      "prompt": "to sign",
+      "example": "Sie müssen das Formular unterschreiben.",
+      "explanation": "unterschreibt, hat unterschrieben"
+    },
+    {
+      "id": "w-behoerde-31",
+      "type": "verb",
+      "term": "ausfüllen",
+      "prompt": "to fill out",
+      "example": "Bitte das Formular vollständig ausfüllen.",
+      "explanation": "füllt aus, hat ausgefüllt"
+    },
+    {
+      "id": "w-behoerde-32",
+      "type": "verb",
+      "term": "prüfen",
+      "prompt": "to check",
+      "example": "Die Behörde muss den Antrag prüfen.",
+      "explanation": "prüft, hat geprüft"
+    },
+    {
+      "id": "w-behoerde-33",
+      "type": "verb",
+      "term": "bearbeiten",
+      "prompt": "to process",
+      "example": "Das Amt soll den Antrag bearbeiten.",
+      "explanation": "bearbeitet, hat bearbeitet"
+    },
+    {
+      "id": "w-behoerde-34",
+      "type": "verb",
+      "term": "verlängern",
+      "prompt": "to extend",
+      "example": "Wir wollen den Aufenthaltstitel verlängern.",
+      "explanation": "verlängert, hat verlängert"
+    },
+    {
+      "id": "w-behoerde-35",
+      "type": "verb",
+      "term": "vereinbaren",
+      "prompt": "to arrange",
+      "example": "Ich möchte einen Termin vereinbaren.",
+      "explanation": "vereinbart, hat vereinbart"
+    },
+    {
+      "id": "w-behoerde-36",
+      "type": "verb",
+      "term": "absagen",
+      "prompt": "to cancel an appointment",
+      "example": "Ich muss den Termin leider absagen.",
+      "explanation": "sagt ab, hat abgesagt"
+    },
+    {
+      "id": "w-behoerde-37",
+      "type": "verb",
+      "term": "verschieben",
+      "prompt": "to postpone",
+      "example": "Können wir den Termin verschieben?",
+      "explanation": "verschiebt, hat verschoben"
+    },
+    {
+      "id": "w-behoerde-38",
+      "type": "verb",
+      "term": "nachfragen",
+      "prompt": "to follow up",
+      "example": "Ich möchte beim Amt nachfragen.",
+      "explanation": "fragt nach, hat nachgefragt"
+    },
+    {
+      "id": "w-behoerde-39",
+      "type": "verb",
+      "term": "erklären",
+      "prompt": "to explain",
+      "example": "Könnten Sie mir das erklären?",
+      "explanation": "erklärt, hat erklärt"
+    },
+    {
+      "id": "w-behoerde-40",
+      "type": "verb",
+      "term": "mitbringen",
+      "prompt": "to bring along",
+      "example": "Bitte alle Unterlagen mitbringen.",
+      "explanation": "bringt mit, hat mitgebracht"
+    },
+    {
+      "id": "w-behoerde-41",
+      "type": "verb",
+      "term": "kopieren",
+      "prompt": "to copy",
+      "example": "Wir müssen den Ausweis kopieren.",
+      "explanation": "kopiert, hat kopiert"
+    },
+    {
+      "id": "w-behoerde-42",
+      "type": "verb",
+      "term": "beglaubigen",
+      "prompt": "to certify",
+      "example": "Das Amt soll die Kopie beglaubigen.",
+      "explanation": "beglaubigt, hat beglaubigt"
+    },
+    {
+      "id": "w-behoerde-43",
+      "type": "adjective",
+      "term": "zuständig",
+      "prompt": "responsible",
+      "example": "Welche Stelle ist zuständig?",
+      "explanation": "zuständig (zuständiger, am zuständigsten)"
+    },
+    {
+      "id": "w-behoerde-44",
+      "type": "adjective",
+      "term": "gültig",
+      "prompt": "valid",
+      "example": "Der Pass ist noch gültig.",
+      "explanation": "gültig (gültiger, am gültigsten)"
+    },
+    {
+      "id": "w-behoerde-45",
+      "type": "adjective",
+      "term": "abgelaufen",
+      "prompt": "expired",
+      "example": "Mein Ausweis ist leider abgelaufen.",
+      "explanation": "abgelaufen (keine Steigerung)"
+    },
+    {
+      "id": "w-behoerde-46",
+      "type": "adjective",
+      "term": "vollständig",
+      "prompt": "complete",
+      "example": "Die Unterlagen sind noch nicht vollständig.",
+      "explanation": "vollständig (vollständiger, am vollständigsten)"
+    },
+    {
+      "id": "w-behoerde-47",
+      "type": "adjective",
+      "term": "fehlend",
+      "prompt": "missing",
+      "example": "Die fehlende Unterschrift muss ergänzt werden.",
+      "explanation": "fehlend (keine Steigerung)",
+      "example_form": "fehlende"
+    },
+    {
+      "id": "w-behoerde-48",
+      "type": "adjective",
+      "term": "dringend",
+      "prompt": "urgent",
+      "example": "Der Termin ist sehr dringend.",
+      "explanation": "dringend (dringender, am dringendsten)"
+    },
+    {
+      "id": "w-behoerde-49",
+      "type": "adjective",
+      "term": "hilfsbereit",
+      "prompt": "helpful",
+      "example": "Die Beamtin ist sehr hilfsbereit.",
+      "explanation": "hilfsbereit (hilfsbereiter, am hilfsbereitsten)"
+    },
+    {
+      "id": "w-behoerde-50",
+      "type": "adjective",
+      "term": "rechtzeitig",
+      "prompt": "in time",
+      "example": "Wir müssen rechtzeitig da sein.",
+      "explanation": "rechtzeitig (Adverb)"
+    },
+    {
+      "id": "w-behoerde-51",
+      "type": "adverb",
+      "term": "zuerst",
+      "prompt": "first",
+      "example": "Zuerst brauche ich eine Wartenummer.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-behoerde-52",
+      "type": "adverb",
+      "term": "danach",
+      "prompt": "afterwards",
+      "example": "Danach gehe ich zum Schalter.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-behoerde-53",
+      "type": "adverb",
+      "term": "leider",
+      "prompt": "unfortunately",
+      "example": "Leider fehlt ein Dokument.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-behoerde-54",
+      "type": "adverb",
+      "term": "sofort",
+      "prompt": "immediately",
+      "example": "Bitte sofort melden, wenn etwas fehlt.",
+      "explanation": "Adverb"
+    },
+    {
+      "id": "w-behoerde-55",
+      "type": "phrase",
+      "term": "Guten Tag",
+      "prompt": "Good day",
+      "example": "Guten Tag, ich habe einen Termin.",
+      "explanation": "formelle Begrüßung"
+    },
+    {
+      "id": "w-behoerde-56",
+      "type": "phrase",
+      "term": "Einen Moment, bitte",
+      "prompt": "One moment, please",
+      "example": "Einen Moment, bitte, ich prüfe das.",
+      "explanation": "Höflichkeitsformel"
+    },
+    {
+      "id": "w-behoerde-57",
+      "type": "phrase",
+      "term": "Könnten Sie mir helfen?",
+      "prompt": "Could you help me?",
+      "example": "Könnten Sie mir helfen? Ich finde das Amt nicht.",
+      "explanation": "Höfliche Bitte"
+    },
+    {
+      "id": "w-behoerde-58",
+      "type": "phrase",
+      "term": "Vielen Dank",
+      "prompt": "Thank you very much",
+      "example": "Vielen Dank für Ihre Hilfe.",
+      "explanation": "formeller Dank"
+    },
+    {
+      "id": "w-behoerde-59",
+      "type": "phrase",
+      "term": "Entschuldigung",
+      "prompt": "Excuse me",
+      "example": "Entschuldigung, ich habe eine Frage.",
+      "explanation": "Höfliche Anrede"
+    },
+    {
+      "id": "w-behoerde-60",
+      "type": "phrase",
+      "term": "Alles klar",
+      "prompt": "All right",
+      "example": "Alles klar, dann bis Freitag.",
+      "explanation": "umgangssprachliche Zustimmung"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d-behoerde-01",
+      "title": "Anmeldung im Bürgeramt",
+      "goal": "Melde dich an, frage nach Unterlagen und unterschreibe das Formular.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Tag! Was kann ich für Sie tun?",
+          "en": "Good day! What can I do for you?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you are new here and need to register.",
+          "de": "Guten Tag, ich bin neu hier und möchte mich anmelden.",
+          "en": "Good day, I am new here and would like to register."
+        },
+        {
+          "role": "partner",
+          "de": "Haben Sie einen Termin?",
+          "en": "Do you have an appointment?"
+        },
+        {
+          "role": "you",
+          "cue": "Say yes and that you brought your passport and rental contract.",
+          "de": "Ja, ich habe einen Termin. Ich habe meinen Reisepass und den Mietvertrag dabei.",
+          "en": "Yes, I have an appointment. I have my passport and the rental contract with me."
+        },
+        {
+          "role": "partner",
+          "de": "Sehr gut. Bitte füllen Sie dieses Formular aus.",
+          "en": "Very good. Please fill out this form."
+        },
+        {
+          "role": "you",
+          "cue": "Ask where you need to sign.",
+          "de": "Wo muss ich hier unterschreiben?",
+          "en": "Where do I need to sign here?"
+        },
+        {
+          "role": "partner",
+          "de": "Hier unten. Die Anmeldung kostet zwanzig Euro.",
+          "en": "Down here. The registration costs twenty euros."
+        },
+        {
+          "role": "you",
+          "cue": "Ask whether you can pay by card and request a confirmation.",
+          "de": "Kann ich mit Karte bezahlen? Und könnten Sie mir eine Bestätigung geben?",
+          "en": "Can I pay by card? And could you give me a confirmation?"
+        }
+      ]
+    },
+    {
+      "id": "d-behoerde-02",
+      "title": "Aufenthaltstitel verlängern",
+      "goal": "Frage nach Unterlagen und Bearbeitungszeit für die Verlängerung.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Guten Tag! Wie kann ich Ihnen helfen?",
+          "en": "Good day! How can I help you?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you want to extend your residence permit.",
+          "de": "Ich möchte meinen Aufenthaltstitel verlängern.",
+          "en": "I would like to extend my residence permit."
+        },
+        {
+          "role": "partner",
+          "de": "Haben Sie alle Unterlagen dabei?",
+          "en": "Do you have all the documents with you?"
+        },
+        {
+          "role": "you",
+          "cue": "Ask which documents are needed.",
+          "de": "Welche Unterlagen brauche ich dafür?",
+          "en": "Which documents do I need for that?"
+        },
+        {
+          "role": "partner",
+          "de": "Sie brauchen den Antrag, den Pass und eine Bescheinigung vom Arbeitgeber.",
+          "en": "You need the application, the passport and a certificate from your employer."
+        },
+        {
+          "role": "you",
+          "cue": "Ask whether a copy of the passport is enough and how long processing takes.",
+          "de": "Reicht eine Kopie vom Pass? Und wie lange dauert die Bearbeitung?",
+          "en": "Is a copy of the passport enough? And how long does processing take?"
+        },
+        {
+          "role": "partner",
+          "de": "Die Bearbeitung dauert etwa vier Wochen. Die Gebühr beträgt achtzig Euro.",
+          "en": "Processing takes about four weeks. The fee is eighty euros."
+        },
+        {
+          "role": "you",
+          "cue": "Ask for a confirmation and thank the clerk.",
+          "de": "Könnten Sie mir eine Bestätigung geben? Vielen Dank für Ihre Hilfe.",
+          "en": "Could you give me a confirmation? Thank you very much for your help."
+        }
+      ]
+    },
+    {
+      "id": "d-behoerde-03",
+      "title": "Termin absagen und nachfragen",
+      "goal": "Sage den Termin ab, verschiebe ihn und bitte um Wiederholung.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Bürgeramt, guten Tag. Was kann ich für Sie tun?",
+          "en": "Bürgeramt, good day. What can I do for you?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you need to cancel your appointment unfortunately.",
+          "de": "Guten Tag, ich muss meinen Termin leider absagen.",
+          "en": "Good day, I unfortunately need to cancel my appointment."
+        },
+        {
+          "role": "partner",
+          "de": "Kein Problem. Möchten Sie einen neuen Termin?",
+          "en": "No problem. Would you like a new appointment?"
+        },
+        {
+          "role": "you",
+          "cue": "Ask to arrange a new appointment for next week.",
+          "de": "Ja, gern. Könnten wir einen neuen Termin für nächste Woche vereinbaren?",
+          "en": "Yes, gladly. Could we arrange a new appointment for next week?"
+        },
+        {
+          "role": "partner",
+          "de": "Nächsten Dienstag um zehn Uhr wäre frei.",
+          "en": "Next Tuesday at ten would be free."
+        },
+        {
+          "role": "you",
+          "cue": "Say Tuesday at ten works and ask what you need to bring.",
+          "de": "Dienstag um zehn passt gut. Was muss ich mitbringen?",
+          "en": "Tuesday at ten works well. What do I need to bring?"
+        },
+        {
+          "role": "partner",
+          "de": "Bitte bringen Sie den Ausweis und die fehlende Bescheinigung mit.",
+          "en": "Please bring your ID and the missing certificate."
+        },
+        {
+          "role": "you",
+          "cue": "Say you did not understand and ask her to repeat it more slowly.",
+          "de": "Entschuldigung, ich habe das nicht ganz verstanden. Könnten Sie das bitte langsamer wiederholen?",
+          "en": "Sorry, I did not quite understand that. Could you repeat that more slowly, please?"
+        }
+      ]
+    }
+  ]
+}

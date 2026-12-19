@@ -1,0 +1,899 @@
+{
+  "id": "nachbarn",
+  "title": "Nachbarn & Hund",
+  "subtitle": "Small Talk im Haus und auf der Straße",
+  "description": "Begrüße Nachbarn, sprich über deinen Hund, das Wetter und den Alltag im Haus.",
+  "phrases": [
+    {
+      "id": "p-nachbarn-01",
+      "prompt": "Greet your neighbour informally.",
+      "english": "Hi, how are you?",
+      "answer": "Hallo, wie geht's dir?",
+      "explanation": "Informell: dir; formell: Ihnen."
+    },
+    {
+      "id": "p-nachbarn-02",
+      "prompt": "Ask how your neighbour's weekend was.",
+      "english": "How was your weekend?",
+      "answer": "Wie war dein Wochenende?",
+      "explanation": "Informelle Frage."
+    },
+    {
+      "id": "p-nachbarn-03",
+      "prompt": "Say your weekend was very nice.",
+      "english": "My weekend was very nice.",
+      "answer": "Mein Wochenende war sehr schön.",
+      "explanation": "Perfekt/Präteritum-Floskel."
+    },
+    {
+      "id": "p-nachbarn-04",
+      "prompt": "Say the weather is really nice today.",
+      "english": "The weather is really nice today.",
+      "answer": "Das Wetter ist heute richtig schön.",
+      "explanation": "Smalltalk-Einstieg."
+    },
+    {
+      "id": "p-nachbarn-05",
+      "prompt": "Ask how your neighbour's dog is doing.",
+      "english": "How is your dog doing?",
+      "answer": "Wie geht es deinem Hund?",
+      "explanation": "Dativ: deinem Hund."
+    },
+    {
+      "id": "p-nachbarn-06",
+      "prompt": "Say your dog is doing well.",
+      "english": "My dog is doing well, thanks.",
+      "answer": "Meinem Hund geht es gut, danke.",
+      "explanation": "Dativ: meinem Hund."
+    },
+    {
+      "id": "p-nachbarn-07",
+      "prompt": "Tell your neighbour the dog's name.",
+      "english": "His name is Max.",
+      "answer": "Er heißt Max.",
+      "explanation": "Vorstellen mit heißen."
+    },
+    {
+      "id": "p-nachbarn-08",
+      "prompt": "Say how old the dog is.",
+      "english": "He is three years old.",
+      "answer": "Er ist drei Jahre alt.",
+      "explanation": "Altersangabe."
+    },
+    {
+      "id": "p-nachbarn-09",
+      "prompt": "Describe the dog's breed.",
+      "english": "He is a Labrador mix.",
+      "answer": "Er ist ein Labrador-Mischling.",
+      "explanation": "Mischling = mixed breed."
+    },
+    {
+      "id": "p-nachbarn-10",
+      "prompt": "Say the dog loves running in the park.",
+      "english": "He loves running in the park.",
+      "answer": "Er liebt es, im Park zu laufen.",
+      "explanation": "lieben + zu-Infinitiv."
+    },
+    {
+      "id": "p-nachbarn-11",
+      "prompt": "Ask when your neighbour usually walks the dog.",
+      "english": "When do you usually walk him?",
+      "answer": "Wann gehst du normalerweise mit ihm spazieren?",
+      "explanation": "spazieren gehen trennbar."
+    },
+    {
+      "id": "p-nachbarn-12",
+      "prompt": "Say you walk the dog morning and evening.",
+      "english": "I take him out in the morning and evening.",
+      "answer": "Ich gehe morgens und abends mit ihm raus.",
+      "explanation": "rausgehen umgangssprachlich."
+    },
+    {
+      "id": "p-nachbarn-13",
+      "prompt": "Describe the dog as friendly but sometimes shy.",
+      "english": "He is very friendly, but sometimes shy.",
+      "answer": "Er ist sehr freundlich, aber manchmal schüchtern.",
+      "explanation": "aber verbindet Gegensätze."
+    },
+    {
+      "id": "p-nachbarn-14",
+      "prompt": "Ask politely whether you may pet the dog.",
+      "english": "May I pet him?",
+      "answer": "Darf ich ihn streicheln?",
+      "explanation": "dürfen für Erlaubnis."
+    },
+    {
+      "id": "p-nachbarn-15",
+      "prompt": "Warn your neighbour that the dog is shy.",
+      "english": "Better go slowly, he is sometimes anxious.",
+      "answer": "Lieber langsam, er ist manchmal ängstlich.",
+      "explanation": "Höfliche Warnung."
+    },
+    {
+      "id": "p-nachbarn-16",
+      "prompt": "Apologize because your dog barks too much.",
+      "english": "Sorry, he sometimes barks too much.",
+      "answer": "Entschuldigung, er bellt manchmal zu viel.",
+      "explanation": "sich entschuldigen mit Entschuldigung."
+    },
+    {
+      "id": "p-nachbarn-17",
+      "prompt": "Tell your neighbour it's no problem that the dog barks.",
+      "english": "No problem, dogs bark sometimes.",
+      "answer": "Kein Problem, Hunde bellen eben mal.",
+      "explanation": "eben mal = now and then."
+    },
+    {
+      "id": "p-nachbarn-18",
+      "prompt": "Invite your neighbour for a coffee.",
+      "english": "Would you like to come over for a coffee sometime?",
+      "answer": "Möchtest du mal auf einen Kaffee vorbeikommen?",
+      "explanation": "Höfliche Einladung."
+    },
+    {
+      "id": "p-nachbarn-19",
+      "prompt": "Accept the coffee invitation.",
+      "english": "Gladly, when does it suit you?",
+      "answer": "Sehr gern, wann passt es dir?",
+      "explanation": "gern als Zustimmung."
+    },
+    {
+      "id": "p-nachbarn-20",
+      "prompt": "Suggest Saturday afternoon.",
+      "english": "Does Saturday afternoon suit you?",
+      "answer": "Passt dir Samstag Nachmittag?",
+      "explanation": "Terminvorschlag."
+    },
+    {
+      "id": "p-nachbarn-21",
+      "prompt": "Say you will be in the garden on Saturday.",
+      "english": "We'll be in the garden on Saturday.",
+      "answer": "Wir sind am Samstag im Garten.",
+      "explanation": "Ort mit im Garten."
+    },
+    {
+      "id": "p-nachbarn-22",
+      "prompt": "Offer help with the shopping bags.",
+      "english": "Do you need help with the shopping?",
+      "answer": "Brauchst du Hilfe mit den Einkäufen?",
+      "explanation": "Hilfe anbieten."
+    },
+    {
+      "id": "p-nachbarn-23",
+      "prompt": "Offer to accept a parcel for your neighbour.",
+      "english": "I can take the parcel for you.",
+      "answer": "Ich kann das Paket für dich annehmen.",
+      "explanation": "annehmen = accept/take."
+    },
+    {
+      "id": "p-nachbarn-24",
+      "prompt": "Thank your neighbour warmly.",
+      "english": "Thanks, that's really kind of you.",
+      "answer": "Danke, das ist wirklich nett von dir.",
+      "explanation": "nett von dir."
+    },
+    {
+      "id": "p-nachbarn-25",
+      "prompt": "Ask how long your neighbour has lived in the building.",
+      "english": "Have you lived in this building for long?",
+      "answer": "Wohnst du schon lange hier im Haus?",
+      "explanation": "schon lange."
+    },
+    {
+      "id": "p-nachbarn-26",
+      "prompt": "Say you moved in last year.",
+      "english": "I moved in here last year.",
+      "answer": "Ich bin letztes Jahr hier eingezogen.",
+      "explanation": "einziehen mit sein im Perfekt."
+    },
+    {
+      "id": "p-nachbarn-27",
+      "prompt": "Complain mildly that the neighbour upstairs is loud.",
+      "english": "The neighbour upstairs is sometimes quite loud.",
+      "answer": "Der Nachbar oben ist manchmal ziemlich laut.",
+      "explanation": "ziemlich = quite."
+    },
+    {
+      "id": "p-nachbarn-28",
+      "prompt": "Ask when quiet hours start in the evening.",
+      "english": "From when should it be quiet in the evening?",
+      "answer": "Ab wann sollte man abends ruhig sein?",
+      "explanation": "sollte = should."
+    },
+    {
+      "id": "p-nachbarn-29",
+      "prompt": "Mention the house rules about quiet at ten.",
+      "english": "The house rules say quiet from ten o'clock.",
+      "answer": "In der Hausordnung steht, ab zehn Uhr ist Ruhe.",
+      "explanation": "Hausordnung = house rules."
+    },
+    {
+      "id": "p-nachbarn-30",
+      "prompt": "Compliment your neighbour's garden.",
+      "english": "Your garden looks really nice.",
+      "answer": "Dein Garten sieht richtig schön aus.",
+      "explanation": "aussehen trennbar."
+    },
+    {
+      "id": "p-nachbarn-31",
+      "prompt": "Ask for advice about your balcony plant.",
+      "english": "Do you have a tip for my balcony plant?",
+      "answer": "Hast du einen Tipp für meine Balkonpflanze?",
+      "explanation": "Tipp für + Akkusativ."
+    },
+    {
+      "id": "p-nachbarn-32",
+      "prompt": "Say the children are playing outside in the courtyard.",
+      "english": "The children are playing outside in the courtyard today.",
+      "answer": "Die Kinder spielen heute draußen im Hof.",
+      "explanation": "draußen im Hof."
+    },
+    {
+      "id": "p-nachbarn-33",
+      "prompt": "Say you have to go and will see them later.",
+      "english": "I have to go on, see you later.",
+      "answer": "Ich muss gleich weiter, wir sehen uns später.",
+      "explanation": "wir sehen uns später."
+    },
+    {
+      "id": "p-nachbarn-34",
+      "prompt": "Say goodbye until tomorrow.",
+      "english": "See you tomorrow, have a nice day!",
+      "answer": "Bis morgen, schönen Tag noch!",
+      "explanation": "Abschiedsfloskel."
+    },
+    {
+      "id": "p-nachbarn-35",
+      "prompt": "Wish your neighbour a nice weekend too.",
+      "english": "Have a nice weekend too!",
+      "answer": "Dir auch ein schönes Wochenende!",
+      "explanation": "dir auch."
+    },
+    {
+      "id": "p-nachbarn-36",
+      "prompt": "Welcome a new neighbour to the neighbourhood.",
+      "english": "Welcome to the neighbourhood, just get in touch!",
+      "answer": "Willkommen in der Nachbarschaft, melde dich einfach!",
+      "explanation": "melde dich = get in touch."
+    }
+  ],
+  "words": [
+    {
+      "id": "w-nachbarn-01",
+      "type": "noun",
+      "term": "die Nachbarschaft",
+      "prompt": "the neighborhood",
+      "example": "Die Nachbarschaft ist sehr freundlich.",
+      "explanation": "die Nachbarschaft, -en"
+    },
+    {
+      "id": "w-nachbarn-02",
+      "type": "noun",
+      "term": "der Nachbar",
+      "prompt": "the neighbor",
+      "example": "Der Nachbar hilft beim Tragen.",
+      "explanation": "der Nachbar, -n"
+    },
+    {
+      "id": "w-nachbarn-03",
+      "type": "noun",
+      "term": "die Nachbarin",
+      "prompt": "the neighbor (female)",
+      "example": "Die Nachbarin grüßt jeden Morgen.",
+      "explanation": "die Nachbarin, -nen"
+    },
+    {
+      "id": "w-nachbarn-04",
+      "type": "noun",
+      "term": "der Hund",
+      "prompt": "the dog",
+      "example": "Der Hund wartet an der Tür.",
+      "explanation": "der Hund, -e"
+    },
+    {
+      "id": "w-nachbarn-05",
+      "type": "noun",
+      "term": "die Leine",
+      "prompt": "the leash",
+      "example": "Die Leine hängt am Haken.",
+      "explanation": "die Leine, -n"
+    },
+    {
+      "id": "w-nachbarn-06",
+      "type": "noun",
+      "term": "der Napf",
+      "prompt": "the bowl",
+      "example": "Der Napf ist schon leer.",
+      "explanation": "der Napf, ¨-e"
+    },
+    {
+      "id": "w-nachbarn-07",
+      "type": "noun",
+      "term": "das Futter",
+      "prompt": "the pet food",
+      "example": "Das Futter steht im Schrank.",
+      "explanation": "das Futter, -"
+    },
+    {
+      "id": "w-nachbarn-08",
+      "type": "noun",
+      "term": "der Spaziergang",
+      "prompt": "the walk",
+      "example": "Der Spaziergang im Park tut gut.",
+      "explanation": "der Spaziergang, ¨-e"
+    },
+    {
+      "id": "w-nachbarn-09",
+      "type": "noun",
+      "term": "der Park",
+      "prompt": "the park",
+      "example": "Der Park ist ideal für Hunde.",
+      "explanation": "der Park, -s"
+    },
+    {
+      "id": "w-nachbarn-10",
+      "type": "noun",
+      "term": "die Wiese",
+      "prompt": "the meadow",
+      "example": "Die Wiese ist groß und grün.",
+      "explanation": "die Wiese, -n"
+    },
+    {
+      "id": "w-nachbarn-11",
+      "type": "noun",
+      "term": "der Baum",
+      "prompt": "the tree",
+      "example": "Der Baum spendet Schatten.",
+      "explanation": "der Baum, ¨-e"
+    },
+    {
+      "id": "w-nachbarn-12",
+      "type": "noun",
+      "term": "das Wetter",
+      "prompt": "the weather",
+      "example": "Das Wetter ist heute schön.",
+      "explanation": "das Wetter, -"
+    },
+    {
+      "id": "w-nachbarn-13",
+      "type": "noun",
+      "term": "die Sonne",
+      "prompt": "the sun",
+      "example": "Die Sonne scheint den ganzen Tag.",
+      "explanation": "die Sonne, -n"
+    },
+    {
+      "id": "w-nachbarn-14",
+      "type": "noun",
+      "term": "der Regen",
+      "prompt": "the rain",
+      "example": "Der Regen ist heute stark.",
+      "explanation": "der Regen, -"
+    },
+    {
+      "id": "w-nachbarn-15",
+      "type": "noun",
+      "term": "der Schnee",
+      "prompt": "the snow",
+      "example": "Der Schnee liegt auf der Wiese.",
+      "explanation": "der Schnee, -"
+    },
+    {
+      "id": "w-nachbarn-16",
+      "type": "noun",
+      "term": "der Wind",
+      "prompt": "the wind",
+      "example": "Der Wind ist am Abend kalt.",
+      "explanation": "der Wind, -e"
+    },
+    {
+      "id": "w-nachbarn-17",
+      "type": "noun",
+      "term": "das Wochenende",
+      "prompt": "the weekend",
+      "example": "Das Wochenende war sehr entspannt.",
+      "explanation": "das Wochenende, -n"
+    },
+    {
+      "id": "w-nachbarn-18",
+      "type": "noun",
+      "term": "das Treppenhaus",
+      "prompt": "the stairwell",
+      "example": "Das Treppenhaus ist sehr hell.",
+      "explanation": "das Treppenhaus, ¨-er"
+    },
+    {
+      "id": "w-nachbarn-19",
+      "type": "noun",
+      "term": "der Hof",
+      "prompt": "the courtyard",
+      "example": "Der Hof ist ruhig und grün.",
+      "explanation": "der Hof, ¨-e"
+    },
+    {
+      "id": "w-nachbarn-20",
+      "type": "noun",
+      "term": "der Garten",
+      "prompt": "the garden",
+      "example": "Der Garten gehört zum Haus.",
+      "explanation": "der Garten, ¨-"
+    },
+    {
+      "id": "w-nachbarn-21",
+      "type": "noun",
+      "term": "das Paket",
+      "prompt": "the parcel",
+      "example": "Das Paket ist für die Nachbarin.",
+      "explanation": "das Paket, -e"
+    },
+    {
+      "id": "w-nachbarn-22",
+      "type": "noun",
+      "term": "der Briefkasten",
+      "prompt": "the mailbox",
+      "example": "Der Briefkasten ist unten am Eingang.",
+      "explanation": "der Briefkasten, ¨-"
+    },
+    {
+      "id": "w-nachbarn-23",
+      "type": "noun",
+      "term": "die Klingel",
+      "prompt": "the doorbell",
+      "example": "Die Klingel ist sehr laut.",
+      "explanation": "die Klingel, -n"
+    },
+    {
+      "id": "w-nachbarn-24",
+      "type": "noun",
+      "term": "der Kaffee",
+      "prompt": "the coffee",
+      "example": "Der Kaffee ist noch warm.",
+      "explanation": "der Kaffee, -s"
+    },
+    {
+      "id": "w-nachbarn-25",
+      "type": "noun",
+      "term": "der Kuchen",
+      "prompt": "the cake",
+      "example": "Der Kuchen schmeckt nach Zitrone.",
+      "explanation": "der Kuchen, -"
+    },
+    {
+      "id": "w-nachbarn-26",
+      "type": "noun",
+      "term": "die Ruhe",
+      "prompt": "the quiet",
+      "example": "Die Ruhe am Abend ist wichtig.",
+      "explanation": "die Ruhe, -"
+    },
+    {
+      "id": "w-nachbarn-27",
+      "type": "verb",
+      "term": "wohnen",
+      "prompt": "to live",
+      "example": "Wir wohnen schon lange im Haus.",
+      "explanation": "wohnt, hat gewohnt"
+    },
+    {
+      "id": "w-nachbarn-28",
+      "type": "verb",
+      "term": "spielen",
+      "prompt": "to play",
+      "example": "Die Kinder wollen im Hof spielen.",
+      "explanation": "spielt, hat gespielt"
+    },
+    {
+      "id": "w-nachbarn-29",
+      "type": "verb",
+      "term": "bellen",
+      "prompt": "to bark",
+      "example": "Der Hund kann laut bellen.",
+      "explanation": "bellt, hat gebellt"
+    },
+    {
+      "id": "w-nachbarn-30",
+      "type": "verb",
+      "term": "wedeln",
+      "prompt": "to wag",
+      "example": "Der Hund soll mit dem Schwanz wedeln.",
+      "explanation": "wedelt, hat gewedelt"
+    },
+    {
+      "id": "w-nachbarn-31",
+      "type": "verb",
+      "term": "streicheln",
+      "prompt": "to pet",
+      "example": "Darf ich den Hund streicheln?",
+      "explanation": "streichelt, hat gestreichelt"
+    },
+    {
+      "id": "w-nachbarn-32",
+      "type": "verb",
+      "term": "füttern",
+      "prompt": "to feed",
+      "example": "Wir müssen den Hund füttern.",
+      "explanation": "füttert, hat gefüttert"
+    },
+    {
+      "id": "w-nachbarn-33",
+      "type": "verb",
+      "term": "begrüßen",
+      "prompt": "to greet",
+      "example": "Ich möchte die Nachbarn begrüßen.",
+      "explanation": "begrüßt, hat begrüßt"
+    },
+    {
+      "id": "w-nachbarn-34",
+      "type": "verb",
+      "term": "plaudern",
+      "prompt": "to chat",
+      "example": "Wir können kurz im Hof plaudern.",
+      "explanation": "plaudert, hat geplaudert"
+    },
+    {
+      "id": "w-nachbarn-35",
+      "type": "verb",
+      "term": "erzählen",
+      "prompt": "to tell",
+      "example": "Erzähl mir von deinem Wochenende!",
+      "explanation": "erzählt, hat erzählt",
+      "example_form": "Erzähl"
+    },
+    {
+      "id": "w-nachbarn-36",
+      "type": "verb",
+      "term": "fragen",
+      "prompt": "to ask",
+      "example": "Darf ich dich etwas fragen?",
+      "explanation": "fragt, hat gefragt"
+    },
+    {
+      "id": "w-nachbarn-37",
+      "type": "verb",
+      "term": "antworten",
+      "prompt": "to answer",
+      "example": "Bitte antworte kurz auf meine Frage.",
+      "explanation": "antwortet, hat geantwortet",
+      "example_form": "antworte"
+    },
+    {
+      "id": "w-nachbarn-38",
+      "type": "verb",
+      "term": "helfen",
+      "prompt": "to help",
+      "example": "Die Nachbarn wollen beim Umzug helfen.",
+      "explanation": "hilft, hat geholfen"
+    },
+    {
+      "id": "w-nachbarn-39",
+      "type": "verb",
+      "term": "einladen",
+      "prompt": "to invite",
+      "example": "Ich möchte euch zum Kaffee einladen.",
+      "explanation": "lädt ein, hat eingeladen"
+    },
+    {
+      "id": "w-nachbarn-40",
+      "type": "verb",
+      "term": "grüßen",
+      "prompt": "to say hello",
+      "example": "Die Nachbarn sollen freundlich grüßen.",
+      "explanation": "grüßt, hat gegrüßt"
+    },
+    {
+      "id": "w-nachbarn-41",
+      "type": "verb",
+      "term": "lachen",
+      "prompt": "to laugh",
+      "example": "Wir können über den Hund lachen.",
+      "explanation": "lacht, hat gelacht"
+    },
+    {
+      "id": "w-nachbarn-42",
+      "type": "verb",
+      "term": "aufpassen",
+      "prompt": "to watch",
+      "example": "Kannst du kurz auf den Hund aufpassen?",
+      "explanation": "passt auf, hat aufgepasst"
+    },
+    {
+      "id": "w-nachbarn-43",
+      "type": "adjective",
+      "term": "freundlich",
+      "prompt": "friendly",
+      "example": "Der Nachbar ist sehr freundlich.",
+      "explanation": "freundlich (freundlicher, am freundlichsten)"
+    },
+    {
+      "id": "w-nachbarn-44",
+      "type": "adjective",
+      "term": "ruhig",
+      "prompt": "quiet",
+      "example": "Die Straße ist am Abend ruhig.",
+      "explanation": "ruhig (ruhiger, am ruhigsten)"
+    },
+    {
+      "id": "w-nachbarn-45",
+      "type": "adjective",
+      "term": "laut",
+      "prompt": "loud",
+      "example": "Der Hund ist manchmal laut.",
+      "explanation": "laut (lauter, am lautesten)"
+    },
+    {
+      "id": "w-nachbarn-46",
+      "type": "adjective",
+      "term": "verspielt",
+      "prompt": "playful",
+      "example": "Der Welpe ist sehr verspielt.",
+      "explanation": "verspielt (verspielter, am verspieltesten)"
+    },
+    {
+      "id": "w-nachbarn-47",
+      "type": "adjective",
+      "term": "neugierig",
+      "prompt": "curious",
+      "example": "Der Hund ist neugierig auf alles.",
+      "explanation": "neugierig (neugieriger, am neugierigsten)"
+    },
+    {
+      "id": "w-nachbarn-48",
+      "type": "adjective",
+      "term": "müde",
+      "prompt": "tired",
+      "example": "Nach dem Spaziergang ist der Hund müde.",
+      "explanation": "müde (müder, am müdesten)"
+    },
+    {
+      "id": "w-nachbarn-49",
+      "type": "adjective",
+      "term": "klein",
+      "prompt": "small",
+      "example": "Der Hund ist noch klein.",
+      "explanation": "klein (kleiner, am kleinsten)"
+    },
+    {
+      "id": "w-nachbarn-50",
+      "type": "adjective",
+      "term": "süß",
+      "prompt": "cute",
+      "example": "Der Welpe ist wirklich süß.",
+      "explanation": "süß (süßer, am süßesten)"
+    },
+    {
+      "id": "w-nachbarn-51",
+      "type": "adverb",
+      "term": "nebenan",
+      "prompt": "next door",
+      "example": "Nebenan wohnt eine Familie mit Hund.",
+      "explanation": "Ortsadverb"
+    },
+    {
+      "id": "w-nachbarn-52",
+      "type": "adverb",
+      "term": "draußen",
+      "prompt": "outside",
+      "example": "Die Kinder spielen draußen.",
+      "explanation": "Ortsadverb"
+    },
+    {
+      "id": "w-nachbarn-53",
+      "type": "adverb",
+      "term": "heute",
+      "prompt": "today",
+      "example": "Heute ist das Wetter schön.",
+      "explanation": "Zeitadverb"
+    },
+    {
+      "id": "w-nachbarn-54",
+      "type": "adverb",
+      "term": "meistens",
+      "prompt": "mostly",
+      "example": "Meistens gehe ich morgens spazieren.",
+      "explanation": "Häufigkeitsadverb"
+    },
+    {
+      "id": "w-nachbarn-55",
+      "type": "phrase",
+      "term": "Guten Morgen",
+      "prompt": "Good morning",
+      "example": "Guten Morgen, wie geht es dir?",
+      "explanation": "Begrüßung am Morgen"
+    },
+    {
+      "id": "w-nachbarn-56",
+      "type": "phrase",
+      "term": "Wie geht's?",
+      "prompt": "How are you? (informal)",
+      "example": "Hallo Tom, wie geht's?",
+      "explanation": "Informelle Frage"
+    },
+    {
+      "id": "w-nachbarn-57",
+      "type": "phrase",
+      "term": "Gassi gehen",
+      "prompt": "to walk the dog",
+      "example": "Wir wollen mit dem Hund Gassi gehen.",
+      "explanation": "umgangssprachlich für spazieren gehen"
+    },
+    {
+      "id": "w-nachbarn-58",
+      "type": "phrase",
+      "term": "Bescheid sagen",
+      "prompt": "to let someone know",
+      "example": "Bitte Bescheid sagen, wenn du wegfährst.",
+      "explanation": "Redemittel"
+    },
+    {
+      "id": "w-nachbarn-59",
+      "type": "phrase",
+      "term": "Kein Problem",
+      "prompt": "No problem",
+      "example": "Kein Problem, ich nehme das Paket.",
+      "explanation": "Antwort auf Dank/Entschuldigung"
+    },
+    {
+      "id": "w-nachbarn-60",
+      "type": "phrase",
+      "term": "Bis später",
+      "prompt": "See you later",
+      "example": "Bis später, wir sehen uns im Hof.",
+      "explanation": "informeller Abschied"
+    }
+  ],
+  "dialogues": [
+    {
+      "id": "d-nachbarn-01",
+      "title": "Im Treppenhaus",
+      "goal": "Begrüße die Nachbarin, sprich über das Wochenende und deinen Hund.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Hallo! Wie war dein Wochenende?",
+          "en": "Hi! How was your weekend?"
+        },
+        {
+          "role": "you",
+          "cue": "Tell her your weekend was relaxing.",
+          "de": "Mein Wochenende war sehr entspannt, danke.",
+          "en": "My weekend was very relaxing, thanks."
+        },
+        {
+          "role": "partner",
+          "de": "Das klingt gut. Und wie geht es deinem Hund?",
+          "en": "That sounds good. And how is your dog?"
+        },
+        {
+          "role": "you",
+          "cue": "Say your dog is fine and loves the park.",
+          "de": "Meinem Hund geht es gut. Er liebt den Park.",
+          "en": "My dog is fine. He loves the park."
+        },
+        {
+          "role": "partner",
+          "de": "Wie heißt er noch mal?",
+          "en": "What's his name again?"
+        },
+        {
+          "role": "you",
+          "cue": "Tell her his name and that he is very friendly.",
+          "de": "Er heißt Max und er ist sehr freundlich.",
+          "en": "His name is Max and he is very friendly."
+        },
+        {
+          "role": "partner",
+          "de": "Schön! Dann sehen wir uns vielleicht im Park.",
+          "en": "Nice! Then maybe we'll see each other in the park."
+        },
+        {
+          "role": "you",
+          "cue": "Say goodbye and wish her a nice day.",
+          "de": "Bis später, schönen Tag noch!",
+          "en": "See you later, have a nice day!"
+        }
+      ]
+    },
+    {
+      "id": "d-nachbarn-02",
+      "title": "Im Park mit Hund",
+      "goal": "Small Talk über Hund, Wetter und den Spaziergang im Park.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Ist das Ihr Hund? Er ist ja süß!",
+          "en": "Is that your dog? He's so cute!"
+        },
+        {
+          "role": "you",
+          "cue": "Say yes, his name is Max and he is still young.",
+          "de": "Ja, das ist mein Hund. Er heißt Max und er ist noch jung.",
+          "en": "Yes, that's my dog. His name is Max and he is still young."
+        },
+        {
+          "role": "partner",
+          "de": "Wie alt ist er?",
+          "en": "How old is he?"
+        },
+        {
+          "role": "you",
+          "cue": "Say he is three years old and loves to play.",
+          "de": "Er ist drei Jahre alt und er spielt sehr gern.",
+          "en": "He is three years old and he really likes to play."
+        },
+        {
+          "role": "partner",
+          "de": "Darf ich ihn streicheln?",
+          "en": "May I pet him?"
+        },
+        {
+          "role": "you",
+          "cue": "Say yes, but ask her to go slowly.",
+          "de": "Ja, gern. Aber bitte langsam, er ist manchmal schüchtern.",
+          "en": "Yes, gladly. But please go slowly, he is sometimes shy."
+        },
+        {
+          "role": "partner",
+          "de": "Alles klar. Das Wetter ist heute wirklich schön.",
+          "en": "All right. The weather is really nice today."
+        },
+        {
+          "role": "you",
+          "cue": "Agree and say you often go to the park in the morning.",
+          "de": "Stimmt, ich gehe morgens oft mit ihm in den Park.",
+          "en": "True, I often go to the park with him in the morning."
+        }
+      ]
+    },
+    {
+      "id": "d-nachbarn-03",
+      "title": "Im Hof",
+      "goal": "Hilf mit dem Paket, sprich über den Garten und lade auf einen Kaffee ein.",
+      "turns": [
+        {
+          "role": "partner",
+          "de": "Hallo! Kannst du kurz auf mein Paket aufpassen?",
+          "en": "Hi! Can you watch my parcel for a moment?"
+        },
+        {
+          "role": "you",
+          "cue": "Say of course, you can take the parcel for her.",
+          "de": "Klar, ich kann das Paket für dich annehmen.",
+          "en": "Sure, I can take the parcel for you."
+        },
+        {
+          "role": "partner",
+          "de": "Danke, das ist wirklich nett von dir!",
+          "en": "Thanks, that's really kind of you!"
+        },
+        {
+          "role": "you",
+          "cue": "Say no problem and ask about her garden.",
+          "de": "Kein Problem! Dein Garten sieht übrigens richtig schön aus.",
+          "en": "No problem! By the way, your garden looks really nice."
+        },
+        {
+          "role": "partner",
+          "de": "Oh danke! Hast du einen Tipp für meine Balkonpflanze?",
+          "en": "Oh thanks! Do you have a tip for my balcony plant?"
+        },
+        {
+          "role": "you",
+          "cue": "Say you can show her on the weekend and ask if she wants coffee.",
+          "de": "Gern, ich zeige es dir am Wochenende. Möchtest du mal auf einen Kaffee vorbeikommen?",
+          "en": "Gladly, I'll show you on the weekend. Would you like to come over for a coffee sometime?"
+        },
+        {
+          "role": "partner",
+          "de": "Sehr gern! Aber der Nachbar oben ist abends manchmal ziemlich laut.",
+          "en": "Gladly! But the neighbour upstairs is sometimes quite loud in the evening."
+        },
+        {
+          "role": "you",
+          "cue": "Agree and remind her about quiet hours from ten.",
+          "de": "Stimmt. In der Hausordnung steht, ab zehn Uhr ist Ruhe.",
+          "en": "True. The house rules say quiet from ten o'clock."
+        }
+      ]
+    }
+  ]
+}

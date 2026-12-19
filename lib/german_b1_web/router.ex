@@ -17,8 +17,10 @@ defmodule GermanB1Web.Router do
     live "/lernen", StudyLive, :study
     live "/hoeren", StudyLive, :listen
     live "/sprechen", StudyLive, :speak
-    live "/grammatik", GrammarLive, :index
-    live "/grammatik/:id", GrammarLive, :show
+    live "/szenarien", ScenarioLive, :index
+    live "/szenarien/:slug", ScenarioLive, :show
+    live "/dialoge", DialogueLive, :index
+    live "/dialoge/:id", DialogueLive, :show
     live "/karten", CardsLive, :cards
     live "/fortschritt", ProgressLive, :progress
     live "/coach", CoachLive, :coach

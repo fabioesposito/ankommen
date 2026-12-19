@@ -3,7 +3,7 @@ defmodule GermanB1Web.StudyLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias GermanB1.{Repo, Study}
+  alias GermanB1.{Repo, Seed, Study}
   alias GermanB1.Study.{Card, CardState, Review}
 
   defp seed_card(id, attrs) do
@@ -13,6 +13,7 @@ defmodule GermanB1Web.StudyLiveTest do
         "week" => 1,
         "track" => "arbeit",
         "kind" => "produce",
+        "scenario" => "nachbarn",
         "prompt" => "Prompt #{id}",
         "answer" => "Answer #{id}",
         "example" => "Example #{id}",
@@ -366,6 +367,10 @@ defmodule GermanB1Web.StudyLiveTest do
       assert html =~ "diff-ins"
       assert Repo.aggregate(Review, :count, :id) == 0
 
+      html = render_click(view, "handle_key", %{"key" => "3"})
+      assert Repo.aggregate(Review, :count, :id) == 0
+      assert html =~ "Nochmal"
+
       html = render_click(view, "rate", %{"rating" => "1"})
       assert [%Review{rating: 1, prev_state: :new}] = Repo.all(Review)
       assert html =~ "Höre und schreibe den Satz."
@@ -483,10 +488,7 @@ defmodule GermanB1Web.StudyLiveTest do
       assert Repo.aggregate(Review, :count, :id) == 0
     end
 
-    test "main and filtered sessions include speak only when configured, and grammar filter works",
-         %{
-           conn: conn
-         } do
+    test "main session includes speak only when configured", %{conn: conn} do
       System.delete_env("DEEPSEEK_API_KEY")
       Study.get_settings(Date.utc_today())
 
@@ -503,39 +505,145 @@ defmodule GermanB1Web.StudyLiveTest do
             "answer" => "die Frist",
             "track" => "wortschatz",
             "item_key" => "v0001"
-          }),
-          seed_card("g-perfekt-01", %{
-            "prompt" => "Perfekt Übung",
-            "grammar_topic" => "perfekt",
-            "track" => "sprache"
           })
         ])
 
       {:ok, _view, html} = live(conn, ~p"/lernen")
       refute html =~ "Speak card prompt"
-      assert html =~ "Noch 2 Karten"
-
-      {:ok, _view, html} = live(conn, ~p"/lernen?grammatik=perfekt")
-      assert html =~ "Perfekt Übung"
-      refute html =~ "die Frist"
-      assert html =~ "Grammatik"
-
-      {:ok, _view, html} = live(conn, ~p"/lernen?grammatik=unbekannt")
-      assert html =~ "Runde beendet"
-      refute html =~ "Perfekt Übung"
+      assert html =~ "Noch 1 Karten"
 
       System.put_env("DEEPSEEK_API_KEY", "sk-test")
       {:ok, _view, html} = live(conn, ~p"/lernen")
-      assert html =~ "Noch 3 Karten"
+      assert html =~ "Noch 2 Karten"
     end
 
-    test "layout navigation includes Hören, Sprechen and Grammatik", %{conn: conn} do
+    test "layout navigation includes Hören and Sprechen but no Grammatik", %{conn: conn} do
       Study.get_settings(Date.utc_today())
       {:ok, _view, html} = live(conn, ~p"/")
 
       assert html =~ ~s(href="/hoeren")
       assert html =~ ~s(href="/sprechen")
-      assert html =~ ~s(href="/grammatik")
+      refute html =~ ~s(href="/grammatik")
+    end
+  end
+
+  describe "scenario filters and understand cards" do
+    test "filters study queue by scenario and item_type and excludes custom cards in scenario sessions",
+         %{conn: conn} do
+      Study.get_settings(Date.utc_today())
+      Study.update_settings(%{"new_per_day" => "50"})
+
+      nachbarn_phrase =
+        Seed.expand_phrase_item(
+          %{
+            "id" => "p-nachbarn-01",
+            "prompt" => "Ask how the weekend was.",
+            "english" => "How was the weekend?",
+            "answer" => "Wie war das Wochenende?",
+            "explanation" => "Frage"
+          },
+          "nachbarn",
+          1
+        )
+
+      nachbarn_word =
+        Seed.expand_word_item(
+          %{
+            "id" => "w-nachbarn-01",
+            "type" => "noun",
+            "term" => "die Nachbarschaft",
+            "prompt" => "the neighborhood",
+            "example" => "Die Nachbarschaft ist freundlich.",
+            "explanation" => "die Nachbarschaft, -en"
+          },
+          "nachbarn",
+          1
+        )
+
+      alltag_word =
+        Seed.expand_word_item(
+          %{
+            "id" => "w-alltag-01",
+            "type" => "noun",
+            "term" => "das Hotel",
+            "prompt" => "the hotel",
+            "example" => "Das Hotel ist zentral.",
+            "explanation" => "das Hotel, -s"
+          },
+          "alltag",
+          2
+        )
+
+      {:ok, _} = Study.import_seed(nachbarn_phrase ++ nachbarn_word ++ alltag_word)
+
+      {:ok, _} =
+        Study.create_card(%{
+          "prompt" => "Custom phrase",
+          "answer" => "eigene",
+          "track" => "alltag"
+        })
+
+      {:ok, _view, html} = live(conn, ~p"/lernen")
+      assert html =~ "Noch 8 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?scenario=nachbarn")
+      assert html =~ "Szenario: Nachbarn &amp; Hund"
+      assert html =~ "Noch 5 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?scenario=nachbarn&item_type=phrase")
+      assert html =~ "Noch 3 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?item_type=vocab")
+      assert html =~ "Noch 4 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/hoeren?scenario=nachbarn")
+      assert html =~ "Noch 2 Karten"
+
+      {:ok, _view, html} = live(conn, ~p"/lernen?scenario=unbekannt")
+      assert html =~ "Runde beendet"
+    end
+
+    test "understand card plays German audio, hides English answer until reveal and records one review",
+         %{conn: conn} do
+      Study.get_settings(Date.utc_today())
+
+      understand =
+        %{
+          "id" => "p-nachbarn-01-understand",
+          "week" => 1,
+          "track" => "wortschatz",
+          "kind" => "understand",
+          "prompt" => "Höre zu und verstehe: Was bedeutet das?",
+          "answer" => "How was the weekend?",
+          "example" => "Wie war das Wochenende?",
+          "explanation" => "Frage",
+          "item_key" => "p-nachbarn-01",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase"
+        }
+
+      {:ok, _} = Study.import_seed([understand])
+
+      {:ok, view, html} = live(conn, ~p"/lernen?scenario=nachbarn&item_type=phrase")
+
+      assert html =~ "Höre zu und verstehe: Was bedeutet das?"
+      assert html =~ "Verstehen"
+      assert html =~ ~s(phx-hook="AutoplaySpeech")
+      assert html =~ ~s(data-autoplay="Wie war das Wochenende?")
+      assert html =~ ~s(data-speak="Wie war das Wochenende?")
+      assert html =~ "Abspielen"
+      assert html =~ "Antwort zeigen"
+      refute html =~ "How was the weekend?"
+
+      html = render_click(view, "reveal")
+      assert html =~ "How was the weekend?"
+      assert html =~ "Wie war das Wochenende?"
+      assert html =~ "Nochmal hören"
+      assert html =~ "Nochmal"
+      assert html =~ "Gut"
+
+      render_click(view, "rate", %{"rating" => "3"})
+      assert [%Review{rating: 3, prev_state: :new}] = Repo.all(Review)
     end
   end
 end

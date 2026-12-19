@@ -1,7 +1,7 @@
 defmodule GermanB1.StudyTest do
   use GermanB1.DataCase, async: false
 
-  alias GermanB1.Study
+  alias GermanB1.{Seed, Study}
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
   defp seed_card(id, attrs \\ %{}) do
@@ -11,6 +11,7 @@ defmodule GermanB1.StudyTest do
         "week" => 1,
         "track" => "arbeit",
         "kind" => "produce",
+        "scenario" => "nachbarn",
         "prompt" => "Prompt #{id}",
         "answer" => "Answer #{id}",
         "example" => "Example #{id}",
@@ -107,16 +108,86 @@ defmodule GermanB1.StudyTest do
       assert custom_after.source == :user
     end
 
-    test "persists item_key and grammar_topic on seed cards" do
+    test "persists item_key, scenario and item_type on seed cards" do
       assert {:ok, %{inserted: 1}} =
                Study.import_seed([
-                 seed_card("v0001-produce", %{"item_key" => "v0001", "grammar_topic" => "perfekt"})
+                 seed_card("p-nachbarn-01-produce", %{
+                   "item_key" => "p-nachbarn-01",
+                   "scenario" => "nachbarn",
+                   "item_type" => "phrase",
+                   "week" => 1
+                 })
                ])
 
-      card = Repo.get_by!(Card, external_id: "v0001-produce")
-      assert card.item_key == "v0001"
-      assert card.grammar_topic == "perfekt"
+      card = Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")
+      assert card.item_key == "p-nachbarn-01"
+      assert card.scenario == :nachbarn
+      assert card.item_type == :phrase
     end
+  end
+
+  test "replace_seed/1 imports new cards and deletes stale seed cards with states/reviews, keeping custom cards" do
+    {:ok, _} =
+      Study.import_seed([
+        seed_card("w01-arbeit-01", %{"scenario" => "nachbarn"}),
+        seed_card("w01-arbeit-02", %{"scenario" => "nachbarn"})
+      ])
+
+    old = Repo.get_by!(Card, external_id: "w01-arbeit-01")
+    old_state = Repo.get_by!(CardState, card_id: old.id)
+
+    Repo.insert!(%Review{
+      card_id: old.id,
+      rating: 3,
+      prev_state: :new,
+      new_state: :learning,
+      reviewed_at: ~U[2026-12-19 09:00:00Z],
+      interval_after: 0
+    })
+
+    Repo.update!(Ecto.Changeset.change(old_state, state: :learning))
+
+    {:ok, custom} =
+      Study.create_card(%{"prompt" => "Eigene Karte", "answer" => "own", "track" => "alltag"})
+
+    custom_state = Repo.get_by!(CardState, card_id: custom.id)
+
+    Repo.insert!(%Review{
+      card_id: custom.id,
+      rating: 3,
+      prev_state: :new,
+      new_state: :learning,
+      reviewed_at: ~U[2026-12-19 09:05:00Z],
+      interval_after: 0
+    })
+
+    Repo.update!(Ecto.Changeset.change(custom_state, state: :learning))
+
+    new_cards = [
+      seed_card("p-nachbarn-01-produce", %{
+        "scenario" => "nachbarn",
+        "item_type" => "phrase",
+        "item_key" => "p-nachbarn-01"
+      })
+    ]
+
+    assert {:ok, %{inserted: 1, updated: 0, total: 1, removed: 2}} =
+             Study.replace_seed(new_cards)
+
+    refute Repo.get_by(Card, external_id: "w01-arbeit-01")
+    refute Repo.get_by(Card, external_id: "w01-arbeit-02")
+    assert Repo.get_by!(Card, external_id: "p-nachbarn-01-produce")
+    assert Repo.aggregate(CardState, :count, :id) == 2
+    assert Repo.aggregate(Review, :count, :id) == 1
+
+    custom_after = Repo.get!(Card, custom.id)
+    assert custom_after.source == :user
+    assert Repo.get_by!(CardState, card_id: custom.id).state == :learning
+    assert [%Review{card_id: card_id}] = Repo.all(Review)
+    assert card_id == custom.id
+
+    assert {:ok, %{inserted: 0, updated: 1, total: 1, removed: 0}} =
+             Study.replace_seed(new_cards)
   end
 
   describe "create_card/1" do
@@ -254,40 +325,59 @@ defmodule GermanB1.StudyTest do
       assert length(Study.list_cards(%{"state" => "new"}).cards) == 3
     end
 
-    test "filters by kind and grammar topic and reports grammar progress" do
+    test "filters by kind and keeps scenario/item_type on cards" do
       cards = [
-        seed_card("v0001-produce", %{"track" => "wortschatz", "item_key" => "v0001"}),
-        seed_card("v0001-listen", %{
+        seed_card("p-nachbarn-01-produce", %{
           "track" => "wortschatz",
-          "item_key" => "v0001",
+          "item_key" => "p-nachbarn-01",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase",
+          "prompt" => "Phrase prompt"
+        }),
+        seed_card("p-nachbarn-01-listen", %{
+          "track" => "wortschatz",
+          "item_key" => "p-nachbarn-01",
+          "scenario" => "nachbarn",
+          "item_type" => "phrase",
           "kind" => "listen",
           "prompt" => "Höre und schreibe den Satz."
-        }),
-        seed_card("g-perfekt-01", %{
-          "track" => "sprache",
-          "prompt" => "Perfekt 1",
-          "grammar_topic" => "perfekt"
-        }),
-        seed_card("g-perfekt-02", %{
-          "track" => "sprache",
-          "prompt" => "Perfekt 2",
-          "grammar_topic" => "perfekt"
         })
       ]
 
       {:ok, _} = Study.import_seed(cards)
 
       assert Enum.map(Study.list_cards(%{"kind" => "listen"}).cards, & &1.external_id) == [
-               "v0001-listen"
+               "p-nachbarn-01-listen"
              ]
 
-      assert length(Study.list_cards(%{"grammar_topic" => "perfekt"}).cards) == 2
-      assert length(Study.list_cards(%{"kind" => "all", "grammar_topic" => "all"}).cards) == 8
+      assert length(Study.list_cards(%{"kind" => "all"}).cards) == 6
+      card = Study.list_cards(%{"q" => "Phrase prompt"}).cards |> hd()
+      assert card.scenario == :nachbarn
+      assert card.item_type == :phrase
+    end
 
-      [first | _] = Study.list_cards(%{"grammar_topic" => "perfekt"}).cards
-      {:ok, _} = Study.review_card(first.id, :good, ~U[2026-12-19 10:00:00Z])
+    test "filters by scenario and item_type" do
+      {:ok, _} =
+        Study.import_seed([
+          seed_card("p-nachbarn-01-produce", %{
+            "scenario" => "nachbarn",
+            "item_type" => "phrase",
+            "item_key" => "p-nachbarn-01"
+          }),
+          seed_card("w-alltag-01-produce", %{
+            "scenario" => "alltag",
+            "item_type" => "vocab",
+            "item_key" => "w-alltag-01"
+          })
+        ])
 
-      assert Study.grammar_progress() == %{"perfekt" => %{seen: 1, total: 2}}
+      assert [%{external_id: "p-nachbarn-01-produce"}] =
+               Study.list_cards(%{"scenario" => "nachbarn", "q" => "Prompt p-nachbarn"}).cards
+
+      assert [%{external_id: "w-alltag-01-produce"}] =
+               Study.list_cards(%{"item_type" => "vocab", "q" => "Prompt w-alltag"}).cards
+
+      assert Study.list_cards(%{"scenario" => "arbeit", "q" => "Prompt w-alltag"}).cards == []
     end
 
     test "paginates 50 per page and clamps page numbers" do
@@ -317,6 +407,88 @@ defmodule GermanB1.StudyTest do
       clamped = Study.list_cards(%{"page" => "99"})
       assert clamped.page == 3
       assert length(clamped.cards) == 20
+    end
+  end
+
+  describe "scenario_progress/0" do
+    test "computes phrase and word progress with active skill maturity and dormant speak handling" do
+      previous = System.get_env("DEEPSEEK_API_KEY")
+
+      on_exit(fn ->
+        if previous,
+          do: System.put_env("DEEPSEEK_API_KEY", previous),
+          else: System.delete_env("DEEPSEEK_API_KEY")
+      end)
+
+      System.put_env("DEEPSEEK_API_KEY", "sk-test")
+      Study.get_settings(~D[2026-12-19])
+
+      cards =
+        Seed.expand_phrase_item(
+          %{
+            "id" => "p-nachbarn-01",
+            "prompt" => "Ask about the weekend.",
+            "english" => "How was the weekend?",
+            "answer" => "Wie war das Wochenende?",
+            "explanation" => "Frage"
+          },
+          "nachbarn",
+          1
+        ) ++
+          Seed.expand_word_item(
+            %{
+              "id" => "w-nachbarn-01",
+              "type" => "noun",
+              "term" => "die Nachbarschaft",
+              "prompt" => "the neighborhood",
+              "example" => "Die Nachbarschaft ist freundlich.",
+              "explanation" => "die Nachbarschaft, -en"
+            },
+            "nachbarn",
+            1
+          )
+
+      {:ok, _} = Study.import_seed(cards)
+
+      for id <- ["p-nachbarn-01-produce", "p-nachbarn-01-understand", "p-nachbarn-01-listen"] do
+        card = Repo.get_by!(Card, external_id: id)
+        state = Repo.get_by!(CardState, card_id: card.id)
+        Repo.update!(Ecto.Changeset.change(state, state: :review, interval_days: 25))
+      end
+
+      speak_card = Repo.get_by!(Card, external_id: "p-nachbarn-01-speak")
+      speak_state = Repo.get_by!(CardState, card_id: speak_card.id)
+      Repo.update!(Ecto.Changeset.change(speak_state, state: :learning, interval_days: 0))
+
+      word_card = Repo.get_by!(Card, external_id: "w-nachbarn-01-produce")
+      word_state = Repo.get_by!(CardState, card_id: word_card.id)
+      Repo.update!(Ecto.Changeset.change(word_state, state: :learning, interval_days: 0))
+
+      progress = Study.scenario_progress()
+      assert Enum.sort(Map.keys(progress)) == [:alltag, :arbeit, :behoerde, :nachbarn]
+
+      nachbarn = progress[:nachbarn]
+      assert nachbarn.phrase_total == 1
+      assert nachbarn.phrase_seen == 1
+      assert nachbarn.phrase_mature == 0
+      assert nachbarn.word_total == 1
+      assert nachbarn.word_seen == 1
+      assert nachbarn.word_mature == 0
+
+      assert Enum.map(nachbarn.skills, &{&1.kind, &1.seen, &1.mature, &1.total}) == [
+               {:produce, 1, 1, 1},
+               {:speak, 1, 0, 1},
+               {:understand, 1, 1, 1},
+               {:listen, 1, 1, 1}
+             ]
+
+      System.delete_env("DEEPSEEK_API_KEY")
+      dormant = Study.scenario_progress()[:nachbarn]
+
+      assert Enum.find(dormant.skills, &(&1.kind == :speak)).total == 0
+      assert dormant.phrase_mature == 1
+
+      assert Study.scenario_progress()[:arbeit].phrase_total == 0
     end
   end
 end
