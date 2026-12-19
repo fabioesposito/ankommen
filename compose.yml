@@ -1,0 +1,31 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: b1-kompass:latest
+    init: true
+    ports:
+      - "127.0.0.1:${HOST_PORT:-4000}:4000"
+    environment:
+      PHX_SERVER: "true"
+      PHX_HOST: localhost
+      PORT: "4000"
+      DATABASE_PATH: /app/data/german_b1_prod.db
+      POOL_SIZE: "1"
+      # Local-only default; set SECRET_KEY_BASE in .env if you change the binding/exposure.
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:-local-b1-kompass-docker-secret-key-base-change-me-0123456789abcdef}
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
+    volumes:
+      - b1_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:4000/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+volumes:
+  b1_data:
