@@ -28,11 +28,11 @@ To use a different port: `PORT=4001 ./run.sh`.
 A production-style image is included. It builds the Elixir release, installs `ffmpeg` for Coach/Dialog voice input, runs migrations and seeds on start, and keeps SQLite in the named volume `b1_data`.
 
 ```bash
-cp .env.example .env   # optional: add DEEPSEEK_API_KEY for Coach/Dialog voice
+cp .env.example .env   # add SECRET_KEY_BASE; optional: add DEEPSEEK_API_KEY for Coach/Dialog voice
 docker compose up --build -d
 ```
 
-Open <http://localhost:4000>. The port is bound to `127.0.0.1` only. Compose reads `.env` automatically for `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `SECRET_KEY_BASE` and `HOST_PORT` (host port, default 4000).
+Open <http://localhost:4000> or, from another device on your home network, <http://<server-lan-ip>:4000>. Compose binds all interfaces by default (`HOST_IP=0.0.0.0`); set `HOST_IP=127.0.0.1` in `.env` to restrict access to the server machine only. Compose reads `.env` automatically for `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `SECRET_KEY_BASE`, `HOST_IP` and `HOST_PORT` (host port, default 4000). Set your own `SECRET_KEY_BASE` (`mix phx.gen.secret`) before exposing the app on a LAN. LAN access is plain HTTP; anyone on the network can use the app without a password, so keep it to a trusted home network and do not expose it to the internet. Browser microphone features need HTTPS (localhost or a TLS reverse proxy); learning, TTS, typed Dialoge and Coach text work over plain HTTP.
 
 ```bash
 docker compose logs -f app   # logs
@@ -53,9 +53,20 @@ Makefile shortcuts:
 
 Notes:
 
-- `SECRET_KEY_BASE` falls back to a local-only fixed default in `compose.yml`; set your own (`mix phx.gen.secret`) if you ever expose the app beyond localhost.
+- `SECRET_KEY_BASE` falls back to a local-only fixed default in `compose.yml`; set your own (`mix phx.gen.secret`) for LAN or any exposure beyond localhost.
 - `ffmpeg` is installed in the image, so Coach and dialogue microphone input works in Docker without host setup.
 - To back up, stop the container first (`docker compose stop app`), then copy `/app/data/german_b1_prod.db` out of the container (`docker compose cp app:/app/data/german_b1_prod.db ./backup.db`), then `docker compose start app`.
+
+## Profiles
+
+On first visit (and whenever you open `/profil`), the app asks **Wer lernt?**.
+Create a profile with just a name — no password. The chosen profile is
+remembered per browser for a year; the sidebar shows the current profile name
+and links to `/profil` to switch or rename. Each profile has its own progress,
+card schedule, review history, settings, streak and custom cards; the seed deck
+is shared. If an existing single-user database is migrated, its progress is
+assigned to a profile named `Mein Profil`, which you can rename on `/profil`.
+Anyone who can reach the app on the LAN can pick, create or rename any profile.
 
 ## Daily use
 
@@ -164,4 +175,4 @@ Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so 
 - Browser TTS is synthetic, not real human dialogue audio; voice quality depends on OS/browser. Listening to real speakers outside the app still matters.
 - Speaking is transcript-based practice/self-assessment, not pronunciation scoring. Without `DEEPSEEK_API_KEY`, microphones and speak cards are dormant while Dialoge work with typed answers.
 - The old formal-B1 exam deck and grammar pages are removed; there is no archive or restore toggle.
-- Single-user local app with no login; it binds to localhost. Do not expose it to a network.
+- Multiple passwordless profiles on a home LAN: anyone on the network can access all profiles. Do not expose it to the internet. Microphone features require HTTPS (localhost or a TLS proxy) as noted in Sprechen.

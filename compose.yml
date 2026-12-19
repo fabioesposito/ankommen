@@ -5,15 +5,17 @@ services:
       dockerfile: Dockerfile
     image: b1-kompass:latest
     init: true
+    # Binds all interfaces by default so the app is reachable on the home LAN.
+    # Set HOST_IP=127.0.0.1 in .env to restrict access to this machine only.
     ports:
-      - "127.0.0.1:${HOST_PORT:-4000}:4000"
+      - "${HOST_IP:-0.0.0.0}:${HOST_PORT:-4000}:4000"
     environment:
       PHX_SERVER: "true"
       PHX_HOST: localhost
       PORT: "4000"
       DATABASE_PATH: /app/data/german_b1_prod.db
       POOL_SIZE: "1"
-      # Local-only default; set SECRET_KEY_BASE in .env if you change the binding/exposure.
+      # Local default; set SECRET_KEY_BASE in .env for LAN / non-localhost exposure.
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:-local-b1-kompass-docker-secret-key-base-change-me-0123456789abcdef}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
