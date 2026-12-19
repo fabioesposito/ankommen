@@ -18,5 +18,6 @@ defmodule GermanB1Web.Router do
     live "/karten", CardsLive, :cards
     live "/fortschritt", ProgressLive, :progress
     live "/coach", CoachLive, :coach
+    post "/api/transcribe", TranscribeController, :create
   end
 end
