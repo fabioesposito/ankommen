@@ -1,0 +1,126 @@
+<Layouts.app flash={@flash} active={:today}>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Dein Plan</p>
+      <h1>Guten Tag.</h1>
+      <p class="lede">
+        Zwanzig Minuten am Tag für Behörde, Arbeit und Alltag.
+      </p>
+    </div>
+    <div class="day-badge" aria-label="Fortschritt im 90-Tage-Plan">
+      Tag {@dashboard.day} / 90
+    </div>
+  </header>
+
+  <section class="hero-card">
+    <div class="hero-copy">
+      <p class="eyebrow">Heute</p>
+      <h2>
+        {if ready?(@dashboard), do: "Für heute geschafft.", else: "Deine nächste Runde wartet."}
+      </h2>
+      <p class="hero-counts">
+        <span class="mono">{@dashboard.due_reviews} fällig</span>
+        <span class="dot" aria-hidden="true">·</span>
+        <span class="mono">{@dashboard.new_left} neue Karten</span>
+      </p>
+      <p :if={@dashboard.target_passed} class="target-note">
+        Zielzeitraum erreicht — weiter üben.
+      </p>
+    </div>
+    <div class="hero-actions">
+      <a :if={not ready?(@dashboard)} href="/lernen" class="btn btn-primary">
+        Lernen starten <span aria-hidden="true">→</span>
+      </a>
+      <span :if={ready?(@dashboard)} class="btn btn-disabled" aria-disabled="true">
+        Für heute geschafft
+      </span>
+    </div>
+  </section>
+
+  <section class="stat-grid" aria-label="Tagesübersicht">
+    <div class="stat-card">
+      <span class="stat-label">Streak</span>
+      <strong class="stat-value">{@dashboard.streak}</strong>
+      <span class="stat-meta">Tage in Folge</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Gelernt</span>
+      <strong class="stat-value">{@dashboard.seed_seen} / {@dashboard.seed_total}</strong>
+      <span class="stat-meta">Karten im Plan</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Reif</span>
+      <strong class="stat-value">{@dashboard.seed_mature}</strong>
+      <span class="stat-meta">Intervall ab 21 Tagen</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Heute wiederholt</span>
+      <strong class="stat-value">{@dashboard.reviews_today}</strong>
+      <span class="stat-meta">insgesamt {@dashboard.total_reviews}</span>
+    </div>
+  </section>
+
+  <div class="two-col">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Woche {@dashboard.current_week}</p>
+          <h2>{@dashboard.week_title}</h2>
+        </div>
+        <a href="/fortschritt" class="text-link">Fortschritt ansehen →</a>
+      </div>
+
+      <div class="track-list">
+        <div :for={track <- @dashboard.tracks} class="track-row">
+          <.track_badge track={track.track} />
+          <.progress_bar value={track.seen} total={track.total} label={track.label} />
+          <span class="mono track-count">{track.seen} / {track.total}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Ausblick</p>
+          <h2>Fällige Wiederholungen (7 Tage)</h2>
+        </div>
+      </div>
+
+      <div class="forecast">
+        <div :for={day <- @dashboard.forecast} class="forecast-day">
+          <span class="forecast-label">{day.label}</span>
+          <strong class="forecast-count">{day.count}</strong>
+          <span class="forecast-date">{Calendar.strftime(day.date, "%d.%m.")}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel settings-panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Dein Tempo</p>
+        <h2>Einstellungen</h2>
+      </div>
+      <p class="muted">
+        Ziel: <span class="mono">{format_date(@dashboard.settings.target_date)}</span>
+        · Start: <span class="mono">{format_date(@dashboard.settings.start_date)}</span>
+      </p>
+    </div>
+
+    <form id="settings-form" phx-submit="save_settings" class="settings-form">
+      <label for="new_per_day">Neue Karten pro Tag</label>
+      <input
+        id="new_per_day"
+        name="new_per_day"
+        type="number"
+        min="0"
+        max="10"
+        value={@dashboard.settings.new_per_day}
+      />
+      <button type="submit" class="btn btn-secondary">Speichern</button>
+      <span class="muted">0 pausiert nur neue Karten; Wiederholungen laufen weiter.</span>
+    </form>
+  </section>
+</Layouts.app>

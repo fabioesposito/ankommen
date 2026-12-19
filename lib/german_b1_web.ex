@@ -81,6 +81,7 @@ defmodule GermanB1Web do
       import Phoenix.HTML
       # Core UI components
       import GermanB1Web.CoreComponents
+      import GermanB1Web.StudyComponents
 
       # Common modules used in templates
       alias Phoenix.LiveView.JS

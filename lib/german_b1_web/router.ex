@@ -10,18 +10,9 @@ defmodule GermanB1Web.Router do
     plug :put_secure_browser_headers
   end
 
-  pipeline :api do
-    plug :accepts, ["json"]
-  end
-
   scope "/", GermanB1Web do
     pipe_through :browser
 
-    get "/", PageController, :home
+    live "/", TodayLive, :today
   end
-
-  # Other scopes may use custom stacks.
-  # scope "/api", GermanB1Web do
-  #   pipe_through :api
-  # end
 end
