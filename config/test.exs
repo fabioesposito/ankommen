@@ -33,3 +33,6 @@ config :phoenix_live_view,
 # Sort query params output of verified routes for robust url comparisons
 config :phoenix,
   sort_verified_routes_query_params: true
+
+# Mock DeepSeek HTTP calls in tests.
+config :german_b1, GermanB1.Coach, req_options: [plug: {Req.Test, GermanB1.Coach}]

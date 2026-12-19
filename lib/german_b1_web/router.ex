@@ -17,5 +17,6 @@ defmodule GermanB1Web.Router do
     live "/lernen", StudyLive, :study
     live "/karten", CardsLive, :cards
     live "/fortschritt", ProgressLive, :progress
+    live "/coach", CoachLive, :coach
   end
 end

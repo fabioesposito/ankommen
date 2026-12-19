@@ -1,0 +1,104 @@
+<Layouts.app flash={@flash} active={:coach}>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Coach</p>
+      <h1>Rollenspiel</h1>
+      <p class="lede">
+        Übe echte Gespräche für Behörde, Arbeit und Alltag — auf Deutsch, in deinem Tempo.
+      </p>
+    </div>
+    <div class="day-badge">Optional · KI</div>
+  </header>
+
+  <%= if not @configured do %>
+    <section class="setup-hint" id="coach-setup">
+      <h2>Coach ist nicht aktiviert</h2>
+      <p>
+        Der Rollenspiel-Coach nutzt DeepSeek und braucht einen API-Schlüssel.
+        Ohne Schlüssel funktioniert der Rest der App normal — Lernen, Karten und Fortschritt bleiben vollständig nutzbar.
+      </p>
+      <ol>
+        <li>Kopiere <code>.env.example</code> nach <code>.env</code>.</li>
+        <li>Trage <code>DEEPSEEK_API_KEY=…</code> ein (optional <code>DEEPSEEK_MODEL</code>).</li>
+        <li>Starte die App mit <code>./run.sh</code> neu.</li>
+      </ol>
+      <p class="muted">
+        Der Schlüssel bleibt auf dem Server und wird nie an den Browser gesendet.
+      </p>
+    </section>
+  <% else %>
+    <%= if is_nil(@active) do %>
+      <div class="scenario-grid">
+        <button
+          :for={scenario <- @scenarios}
+          type="button"
+          class="scenario-card"
+          phx-click="select_scenario"
+          phx-value-id={scenario.id}
+        >
+          <span class="eyebrow">Rollenspiel</span>
+          <h3>{scenario.title}</h3>
+          <p>{scenario.subtitle}</p>
+          <span class="scenario-goal">{scenario.goal}</span>
+        </button>
+      </div>
+    <% else %>
+      <section class="panel chat-panel">
+        <div class="chat-head">
+          <div>
+            <p class="eyebrow">{@active.title}</p>
+            <h2>{@active.subtitle}</h2>
+            <p class="chat-goal">{@active.goal}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-ghost btn-small"
+            phx-click="reset"
+            disabled={@loading}
+          >
+            Neu starten
+          </button>
+        </div>
+
+        <div class="chat" id="chat-log" aria-live="polite">
+          <div :for={message <- @messages} class={"msg msg-#{message.role}"}>
+            <span class="msg-role">{if message.role == "user", do: "Du", else: "Coach"}</span>
+            <%= if message.role == "assistant" do %>
+              <%= case split_correction(message.content) do %>
+                <% {reply, nil} -> %>
+                  <span>{reply}</span>
+                <% {reply, correction} -> %>
+                  <span>{reply}</span>
+                  <div class="correction">
+                    <strong>Korrektur:</strong>{correction}
+                  </div>
+              <% end %>
+            <% else %>
+              <span>{message.content}</span>
+            <% end %>
+          </div>
+          <p :if={@loading} class="typing">Coach antwortet …</p>
+        </div>
+
+        <p :if={@error} class="chat-error" role="alert">{@error}</p>
+
+        <form id="chat-form" phx-change="change_input" phx-submit="send" class="chat-form">
+          <label class="sr-only" for="chat-message">Deine Nachricht auf Deutsch</label>
+          <textarea
+            id="chat-message"
+            name="message"
+            placeholder="Schreib auf Deutsch …"
+            disabled={@loading}
+          >{@input}</textarea>
+          <button type="submit" class="btn btn-primary" disabled={@loading}>
+            Nachricht senden
+          </button>
+        </form>
+
+        <p class="chat-note">
+          KI-Übung: Korrekturen sind Lernhinweise, keine Prüfungsbewertung. Der Chat wird nicht gespeichert.
+        </p>
+      </section>
+    <% end %>
+  <% end %>
+</Layouts.app>
