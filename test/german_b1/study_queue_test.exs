@@ -1,7 +1,7 @@
 defmodule GermanB1.StudyQueueTest do
   use GermanB1.DataCase, async: false
 
-  alias GermanB1.{Repo, Study}
+  alias GermanB1.{Profiles, Repo, Study}
   import GermanB1.Fixtures
 
   alias GermanB1.Study.{Card, CardState, Review}
@@ -222,6 +222,22 @@ defmodule GermanB1.StudyQueueTest do
       assert updated.state.state == :learning
       assert updated.state.due_at == DateTime.add(@now, 60, :second)
       assert [%Review{rating: 1}] = Repo.all(Review)
+    end
+
+    test "returns the reviewing profile's state when another profile already rated the card",
+         %{profile: profile_a} do
+      {:ok, profile_b} = Profiles.create_profile(%{"name" => "Profil B"})
+      {:ok, _} = Study.import_seed([seed_card("w01-arbeit-01")])
+      card = card_by_external("w01-arbeit-01")
+
+      {:ok, _} = Study.review_card(profile_a.id, card.id, :good, @now)
+      {:ok, updated_b} = Study.review_card(profile_b.id, card.id, :easy, @now)
+
+      state_b = Repo.get_by!(CardState, card_id: card.id, profile_id: profile_b.id)
+      assert updated_b.state.profile_id == profile_b.id
+      assert updated_b.state.id == state_b.id
+      assert updated_b.state.state == :review
+      assert updated_b.state.interval_days == 4
     end
   end
 

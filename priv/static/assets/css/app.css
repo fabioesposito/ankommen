@@ -1567,6 +1567,20 @@ kbd {
   .profile-switch-hint {
     display: none;
   }
+
+  .main {
+    padding: 28px 22px 64px;
+  }
+
+  .two-col,
+  .cards-layout,
+  .progress-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .side-panel {
+    position: static;
+  }
 }
 
 /* PROFILES ------------------------------------------------------------------ */
@@ -1606,21 +1620,6 @@ kbd {
 
 .profile-create-form {
   margin-bottom: 12px;
-}
-
-  .main {
-    padding: 28px 22px 64px;
-  }
-
-  .two-col,
-  .cards-layout,
-  .progress-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .side-panel {
-    position: static;
-  }
 }
 
 @media (max-width: 760px) {

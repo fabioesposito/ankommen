@@ -604,9 +604,9 @@ defmodule GermanB1.Study do
       interval_after: next.interval_days
     }
 
-    with {:ok, _updated_state} <- state |> CardState.changeset(state_attrs) |> Repo.update(),
+    with {:ok, updated_state} <- state |> CardState.changeset(state_attrs) |> Repo.update(),
          {:ok, _review} <- Repo.insert(Review.changeset(%Review{}, review_attrs)) do
-      Repo.preload(card, :state, force: true)
+      %{card | state: updated_state}
     else
       {:error, changeset} -> Repo.rollback(changeset)
     end

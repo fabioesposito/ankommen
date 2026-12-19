@@ -39,6 +39,7 @@ defmodule GermanB1.Repo.Migrations.AddProfiles do
   end
 
   def down do
+    drop index(:settings, [:profile_id])
     drop index(:cards, [:profile_id])
     drop index(:reviews, [:profile_id, :reviewed_at])
     drop index(:card_states, [:profile_id, :state, :due_at])
