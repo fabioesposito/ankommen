@@ -1,0 +1,83 @@
+<Layouts.app flash={@flash} active={:study}>
+  <div class="study-page" id="study-page" phx-window-keydown="handle_key">
+    <div class="study-top">
+      <div>
+        <p class="eyebrow">Lernen</p>
+        <h1>Heute üben</h1>
+      </div>
+      <div class="study-meta">
+        <span :if={@current} class="mono">Noch {length(@queue)} Karten</span>
+        <span class="mono">{@reviews_today} heute wiederholt</span>
+        <a href="/" class="btn btn-ghost btn-small">Beenden</a>
+      </div>
+    </div>
+
+    <%= if @current do %>
+      <article class={"flashcard #{if @revealed, do: "is-revealed"}"}>
+        <div class="card-meta">
+          <.track_badge track={@current.card.track} />
+          <.kind_badge kind={@current.card.kind} />
+          <span class="mono muted">Woche {@current.card.week}</span>
+        </div>
+
+        <p class="card-prompt">{@current.card.prompt}</p>
+
+        <%= if @revealed do %>
+          <div class="card-divider"></div>
+          <p class="card-answer">{@current.card.answer}</p>
+          <p :if={@current.card.example} class="card-example">{@current.card.example}</p>
+          <p :if={@current.card.explanation} class="card-explanation">
+            {@current.card.explanation}
+          </p>
+
+          <div class="rating-grid">
+            <button
+              :for={rating <- [:again, :hard, :good, :easy]}
+              type="button"
+              class={"rating-btn rating-#{rating}"}
+              phx-click="rate"
+              phx-value-rating={rating_key(rating)}
+            >
+              <span class="rating-key">{rating_key(rating)}</span>
+              <span class="rating-label">{rating_label(rating)}</span>
+              <span class="rating-interval">{Map.get(@current.previews, rating)}</span>
+            </button>
+          </div>
+        <% else %>
+          <div class="card-divider"></div>
+          <button type="button" class="btn btn-primary" phx-click="reveal">
+            Antwort zeigen
+          </button>
+        <% end %>
+      </article>
+
+      <div class="shortcut-hints">
+        <span><kbd>Leertaste</kbd> / <kbd>Enter</kbd> Antwort zeigen</span>
+        <span><kbd>1</kbd>–<kbd>4</kbd> bewerten</span>
+      </div>
+    <% else %>
+      <section class="completion">
+        <div class="completion-mark" aria-hidden="true">✓</div>
+        <h2>Runde beendet.</h2>
+        <p class="muted">
+          Du hast {session_total(@session_counts)} Karten in dieser Sitzung wiederholt.
+          Dein Fortschritt ist gespeichert.
+        </p>
+
+        <div class="session-stats">
+          <div :for={rating <- [:again, :hard, :good, :easy]} class="session-stat">
+            <strong>{Map.get(@session_counts, rating)}</strong>
+            <span>{rating_label(rating)}</span>
+          </div>
+        </div>
+
+        <div class="completion-actions">
+          <a href="/" class="btn btn-ghost">Zur Übersicht</a>
+          <button type="button" class="btn btn-secondary" phx-click="restart">
+            Nochmal prüfen
+          </button>
+        </div>
+      </section>
+    <% end %>
+  </div>
+</Layouts.app>

@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w02-arbeit-01",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "Yesterday I finished the ticket.",
+    "answer": "Gestern habe ich das Ticket abgeschlossen.",
+    "example": "Gestern habe ich das Ticket abgeschlossen und heute teste ich es.",
+    "explanation": "Perfekt: haben + Partizip II; abschließen → abgeschlossen."
+  },
+  {
+    "id": "w02-arbeit-02",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "die Aufgabe",
+    "answer": "the task",
+    "example": "Diese Aufgabe ist noch offen.",
+    "explanation": "die Aufgabe, plural die Aufgaben; offen = open/unfinished."
+  },
+  {
+    "id": "w02-arbeit-03",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I've deployed the new version.",
+    "answer": "Ich habe die neue Version deployt.",
+    "example": "Ich habe die neue Version deployt. Bitte prüft sie im Staging.",
+    "explanation": "Perfekt with haben; in tech German many verbs use the English participle 'deployt', or 'ausgerollt'."
+  },
+  {
+    "id": "w02-arbeit-04",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I'm still working on it.",
+    "answer": "Ich arbeite noch daran.",
+    "example": "Das Ticket ist noch nicht fertig, ich arbeite noch daran.",
+    "explanation": "daran = on it; noch = still/yet."
+  },
+  {
+    "id": "w02-arbeit-05",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "cloze",
+    "prompt": "Gestern ___ wir das Review gemacht. (haben, Perfekt)",
+    "answer": "haben",
+    "example": "Gestern haben wir das Review gemacht.",
+    "explanation": "Perfekt plural: wir haben ... gemacht; the participle goes at the end."
+  },
+  {
+    "id": "w02-arbeit-06",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "erledigt",
+    "answer": "done / completed",
+    "example": "Das Ticket ist erledigt.",
+    "explanation": "erledigt = done; 'Ich habe das erledigt' = I've finished that."
+  },
+  {
+    "id": "w02-arbeit-07",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "The meeting was at 10 a.m.",
+    "answer": "Das Meeting war um 10 Uhr.",
+    "example": "Das Meeting war um 10 Uhr und hat eine Stunde gedauert.",
+    "explanation": "Präteritum of sein: war; um for clock time."
+  },
+  {
+    "id": "w02-arbeit-08",
+    "week": 2,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "der Blocker",
+    "answer": "the blocker (something stopping progress)",
+    "example": "Ich habe einen Blocker: Die API antwortet nicht.",
+    "explanation": "Workplace jargon; plural die Blocker."
+  },
+  {
+    "id": "w02-alltag-01",
+    "week": 2,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I was at the doctor yesterday.",
+    "answer": "Ich war gestern beim Arzt.",
+    "example": "Ich war gestern beim Arzt, weil ich Husten hatte.",
+    "explanation": "beim = bei dem (dative); war = Präteritum of sein."
+  },
+  {
+    "id": "w02-alltag-02",
+    "week": 2,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I have already registered my address.",
+    "answer": "Ich habe meine Adresse schon angemeldet.",
+    "example": "Ich habe meine Adresse schon angemeldet. Hier ist die Bestätigung.",
+    "explanation": "anmelden → angemeldet (separable verb, Perfekt with haben)."
+  },
+  {
+    "id": "w02-alltag-03",
+    "week": 2,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "das Bürgeramt",
+    "answer": "the citizens' registration office",
+    "example": "Das Bürgeramt ist heute geschlossen.",
+    "explanation": "das Bürgeramt, plural die Bürgerämter; where you register your address."
+  },
+  {
+    "id": "w02-alltag-04",
+    "week": 2,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I forgot my password.",
+    "answer": "Ich habe mein Passwort vergessen.",
+    "example": "Ich habe mein Passwort vergessen. Kannst du mir helfen?",
+    "explanation": "vergessen is irregular: er hat vergessen; Perfekt with haben."
+  },
+  {
+    "id": "w02-alltag-05",
+    "week": 2,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I went shopping this morning.",
+    "answer": "Ich habe heute Morgen eingekauft.",
+    "example": "Ich habe heute Morgen eingekauft und koche jetzt.",
+    "explanation": "einkaufen → eingekauft (separable); Perfekt with haben."
+  },
+  {
+    "id": "w02-alltag-06",
+    "week": 2,
+    "track": "alltag",
+    "kind": "cloze",
+    "prompt": "Wir ___ gestern im Kino einen Film gesehen. (haben, Perfekt)",
+    "answer": "haben",
+    "example": "Wir haben gestern im Kino einen Film gesehen.",
+    "explanation": "Perfekt: haben + gesehen (sehen → gesehen)."
+  },
+  {
+    "id": "w02-alltag-07",
+    "week": 2,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "der Feierabend",
+    "answer": "the end of the working day",
+    "example": "Um 17 Uhr habe ich endlich Feierabend.",
+    "explanation": "Feierabend = free time after work; 'Feierabend haben'."
+  },
+  {
+    "id": "w02-alltag-08",
+    "week": 2,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I haven't eaten anything yet.",
+    "answer": "Ich habe noch nichts gegessen.",
+    "example": "Ich habe noch nichts gegessen. Ich habe Hunger.",
+    "explanation": "Perfekt: haben + gegessen; 'noch nichts' = nothing yet."
+  },
+  {
+    "id": "w02-behoerde-01",
+    "week": 2,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I registered my address yesterday.",
+    "answer": "Ich habe mich gestern angemeldet.",
+    "example": "Ich habe mich gestern beim Bürgeramt angemeldet.",
+    "explanation": "sich anmelden = to register; Perfekt: ich habe mich angemeldet."
+  },
+  {
+    "id": "w02-behoerde-02",
+    "week": 2,
+    "track": "behoerde",
+    "kind": "recognize",
+    "prompt": "die Frist",
+    "answer": "the deadline",
+    "example": "Die Frist endet am 31. März.",
+    "explanation": "die Frist, plural die Fristen; eine Frist einhalten = to meet a deadline."
+  },
+  {
+    "id": "w02-behoerde-03",
+    "week": 2,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I submitted the application last week.",
+    "answer": "Ich habe den Antrag letzte Woche eingereicht.",
+    "example": "Ich habe den Antrag letzte Woche eingereicht.",
+    "explanation": "der Antrag = application; einreichen = to submit; Perfekt with haben."
+  },
+  {
+    "id": "w02-behoerde-04",
+    "week": 2,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "The letter arrived yesterday.",
+    "answer": "Der Brief ist gestern angekommen.",
+    "example": "Der Brief ist gestern angekommen. Hier ist er.",
+    "explanation": "kommen uses sein in Perfekt: ist angekommen (arrived)."
+  },
+  {
+    "id": "w02-behoerde-05",
+    "week": 2,
+    "track": "behoerde",
+    "kind": "recognize",
+    "prompt": "die Bestätigung",
+    "answer": "the confirmation",
+    "example": "Bitte bringen Sie die Bestätigung mit.",
+    "explanation": "die Bestätigung; bestätigen = to confirm."
+  },
+  {
+    "id": "w02-sprache-01",
+    "week": 2,
+    "track": "sprache",
+    "kind": "cloze",
+    "prompt": "Ich ___ gestern im Büro gewesen. (sein, Perfekt)",
+    "answer": "bin",
+    "example": "Ich bin gestern im Büro gewesen.",
+    "explanation": "sein uses sein in Perfekt: ich bin ... gewesen."
+  },
+  {
+    "id": "w02-sprache-02",
+    "week": 2,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "I have worked here for two years. (Perfekt)",
+    "answer": "Ich habe hier zwei Jahre gearbeitet.",
+    "example": "Ich habe hier zwei Jahre gearbeitet.",
+    "explanation": "Perfekt: haben + gearbeitet (regular participle ge-...-t)."
+  },
+  {
+    "id": "w02-sprache-03",
+    "week": 2,
+    "track": "sprache",
+    "kind": "recognize",
+    "prompt": "gestern",
+    "answer": "yesterday",
+    "example": "Gestern war ich krank.",
+    "explanation": "gestern = yesterday; contrasts with heute (today) and morgen (tomorrow)."
+  },
+  {
+    "id": "w02-sprache-04",
+    "week": 2,
+    "track": "sprache",
+    "kind": "cloze",
+    "prompt": "Er ___ das Ticket gestern abgeschlossen. (abschließen, Perfekt)",
+    "answer": "hat",
+    "example": "Er hat das Ticket gestern abgeschlossen.",
+    "explanation": "Third person singular Perfekt: er/sie/es hat ... abgeschlossen."
+  }
+]

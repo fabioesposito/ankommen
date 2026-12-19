@@ -1,0 +1,252 @@
+[
+  {
+    "id": "w10-arbeit-01",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I agree with the proposal, but I have a question about the timeline.",
+    "answer": "Ich bin mit dem Vorschlag einverstanden, aber ich habe eine Frage zum Zeitplan.",
+    "example": "Ich bin mit dem Vorschlag einverstanden, aber ich habe eine Frage zum Zeitplan.",
+    "explanation": "einverstanden sein mit + Dativ; eine Frage zu + Dativ (zum = zu dem)."
+  },
+  {
+    "id": "w10-arbeit-02",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I'm afraid I have to disagree there.",
+    "answer": "Da muss ich Ihnen leider widersprechen.",
+    "example": "Da muss ich Ihnen leider widersprechen.",
+    "explanation": "widersprechen + Dativ (Ihnen); leider = unfortunately; polite disagreement."
+  },
+  {
+    "id": "w10-arbeit-03",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "It depends on how much time we have.",
+    "answer": "Es hängt davon ab, wie viel Zeit wir haben.",
+    "example": "Es hängt davon ab, wie viel Zeit wir haben.",
+    "explanation": "abhängen von + Dativ; davon ab = on that; indirect question with the verb at the end (haben)."
+  },
+  {
+    "id": "w10-arbeit-04",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "We should talk about the risks.",
+    "answer": "Wir sollten über die Risiken sprechen.",
+    "example": "Wir sollten über die Risiken sprechen.",
+    "explanation": "sprechen über + Akkusativ (die Risiken)."
+  },
+  {
+    "id": "w10-arbeit-05",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "I'm calling because I can't access the server.",
+    "answer": "Ich rufe an, weil ich nicht auf den Server zugreifen kann.",
+    "example": "Ich rufe an, weil ich nicht auf den Server zugreifen kann.",
+    "explanation": "anrufen is separable (rufe ... an); zugreifen auf + Akkusativ; modal kann at the end."
+  },
+  {
+    "id": "w10-arbeit-06",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "sich kümmern um",
+    "answer": "to take care of",
+    "example": "Ich kümmere mich um das Problem.",
+    "explanation": "sich kümmern um + Akkusativ: ich kümmere mich um das Problem."
+  },
+  {
+    "id": "w10-arbeit-07",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "produce",
+    "prompt": "Could you please put me through to Ms. Müller? (phone, formal)",
+    "answer": "Könnten Sie mich bitte mit Frau Müller verbinden?",
+    "example": "Könnten Sie mich bitte mit Frau Müller verbinden?",
+    "explanation": "verbinden mit + Dativ; on the phone: mit Frau Müller verbinden."
+  },
+  {
+    "id": "w10-arbeit-08",
+    "week": 10,
+    "track": "arbeit",
+    "kind": "recognize",
+    "prompt": "der Einwand",
+    "answer": "the objection",
+    "example": "Das ist ein berechtigter Einwand.",
+    "explanation": "der Einwand, plural die Einwände; berechtigt = justified."
+  },
+  {
+    "id": "w10-alltag-01",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I'm calling about my appointment on Friday.",
+    "answer": "Ich rufe wegen meines Termins am Freitag an.",
+    "example": "Ich rufe wegen meines Termins am Freitag an.",
+    "explanation": "wegen + Genitiv (meines Termins); anrufen is separable."
+  },
+  {
+    "id": "w10-alltag-02",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "Could you repeat that? The connection is bad.",
+    "answer": "Könnten Sie das wiederholen? Die Verbindung ist schlecht.",
+    "example": "Könnten Sie das wiederholen? Die Verbindung ist schlecht.",
+    "explanation": "die Verbindung = connection; wiederholen = to repeat."
+  },
+  {
+    "id": "w10-alltag-03",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I would like to cancel my appointment.",
+    "answer": "Ich möchte meinen Termin absagen.",
+    "example": "Ich möchte meinen Termin absagen.",
+    "explanation": "absagen = to cancel; meinen Termin (accusative)."
+  },
+  {
+    "id": "w10-alltag-04",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I'm interested in the apartment.",
+    "answer": "Ich interessiere mich für die Wohnung.",
+    "example": "Ich interessiere mich für die Wohnung.",
+    "explanation": "sich interessieren für + Akkusativ."
+  },
+  {
+    "id": "w10-alltag-05",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "Could you tell me your name again? (formal, phone)",
+    "answer": "Könnten Sie mir bitte noch einmal Ihren Namen nennen?",
+    "example": "Könnten Sie mir bitte noch einmal Ihren Namen nennen?",
+    "explanation": "nennen = to give/state; Ihren Namen (accusative)."
+  },
+  {
+    "id": "w10-alltag-06",
+    "week": 10,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "auflegen",
+    "answer": "to hang up (phone)",
+    "example": "Bitte legen Sie nicht auf.",
+    "explanation": "auflegen is separable; 'Bitte legen Sie nicht auf' = Please don't hang up."
+  },
+  {
+    "id": "w10-alltag-07",
+    "week": 10,
+    "track": "alltag",
+    "kind": "produce",
+    "prompt": "I'm sorry, I dialled the wrong number.",
+    "answer": "Entschuldigung, ich habe mich verwählt.",
+    "example": "Entschuldigung, ich habe mich verwählt.",
+    "explanation": "sich verwählen = to dial the wrong number; Perfekt with haben."
+  },
+  {
+    "id": "w10-alltag-08",
+    "week": 10,
+    "track": "alltag",
+    "kind": "recognize",
+    "prompt": "die Störung",
+    "answer": "the fault / disruption",
+    "example": "Es gibt heute leider eine Störung im Netz.",
+    "explanation": "die Störung, plural die Störungen; im Netz = in the network."
+  },
+  {
+    "id": "w10-behoerde-01",
+    "week": 10,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I'm calling about the status of my application.",
+    "answer": "Ich rufe wegen des Status meines Antrags an.",
+    "example": "Ich rufe wegen des Status meines Antrags an.",
+    "explanation": "wegen + Genitiv (des Status, meines Antrags); anrufen is separable."
+  },
+  {
+    "id": "w10-behoerde-02",
+    "week": 10,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "Could you tell me which documents are still missing?",
+    "answer": "Könnten Sie mir sagen, welche Unterlagen noch fehlen?",
+    "example": "Könnten Sie mir sagen, welche Unterlagen noch fehlen?",
+    "explanation": "Indirect question: welche Unterlagen ... fehlen; verb at the end."
+  },
+  {
+    "id": "w10-behoerde-03",
+    "week": 10,
+    "track": "behoerde",
+    "kind": "produce",
+    "prompt": "I would like to make an appointment by phone.",
+    "answer": "Ich möchte telefonisch einen Termin vereinbaren.",
+    "example": "Ich möchte telefonisch einen Termin vereinbaren.",
+    "explanation": "telefonisch = by phone; einen Termin vereinbaren."
+  },
+  {
+    "id": "w10-behoerde-04",
+    "week": 10,
+    "track": "behoerde",
+    "kind": "recognize",
+    "prompt": "die Sachbearbeiterin",
+    "answer": "the caseworker (female)",
+    "example": "Die Sachbearbeiterin ist heute nicht im Büro.",
+    "explanation": "die Sachbearbeiterin; male: der Sachbearbeiter; the person in charge of your case."
+  },
+  {
+    "id": "w10-behoerde-05",
+    "week": 10,
+    "track": "behoerde",
+    "kind": "cloze",
+    "prompt": "Ich warte ___ eine Antwort der Behörde. (warten auf + Akkusativ)",
+    "answer": "auf",
+    "example": "Ich warte auf eine Antwort der Behörde.",
+    "explanation": "warten auf + Akkusativ; 'eine Antwort' is accusative feminine."
+  },
+  {
+    "id": "w10-sprache-01",
+    "week": 10,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "I'm waiting for the train. (verb + preposition)",
+    "answer": "Ich warte auf den Zug.",
+    "example": "Ich warte auf den Zug.",
+    "explanation": "warten auf + Akkusativ (den Zug)."
+  },
+  {
+    "id": "w10-sprache-02",
+    "week": 10,
+    "track": "sprache",
+    "kind": "cloze",
+    "prompt": "Ich freue mich ___ deinen Besuch. (sich freuen + Präposition)",
+    "answer": "auf",
+    "example": "Ich freue mich auf deinen Besuch.",
+    "explanation": "sich freuen auf + Akkusativ = to look forward to; sich freuen über + Akkusativ = to be happy about something present."
+  },
+  {
+    "id": "w10-sprache-03",
+    "week": 10,
+    "track": "sprache",
+    "kind": "recognize",
+    "prompt": "widersprechen",
+    "answer": "to contradict / disagree with (takes dative)",
+    "example": "Ich widerspreche dir nur ungern.",
+    "explanation": "widersprechen + Dativ: ich widerspreche dir/Ihnen."
+  },
+  {
+    "id": "w10-sprache-04",
+    "week": 10,
+    "track": "sprache",
+    "kind": "produce",
+    "prompt": "It depends on the weather. (abhängen von)",
+    "answer": "Es hängt vom Wetter ab.",
+    "example": "Es hängt vom Wetter ab.",
+    "explanation": "abhängen von + Dativ; von dem = vom; separable: hängt ... ab."
+  }
+]

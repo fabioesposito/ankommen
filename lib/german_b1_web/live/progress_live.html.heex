@@ -1,0 +1,157 @@
+<Layouts.app flash={@flash} active={:progress}>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Fortschritt</p>
+      <h1>Dein Weg</h1>
+      <p class="lede">
+        Plan-Fortschritt statt Prüfungsversprechen: Gelerntes, fällige Wiederholungen
+        und deine tägliche Routine auf einen Blick.
+      </p>
+    </div>
+    <div class="day-badge">Tag {@dashboard.day} / 90</div>
+  </header>
+
+  <p :if={@dashboard.target_passed} class="target-note">
+    Zielzeitraum erreicht — weiter üben. Dein Fortschritt bleibt erhalten.
+  </p>
+
+  <section class="stat-grid" aria-label="Fortschritt">
+    <div class="stat-card">
+      <span class="stat-label">Streak</span>
+      <strong class="stat-value">{@dashboard.streak}</strong>
+      <span class="stat-meta">Tage in Folge</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Karten gesehen</span>
+      <strong class="stat-value">{@dashboard.seed_seen} / {@dashboard.seed_total}</strong>
+      <span class="stat-meta">Karten im Plan</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Reif</span>
+      <strong class="stat-value">{@dashboard.seed_mature}</strong>
+      <span class="stat-meta">Intervall ab 21 Tagen</span>
+    </div>
+    <div class="stat-card">
+      <span class="stat-label">Heute wiederholt</span>
+      <strong class="stat-value">{@dashboard.reviews_today}</strong>
+      <span class="stat-meta">Wiederholungen gesamt: {@dashboard.total_reviews}</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Kategorien</p>
+        <h2>Behörde, Arbeit, Alltag, Sprache</h2>
+      </div>
+      <p class="muted">
+        Ziel: <span class="mono">{format_date(@dashboard.settings.target_date)}</span>
+        · noch {@dashboard.days_remaining} Tage
+      </p>
+    </div>
+
+    <div class="track-list">
+      <div :for={track <- @dashboard.tracks} class="track-row">
+        <.track_badge track={track.track} />
+        <.progress_bar value={track.seen} total={track.total} label={track.label} />
+        <span class="mono track-count">{track.seen} / {track.total}</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="progress-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Wochen</p>
+          <h2>12-Wochen-Plan</h2>
+        </div>
+        <p class="muted">Gelernt / 25 pro Woche</p>
+      </div>
+
+      <div class="week-grid">
+        <div
+          :for={week <- @dashboard.weeks}
+          class={[
+            "week-cell",
+            week.seen > 0 && "is-seen",
+            week.seen >= week.total && "is-complete"
+          ]}
+          title={"Woche #{week.week}: #{week.seen} von #{week.total} Karten gesehen"}
+        >
+          <strong>{week.seen}</strong>
+          <span>W{week.week}</span>
+        </div>
+      </div>
+
+      <p class="muted" style="margin-top: 16px; margin-bottom: 0;">
+        Aktuell: Woche {@dashboard.current_week} · {@dashboard.week_title}
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Eigene Karten</p>
+          <h2>Zusätzlich im Deck</h2>
+        </div>
+        <span class="mono muted">{@dashboard.custom_seen} / {@dashboard.custom_total}</span>
+      </div>
+
+      <p class="muted">
+        Eigene Karten zählen separat und verändern die 300er-Planwerte nicht.
+      </p>
+      <.progress_bar
+        value={@dashboard.custom_seen}
+        total={@dashboard.custom_total}
+        label="Eigene Karten gesehen"
+      />
+    </section>
+  </div>
+
+  <div class="progress-grid">
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Ausblick</p>
+          <h2>Fällige Wiederholungen (7 Tage)</h2>
+        </div>
+      </div>
+
+      <div class="forecast">
+        <div :for={day <- @dashboard.forecast} class="forecast-day">
+          <span class="forecast-label">{day.label}</span>
+          <strong class="forecast-count">{day.count}</strong>
+          <span class="forecast-date">{Calendar.strftime(day.date, "%d.%m.")}</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Aktivität</p>
+          <h2>Letzte 14 Tage</h2>
+        </div>
+      </div>
+
+      <div class="bar-chart" aria-label="Wiederholungen der letzten 14 Tage">
+        <div
+          :for={{day, index} <- Enum.with_index(@dashboard.activity)}
+          class={"bar #{if index == 13, do: "is-today"}"}
+          title={"#{day.label}: #{day.count} Wiederholungen"}
+        >
+          <span class="bar-count">{day.count}</span>
+          <div class="bar-track">
+            <div
+              class="bar-fill"
+              style={"height: #{bar_height(day.count, @max_activity)}"}
+            >
+            </div>
+          </div>
+          <span class="bar-label">{day.label}</span>
+        </div>
+      </div>
+    </section>
+  </div>
+</Layouts.app>
