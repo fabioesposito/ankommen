@@ -20,6 +20,40 @@ Open <http://localhost:4000>. The first run fetches dependencies, creates `data/
 
 To use a different port: `PORT=4001 ./run.sh`.
 
+### Docker Compose
+
+A production-style image is included. It builds the Elixir release, installs `ffmpeg` for Coach voice input, runs migrations and seeds on start, and keeps SQLite in the named volume `b1_data`.
+
+```bash
+cp .env.example .env   # optional: add DEEPSEEK_API_KEY for Coach/voice
+docker compose up --build -d
+```
+
+Open <http://localhost:4000>. The port is bound to `127.0.0.1` only. Compose reads `.env` automatically for `DEEPSEEK_API_KEY`, `DEEPSEEK_MODEL`, `SECRET_KEY_BASE` and `HOST_PORT` (host port, default 4000).
+
+```bash
+docker compose logs -f app   # logs
+docker compose down          # stop (keeps progress in the volume)
+docker compose down -v       # stop AND delete the data volume (resets progress)
+```
+
+Makefile shortcuts wrap the same commands:
+
+| Target | What it does |
+|---|---|
+| `make up` | Build and start detached at <http://localhost:4000> |
+| `make down` | Stop the container, keep the data volume |
+| `make reset` | Stop and delete the data volume (resets progress) |
+| `make logs` / `make ps` / `make shell` | Logs, status/health, shell |
+| `make build` | Build the image |
+| `make test` / `make check` | Run local ExUnit / full local check suite |
+
+Notes:
+
+- `SECRET_KEY_BASE` falls back to a local-only fixed default in `compose.yml`; set your own (`mix phx.gen.secret`) if you ever expose the app beyond localhost.
+- `ffmpeg` is installed in the image, so Coach microphone input works in Docker without host setup.
+- To back up, stop the container first (`docker compose stop app`), then copy `/app/data/german_b1_prod.db` out of the container (`docker compose cp app:/app/data/german_b1_prod.db ./backup.db`), then `docker compose start app`.
+
 ## Daily use
 
 1. **Heute** shows the day number, cards due today, new cards left and your streak. Click **Lernen starten**.
