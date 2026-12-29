@@ -82,9 +82,9 @@ from day one, and the 6-month Behörde deadline as a fixed anchor in the plan.
   language.
 - No frequency-list engine and no 2,500-word course; seed missions slice the
   existing curated scenario vocabulary and capture fills gaps.
-- No new scenarios, no rewritten seed dialogues, no new authoring of the 1,296
-  seed cards beyond mission templates and sound-drill data (see Open questions
-  for bar/travel gaps).
+- No new scenarios, no rewritten seed dialogues, and no new authoring beyond
+  the mission templates, sound-drill data and the agreed alltag top-up
+  (12 phrases + 8 words for bar small talk and transit/travel; see below).
 - No session log, timers, push reminders, streaks changes, mobile app, cloud
   sync, passwords, or new external services/dependencies.
 - No media/subtitle integration or progress tracking for input.
@@ -172,9 +172,15 @@ arc (titles are German, slices chosen by builder from existing items):
 | 9–16 | Stand-up-Update; Code Review & Nachfragen; Deployment & Incident; Kollegen-Small-Talk |
 | 17–24 | Behörde: Unterlagen & Fragen; Termin & Anmeldung; Aufenthaltstitel verlängern; Nachfragen & Probleme; generalprobe mit Coach |
 
-- `bar` and travel/transit slices may be thin in the current library; templates
-  draw from the nearest existing items and the learner's captured cards fill
-  gaps (see Open questions).
+- Agreed content top-up in `priv/seed/scenarios/alltag.json`: 12 new phrase
+  items (6 bar small talk/ordering, 6 train/airport/hotel transit) and 8 new
+  words (bar + transit), taking alltag to 48 phrases and 68 words and the
+  deck to 156 phrases (624 cards) + 248 words (744 cards) = 1,368 cards.
+  Strict seed validation and seed tests are updated to the new per-scenario
+  counts (48 phrases / 68 words for alltag, unchanged 36/60 for the other
+  three; 156/248 totals). IDs follow existing conventions
+  (`p-alltag-37…48`, `w-alltag-61…68`) and keep item groups/card expansion
+  rules. Existing items are not deleted or renumbered.
 - The Behörde deadline mission is a seed mission with `target_date` defaulting
   to profile start + 6 months, editable. Its checklist starts with typical
   renewal documents and is editable.
@@ -308,17 +314,11 @@ arc (titles are German, slices chosen by builder from existing items):
   pairs) and repeating — no accent feedback.
 - Images only on personal cards; seed cards keep their English cue (no mass
   image authoring).
-- Seed mission coverage is limited to the existing four scenarios; bar and
-  travel-transit lines may be sparse until captured or authored later.
+- The top-up covers the common bar/transit lines only (~12 phrases + 8 words);
+  it is not exhaustive travel or nightlife coverage — Capture fills the rest.
 - Real conversation with people is still the point; the app is rehearsal and
   memory, not a substitute.
 - LAN trust boundary and stored uploads are plaintext on the server as today.
-
-## Open questions (for the learner)
-
-- Bar and travel-transit content: reuse nearest existing items and let capture
-  fill gaps, or add a small seed top-up (would touch strict 36/60 counts and
-  their validation)?
 
 ## Left to the builder
 
