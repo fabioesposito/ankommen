@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.AddSkillCardFields do
+defmodule Ankommen.Repo.Migrations.AddSkillCardFields do
   use Ecto.Migration
 
   def change do

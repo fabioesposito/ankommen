@@ -188,12 +188,12 @@ Migration (SQLite, existing tables preserved):
 - `settings` unchanged (no archive flag). `cards.kind` enum adds `understand`.
 - Old deck removal: delete `priv/seed/week_*.json`, `priv/seed/vocab/`,
   `priv/seed/grammar_topics.json`, `priv/seed/grammar_cards.json`, delete
-  `lib/german_b1/grammar.ex`, grammar LiveView/templates/routes, `Study.grammar_progress`,
+  `lib/ankommen/grammar.ex`, grammar LiveView/templates/routes, `Study.grammar_progress`,
   grammar dashboard fields/filters and their tests. `Study.replace_seed(cards)`
   imports the new deck and deletes all existing `source: :seed` cards whose
   `external_id` is not in the new deck (deleting their `card_states`/`reviews`
   explicitly); `source: :user` cards and their states/reviews are untouched.
-  `GermanB1.Seed.seed!/0` = load/validate cards + `Study.replace_seed/1`;
+  `Ankommen.Seed.seed!/0` = load/validate cards + `Study.replace_seed/1`;
   `Release.seed!/0` and `priv/repo/seeds.exs` call it.
 - Card ordering for scenario content: scenario order is fixed
   `nachbarn=1, alltag=2, behoerde=3, arbeit=4`; every card of a scenario
@@ -201,7 +201,7 @@ Migration (SQLite, existing tables preserved):
   scenario's phrase cards in phrase order, then word cards in `words` order;
   positions follow loader order. The card schema keeps `week` required 1..12
   (no nullable week); scenario UI labels show the scenario title, not "Modul 1–4".
-- Seed loader `GermanB1.Seed` loads `priv/seed/scenarios/*.json`, validates them
+- Seed loader `Ankommen.Seed` loads `priv/seed/scenarios/*.json`, validates them
   and derives cards before `validate_cards!`. Validation additions:
   exactly the 4 scenario ids in fixed order; global uniqueness of ids, terms and
   prompts across scenario words/phrases; per scenario exactly 36 valid phrase
@@ -291,7 +291,7 @@ Migration (SQLite, existing tables preserved):
 
 ## Coach refocus
 
-- `GermanB1.Coach.scenarios/0` replaced with four day-to-day scenarios matching
+- `Ankommen.Coach.scenarios/0` replaced with four day-to-day scenarios matching
   the packs:
   1. `nachbarn` — small talk with neighbour about weekend/weather/dog.
   2. `alltag` — café/restaurant/hotel situation.

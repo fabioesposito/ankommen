@@ -1,4 +1,4 @@
-# B1 Kompass — full B1 vocabulary, grammar and skills expansion
+# Ankommen — full B1 vocabulary, grammar and skills expansion
 
 Design doc, 2026-12-19
 
@@ -171,7 +171,7 @@ labels use "Modul" where "Woche" meant a calendar week; card ordering remains
     ]
   }
   ```
-  Rendered as text (escaped, no raw HTML). Loaded by a small `GermanB1.Grammar`
+  Rendered as text (escaped, no raw HTML). Loaded by a small `Ankommen.Grammar`
   module; no DB table.
 - Exercise cards in `priv/seed/grammar_cards.json` as normal card objects with an
   extra `grammar_topic` slug; track `sprache`, module matching the topic, kinds
@@ -279,12 +279,12 @@ Migration on SQLite (existing tables preserved):
   `start_date` retained.
 - `card_states`, `reviews`: unchanged; each sibling card gets its own `card_states`
   row and reviews work identically.
-- Seed loading: a `GermanB1.Seed` loader used by both `Run`/`mix run priv/repo/seeds.exs`
+- Seed loading: a `Ankommen.Seed` loader used by both `Run`/`mix run priv/repo/seeds.exs`
   and `Release.seed!` reads existing `week_*.json`, `grammar_cards.json`,
   `vocab/module_*.json` (expanded to 3 cards/item) and validates every seed entry
   before calling `Study.import_seed/1`. Seeding stays idempotent and never touches
   `card_states`/`reviews` of existing cards; new cards get fresh `new` state.
-- `GermanB1.Grammar` loads/validates `grammar_topics.json` at startup/on use and
+- `Ankommen.Grammar` loads/validates `grammar_topics.json` at startup/on use and
   exposes topics, lookup and topic-level counts from `Study`.
 
 ## Testing and verification

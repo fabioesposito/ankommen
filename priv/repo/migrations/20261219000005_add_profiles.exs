@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.AddProfiles do
+defmodule Ankommen.Repo.Migrations.AddProfiles do
   use Ecto.Migration
 
   def up do

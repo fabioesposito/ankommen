@@ -236,7 +236,7 @@ arc (titles are German, slices chosen by builder from existing items):
 - Seed files: `priv/seed/missions.json` (templates: seed_key, title, situation,
   scenario, arc, position, coach_prompt, item_keys, checklist, deadline flag),
   `priv/seed/sounds.json` (minimal pairs + cheat-sheet sounds/examples).
-  Seed mission slicing logic stays server-side (module under `GermanB1`), not
+  Seed mission slicing logic stays server-side (module under `Ankommen`), not
   in the DB schema.
 - Seed sync (called on profile creation, startup for existing profiles, and
   after seed card import; idempotent):

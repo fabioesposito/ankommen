@@ -1,9 +1,9 @@
-defmodule GermanB1.MixProject do
+defmodule Ankommen.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :german_b1,
+      app: :ankommen,
       version: "0.1.0",
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -20,7 +20,7 @@ defmodule GermanB1.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {GermanB1.Application, []},
+      mod: {Ankommen.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -71,9 +71,9 @@ defmodule GermanB1.MixProject do
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ecto.create --quiet", "ecto.migrate --quiet", "test"],
       "assets.setup": ["esbuild.install --if-missing"],
-      "assets.build": ["compile", "esbuild german_b1"],
+      "assets.build": ["compile", "esbuild ankommen"],
       "assets.deploy": [
-        "esbuild german_b1 --minify",
+        "esbuild ankommen --minify",
         "phx.digest"
       ],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]

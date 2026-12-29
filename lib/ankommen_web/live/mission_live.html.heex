@@ -1,0 +1,221 @@
+<Layouts.app flash={@flash} active={:missions} current_profile={@current_profile}>
+  <%= if @not_found do %>
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Mission</p>
+        <h1>Mission nicht gefunden.</h1>
+      </div>
+    </header>
+
+    <section class="panel">
+      <p>Diese Mission gibt es nicht oder sie gehört zu einem anderen Profil.</p>
+      <a href="/missionen" class="btn btn-ghost">Zu den Missionen</a>
+    </section>
+  <% else %>
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">{arc_label(@mission.arc)}</p>
+        <h1>{@mission.title}</h1>
+        <p class="lede">{@mission.situation}</p>
+      </div>
+      <div class="day-badge">{@progress.seen} / {@progress.total}</div>
+    </header>
+
+    <div class="mission-actions">
+      <a href="/missionen" class="btn btn-ghost btn-small">← Alle Missionen</a>
+      <a
+        :if={@mission.scenario}
+        href={"/dialoge?scenario=#{@mission.scenario}"}
+        class="btn btn-secondary btn-small"
+      >
+        Dialoge üben
+      </a>
+      <a href={"/coach?mission=#{@mission.id}"} class="btn btn-secondary btn-small">
+        Coach: Rollenspiel
+      </a>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Mission bearbeiten</p>
+          <h2>Einstellungen</h2>
+        </div>
+        <span :if={@mission.target_date} class="mono muted">
+          {format_date(@mission.target_date)} · {countdown_text(@mission)}
+        </span>
+      </div>
+
+      <form id="mission-edit-form" phx-submit="save_mission" class="form-grid">
+        <div class="field field-full">
+          <label for="mission-title">Titel</label>
+          <input
+            id="mission-title"
+            type="text"
+            name="mission[title]"
+            value={@form["title"]}
+          />
+          <p :if={field_error(@form_errors, "title")} class="error-text">
+            {field_error(@form_errors, "title")}
+          </p>
+        </div>
+
+        <div class="field field-full">
+          <label for="mission-situation">Situation</label>
+          <textarea id="mission-situation" name="mission[situation]" rows="3">{@form["situation"]}</textarea>
+          <p :if={field_error(@form_errors, "situation")} class="error-text">
+            {field_error(@form_errors, "situation")}
+          </p>
+        </div>
+
+        <div class="field">
+          <label for="mission-target-date">Zieldatum (optional)</label>
+          <input
+            id="mission-target-date"
+            type="date"
+            name="mission[target_date]"
+            value={@form["target_date"]}
+          />
+          <p :if={field_error(@form_errors, "target_date")} class="error-text">
+            {field_error(@form_errors, "target_date")}
+          </p>
+        </div>
+
+        <div class="field field-full">
+          <button type="submit" class="btn btn-primary">Speichern</button>
+        </div>
+      </form>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Checkliste</p>
+            <h2>Was du brauchst</h2>
+          </div>
+        </div>
+
+        <div id="checklist" class="checklist">
+          <p :if={@mission.checklist_items == []} class="muted">
+            Noch keine Punkte. Füge hinzu, was du vor Ort brauchst.
+          </p>
+
+          <div
+            :for={item <- @mission.checklist_items}
+            id={"checklist-item-#{item.id}"}
+            class="checklist-row"
+          >
+            <button
+              type="button"
+              class="btn btn-ghost btn-small checklist-toggle"
+              phx-click="toggle_checklist"
+              phx-value-id={item.id}
+              aria-pressed={to_string(item.done)}
+            >
+              {if item.done, do: "✓", else: "○"}
+            </button>
+            <span class={if item.done, do: "checklist-label is-done"}>{item.label}</span>
+            <button
+              type="button"
+              class="btn btn-ghost btn-small"
+              phx-click="delete_checklist"
+              phx-value-id={item.id}
+            >
+              Löschen
+            </button>
+          </div>
+        </div>
+
+        <form id="checklist-form" phx-submit="add_checklist" class="inline-form">
+          <label class="sr-only" for="checklist-label">Neuer Punkt</label>
+          <input
+            id="checklist-label"
+            type="text"
+            name="label"
+            placeholder="z. B. Pass und biometrisches Foto"
+          />
+          <button type="submit" class="btn btn-secondary btn-small">Punkt hinzufügen</button>
+        </form>
+        <p :if={@checklist_error} class="error-text">{@checklist_error}</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">Karten</p>
+            <h2>In dieser Mission</h2>
+          </div>
+        </div>
+
+        <div id="mission-cards" class="mission-card-list">
+          <p :if={@mission_cards == []} class="muted">Noch keine Karten in dieser Mission.</p>
+
+          <article :for={card <- @mission_cards} class="mission-card-row">
+            <img
+              :if={card.image_path}
+              src={Ankommen.Uploads.url(card.image_path)}
+              class="card-thumb"
+              alt=""
+            />
+            <div>
+              <p class="card-row-prompt">{card.prompt}</p>
+              <p class="card-row-answer">{card.answer}</p>
+              <p :if={card.scenario} class="muted">
+                {scenario_title(card.scenario)}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="btn btn-ghost btn-small"
+              phx-click="remove_card"
+              phx-value-id={card.id}
+            >
+              Entfernen
+            </button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div>
+          <p class="eyebrow">Bibliothek</p>
+          <h2>Karten hinzufügen</h2>
+        </div>
+      </div>
+
+      <form id="card-search" phx-submit="search" class="inline-form">
+        <label class="sr-only" for="card-search-q">Karten suchen</label>
+        <input
+          id="card-search-q"
+          type="search"
+          name="q"
+          value={@search}
+          placeholder="Satz oder Wort suchen …"
+        />
+        <button type="submit" class="btn btn-secondary btn-small">Suchen</button>
+      </form>
+
+      <div id="available-cards" class="mission-card-list">
+        <p :if={@available == []} class="muted">Keine passenden Karten gefunden.</p>
+
+        <article :for={card <- @available} class="mission-card-row">
+          <div>
+            <p class="card-row-prompt">{card.prompt}</p>
+            <p class="card-row-answer">{card.answer}</p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-small"
+            phx-click="add_card"
+            phx-value-id={card.id}
+          >
+            Hinzufügen
+          </button>
+        </article>
+      </div>
+    </section>
+  <% end %>
+</Layouts.app>

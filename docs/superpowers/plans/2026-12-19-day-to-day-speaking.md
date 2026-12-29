@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Make B1 Kompass a scenario-first day-to-day speaking app with four curated scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team), guided audio-first dialogue practice, focused Coach scenarios — and delete the old exam-oriented 2,000-word/grammar/300-card deck completely.
+**Goal:** Make Ankommen a scenario-first day-to-day speaking app with four curated scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team), guided audio-first dialogue practice, focused Coach scenarios — and delete the old exam-oriented 2,000-word/grammar/300-card deck completely.
 
-**Architecture:** Extend `cards` with `scenario`/`item_type`, add `understand` card kind, drop `grammar_topic`. `GermanB1.Seed` reads only `priv/seed/scenarios/*.json`, expands each scenario's phrase items to 4 skill cards and word items to 3 cards, and `Study.replace_seed/1` imports the new deck while deleting stale seed cards (and their states/reviews), preserving custom cards. Old deck JSON files, grammar module/routes/pages, archive references and their tests are deleted. Existing SM-2 engine, TTS/ASR hooks and LiveView patterns are reused; new `ScenarioLive` + `DialogueLive` screens, scenario-first Today/Progress and refocused Coach are added.
+**Architecture:** Extend `cards` with `scenario`/`item_type`, add `understand` card kind, drop `grammar_topic`. `Ankommen.Seed` reads only `priv/seed/scenarios/*.json`, expands each scenario's phrase items to 4 skill cards and word items to 3 cards, and `Study.replace_seed/1` imports the new deck while deleting stale seed cards (and their states/reviews), preserving custom cards. Old deck JSON files, grammar module/routes/pages, archive references and their tests are deleted. Existing SM-2 engine, TTS/ASR hooks and LiveView patterns are reused; new `ScenarioLive` + `DialogueLive` screens, scenario-first Today/Progress and refocused Coach are added.
 
 **Tech Stack:** Elixir 1.20.5 / OTP 29, Phoenix LiveView 1.8.3, Ecto + `ecto_sqlite3`, Req + `Req.Test`, Jason, esbuild, browser SpeechSynthesis/MediaRecorder, ffmpeg + DeepSeek ASR (existing).
 
@@ -15,8 +15,8 @@
 - Scenario fixed order: `nachbarn=1`, `alltag=2`, `behoerde=3`, `arbeit=4`. Every card of a scenario (phrases and words) gets `week` = that index. Loader emits per scenario phrases in file order then words in file order; positions follow loader order.
 - Content totals: 4 scenario files; per scenario **36 phrases**, **60 words** (inline, no old vocab references), **3 dialogues × 8 turns** (4 partner + 4 learner, alternating `partner` first, `you` last). Totals: 144 phrases → 576 cards (produce/speak/understand/listen), 240 words → 720 cards (produce/speak/listen); seed deck is **1,296 cards (384 item_keys) and nothing else**.
 - Phrase fields: `id` (`p-<slug>-NN`), `prompt` (English situational cue), `english` (English meaning), `answer` (German utterance), `explanation`. Word fields: `id` (`w-<slug>-NN`), `type` (noun/verb/adjective/adverb/function/phrase), `term`, `prompt`, `example`, `explanation`, optional `example_form`. Dialogue fields: `id` (`d-<slug>-NN`), `title`, `goal`, `turns`; partner turn has `role/de/en`; learner turn has `role/cue/de/en`. Learner `cue` is shown before answering; `en` is the model translation shown only after check/reveal.
-- Cards: `week` stays required 1..12; `scenario` values `nachbarn|alltag|behoerde|arbeit` (nil for custom); `item_type` values `phrase|vocab` (nil for custom); custom `source: :user` cards and their states/reviews are never deleted or rewritten. Old deck is deleted completely: no archive mode, no `include_general`, no general seed cards; `grammar_topic` column/code/routes/tests removed; old files `priv/seed/week_*.json`, `priv/seed/vocab/`, `priv/seed/grammar_*.json`, `lib/german_b1/grammar.ex`, grammar LiveViews/tests deleted.
-- Seed sync: `GermanB1.Seed.seed!/0` loads/validates scenarios and calls `Study.replace_seed/1`, which imports updates/inserts and deletes every `source: :seed` card whose `external_id` is not in the new deck, explicitly deleting its `card_states` and `reviews`; custom cards/states/reviews stay. `Release.seed!/0` and `priv/repo/seeds.exs` call `Seed.seed!/0`.
+- Cards: `week` stays required 1..12; `scenario` values `nachbarn|alltag|behoerde|arbeit` (nil for custom); `item_type` values `phrase|vocab` (nil for custom); custom `source: :user` cards and their states/reviews are never deleted or rewritten. Old deck is deleted completely: no archive mode, no `include_general`, no general seed cards; `grammar_topic` column/code/routes/tests removed; old files `priv/seed/week_*.json`, `priv/seed/vocab/`, `priv/seed/grammar_*.json`, `lib/ankommen/grammar.ex`, grammar LiveViews/tests deleted.
+- Seed sync: `Ankommen.Seed.seed!/0` loads/validates scenarios and calls `Study.replace_seed/1`, which imports updates/inserts and deletes every `source: :seed` card whose `external_id` is not in the new deck, explicitly deleting its `card_states` and `reviews`; custom cards/states/reviews stay. `Release.seed!/0` and `priv/repo/seeds.exs` call `Seed.seed!/0`.
 - Queue: default queue = scenario cards (all four) + custom cards (`source: :user`); `scenario: slug` filter includes only that scenario (custom excluded); `item_type: "phrase" | "vocab"` further narrows; `speak` cards dormant when `Speech.configured?/0` false; `build_queue` allowance/count_new_introduced honor these rules.
 - Progress: scenario vocab item seen/mature = its `produce` card (state != new / interval >= 21); phrase item seen = any of its skill cards non-new; phrase mature = all currently active skill cards (dormant speak excluded when unconfigured) non-new with interval >= 21; `Study.scenario_progress/0` reports per-scenario phrase/word counts + per-skill counts. Dialogues never write reviews/card states.
 - Dialog speech: partner turns audio-first (German text hidden behind "Text anzeigen", English behind "Übersetzung"); no `speechSynthesis` reveals text instead of blocking; mic only when DeepSeek configured, typed textarea always available; tests `async: false` with env restore, mock HTTP, never call network; key server-side only.
@@ -35,10 +35,10 @@
 ### Task 1: Delete old deck/grammar subsystem, schema focus migration and seed replacement
 
 **Files:**
-- Delete: `priv/seed/week_01.json` … `week_12.json`, `priv/seed/vocab/` (all 12 modules), `priv/seed/grammar_topics.json`, `priv/seed/grammar_cards.json`, `lib/german_b1/grammar.ex`, `lib/german_b1_web/live/grammar_live.ex`, `grammar_live.html.heex`, tests `grammar_test.exs`, `grammar_content_test.exs`, `grammar_live_test.exs`, `vocab_content_test.exs`, `seed_deck_test.exs`
+- Delete: `priv/seed/week_01.json` … `week_12.json`, `priv/seed/vocab/` (all 12 modules), `priv/seed/grammar_topics.json`, `priv/seed/grammar_cards.json`, `lib/ankommen/grammar.ex`, `lib/ankommen_web/live/grammar_live.ex`, `grammar_live.html.heex`, tests `grammar_test.exs`, `grammar_content_test.exs`, `grammar_live_test.exs`, `vocab_content_test.exs`, `seed_deck_test.exs`
 - Create: `priv/repo/migrations/20261219000004_add_scenario_focus.exs`
-- Modify: `lib/german_b1/study/card.ex`, `lib/german_b1/study.ex`, `lib/german_b1/seed.ex`, `lib/german_b1/release.ex`, `priv/repo/seeds.exs`, `lib/german_b1_web/router.ex`, `lib/german_b1_web/live/cards_live.ex`, `cards_live.html.heex`, `progress_live.ex`, `progress_live.html.heex`, `today_live.html.heex`, `lib/german_b1/curriculum.ex`, `lib/german_b1_web/components/layouts.ex`
-- Test: `test/german_b1/study_test.exs`, `study_queue_test.exs`, `study_dashboard_test.exs`, `study/schemas_test.exs`, `seed_test.exs`, live tests for today/progress/cards.
+- Modify: `lib/ankommen/study/card.ex`, `lib/ankommen/study.ex`, `lib/ankommen/seed.ex`, `lib/ankommen/release.ex`, `priv/repo/seeds.exs`, `lib/ankommen_web/router.ex`, `lib/ankommen_web/live/cards_live.ex`, `cards_live.html.heex`, `progress_live.ex`, `progress_live.html.heex`, `today_live.html.heex`, `lib/ankommen/curriculum.ex`, `lib/ankommen_web/components/layouts.ex`
+- Test: `test/ankommen/study_test.exs`, `study_queue_test.exs`, `study_dashboard_test.exs`, `study/schemas_test.exs`, `seed_test.exs`, live tests for today/progress/cards.
 
 **Interfaces:**
 - Produces:
@@ -65,8 +65,8 @@
 ### Task 2: Scenario seed loader, expansion and validation
 
 **Files:**
-- Modify: `lib/german_b1/seed.ex`
-- Test: `test/german_b1/seed_test.exs`, `test/german_b1/scenario_content_test.exs` (create)
+- Modify: `lib/ankommen/seed.ex`
+- Test: `test/ankommen/seed_test.exs`, `test/ankommen/scenario_content_test.exs` (create)
 
 **Interfaces:**
 - Consumes: `AnswerCheck`, existing `Study.import_seed`/`replace_seed`.
@@ -86,14 +86,14 @@
   - `Seed.get_scenario/1`, `get_dialogue/1` lookups return nil for unknown.
 - [ ] **Step 2: Run** → failures undefined functions.
 - [ ] **Step 3: Implement** loader/validation/expanders/helpers in `seed.ex`.
-- [ ] **Step 4: Run** `mix test test/german_b1/seed_test.exs` → PASS; full `mix test` remains green (no scenario files yet; tests not calling `Seed.load_cards` except [] or Task 2 tests adjust; if old test asserts load_cards empty keep until content added then update in Task 6).
+- [ ] **Step 4: Run** `mix test test/ankommen/seed_test.exs` → PASS; full `mix test` remains green (no scenario files yet; tests not calling `Seed.load_cards` except [] or Task 2 tests adjust; if old test asserts load_cards empty keep until content added then update in Task 6).
 - [ ] **Step 5: Commit** — `feat: add scenario seed loader and validation`
 
 ---
 
 ### Tasks 3–6: Author scenarios (files `priv/seed/scenarios/<slug>.json`)
 
-Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks extend): helper loads file and calls `Seed.validate_scenario!/1`, asserts seed-specific content coverage. Full-deck validation (`Seed.load_cards/0`, 1,296 cards, seed sync) is added in Task 6 after all 4 files exist. Each scenario file:
+Shared `test/ankommen/scenario_content_test.exs` (Task 3 creates, later tasks extend): helper loads file and calls `Seed.validate_scenario!/1`, asserts seed-specific content coverage. Full-deck validation (`Seed.load_cards/0`, 1,296 cards, seed sync) is added in Task 6 after all 4 files exist. Each scenario file:
 
 - metadata `id`, `title`, `subtitle`, `description`;
 - 36 phrases: natural spoken German utterances with English cue `prompt`, English meaning `english`, `answer`, `explanation` (register/usage); ids `p-<slug>-01`…`36`;
@@ -102,9 +102,9 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 
 ### Task 3: `nachbarn` (Nachbarn & Hund)
 
-**Files:** Create `priv/seed/scenarios/nachbarn.json`, `test/german_b1/scenario_content_test.exs`
+**Files:** Create `priv/seed/scenarios/nachbarn.json`, `test/ankommen/scenario_content_test.exs`
 - [ ] Step 1: Write failing test `"nachbarn scenario is valid and complete"`: file exists, `Seed.validate_scenario!`, 36/60/3 counts, phrases include greeting/weekend/weather/dog/neighbour topics (e.g. assert joined phrase text contains `Hund`, `Wochenende` or `Nachbar`).
-- [ ] Step 2: Run `mix test test/german_b1/scenario_content_test.exs` → missing file.
+- [ ] Step 2: Run `mix test test/ankommen/scenario_content_test.exs` → missing file.
 - [ ] Step 3: Author `nachbarn.json` (36 phrases, 60 words, 3 dialogues: Treppenhaus, im Park mit Hund, im Hof).
 - [ ] Step 4: Run test → PASS.
 - [ ] Step 5: Commit — `feat: add Nachbarn & Hund scenario`
@@ -133,15 +133,15 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 - [ ] Step 1: Add failing tests: `"arbeit scenario is valid and complete"` (36/60/3 + coverage: stand-up/blocker/deployment/review/fintech/meeting terms); `"scenario deck loads to 1296 cards and seed sync replaces old cards"` asserting 4 files; `Seed.load_cards/0` length 1,296; 576 phrase + 720 word cards (`item_type`), 384 unique item_keys; week mapping 1..4 per scenario; scenario order in card list (scenario 1 phrases then words then scenario 2); no cards without scenario/item_type; global vocab count; `Study.replace_seed(Seed.load_cards())` on a DB containing a stale old seed card `w01-arbeit-01` with review + custom card/review removes old card rows/reviews, inserts 1,296, re-run removed 0; old seed file paths absent (`priv/seed/week_*.json`, `vocab/`, `grammar_*` globs empty).
 - [ ] Step 2: Run → failures.
 - [ ] Step 3: Author `arbeit.json` (stand-up/blocker, code review/planning, incident/asking for help; 60 words; 36 phrases).
-- [ ] Step 4: Run `mix test test/german_b1/scenario_content_test.exs test/german_b1/seed_test.exs` and full `mix test` → PASS. Update Task 2/1 tests asserting `Seed.load_cards == []` (now 1,296).
+- [ ] Step 4: Run `mix test test/ankommen/scenario_content_test.exs test/ankommen/seed_test.exs` and full `mix test` → PASS. Update Task 2/1 tests asserting `Seed.load_cards == []` (now 1,296).
 - [ ] Step 5: Commit — `feat: add Fintech-Team scenario and complete scenario deck`
 
 ---
 
 ### Task 7: Understand card UI and scenario/item-type study filters
 
-**Files:** Modify `lib/german_b1_web/live/study_live.ex`, `study_live.html.heex`, `components/study_components.ex`, `assets/js/app.js`, `priv/static/assets/css/app.css`
-**Test:** `test/german_b1_web/live/study_live_test.exs`
+**Files:** Modify `lib/ankommen_web/live/study_live.ex`, `study_live.html.heex`, `components/study_components.ex`, `assets/js/app.js`, `priv/static/assets/css/app.css`
+**Test:** `test/ankommen_web/live/study_live_test.exs`
 
 **Interfaces:**
 - Consumes: `Study.build_queue/2` opts `:scenario`, `:item_type`; `Seed.get_scenario/1`.
@@ -162,8 +162,8 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 
 ### Task 8: Scenario pages (`/szenarien`, `/szenarien/:slug`) + progress helper
 
-**Files:** Create `lib/german_b1_web/live/scenario_live.ex`, `scenario_live.html.heex`; modify `lib/german_b1/study.ex`, `router.ex`, `layouts.ex` (add Szenarien & Dialoge nav links if Dialoge route added Task 9; add Szenarien now, Dialoge nav in Task 9 or placeholders now? Add nav links once routes exist: Szenarien here, Dialoge in Task 9)
-**Test:** `test/german_b1/study_test.exs`, `test/german_b1_web/live/scenario_live_test.exs`
+**Files:** Create `lib/ankommen_web/live/scenario_live.ex`, `scenario_live.html.heex`; modify `lib/ankommen/study.ex`, `router.ex`, `layouts.ex` (add Szenarien & Dialoge nav links if Dialoge route added Task 9; add Szenarien now, Dialoge nav in Task 9 or placeholders now? Add nav links once routes exist: Szenarien here, Dialoge in Task 9)
+**Test:** `test/ankommen/study_test.exs`, `test/ankommen_web/live/scenario_live_test.exs`
 
 **Interfaces:**
 - Produces `Study.scenario_progress/0 :: %{slug => %{phrase_total, phrase_seen, phrase_mature, word_total, word_seen, word_mature, skills: [%{kind, label, seen, mature, total}]}}` for four scenario slugs in fixed order; counts from active scenario seed cards (dormant speak excluded when unconfigured); phrase seen = any of its phrase item cards non-new; phrase mature = all active skill cards for that item non-new interval >=21; word seen/mature from produce card; skills counts for 4 phrase kinds produce/speak/understand/listen; empty/no cards returns zeros.
@@ -180,8 +180,8 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 
 ### Task 9: Guided Dialoge (`/dialoge`, `/dialoge/:id`)
 
-**Files:** Create `lib/german_b1_web/live/dialogue_live.ex`, `dialogue_live.html.heex`; modify `router.ex`, `layouts.ex` (add Dialoge nav), `assets/js/app.js` (slow replay rate), `priv/static/assets/css/app.css`
-**Test:** `test/german_b1_web/live/dialogue_live_test.exs`
+**Files:** Create `lib/ankommen_web/live/dialogue_live.ex`, `dialogue_live.html.heex`; modify `router.ex`, `layouts.ex` (add Dialoge nav), `assets/js/app.js` (slow replay rate), `priv/static/assets/css/app.css`
+**Test:** `test/ankommen_web/live/dialogue_live_test.exs`
 
 **Interfaces:**
 - Consumes: `Seed.load_scenarios/0` or `Seed.get_dialogue/1`; `AnswerCheck.speak_hint/2`; `Speech.configured?/0`; `VoiceInput`/`AutoplaySpeech`.
@@ -224,7 +224,7 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 
 ### Task 11: Refocus Coach on the four scenarios
 
-**Files:** Modify `lib/german_b1/coach.ex`; Test: `coach_test.exs`, `coach_live_test.exs`
+**Files:** Modify `lib/ankommen/coach.ex`; Test: `coach_test.exs`, `coach_live_test.exs`
 **Interfaces:** `Coach.scenarios/0` returns 4 maps in order `nachbarn`, `alltag`, `behoerde`, `arbeit` with day-to-day titles/subtitles/goals/starters; system prompt practical day-to-day roleplay (short natural German 2–3 sentences, one follow-up question, gentle `Korrektur:`), existing endpoint/model/last-12/error behavior unchanged.
 - [ ] Step 1: Update failing tests: 4 scenario ids/titles/goals/starters; prompt contains day-to-day guidance/`Korrektur:`; mocked HTTP success/failure tests use new ids; CoachLive tests select first scenario id and render 4 scenarios.
 - [ ] Step 2: Run → failures.
@@ -239,7 +239,7 @@ Shared `test/german_b1/scenario_content_test.exs` (Task 3 creates, later tasks e
 **Files:** Modify `README.md`
 - [ ] **Step 1: Update README** — day-to-day speaking focus; four scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team); 144 phrase items = 576 cards (produzieren/sprechen/verstehen/hören), 240 words = 720 cards, 12 dialogues; new `/dialoge` + `/szenarien`; Verstehen understand cards; dialog typed fallback/mic key; Coach 4 scenarios; old exam deck/grammar pages completely removed; first-run seed imports 1,296 cards; remove old counts/paths (`week_*.json`, `vocab/`, `grammar_*`, `/grammatik`, 6,580 cards, archive/`include_general`); honest limits (browser TTS not human audio, no pronunciation scoring, core scenario content not exhaustive).
 - [ ] **Step 2: Full checks**: `mix format --check-formatted`, `mix compile --warnings-as-errors`, `mix test`, `mix assets.build` all exit 0; ensure no references remain to Grammar module, `/grammatik`, old seed paths, `include_general`, or old deck tests/code.
-- [ ] **Step 3: Smoke migrate/seed a copy of existing `data/german_b1_dev.db`** (temp `DATABASE_PATH`): run `mix ecto.migrate`, `mix run priv/repo/seeds.exs`; verify old seed cards/states/reviews removed, custom cards/reviews preserved (insert a synthetic custom card+review before seeding or check if existing custom cards), card counts 1,296 (576 phrase + 720 vocab cards; 384 item_keys), re-seed reports 0 inserted, old columns/grammar files absent; boot server on free port and curl 200 for `/`, `/lernen`, `/hoeren`, `/sprechen`, `/szenarien`, `/szenarien/nachbarn`, `/dialoge`, `/dialoge/<id>`, `/karten`, `/fortschritt`, `/coach`; verify `/grammatik` 404; stop server. Optionally apply seed to actual dev DB only after confirming it is the user's local dev data (user explicitly approved deleting old deck there).
+- [ ] **Step 3: Smoke migrate/seed a copy of existing `data/ankommen_dev.db`** (temp `DATABASE_PATH`): run `mix ecto.migrate`, `mix run priv/repo/seeds.exs`; verify old seed cards/states/reviews removed, custom cards/reviews preserved (insert a synthetic custom card+review before seeding or check if existing custom cards), card counts 1,296 (576 phrase + 720 vocab cards; 384 item_keys), re-seed reports 0 inserted, old columns/grammar files absent; boot server on free port and curl 200 for `/`, `/lernen`, `/hoeren`, `/sprechen`, `/szenarien`, `/szenarien/nachbarn`, `/dialoge`, `/dialoge/<id>`, `/karten`, `/fortschritt`, `/coach`; verify `/grammatik` 404; stop server. Optionally apply seed to actual dev DB only after confirming it is the user's local dev data (user explicitly approved deleting old deck there).
 - [ ] **Step 4: Commit** — `docs: update README for day-to-day speaking focus`
 
 ## Self-Review

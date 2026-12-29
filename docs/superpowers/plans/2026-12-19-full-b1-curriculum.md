@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Expand B1 Kompass from 300 cards / 90 days to ~2,000 active vocabulary items (3 scheduled skill cards each), 35 grammar topics with lessons and exercises, and scheduled listening/speaking practice with flexible pacing.
+**Goal:** Expand Ankommen from 300 cards / 90 days to ~2,000 active vocabulary items (3 scheduled skill cards each), 35 grammar topics with lessons and exercises, and scheduled listening/speaking practice with flexible pacing.
 
-**Architecture:** Keep the single `cards` + `card_states` SM-2 pipeline. Add two card kinds (`listen`, `speak`), a `wortschatz` track, `item_key` and `grammar_topic` fields, an item-centric seed loader that expands each vocabulary item into `produce`/`speak`/`listen` sibling cards, a static `GermanB1.Grammar` module for lessons, and pure `GermanB1.AnswerCheck` helpers. New LiveView routes/views (`/hoeren`, `/sprechen`, `/grammatik`, `/grammatik/:id`, filtered `/lernen?grammatik=slug`) reuse the existing StudyLive queue/review logic. Dashboard totals become dynamic; the 90-day target is removed.
+**Architecture:** Keep the single `cards` + `card_states` SM-2 pipeline. Add two card kinds (`listen`, `speak`), a `wortschatz` track, `item_key` and `grammar_topic` fields, an item-centric seed loader that expands each vocabulary item into `produce`/`speak`/`listen` sibling cards, a static `Ankommen.Grammar` module for lessons, and pure `Ankommen.AnswerCheck` helpers. New LiveView routes/views (`/hoeren`, `/sprechen`, `/grammatik`, `/grammatik/:id`, filtered `/lernen?grammatik=slug`) reuse the existing StudyLive queue/review logic. Dashboard totals become dynamic; the 90-day target is removed.
 
 **Tech Stack:** Elixir 1.20.5 / OTP 29, Phoenix LiveView 1.8.3, Ecto + `ecto_sqlite3`, Req + `Req.Test`, Jason, esbuild, browser SpeechSynthesis/MediaRecorder, ffmpeg + DeepSeek ASR (existing).
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Stack unchanged: no new dependencies, no new env vars, SQLite only, `:german_b1` local-only app.
+- Stack unchanged: no new dependencies, no new env vars, SQLite only, `:ankommen` local-only app.
 - DeepSeek key stays server-side; never logged/rendered; tests mock HTTP with `Req.Test` and never hit the network. Tests touching `DEEPSEEK_API_KEY`/`Speech.configured?/0` are `async: false` and restore env in `on_exit`.
 - Seed content is static and committed: exactly 2,000 vocabulary items (modules 1–8: 167 items each; modules 9–12: 166 each), 35 grammar topics with 8–10 exercise cards each, original 300 cards untouched (ids/content/states/history preserved; original tracks arbeit 96, alltag 96, behoerde 60, sprache 48).
 - 3 derived cards per vocabulary item: `<id>-produce`, `<id>-speak`, `<id>-listen`, shared `item_key` = item id, track `wortschatz`; `listen` prompt = `"Höre und schreibe den Satz."`, answer = example sentence.
@@ -24,7 +24,7 @@
 
 ## Review Focus
 
-1. **Existing DB upgrade with history:** migrating an existing `data/german_b1_dev.db` (has real `card_states`/`reviews`, target_date) and reseeding keeps existing 300 cards' state/reviews and external ids; re-running seed only updates content fields.
+1. **Existing DB upgrade with history:** migrating an existing `data/ankommen_dev.db` (has real `card_states`/`reviews`, target_date) and reseeding keeps existing 300 cards' state/reviews and external ids; re-running seed only updates content fields.
 2. **Speak dormancy across key changes:** reviewed-but-due `speak` cards disappear from queue, due counts, forecast, `new_left`, readiness and all dashboard totals when `DEEPSEEK_API_KEY` is unset, then return intact when set again.
 3. **Dictation grading edge cases:** case/punctuation/whitespace normalization, umlaut/ß strictness, empty input, correct→`good`, wrong/skip paths never double-rate or lose the card.
 4. **Malformed seed content:** duplicate ids/terms/prompts, noun answer without article, example missing target/`example_form`, wrong module count, broken cloze blank count, unknown grammar topic, topic/module mismatch all fail validation loudly.
@@ -36,8 +36,8 @@
 
 **Files:**
 - Create: `priv/repo/migrations/20261219000002_add_skill_card_fields.exs`
-- Modify: `lib/german_b1/study/card.ex`, `lib/german_b1/study.ex`, `lib/german_b1/curriculum.ex`
-- Test: `test/german_b1/curriculum_test.exs`, `test/german_b1/study_test.exs`
+- Modify: `lib/ankommen/study/card.ex`, `lib/ankommen/study.ex`, `lib/ankommen/curriculum.ex`
+- Test: `test/ankommen/curriculum_test.exs`, `test/ankommen/study_test.exs`
 
 **Interfaces:**
 - Consumes: existing `Study.import_seed/1`, `Card`, `Curriculum`.
@@ -47,7 +47,7 @@
   - `curriculum_test.exs`: update tracks assertion to the new order and add label assertion for `:wortschatz`.
   - `study_test.exs`: import a seed card with `"item_key" => "v0001"` and `"grammar_topic" => "perfekt"` and assert both persisted; `Study.create_card` accepts `"track" => "wortschatz"` and creates card with track `:wortschatz`; an unknown track fails changeset validation.
 
-- [ ] **Step 2: Run tests to verify failure** — `mix test test/german_b1/curriculum_test.exs test/german_b1/study_test.exs` → failures on missing track/fields.
+- [ ] **Step 2: Run tests to verify failure** — `mix test test/ankommen/curriculum_test.exs test/ankommen/study_test.exs` → failures on missing track/fields.
 
 - [ ] **Step 3: Implement**
   - Migration: add `:item_key, :string` and `:grammar_topic, :string` to `:cards`; `create index(:cards, [:item_key])`; `create index(:cards, [:grammar_topic])`.
@@ -64,30 +64,30 @@
 ### Task 2: Item-centric seed loader and release wiring
 
 **Files:**
-- Create: `lib/german_b1/seed.ex`
-- Modify: `lib/german_b1/release.ex`, `priv/repo/seeds.exs`
-- Test: `test/german_b1/seed_test.exs`
+- Create: `lib/ankommen/seed.ex`
+- Modify: `lib/ankommen/release.ex`, `priv/repo/seeds.exs`
+- Test: `test/ankommen/seed_test.exs`
 
 **Interfaces:**
 - Consumes: `Study.import_seed/1`, JSON files under `priv/seed/`.
 - Produces:
-  - `GermanB1.Seed.load_cards/0 :: [map()]` — concatenates `week_*.json` (sorted), `grammar_cards.json` (if present), and each `vocab/module_*.json` (sorted) flattened through `expand_vocab_item/1`; JSON maps remain string-keyed; raises on malformed JSON.
-  - `GermanB1.Seed.expand_vocab_item(item :: map()) :: [map()]` — returns 3 string-keyed card maps in order `produce`, `speak`, `listen`. Common keys: `"week"` = item `"module"`, `"track"` = `"wortschatz"`, `"item_key"` = item `"id"`, `"example"` = item `"example"`, `"explanation"` = item `"explanation"`.
+  - `Ankommen.Seed.load_cards/0 :: [map()]` — concatenates `week_*.json` (sorted), `grammar_cards.json` (if present), and each `vocab/module_*.json` (sorted) flattened through `expand_vocab_item/1`; JSON maps remain string-keyed; raises on malformed JSON.
+  - `Ankommen.Seed.expand_vocab_item(item :: map()) :: [map()]` — returns 3 string-keyed card maps in order `produce`, `speak`, `listen`. Common keys: `"week"` = item `"module"`, `"track"` = `"wortschatz"`, `"item_key"` = item `"id"`, `"example"` = item `"example"`, `"explanation"` = item `"explanation"`.
     - produce: `"id" => "<id>-produce"`, `"kind" => "produce"`, `"prompt" => item["prompt"]`, `"answer" => item["term"]`.
     - speak: `"id" => "<id>-speak"`, `"kind" => "speak"`, same prompt/answer as produce.
     - listen: `"id" => "<id>-listen"`, `"kind" => "listen"`, `"prompt" => "Höre und schreibe den Satz."`, `"answer" => item["example"]`.
   - `Release.seed!/0` and `priv/repo/seeds.exs` both use `Seed.load_cards/0` instead of their own glob/decoding.
 
-- [ ] **Step 1: Write failing tests** in `test/german_b1/seed_test.exs`:
+- [ ] **Step 1: Write failing tests** in `test/ankommen/seed_test.exs`:
   - `expand_vocab_item` with fixture item `%{"id" => "v0001", "module" => 1, "type" => "noun", "term" => "die Frist", "prompt" => "the deadline", "example" => "Die Frist läuft am Freitag ab.", "explanation" => "die Frist, -en"}` asserts exact 3 ids/kinds/tracks/item_key/fields per Interfaces, listen answer equals example, listen prompt is exactly `"Höre und schreibe den Satz."`.
   - Import expanded cards via `Study.import_seed/1` creates 3 cards + 3 states, all `track == :wortschatz`; re-import is idempotent (`inserted: 0, updated: 3`).
   - `Seed.load_cards/0` includes legacy card id `"w01-arbeit-01"`; every returned card has a unique `"id"`.
 
-- [ ] **Step 2: Run failing test** — `mix test test/german_b1/seed_test.exs` → module missing.
+- [ ] **Step 2: Run failing test** — `mix test test/ankommen/seed_test.exs` → module missing.
 
-- [ ] **Step 3: Implement `GermanB1.Seed` and wiring** — seed root `Path.join(:code.priv_dir(:german_b1), "seed")`; `File.read!` + `Jason.decode!`; vocab files read via `Path.wildcard(Path.join([root, "vocab", "module_*.json"])) |> Enum.sort()`. Update both seeding entry points to call `GermanB1.Seed.load_cards/0`.
+- [ ] **Step 3: Implement `Ankommen.Seed` and wiring** — seed root `Path.join(:code.priv_dir(:ankommen), "seed")`; `File.read!` + `Jason.decode!`; vocab files read via `Path.wildcard(Path.join([root, "vocab", "module_*.json"])) |> Enum.sort()`. Update both seeding entry points to call `Ankommen.Seed.load_cards/0`.
 
-- [ ] **Step 4: Run tests** — `mix test test/german_b1/seed_test.exs` → PASS.
+- [ ] **Step 4: Run tests** — `mix test test/ankommen/seed_test.exs` → PASS.
 
 - [ ] **Step 5: Commit** — `feat: add vocab seed loader and expansion`
 
@@ -96,28 +96,28 @@
 ### Task 3: Grammar module, lessons and exercise cards
 
 **Files:**
-- Create: `lib/german_b1/grammar.ex`
+- Create: `lib/ankommen/grammar.ex`
 - Create: `priv/seed/grammar_topics.json`, `priv/seed/grammar_cards.json`
-- Test: `test/german_b1/grammar_test.exs`, `test/german_b1/grammar_content_test.exs`
+- Test: `test/ankommen/grammar_test.exs`, `test/ankommen/grammar_content_test.exs`
 
 **Interfaces:**
 - Produces:
-  - `GermanB1.Grammar.topics/0 :: [map()]` — list of string-keyed topic maps sorted by `{"module", "id"}`, each with non-empty `"id"`, `"module"` (integer 1..12), `"title"`, `"summary"`, `"sections"` (non-empty list of `%{"heading" => String.t(), "text" => String.t(), "examples" => [%{"de" => String.t(), "en" => String.t()}]}`).
-  - `GermanB1.Grammar.get(id :: String.t()) :: map() | nil`.
+  - `Ankommen.Grammar.topics/0 :: [map()]` — list of string-keyed topic maps sorted by `{"module", "id"}`, each with non-empty `"id"`, `"module"` (integer 1..12), `"title"`, `"summary"`, `"sections"` (non-empty list of `%{"heading" => String.t(), "text" => String.t(), "examples" => [%{"de" => String.t(), "en" => String.t()}]}`).
+  - `Ankommen.Grammar.get(id :: String.t()) :: map() | nil`.
 
 - [ ] **Step 1: Write failing tests**
   - `grammar_test.exs`: 35 unique topic ids; modules in 1..12; each topic has non-empty title/summary/sections; every section has heading/text and at least one example with non-empty `de`/`en`; `Grammar.topics()` sorted by module; `Grammar.get(first["id"])` returns topic; `Grammar.get("does-not-exist") == nil`.
   - `grammar_content_test.exs`: decode `priv/seed/grammar_cards.json`; assert array; every card has non-empty `id` (`~r/^g-[a-z0-9_]+-\d{2}$/`), valid `grammar_topic` present in topics, `track == "sprache"`, `kind in ["cloze","produce","recognize"]`, `week` equals topic module, non-empty prompt/answer/example/explanation, no `___` in non-cloze prompts, cloze prompts contain exactly one `___`, answers never contain `___`; unique ids and unique prompts globally across these cards and legacy `week_*.json` prompts; each topic has 8..10 cards; total 280..350 cards.
 
-- [ ] **Step 2: Run failing tests** — `mix test test/german_b1/grammar_test.exs test/german_b1/grammar_content_test.exs` → missing module/file.
+- [ ] **Step 2: Run failing tests** — `mix test test/ankommen/grammar_test.exs test/ankommen/grammar_content_test.exs` → missing module/file.
 
-- [ ] **Step 3: Implement `GermanB1.Grammar`** — read `Path.join(:code.priv_dir(:german_b1), "seed/grammar_topics.json")` with `Jason.decode!`; sort topics in `topics/0` by `{module, id}`; `get/1` looks up in `topics/0`.
+- [ ] **Step 3: Implement `Ankommen.Grammar`** — read `Path.join(:code.priv_dir(:ankommen), "seed/grammar_topics.json")` with `Jason.decode!`; sort topics in `topics/0` by `{module, id}`; `get/1` looks up in `topics/0`.
 
 - [ ] **Step 4: Author content**
   - Write 35 B1 grammar topics across modules 1–12 covering the structures listed in the design (tenses incl. Perfekt/Präteritum, modal verbs, cases, prepositions, article/adjective declension, connectors and subordinate clauses, relative clauses, um zu/damit, passive present, Konjunktiv II, verbs with prepositions, reflexive verbs, future, genitive, n-declension, register/Redemittel). Each lesson has 2–4 short sections with rules and German/English examples.
   - Write `grammar_cards.json` with 8–10 varied exercise cards per topic (`cloze`, `produce`, `recognize`), track `"sprache"`, week = topic module, id `g-<topic>-NN`. Prompts must not duplicate legacy prompts.
 
-- [ ] **Step 5: Run tests** — `mix test test/german_b1/grammar_test.exs test/german_b1/grammar_content_test.exs` → PASS.
+- [ ] **Step 5: Run tests** — `mix test test/ankommen/grammar_test.exs test/ankommen/grammar_content_test.exs` → PASS.
 
 - [ ] **Step 6: Commit** — `feat: add B1 grammar topics and exercise cards`
 
@@ -126,12 +126,12 @@
 ### Task 4: Pure answer-checking helpers
 
 **Files:**
-- Create: `lib/german_b1/answer_check.ex`
-- Test: `test/german_b1/answer_check_test.exs`
+- Create: `lib/ankommen/answer_check.ex`
+- Test: `test/ankommen/answer_check_test.exs`
 
 **Interfaces:**
 - Produces:
-  - `GermanB1.AnswerCheck.normalize(text :: String.t()) :: String.t()` — lowercase; replace every non-letter/digit/whitespace rune with a space (keep umlauts and ß); collapse whitespace; trim. (Implement with a regex over `\p{L}\p{N}` or equivalent Unicode-aware pattern.)
+  - `Ankommen.AnswerCheck.normalize(text :: String.t()) :: String.t()` — lowercase; replace every non-letter/digit/whitespace rune with a space (keep umlauts and ß); collapse whitespace; trim. (Implement with a regex over `\p{L}\p{N}` or equivalent Unicode-aware pattern.)
   - `AnswerCheck.dictation_correct?(input :: String.t(), expected :: String.t()) :: boolean` — `normalize(input) == normalize(expected)`; strict on umlauts/ß (`"Straße"` vs `"Strasse"` false).
   - `AnswerCheck.diff_tokens(expected :: String.t(), actual :: String.t()) :: [{:eq | :del | :ins, [String.t()]}]` — tokenize both with `normalize` + `String.split/1`, run `List.myers_difference(expected_tokens, actual_tokens)`, convert each `{op, words}` to `{op, words}` (drop empty).
   - `AnswerCheck.speak_hint(transcript :: String.t(), expected :: String.t()) :: %{matched: [String.t()], missing: [String.t()], all_matched: boolean}` — content words are expected normalized tokens excluding stopwords `["der","die","das","den","dem","des","ein","eine","einen","einem","einer","eines","und","oder","aber","ich","du","er","sie","es","wir","ihr","ist","bin","bist","sind","habe","hast","hat","haben","wird","werden","zu","mit","in","im","am","auf","für","von","bei","nach","aus","an","als","auch","nicht","kein","keine","mich","mir","sich","bitte"]`; matched = unique content words present in transcript token set (expected order); missing = remaining content words (expected order); `all_matched: missing == []`.
@@ -142,9 +142,9 @@
   - diff_tokens: `diff_tokens("Die Frist läuft ab.", "Die Frist laeuft ab.")` returns `[{:eq, ["die","frist"]}, {:del, ["läuft"]}, {:ins, ["laeuft"]}, {:eq, ["ab"]}]` (exact order from `myers_difference`; if adjacent ops coalesce, test with this input expecting `del` before `ins`).
   - speak_hint: expected `"Könnten Sie das bitte wiederholen?"`, transcript `"könnten sie das wiederholen"` → missing `["bitte"]`, `all_matched: false`; transcript includes `"bitte"` → `all_matched: true` and matched includes `"könnten"`, `"bitte"`, `"wiederholen"`; missing stopwords only never makes `missing`.
 
-- [ ] **Step 2: Run failing test** — `mix test test/german_b1/answer_check_test.exs`.
+- [ ] **Step 2: Run failing test** — `mix test test/ankommen/answer_check_test.exs`.
 
-- [ ] **Step 3: Implement `GermanB1.AnswerCheck`** with module attribute stopword list; `myers_difference` + flatten helper.
+- [ ] **Step 3: Implement `Ankommen.AnswerCheck`** with module attribute stopword list; `myers_difference` + flatten helper.
 
 - [ ] **Step 4: Run test** → PASS.
 
@@ -156,33 +156,33 @@
 
 Vocabulary items: fields `id` (`v0001`…`v2000`, globally sequential/padded 4 digits), `module` (equals file number), `type` in `noun|verb|adjective|adverb|function|phrase`, `term`, `prompt` (English/context, indicate register/situation where useful), `example` (natural German sentence), `explanation` (plural/verb forms/prefix/register), optional `example_form` (surface form in example when not contained in `term`). Nouns: `term` = article + noun (`"die Frist"`), explanation includes plural; verbs: infinitive term, explanation includes 3rd-person present + Perfekt and marks separable prefixes; fixed phrases count as `phrase`. Examples must contain the target: normalized `example` contains normalized `example_form` if present else normalized `term`. No duplicate ids or terms; prompts must be unambiguous. Cover Goethe B1 scope + Arbeit/Alltag/Behörde domain; all our own wording/examples.
 
-Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, extended by each task): helpers load `priv/seed/vocab/module_NN.json`; helper `validate_item!(item, module)` checks required non-empty fields, `id =~ ~r/^v\d{4}$/`, `module == expected`, allowed `type`, example contains normalized target form (`AnswerCheck.normalize`); for `type == "noun"` assert term starts with `"der "`, `"die "` or `"das "`. Each batch test asserts per-file item count, id range/sequence and validity; ids unique within batch; final Task 8 adds cross-deck tests (global 2,000 unique ids/terms, 12 files, `Seed.load_cards/0` yields 6,000 vocab cards plus 300 legacy + grammar cards with unique ids; derived listen answer == example; existing legacy deck test still passes).
+Shared test file `test/ankommen/vocab_content_test.exs` (created in Task 5, extended by each task): helpers load `priv/seed/vocab/module_NN.json`; helper `validate_item!(item, module)` checks required non-empty fields, `id =~ ~r/^v\d{4}$/`, `module == expected`, allowed `type`, example contains normalized target form (`AnswerCheck.normalize`); for `type == "noun"` assert term starts with `"der "`, `"die "` or `"das "`. Each batch test asserts per-file item count, id range/sequence and validity; ids unique within batch; final Task 8 adds cross-deck tests (global 2,000 unique ids/terms, 12 files, `Seed.load_cards/0` yields 6,000 vocab cards plus 300 legacy + grammar cards with unique ids; derived listen answer == example; existing legacy deck test still passes).
 
 ### Task 5: Vocabulary modules 1–3 (501 items)
 
 **Files:**
 - Create: `priv/seed/vocab/module_01.json`, `module_02.json`, `module_03.json` (167 items each; ids v0001–v0167, v0168–v0334, v0335–v0501)
-- Create: `test/german_b1/vocab_content_test.exs`
+- Create: `test/ankommen/vocab_content_test.exs`
 
 **Interfaces:**
-- Consumes: `GermanB1.AnswerCheck.normalize/1`; seed format from spec/Task 2.
+- Consumes: `Ankommen.AnswerCheck.normalize/1`; seed format from spec/Task 2.
 
 - [ ] **Step 1: Write batch test** in `vocab_content_test.exs`: test `"vocabulary modules 1–3 are valid and complete"` asserts files exist, each length 167, ids sequential within the range above, each item valid via `validate_item!`, module field matches, unique terms within batch; also light checks that module 1 nouns include articles.
-- [ ] **Step 2: Run failing test** — `mix test test/german_b1/vocab_content_test.exs` → missing files.
+- [ ] **Step 2: Run failing test** — `mix test test/ankommen/vocab_content_test.exs` → missing files.
 - [ ] **Step 3: Author the 3 module files** (167 items each) following theme/scope above.
-- [ ] **Step 4: Run test** → PASS; `mix test test/german_b1/seed_test.exs` still PASS.
+- [ ] **Step 4: Run test** → PASS; `mix test test/ankommen/seed_test.exs` still PASS.
 - [ ] **Step 5: Commit** — `feat: add vocabulary modules 1-3`
 
 ### Task 6: Vocabulary modules 4–6 (501 items)
 
 **Files:**
 - Create: `priv/seed/vocab/module_04.json`, `module_05.json`, `module_06.json` (167 each; ids v0502–v0668, v0669–v0835, v0836–v1002)
-- Modify: `test/german_b1/vocab_content_test.exs`
+- Modify: `test/ankommen/vocab_content_test.exs`
 
 **Interfaces:** same as Task 5.
 
 - [ ] **Step 1: Add failing batch test** `"vocabulary modules 4–6 are valid and complete"` (length 167 each, id ranges, validity, uniqueness).
-- [ ] **Step 2: Run** `mix test test/german_b1/vocab_content_test.exs` → failure on missing files.
+- [ ] **Step 2: Run** `mix test test/ankommen/vocab_content_test.exs` → failure on missing files.
 - [ ] **Step 3: Author modules 4–6**.
 - [ ] **Step 4: Run test** → PASS.
 - [ ] **Step 5: Commit** — `feat: add vocabulary modules 4-6`
@@ -191,7 +191,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 
 **Files:**
 - Create: `priv/seed/vocab/module_07.json`, `module_08.json` (167 each; ids v1003–v1169, v1170–v1336), `module_09.json` (166; ids v1337–v1502)
-- Modify: `test/german_b1/vocab_content_test.exs`
+- Modify: `test/ankommen/vocab_content_test.exs`
 
 **Interfaces:** same as Task 5.
 
@@ -205,7 +205,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 
 **Files:**
 - Create: `priv/seed/vocab/module_10.json`, `module_11.json`, `module_12.json` (166 each; ids v1503–v1668, v1669–v1834, v1835–v2000)
-- Modify: `test/german_b1/vocab_content_test.exs`, `test/german_b1/seed_deck_test.exs`
+- Modify: `test/ankommen/vocab_content_test.exs`, `test/ankommen/seed_deck_test.exs`
 
 **Interfaces:** consumes `Seed.load_cards/0`, `Seed.expand_vocab_item/1`.
 
@@ -215,7 +215,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
   - In `seed_deck_test.exs`: keep legacy 300 assertions scoped to `week_*.json`; add full-deck import test `Study.import_seed(Seed.load_cards())` has `inserted == total` equal to sum of all seed cards and `CardState` count matches; re-import `inserted: 0`.
 - [ ] **Step 2: Run** → failure.
 - [ ] **Step 3: Author modules 10–12**.
-- [ ] **Step 4: Run tests** — `mix test test/german_b1/vocab_content_test.exs test/german_b1/seed_deck_test.exs test/german_b1/seed_test.exs` → PASS. Note full-deck tests may need longer timeout; keep assertions fast (SQLite bulk import in one transaction).
+- [ ] **Step 4: Run tests** — `mix test test/ankommen/vocab_content_test.exs test/ankommen/seed_deck_test.exs test/ankommen/seed_test.exs` → PASS. Note full-deck tests may need longer timeout; keep assertions fast (SQLite bulk import in one transaction).
 - [ ] **Step 5: Commit** — `feat: complete 2000-item vocabulary deck`
 
 ---
@@ -223,8 +223,8 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 ### Task 9: Study queue filters, speak dormancy, card filters and grammar progress
 
 **Files:**
-- Modify: `lib/german_b1/study.ex`
-- Test: `test/german_b1/study_queue_test.exs`, `test/german_b1/study_test.exs`
+- Modify: `lib/ankommen/study.ex`
+- Test: `test/ankommen/study_queue_test.exs`, `test/ankommen/study_test.exs`
 
 **Interfaces:**
 - Produces:
@@ -240,7 +240,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
     - `count_new_introduced` ignores speak review introduced today while unconfigured (can test via dashboard `new_introduced_today` in Task 10 or queue allowance after recording review directly; here assert remaining allowance via queue length).
   - Study browsing tests: seed produce/listen/grammar cards; `list_cards(%{"kind" => "listen"})` returns only listen; `list_cards(%{"grammar_topic" => "perfekt"})` only tagged; combined search works; `create_card` track wortschatz. `grammar_progress` returns `%{"perfekt" => %{seen: 1, total: 2}}` after marking one non-new; topic with zero cards absent.
 
-- [ ] **Step 2: Run** `mix test test/german_b1/study_queue_test.exs test/german_b1/study_test.exs` → failure.
+- [ ] **Step 2: Run** `mix test test/ankommen/study_queue_test.exs test/ankommen/study_test.exs` → failure.
 
 - [ ] **Step 3: Implement** — private `apply_queue_opts(query, opts)`; availability conditional via `Speech.configured?/0`; extend `normalize_filters/1`, `@default` keys, `filter_kind/2`, `filter_grammar_topic/2`; `grammar_progress/0` using `group_by`/conditional count or fetch tuples and reduce.
 
@@ -254,8 +254,8 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 
 **Files:**
 - Create: `priv/repo/migrations/20261219000003_drop_target_date.exs`
-- Modify: `lib/german_b1/study/setting.ex`, `lib/german_b1/study.ex`, `lib/german_b1/curriculum.ex`, `lib/german_b1_web/live/today_live.ex`, `today_live.html.heex`, `progress_live.ex`, `progress_live.html.heex`
-- Test: `test/german_b1/study_dashboard_test.exs`, `test/german_b1_web/live/today_live_test.exs`, `test/german_b1_web/live/progress_live_test.exs`, `test/german_b1/curriculum_test.exs`
+- Modify: `lib/ankommen/study/setting.ex`, `lib/ankommen/study.ex`, `lib/ankommen/curriculum.ex`, `lib/ankommen_web/live/today_live.ex`, `today_live.html.heex`, `progress_live.ex`, `progress_live.html.heex`
+- Test: `test/ankommen/study_dashboard_test.exs`, `test/ankommen_web/live/today_live_test.exs`, `test/ankommen_web/live/progress_live_test.exs`, `test/ankommen/curriculum_test.exs`
 
 **Interfaces:**
 - Produces:
@@ -286,7 +286,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
   - Setting schema/Study settings as Interfaces.
   - Rewrite `Study.dashboard/1` with row query selecting source/track/kind/week/grammar_topic/item_key/state/interval_days/due_at, applying dormancy filter; compute maps; keep streak/forecast/activity helpers.
   - Update `TodayLive` error copy/validation; templates per Interfaces (Today: day badge `Tag {@dashboard.day}`, lede `"Dein Weg durch Behörde, Arbeit und Alltag."`, remove target note/target date display, settings `max="50"`, keep track list showing unit label e.g. `"1.234 / 2.000 Wörter"` for items and `"x / y Karten"` for cards; Progress: all new sections with `progress_bar` components, module rows 1..12 with module title from `Curriculum.week_title/1`, vocab/grammar panels, activity/forecast unchanged).
-- [ ] **Step 4: Run tests** — `mix test test/german_b1/study_dashboard_test.exs test/german_b1_web/live/today_live_test.exs test/german_b1_web/live/progress_live_test.exs test/german_b1/curriculum_test.exs` → PASS; run full `mix test` to find any leftover 300/90 assertions and update them.
+- [ ] **Step 4: Run tests** — `mix test test/ankommen/study_dashboard_test.exs test/ankommen_web/live/today_live_test.exs test/ankommen_web/live/progress_live_test.exs test/ankommen/curriculum_test.exs` → PASS; run full `mix test` to find any leftover 300/90 assertions and update them.
 - [ ] **Step 5: Commit** — `feat: dynamic dashboard and flexible pacing`
 
 ---
@@ -294,8 +294,8 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 ### Task 11: Study sessions for listen/speak/grammar filters, JS hooks and nav
 
 **Files:**
-- Modify: `lib/german_b1_web/router.ex`, `lib/german_b1_web/live/study_live.ex`, `study_live.html.heex`, `lib/german_b1_web/components/layouts.ex`, `lib/german_b1_web/components/study_components.ex`, `assets/js/app.js`, `priv/static/assets/css/app.css`
-- Test: `test/german_b1_web/live/study_live_test.exs`, `test/german_b1_web/live/today_live_test.exs` (nav assertions if any)
+- Modify: `lib/ankommen_web/router.ex`, `lib/ankommen_web/live/study_live.ex`, `study_live.html.heex`, `lib/ankommen_web/components/layouts.ex`, `lib/ankommen_web/components/study_components.ex`, `assets/js/app.js`, `priv/static/assets/css/app.css`
+- Test: `test/ankommen_web/live/study_live_test.exs`, `test/ankommen_web/live/today_live_test.exs` (nav assertions if any)
 
 **Interfaces:**
 - Consumes: `Study.build_queue/2`, `Speech.configured?/0`, `Speech.error_message/1`, `AnswerCheck.dictation_correct?/2`, `diff_tokens/2`, `speak_hint/2`.
@@ -317,9 +317,9 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
   - Speak: without `DEEPSEEK_API_KEY`, `/sprechen` shows `speak-setup` with instructions and no prompt/mic; with key `"sk-test"` and a speak card, `/sprechen` renders prompt + mic + textarea; `render_hook`? push event "transcript" via `render_hook`/`render_click`? Use `render_hook(view, "transcript", %{"text" => "Könnten Sie das wiederholen"})` or `view |> element(...) |> render_hook` where appropriate; assert transcript in textarea; blank `check_speak` flashes error and does not reveal/review; `check_speak` with transcript shows answer, hint missing/matched words, suggestion "Nochmal"/"Gut", then clicking rate 3 records review. Simulate voice_error event shows German error and keeps card. Test main `/lernen` excludes speak cards when unconfigured and includes when configured.
   - Filtered session: `/lernen?grammatik=perfekt` queues only perfekt-tagged cards; unknown topic shows no cards/completion; `/hoeren` only listen cards; `/sprechen` only speak cards.
   - Layout nav contains links `/hoeren`, `/sprechen`, `/grammatik`.
-- [ ] **Step 2: Run** — `mix test test/german_b1_web/live/study_live_test.exs` → failures.
+- [ ] **Step 2: Run** — `mix test test/ankommen_web/live/study_live_test.exs` → failures.
 - [ ] **Step 3: Implement** LiveView, template, components/routes, JS hooks, CSS, nav.
-- [ ] **Step 4: Run tests** — `mix test test/german_b1_web/live/study_live_test.exs` and full `mix test` → PASS (update legacy study tests only if markup assertions break, e.g. reveal still shows `Antwort zeigen` on produce cards). Run `mix assets.build` → succeeds.
+- [ ] **Step 4: Run tests** — `mix test test/ankommen_web/live/study_live_test.exs` and full `mix test` → PASS (update legacy study tests only if markup assertions break, e.g. reveal still shows `Antwort zeigen` on produce cards). Run `mix assets.build` → succeeds.
 - [ ] **Step 5: Commit** — `feat: add scheduled listen, speak and grammar study sessions`
 
 ---
@@ -327,9 +327,9 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 ### Task 12: Grammatik overview and topic pages
 
 **Files:**
-- Create: `lib/german_b1_web/live/grammar_live.ex`, `lib/german_b1_web/live/grammar_live.html.heex`
-- Modify: `lib/german_b1_web/router.ex`
-- Test: `test/german_b1_web/live/grammar_live_test.exs`
+- Create: `lib/ankommen_web/live/grammar_live.ex`, `lib/ankommen_web/live/grammar_live.html.heex`
+- Modify: `lib/ankommen_web/router.ex`
+- Test: `test/ankommen_web/live/grammar_live_test.exs`
 
 **Interfaces:**
 - Consumes: `Grammar.topics/0`, `Grammar.get/1`, `Study.grammar_progress/0`, `Curriculum.week_title/1`.
@@ -339,7 +339,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
   - Show: for existing topic renders title, summary, module label, lesson sections (headings, text, examples with `de` + `en` escaped), progress, link "Üben" to `/lernen?grammatik=<id>` (id `practice-link`), back link `/grammatik`. Unknown id renders friendly "Thema nicht gefunden." with back link, no crash.
 
 - [ ] **Step 1: Write failing tests**: index lists topic titles from `Grammar.topics()` and module groupings, links; seed 2 grammar cards for first topic with one marked `:review` → index shows `1 / 2`; show page renders section heading/text/example German+English, escaped HTML (seed/topic text test uses normal content; assert raw tags not injected by a fixture string `<script>`? Since topics static, test that HEEx uses `{}` escaping via to_string assertion on page with a card? Keep basic content assertion), Üben link href `/lernen?grammatik=<id>`; unknown id shows `Thema nicht gefunden`.
-- [ ] **Step 2: Run** — `mix test test/german_b1_web/live/grammar_live_test.exs` → fails (route missing).
+- [ ] **Step 2: Run** — `mix test test/ankommen_web/live/grammar_live_test.exs` → fails (route missing).
 - [ ] **Step 3: Implement LiveViews/template/routes** — assign `progress: Study.grammar_progress()` on index; on show assign topic/not_found/progress; use `progress_bar` component.
 - [ ] **Step 4: Run tests** → PASS.
 - [ ] **Step 5: Commit** — `feat: add grammar overview and lesson pages`
@@ -349,15 +349,15 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
 ### Task 13: Karten filters for kind/grammar topic and wortschatz custom cards
 
 **Files:**
-- Modify: `lib/german_b1_web/live/cards_live.ex`, `cards_live.html.heex`
-- Test: `test/german_b1_web/live/cards_live_test.exs`
+- Modify: `lib/ankommen_web/live/cards_live.ex`, `cards_live.html.heex`
+- Test: `test/ankommen_web/live/cards_live_test.exs`
 
 **Interfaces:**
 - Consumes: `Study.list_cards/1` filters `"kind"`, `"grammar_topic"`; `Grammar.topics/0`.
 - Produces: `CardsLive` default filters include `"kind" => "all"`, `"grammar_topic" => "all"`; `filter` event merges those keys; template has selects for kind (alle/Produzieren/Hören/Sprechen/Lücke/Erkennen), grammar topics (alle + `title` options), track select includes Wortschatz, week label shows "Modul"; kind badges render new kinds; custom card form track select includes Wortschatz.
 
 - [ ] **Step 1: Write failing tests**: extend fixture with a listen card and a grammar-tagged card; filter by `"kind" => "listen"` shows only listen card; filter by grammar_topic slug shows only tagged card; reset clears kind/grammar filters; select markup contains kind/grammar options; creating custom card with `"track" => "wortschatz"` succeeds and shows track label.
-- [ ] **Step 2: Run** — `mix test test/german_b1_web/live/cards_live_test.exs` → failure.
+- [ ] **Step 2: Run** — `mix test test/ankommen_web/live/cards_live_test.exs` → failure.
 - [ ] **Step 3: Implement** `CardsLive` assigns `grammar_topics` on mount; filter merge includes new keys; template selects/options/labels; update `@default_form` unchanged except select option.
 - [ ] **Step 4: Run tests** → PASS.
 - [ ] **Step 5: Commit** — `feat: add kind and grammar filters to card browser`
@@ -379,7 +379,7 @@ Shared test file `test/german_b1/vocab_content_test.exs` (created in Task 5, ext
   - `mix test`
   - `mix assets.build`
   All must exit 0.
-- [ ] **Step 3: Smoke-test migrated existing DB and fresh DB** — run a temporary copy of existing `data/german_b1_dev.db` via `DATABASE_PATH` (do not destroy the real file): run migrations/seeds (`DATABASE_PATH=... mix run priv/repo/seeds.exs` after `mix ecto.migrate` with same env) and verify via `sqlite3`/`mix run` that old card `w01-arbeit-01` state/reviews survived, card count matches 300 legacy + grammar + 6,000 vocab, listen/speak/grammar cards exist, re-run seeds reports 0 inserted; boot server on `PORT=4010` with temp DB and check `curl -s -o /dev/null -w '%{http_code}'` returns 200 for `/`, `/lernen`, `/hoeren`, `/sprechen`, `/grammatik`, `/karten`, `/fortschritt`, `/coach`, and one `/grammatik/<id>`; stop server.
+- [ ] **Step 3: Smoke-test migrated existing DB and fresh DB** — run a temporary copy of existing `data/ankommen_dev.db` via `DATABASE_PATH` (do not destroy the real file): run migrations/seeds (`DATABASE_PATH=... mix run priv/repo/seeds.exs` after `mix ecto.migrate` with same env) and verify via `sqlite3`/`mix run` that old card `w01-arbeit-01` state/reviews survived, card count matches 300 legacy + grammar + 6,000 vocab, listen/speak/grammar cards exist, re-run seeds reports 0 inserted; boot server on `PORT=4010` with temp DB and check `curl -s -o /dev/null -w '%{http_code}'` returns 200 for `/`, `/lernen`, `/hoeren`, `/sprechen`, `/grammatik`, `/karten`, `/fortschritt`, `/coach`, and one `/grammatik/<id>`; stop server.
 - [ ] **Step 4: Commit** — `docs: update README for full B1 curriculum`
 
 ## Self-Review

@@ -13,14 +13,14 @@ services:
       PHX_SERVER: "true"
       PHX_HOST: localhost
       PORT: "4000"
-      DATABASE_PATH: /app/data/german_b1_prod.db
+      DATABASE_PATH: /app/data/ankommen_prod.db
       POOL_SIZE: "1"
       # Local default; set SECRET_KEY_BASE in .env for LAN / non-localhost exposure.
       SECRET_KEY_BASE: ${SECRET_KEY_BASE:-local-b1-kompass-docker-secret-key-base-change-me-0123456789abcdef}
       DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
       DEEPSEEK_MODEL: ${DEEPSEEK_MODEL:-deepseek-flash}
     volumes:
-      - b1_data:/app/data
+      - ankommen_data:/app/data
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://localhost:4000/"]
@@ -30,4 +30,4 @@ services:
       start_period: 20s
 
 volumes:
-  b1_data:
+  ankommen_data:

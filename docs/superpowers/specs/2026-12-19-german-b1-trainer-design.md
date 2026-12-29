@@ -1,4 +1,4 @@
-# B1 Kompass — German B1 in 90 days
+# Ankommen — German B1 in 90 days
 
 Design doc, 2026-12-19
 
@@ -46,7 +46,7 @@ The original request was Gleam + Lustre; the user switched the stack to **Elixir
 - Phoenix 1.8 app with LiveView, Bandit, Ecto and `ecto_sqlite3`.
 - Default stack calls: Phoenix generator with `--database sqlite3`, LiveView, no Tailwind (hand-written CSS bundled by esbuild), no mailer, no gettext, no LiveView dashboard, no generated AGENTS.md. `req` is added for DeepSeek.
 - Local HTTP server; default Phoenix URL `http://localhost:4000`.
-- SQLite file under `data/`, default `data/german_b1_<env>.db`, overridable with `DATABASE_PATH`. Tests use their own throwaway SQLite database/file.
+- SQLite file under `data/`, default `data/ankommen_<env>.db`, overridable with `DATABASE_PATH`. Tests use their own throwaway SQLite database/file.
 - All timestamps and "days" are UTC for consistency. Day boundary is UTC midnight. This is a deliberate simplification; no timezone database dependency.
 - DeepSeek configuration: env vars `DEEPSEEK_API_KEY` (optional) and `DEEPSEEK_MODEL` (default `deepseek-flash`, the current chat model in DeepSeek's docs; `deepseek-v4-pro` is also valid). A gitignored `.env` is loaded by `./run.sh` if present; `.env.example` documents the vars.
 - Daily routine: `./run.sh` loads `.env` if present, prepares deps/assets/database/migrations/seeds idempotently, then starts the server.
@@ -72,7 +72,7 @@ One Elixir/Phoenix app. LiveViews handle dashboard, study queue, browsing, progr
 
 ### Name and look
 
-Working name: **B1 Kompass** ("Dein Weg durch Behörde, Arbeit und Alltag").
+Working name: **Ankommen** ("Dein Weg durch Behörde, Arbeit und Alltag").
 
 Visual direction: a warm, editorial study journal, not a generic SaaS dashboard.
 
@@ -240,7 +240,7 @@ Seed files: `priv/seed/week_01.json` … `week_12.json`, each a JSON array of ob
 
 ### Scheduling rules (Anki-style SM-2 variant)
 
-Pure module (`GermanB1.Scheduler`) with state struct/map:
+Pure module (`Ankommen.Scheduler`) with state struct/map:
 
 - `state`: `"new" | "learning" | "review"`
 - `due_at`: UTC datetime (nil for new)
@@ -338,18 +338,18 @@ All seed cards get a `card_states` row at seed time with defaults (`new`). Custo
 
 ### Context and code structure
 
-- `GermanB1.Study` — public context API:
+- `Ankommen.Study` — public context API:
   - cards CRUD/list/filter/search; add custom card; seed import
   - `get_settings/0`, `update_settings/1`
   - `build_queue/1` (now) returning cards with state + previews
   - `review_card/3` (card id, rating, now) transactional: update state, insert review, return updated card+state
   - `dashboard/1` (now) returning all Today/Progress metrics
   - integrity: rating validates 1..4, card must exist, custom card changeset validates required fields/enums.
-- `GermanB1.Scheduler` — pure functions: `new_state/0`, `apply/3` (state + rating + now), `preview/2` (labels), helpers for interval formatting. No Ecto or clock calls inside.
-- `GermanB1.Coach` — `configured?/0`, `scenarios/0`, `reply/2` (scenario id + messages) using `Req` to DeepSeek; parses reply; returns `{:ok, text}` or `{:error, reason}`. No DB writes.
-- Schemas: `GermanB1.Study.Card`, `CardState`, `Review`, `Setting`.
+- `Ankommen.Scheduler` — pure functions: `new_state/0`, `apply/3` (state + rating + now), `preview/2` (labels), helpers for interval formatting. No Ecto or clock calls inside.
+- `Ankommen.Coach` — `configured?/0`, `scenarios/0`, `reply/2` (scenario id + messages) using `Req` to DeepSeek; parses reply; returns `{:ok, text}` or `{:error, reason}`. No DB writes.
+- Schemas: `Ankommen.Study.Card`, `CardState`, `Review`, `Setting`.
 - Web:
-  - `GermanB1Web.Layouts` / `app.html.heex` and `app.css` for shell/navigation.
+  - `AnkommenWeb.Layouts` / `app.html.heex` and `app.css` for shell/navigation.
   - LiveViews: `TodayLive` (`/`), `StudyLive` (`/lernen`), `CardsLive` (`/karten`), `ProgressLive` (`/fortschritt`), `CoachLive` (`/coach`).
   - Shared function components for badges, progress bars, rating buttons, card display.
   - Router with `live "/"`, `live "/lernen"`, etc.; no auth plugs beyond generated browser pipeline.

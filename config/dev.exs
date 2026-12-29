@@ -3,8 +3,8 @@ import Config
 # Configure your database
 File.mkdir_p!(Path.expand("../data", __DIR__))
 
-config :german_b1, GermanB1.Repo,
-  database: System.get_env("DATABASE_PATH") || Path.expand("../data/german_b1_dev.db", __DIR__),
+config :ankommen, Ankommen.Repo,
+  database: System.get_env("DATABASE_PATH") || Path.expand("../data/ankommen_dev.db", __DIR__),
   pool_size: 1,
   busy_timeout: 5000,
   log: false,
@@ -30,14 +30,14 @@ host_ip =
       end
   end
 
-config :german_b1, GermanB1Web.Endpoint,
+config :ankommen, AnkommenWeb.Endpoint,
   http: [ip: host_ip],
   check_origin: false,
   code_reloader: true,
   debug_errors: true,
   secret_key_base: "96o4dVIGSNV9YUr621k+B0SywxerC1gqk0CZfthqemlGaRkhrSvkn7x+tttnnN3u",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:german_b1, ~w(--sourcemap=inline --watch)]}
+    esbuild: {Esbuild, :install_and_run, [:ankommen, ~w(--sourcemap=inline --watch)]}
   ]
 
 # ## SSL Support
@@ -64,20 +64,20 @@ config :german_b1, GermanB1Web.Endpoint,
 # different ports.
 
 # Reload browser tabs when matching files change.
-config :german_b1, GermanB1Web.Endpoint,
+config :ankommen, AnkommenWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
       # Static assets, except user uploads
       ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)$"E,
       # Router, Controllers, LiveViews and LiveComponents
-      ~r"lib/german_b1_web/router\.ex$"E,
-      ~r"lib/german_b1_web/(controllers|live|components)/.*\.(ex|heex)$"E
+      ~r"lib/ankommen_web/router\.ex$"E,
+      ~r"lib/ankommen_web/(controllers|live|components)/.*\.(ex|heex)$"E
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :german_b1, dev_routes: true
+config :ankommen, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

@@ -1,6 +1,6 @@
 # Profiles for LAN / self-hosted use
 
-Short design doc, 2026-12-19. Feature-sized change to B1 Kompass.
+Short design doc, 2026-12-19. Feature-sized change to Ankommen.
 
 ## Intent
 
@@ -20,7 +20,7 @@ without a password:
 
 ## Goals
 
-- `profiles` table + `GermanB1.Profiles` context: list, get, create (validates
+- `profiles` table + `Ankommen.Profiles` context: list, get, create (validates
   a 1–40 char trimmed name), rename. New profile starts fresh: default
   `new_per_day: 10`, `start_date` today, a `new` card state for every existing
   seed card, no reviews, no custom cards.
@@ -40,7 +40,7 @@ without a password:
   session or redirects to `/profil`.
 - Sidebar shows the current profile name linking to `/profil` (`Profil` /
   name / `wechseln`).
-- Thread `profile_id` through every `GermanB1.Study` function that reads or
+- Thread `profile_id` through every `Ankommen.Study` function that reads or
   writes progress, settings, reviews, or custom cards; seed import/replace
   stays global and creates state rows for every existing profile.
 - LAN config: Compose binds `${HOST_IP:-0.0.0.0}:${HOST_PORT:-4000}:4000`;
@@ -70,7 +70,7 @@ and gives no benefit for a two-person home instance.
 
 ## Calls made
 
-- **Schemas:** new `GermanB1.Profiles.Profile` (`profiles`: `name` not null,
+- **Schemas:** new `Ankommen.Profiles.Profile` (`profiles`: `name` not null,
   timestamps). `Setting`, `CardState`, `Review`, `Card` gain
   `belongs_to :profile`; `Setting`/`CardState`/`Review` changesets cast and
   require `profile_id` (required once all callers pass it). SQLite can't add
@@ -112,12 +112,12 @@ and gives no benefit for a two-person home instance.
   (`c.source == :seed` / `scenario in @active_scenarios`). Reviews filter by
   `r.profile_id == ^profile_id`. `Review` rows record `profile_id`.
 - **Web:** session cookie gets `max_age: 31_536_000` (1 year) in endpoint
-  `@session_options`. `GermanB1Web.ProfileAuth.on_mount(:require_profile, ...)`
+  `@session_options`. `AnkommenWeb.ProfileAuth.on_mount(:require_profile, ...)`
   reads `session["profile_id"]`, assigns `:current_profile`, or halts with
   flash `Bitte wähle ein Profil.` and redirects to `/profil`. Router wraps
   existing `live` routes in `live_session :app, on_mount: [...]`; `/profil`
   routes are controller routes in the browser pipeline. Controller renders
-  `GermanB1Web.ProfileHTML` templates with a CSRF hidden input
+  `AnkommenWeb.ProfileHTML` templates with a CSRF hidden input
   (`get_csrf_token/0`) on each form. Layout accepts
   `attr :current_profile, :map, default: nil` and passes it from all seven
   LiveView templates.

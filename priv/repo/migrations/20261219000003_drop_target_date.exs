@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.DropTargetDate do
+defmodule Ankommen.Repo.Migrations.DropTargetDate do
   use Ecto.Migration
 
   def change do

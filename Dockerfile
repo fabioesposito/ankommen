@@ -1,4 +1,4 @@
-# B1 Kompass production image: Elixir release with SQLite data and ffmpeg for voice input.
+# Ankommen production image: Elixir release with SQLite data and ffmpeg for voice input.
 ARG ELIXIR_VERSION=1.20.5
 ARG OTP_VERSION=29.2
 ARG DEBIAN_VERSION=trixie-20261218-slim
@@ -57,7 +57,7 @@ ENV LANG=C.UTF-8 \
 WORKDIR /app
 RUN mkdir -p /app/data && chown nobody:root /app/data
 
-COPY --from=builder --chown=nobody:root /app/_build/prod/rel/german_b1 ./
+COPY --from=builder --chown=nobody:root /app/_build/prod/rel/ankommen ./
 COPY --chown=nobody:root docker-entrypoint.sh /app/bin/docker-entrypoint
 RUN chmod +x /app/bin/docker-entrypoint
 

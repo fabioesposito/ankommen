@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add browser TTS (card listening controls + Coach reply playback) and DeepSeek ASR push-to-talk for Coach input to B1 Kompass.
+**Goal:** Add browser TTS (card listening controls + Coach reply playback) and DeepSeek ASR push-to-talk for Coach input to Ankommen.
 
-**Architecture:** Client-side JS handles SpeechSynthesis and MediaRecorder in `assets/js/app.js`. A CSRF-protected Phoenix endpoint `/api/transcribe` converts uploads to 16 kHz mono WAV with `ffmpeg` and calls `GermanB1.Speech` (DeepSeek `/v1/tools/asr`). CoachLive receives `transcript`/`voice_error` LiveView events.
+**Architecture:** Client-side JS handles SpeechSynthesis and MediaRecorder in `assets/js/app.js`. A CSRF-protected Phoenix endpoint `/api/transcribe` converts uploads to 16 kHz mono WAV with `ffmpeg` and calls `Ankommen.Speech` (DeepSeek `/v1/tools/asr`). CoachLive receives `transcript`/`voice_error` LiveView events.
 
 **Tech Stack:** Elixir 1.20.5, Phoenix LiveView 1.8.3, Req 0.7 + Req.Test, ffmpeg (system CLI), browser SpeechSynthesis/MediaRecorder APIs, esbuild.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- Existing app rules still apply: `:german_b1`, local-only, SQLite unchanged, DeepSeek key server-side only, never logged/rendered.
+- Existing app rules still apply: `:ankommen`, local-only, SQLite unchanged, DeepSeek key server-side only, never logged/rendered.
 - Reuse `DEEPSEEK_API_KEY`; no new env var. DeepSeek ASR endpoint `https://api.deepseek.com/v1/tools/asr`, multipart field `file`, no language parameter.
 - WAV requirements: 16-bit PCM, mono 16 kHz (via ffmpeg), ≤120 s (UI caps at 60 s), ≤8 MiB; endpoint rejects uploads > 10 MB with 413.
 - TTS is browser-only; no server TTS, no audio cache, no auto-send of transcripts.
@@ -29,12 +29,12 @@
 
 ---
 
-### Task 1: `GermanB1.Speech` DeepSeek ASR client
+### Task 1: `Ankommen.Speech` DeepSeek ASR client
 
 **Files:**
-- Create: `lib/german_b1/speech.ex`
+- Create: `lib/ankommen/speech.ex`
 - Modify: `config/test.exs`
-- Test: `test/german_b1/speech_test.exs`
+- Test: `test/ankommen/speech_test.exs`
 
 **Interfaces:**
 - Consumes: `Req`, `Req.Test`, env `DEEPSEEK_API_KEY`
@@ -43,22 +43,22 @@
   - `Speech.transcribe(wav_path :: String.t()) :: {:ok, String.t()} | {:error, :not_configured | :unauthorized | :invalid_audio | :rate_limited | :unavailable | :network | :invalid_response}`
   - `Speech.error_message/1 :: String.t()`
 
-- [ ] **Step 1: Write failing tests** in `test/german_b1/speech_test.exs` (`async: false`, save/restore env in setup/on_exit):
+- [ ] **Step 1: Write failing tests** in `test/ankommen/speech_test.exs` (`async: false`, save/restore env in setup/on_exit):
   - `configured?/0` false for missing/whitespace key, true for `"sk-test"`.
-  - Success: set key `"sk-secret"`, stub `Req.Test.stub(GermanB1.Speech, ...)`, assert conn host `api.deepseek.com`, method POST, path `/v1/tools/asr`, header `authorization: ["Bearer sk-secret"]`, raw multipart body contains `name="file"` and WAV bytes `"RIFF....WAVE"`, and no `language` field; return `Req.Test.json(conn, %{"request_id" => "r1", "text" => "  Guten Tag  ", "duration_ms" => 1000})`; assert `{:ok, "Guten Tag"}`.
+  - Success: set key `"sk-secret"`, stub `Req.Test.stub(Ankommen.Speech, ...)`, assert conn host `api.deepseek.com`, method POST, path `/v1/tools/asr`, header `authorization: ["Bearer sk-secret"]`, raw multipart body contains `name="file"` and WAV bytes `"RIFF....WAVE"`, and no `language` field; return `Req.Test.json(conn, %{"request_id" => "r1", "text" => "  Guten Tag  ", "duration_ms" => 1000})`; assert `{:ok, "Guten Tag"}`.
   - Errors: missing key → `:not_configured` (no HTTP; assert via stub that sends to test pid + `refute_receive`), 400 → `:invalid_audio`, 401 → `:unauthorized`, 403 → `:unauthorized`, 429 → `:rate_limited`, 503 → `:unavailable`, 504 → `:unavailable`, 500 → `:unavailable` (or `:invalid_response` per implementation below: map any non-listed non-200 to `:invalid_response` except 401/403, 429, 503/504/5xx → `:unavailable`), 200 with empty text → `:invalid_response`, 200 with non-JSON body → `:invalid_response`, transport error via `Req.Test.transport_error(conn, :timeout)` → `:network`.
   - `error_message/1` non-empty German text for every error atom.
 
-- [ ] **Step 2: Run test to verify it fails** — `mix test test/german_b1/speech_test.exs` → module missing.
+- [ ] **Step 2: Run test to verify it fails** — `mix test test/ankommen/speech_test.exs` → module missing.
 
-- [ ] **Step 3: Implement `GermanB1.Speech`**
-  - `config/test.exs`: `config :german_b1, GermanB1.Speech, req_options: [plug: {Req.Test, GermanB1.Speech}]`.
+- [ ] **Step 3: Implement `Ankommen.Speech`**
+  - `config/test.exs`: `config :ankommen, Ankommen.Speech, req_options: [plug: {Req.Test, Ankommen.Speech}]`.
   - Endpoint `https://api.deepseek.com/v1/tools/asr`; read key via trimmed `System.get_env("DEEPSEEK_API_KEY")` at call time.
   - Request options: `Keyword.merge(req_options, form_multipart: [file: {File.read!(wav_path), filename: "audio.wav", content_type: "audio/wav"}], headers: [{"authorization", "Bearer #{key}"}], receive_timeout: 30_000, retry: false)`.
   - Parse `%{"text" => text}` when trimmed non-empty → `{:ok, trimmed}`; map statuses: 400 → `:invalid_audio`; 401/403 → `:unauthorized`; 429 → `:rate_limited`; 503/504 and other 5xx → `:unavailable`; other non-200 → `:invalid_response`; Req error → `:network`.
   - Messages: `not_configured` → `"Sprachaufnahme ist nicht konfiguriert. Setze DEEPSEEK_API_KEY in deiner .env-Datei und starte die App neu."`; `unauthorized` → `"Der DeepSeek-Schlüssel wurde nicht akzeptiert. Prüfe DEEPSEEK_API_KEY."`; `invalid_audio` → `"Die Aufnahme konnte nicht verstanden werden. Bitte versuche es noch einmal."`; `rate_limited` → `"DeepSeek ist gerade ausgelastet. Bitte versuche es in einem Moment noch einmal."`; `unavailable` → `"Die Sprachauswertung ist gerade nicht erreichbar. Bitte versuche es noch einmal."`; `network` → `"Keine Verbindung zu DeepSeek. Prüfe deine Internetverbindung und versuche es erneut."`; `invalid_response` → `"Die Antwort der Sprachauswertung war unlesbar. Bitte versuche es noch einmal."`.
 
-- [ ] **Step 4: Run tests** — `mix test test/german_b1/speech_test.exs` → PASS.
+- [ ] **Step 4: Run tests** — `mix test test/ankommen/speech_test.exs` → PASS.
 
 - [ ] **Step 5: Commit** — `feat: add DeepSeek ASR speech client`
 
@@ -67,16 +67,16 @@
 ### Task 2: Audio conversion and `/api/transcribe` endpoint
 
 **Files:**
-- Create: `lib/german_b1/audio.ex`
-- Create: `lib/german_b1_web/controllers/transcribe_controller.ex`
-- Modify: `lib/german_b1_web/router.ex`
-- Test: `test/german_b1/audio_test.exs`, `test/german_b1_web/controllers/transcribe_controller_test.exs`
+- Create: `lib/ankommen/audio.ex`
+- Create: `lib/ankommen_web/controllers/transcribe_controller.ex`
+- Modify: `lib/ankommen_web/router.ex`
+- Test: `test/ankommen/audio_test.exs`, `test/ankommen_web/controllers/transcribe_controller_test.exs`
 
 **Interfaces:**
 - Consumes: `Speech.transcribe/1`, `Req.Test`
 - Produces:
   - `Audio.convert_to_wav(input_path, output_path) :: :ok | {:error, :conversion_failed}` — runs `ffmpeg -y -loglevel error -i <input> -ac 1 -ar 16000 -c:a pcm_s16le <output>` via `System.cmd(..., stderr_to_stdout: true)`; succeeds only on exit 0 and existing non-empty output.
-  - `POST /api/transcribe` (browser pipeline, CSRF-protected) in `GermanB1Web.TranscribeController.create/2`: accepts multipart `audio`; responses:
+  - `POST /api/transcribe` (browser pipeline, CSRF-protected) in `AnkommenWeb.TranscribeController.create/2`: accepts multipart `audio`; responses:
     - 200 `%{text: "..."}` on success
     - 400 `%{error: "Keine Audioaufnahme erhalten."}` when `audio` missing/not a `Plug.Upload`
     - 413 `%{error: "Die Aufnahme ist zu groß."}` when upload > 10_000_000 bytes
@@ -87,11 +87,11 @@
     - 502 `%{error: Speech.error_message(reason)}` for `:unauthorized`, `:unavailable`, `:network`, `:invalid_response`
     - Temp dir created under `System.tmp_dir!()` with unique name, cleaned in `after` (`File.rm_rf/1`).
 
-- [ ] **Step 1: Write failing audio test** — `test/german_b1/audio_test.exs`: generate a valid tiny PCM WAV in a temp dir (44-byte header + 1600 zero bytes), convert → `:ok`, output starts with `"RIFF"`/has `"WAVE"`, size > 44; garbage input → `{:error, :conversion_failed}`; output path cleaned up by test.
+- [ ] **Step 1: Write failing audio test** — `test/ankommen/audio_test.exs`: generate a valid tiny PCM WAV in a temp dir (44-byte header + 1600 zero bytes), convert → `:ok`, output starts with `"RIFF"`/has `"WAVE"`, size > 44; garbage input → `{:error, :conversion_failed}`; output path cleaned up by test.
 
-- [ ] **Step 2: Write failing controller tests** in `test/german_b1_web/controllers/transcribe_controller_test.exs` (`use GermanB1Web.ConnCase, async: false`):
+- [ ] **Step 2: Write failing controller tests** in `test/ankommen_web/controllers/transcribe_controller_test.exs` (`use AnkommenWeb.ConnCase, async: false`):
   - Build helper `upload_fixture(contents, filename)` writing to a temp file and returning `%Plug.Upload{path:, filename:, content_type: "audio/webm"}`; helper `tiny_wav()` generating valid WAV bytes.
-  - Success: set `DEEPSEEK_API_KEY`, stub `GermanB1.Speech` capturing raw body to test pid and returning `%{"text" => "Guten Tag"}`; `post(conn, ~p"/api/transcribe", %{"audio" => upload_fixture(tiny_wav(), "audio.wav")})`; assert 200, JSON `%{"text" => "Guten Tag"}`, stub saw multipart `name="file"` and body starting `"RIFF"`/containing `"WAVE"`.
+  - Success: set `DEEPSEEK_API_KEY`, stub `Ankommen.Speech` capturing raw body to test pid and returning `%{"text" => "Guten Tag"}`; `post(conn, ~p"/api/transcribe", %{"audio" => upload_fixture(tiny_wav(), "audio.wav")})`; assert 200, JSON `%{"text" => "Guten Tag"}`, stub saw multipart `name="file"` and body starting `"RIFF"`/containing `"WAVE"`.
   - Missing audio → 400 JSON error, no ASR call.
   - Garbage upload → 422 `"Audio konnte nicht verarbeitet werden (ffmpeg erforderlich)."`, no ASR call.
   - Missing key → 503 with configured message.
@@ -99,11 +99,11 @@
   - Oversized upload (10_000_001 bytes) → 413, no ASR call.
   - Temp cleanup: after success, no leftover `b1_audio_*` dirs created during the request (snapshot `Path.wildcard(Path.join(System.tmp_dir!(), "b1_audio_*"))` before/after).
 
-- [ ] **Step 3: Run tests to verify they fail** — `mix test test/german_b1/audio_test.exs test/german_b1_web/controllers/transcribe_controller_test.exs`.
+- [ ] **Step 3: Run tests to verify they fail** — `mix test test/ankommen/audio_test.exs test/ankommen_web/controllers/transcribe_controller_test.exs`.
 
 - [ ] **Step 4: Implement `Audio`, controller and route**
-  - Router: inside browser `scope "/", GermanB1Web`: `post "/api/transcribe", TranscribeController, :create`.
-  - Controller: `use GermanB1Web, :controller`; `alias GermanB1.{Audio, Speech}`; `create/2` as specified; `json/2` helper from Phoenix.Controller.
+  - Router: inside browser `scope "/", AnkommenWeb`: `post "/api/transcribe", TranscribeController, :create`.
+  - Controller: `use AnkommenWeb, :controller`; `alias Ankommen.{Audio, Speech}`; `create/2` as specified; `json/2` helper from Phoenix.Controller.
   - Keep temp dir handling safe: always copy upload into owned temp dir, never use uploaded filename as path.
 
 - [ ] **Step 5: Run tests** — both files PASS.
@@ -115,11 +115,11 @@
 ### Task 3: TTS controls on Study cards and Coach replies
 
 **Files:**
-- Modify: `lib/german_b1_web/live/study_live.html.heex`
-- Modify: `lib/german_b1_web/live/coach_live.html.heex`
+- Modify: `lib/ankommen_web/live/study_live.html.heex`
+- Modify: `lib/ankommen_web/live/coach_live.html.heex`
 - Modify: `assets/js/app.js`
 - Modify: `priv/static/assets/css/app.css` (small styles for `.card-audio`, `.msg-actions`, `.voice-*`, `.no-speech [data-speak] { display:none }`)
-- Test: `test/german_b1_web/live/study_live_test.exs`, `test/german_b1_web/live/coach_live_test.exs`
+- Test: `test/ankommen_web/live/study_live_test.exs`, `test/ankommen_web/live/coach_live_test.exs`
 
 **Interfaces:**
 - Consumes: existing card fields (`kind`, `prompt`, `answer`, `example`), Coach `split_correction/1`
@@ -159,11 +159,11 @@
 ### Task 4: Coach push-to-talk events, mic UI and MediaRecorder JS
 
 **Files:**
-- Modify: `lib/german_b1_web/live/coach_live.ex`
-- Modify: `lib/german_b1_web/live/coach_live.html.heex`
+- Modify: `lib/ankommen_web/live/coach_live.ex`
+- Modify: `lib/ankommen_web/live/coach_live.html.heex`
 - Modify: `assets/js/app.js`
 - Modify: `priv/static/assets/css/app.css`
-- Test: `test/german_b1_web/live/coach_live_test.exs`
+- Test: `test/ankommen_web/live/coach_live_test.exs`
 
 **Interfaces:**
 - Consumes: `POST /api/transcribe` from Task 2, `CoachLive` assigns (`input`, `error`, `messages`, `loading`, `configured`)
@@ -212,4 +212,4 @@
 
 - Spec coverage: Speech client (Task 1), conversion + endpoint (Task 2), TTS controls/JS (Task 3), mic events/UI/JS (Task 4), README + verification (Task 5).
 - Review Focus tests mapped: upload validation (Task 2), ASR failures (Tasks 1/2), card language/spoilers (Task 3), transcript/error UX (Task 4), JS browser gaps (Tasks 3/4 JS + smoke).
-- Consistent names: `GermanB1.Speech.transcribe/1`, `configured?/0`, `error_message/1`; `GermanB1.Audio.convert_to_wav/2`; `/api/transcribe`; LiveView events `"transcript"`/`"voice_error"`; hook `VoiceInput`; data attrs `data-speak`, `data-mic-button`, `data-voice-status`.
+- Consistent names: `Ankommen.Speech.transcribe/1`, `configured?/0`, `error_message/1`; `Ankommen.Audio.convert_to_wav/2`; `/api/transcribe`; LiveView events `"transcript"`/`"voice_error"`; hook `VoiceInput`; data attrs `data-speak`, `data-mic-button`, `data-voice-status`.

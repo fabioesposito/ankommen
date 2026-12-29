@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.CreateStudyTables do
+defmodule Ankommen.Repo.Migrations.CreateStudyTables do
   use Ecto.Migration
 
   def change do

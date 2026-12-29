@@ -1,4 +1,4 @@
-# B1 Kompass
+# Ankommen
 
 A local Phoenix LiveView app for getting comfortable **speaking and understanding German in everyday situations**. It uses a mission-first method: each week you prepare one real situation (neighbours, bar, café, travel, work, authorities) in a 60-minute daily session — 10 min Töne, 25 min Chunks, 15 min Rollenspiel, 10 min Capture — and capture what you actually needed into your own image/audio cards. No grammar theory pages.
 
@@ -21,7 +21,7 @@ Requirements: Elixir 1.18+ with Erlang/OTP (tested with Elixir 1.20.5 / OTP 29).
 ./run.sh
 ```
 
-Open <http://localhost:4000>. The first run fetches dependencies, creates `data/german_b1_dev.db`, runs migrations, imports the scenario seed deck and builds assets. Later runs reuse the same database. Seeding replaces stale seed cards (old exam-deck cards and their states/reviews are deleted automatically) while keeping your own custom cards and their history.
+Open <http://localhost:4000>. The first run fetches dependencies, creates `data/ankommen_dev.db`, runs migrations, imports the scenario seed deck and builds assets. Later runs reuse the same database. Seeding replaces stale seed cards (old exam-deck cards and their states/reviews are deleted automatically) while keeping your own custom cards and their history.
 
 To use a different port: `PORT=4001 ./run.sh`. To make the local dev server reachable on your home LAN: `HOST_IP=0.0.0.0 ./run.sh` (or set `HOST_IP` in `.env`).
 
@@ -57,7 +57,7 @@ Notes:
 
 - `SECRET_KEY_BASE` falls back to a local-only fixed default in `compose.yml`; set your own (`mix phx.gen.secret`) for LAN or any exposure beyond localhost.
 - `ffmpeg` is installed in the image, so Coach and dialogue microphone input works in Docker without host setup.
-- To back up, stop the container first (`docker compose stop app`), then copy `/app/data/german_b1_prod.db` out of the container (`docker compose cp app:/app/data/german_b1_prod.db ./backup.db`), then `docker compose start app`.
+- To back up, stop the container first (`docker compose stop app`), then copy `/app/data/ankommen_prod.db` out of the container (`docker compose cp app:/app/data/ankommen_prod.db ./backup.db`), then `docker compose start app`.
 
 ## Profiles
 
@@ -150,7 +150,7 @@ Microphone buttons in **Sprechen**, **Dialoge** and **Coach** record up to 60 se
 
 ## Data and backup
 
-Progress lives in `data/german_b1_dev.db` (override with `DATABASE_PATH`). Personal card images live next to it in `data/uploads/` (random filenames, jpeg/jpg/png/webp, max 5 MB) and are served read-only at `/uploads/:file`; they are included in the Docker volume `b1_data`. To back up, stop the app, then copy both the database file and the uploads directory. Deleting the database resets progress; deleting uploads leaves cards in place without images. The next `./run.sh` recreates and reseeds the database.
+Progress lives in `data/ankommen_dev.db` (override with `DATABASE_PATH`). Personal card images live next to it in `data/uploads/` (random filenames, jpeg/jpg/png/webp, max 5 MB) and are served read-only at `/uploads/:file`; they are included in the Docker volume `b1_data`. To back up, stop the app, then copy both the database file and the uploads directory. Deleting the database resets progress; deleting uploads leaves cards in place without images. The next `./run.sh` recreates and reseeds the database.
 
 ## Tests and checks
 
@@ -165,23 +165,23 @@ Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so 
 
 ## Project layout
 
-- `lib/german_b1/study.ex` — settings, seeding, custom cards, browsing, mission-scoped queue, reviews, dashboard and scenario progress
-- `lib/german_b1/missions.ex` — per-profile missions: CRUD, seed sync/repair, arc/deadline suggestions, checklist, card links, progress
-- `lib/german_b1/missions/` — `Mission`, `MissionCard`, `ChecklistItem` schemas
-- `lib/german_b1/mission_seed.ex` — mission template loader/validator
-- `lib/german_b1/sound_drill.ex` — minimal-pair rotation, backchaining segments and drill builder
-- `lib/german_b1/uploads.ex` — local image storage for personal cards
-- `lib/german_b1/input_ideas.ex` — weekly input suggestion rotation
-- `lib/german_b1/scheduler.ex` — pure SM-2 variant scheduler
-- `lib/german_b1/seed.ex` — scenario loader, validation, phrase/word expansion and seed replacement entrypoint
-- `lib/german_b1/curriculum.ex` — track labels and weekday helpers
-- `lib/german_b1/answer_check.ex` — dictation normalization/diff and speaking content-word hints
-- `lib/german_b1/coach.ex` — optional DeepSeek chat client with four scenarios and mission contexts
-- `lib/german_b1/speech.ex` — DeepSeek speech-to-text (ASR) client
-- `lib/german_b1/audio.ex` — ffmpeg conversion to 16 kHz mono WAV
-- `lib/german_b1_web/controllers/transcribe_controller.ex` — `POST /api/transcribe` upload endpoint
-- `lib/german_b1_web/controllers/upload_controller.ex` — read-only `GET /uploads/:file`
-- `lib/german_b1_web/live/` — Today, Missions, Mission, Tones, Study (Lernen/Hören/Sprechen), Dialogue, Scenario, Cards, Progress, Coach LiveViews
+- `lib/ankommen/study.ex` — settings, seeding, custom cards, browsing, mission-scoped queue, reviews, dashboard and scenario progress
+- `lib/ankommen/missions.ex` — per-profile missions: CRUD, seed sync/repair, arc/deadline suggestions, checklist, card links, progress
+- `lib/ankommen/missions/` — `Mission`, `MissionCard`, `ChecklistItem` schemas
+- `lib/ankommen/mission_seed.ex` — mission template loader/validator
+- `lib/ankommen/sound_drill.ex` — minimal-pair rotation, backchaining segments and drill builder
+- `lib/ankommen/uploads.ex` — local image storage for personal cards
+- `lib/ankommen/input_ideas.ex` — weekly input suggestion rotation
+- `lib/ankommen/scheduler.ex` — pure SM-2 variant scheduler
+- `lib/ankommen/seed.ex` — scenario loader, validation, phrase/word expansion and seed replacement entrypoint
+- `lib/ankommen/curriculum.ex` — track labels and weekday helpers
+- `lib/ankommen/answer_check.ex` — dictation normalization/diff and speaking content-word hints
+- `lib/ankommen/coach.ex` — optional DeepSeek chat client with four scenarios and mission contexts
+- `lib/ankommen/speech.ex` — DeepSeek speech-to-text (ASR) client
+- `lib/ankommen/audio.ex` — ffmpeg conversion to 16 kHz mono WAV
+- `lib/ankommen_web/controllers/transcribe_controller.ex` — `POST /api/transcribe` upload endpoint
+- `lib/ankommen_web/controllers/upload_controller.ex` — read-only `GET /uploads/:file`
+- `lib/ankommen_web/live/` — Today, Missions, Mission, Tones, Study (Lernen/Hören/Sprechen), Dialogue, Scenario, Cards, Progress, Coach LiveViews
 - `assets/js/app.js` — LiveSocket plus browser TTS, study keyboard hook, autoplay and push-to-talk voice hook
 - `priv/static/assets/css/app.css` — hand-written design system
 - `priv/seed/scenarios/` — the four scenario JSON files
@@ -198,3 +198,7 @@ Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so 
 - The old formal-B1 exam deck and grammar pages are removed; there is no archive or restore toggle.
 - There is no session log, timer or push reminder; the 60-minute split is guidance and missed days just bring due reviews back.
 - Multiple passwordless profiles on a home LAN: anyone on the network can access all profiles, and uploaded images are served unauthenticated from `/uploads/:file` under random filenames. Uploads are stored unencrypted on the server. Do not expose it to the internet. Microphone features require HTTPS (localhost or a TLS proxy) as noted in Sprechen.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

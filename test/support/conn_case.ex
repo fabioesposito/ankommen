@@ -1,4 +1,4 @@
-defmodule GermanB1Web.ConnCase do
+defmodule AnkommenWeb.ConnCase do
   @moduledoc """
   This module defines the test case to be used by
   tests that require setting up a connection.
@@ -11,7 +11,7 @@ defmodule GermanB1Web.ConnCase do
   we enable the SQL sandbox, so changes done to the database
   are reverted at the end of every test. If you are using
   PostgreSQL, you can even run database tests asynchronously
-  by setting `use GermanB1Web.ConnCase, async: true`, although
+  by setting `use AnkommenWeb.ConnCase, async: true`, although
   this option is not recommended for other databases.
   """
 
@@ -20,20 +20,20 @@ defmodule GermanB1Web.ConnCase do
   using do
     quote do
       # The default endpoint for testing
-      @endpoint GermanB1Web.Endpoint
+      @endpoint AnkommenWeb.Endpoint
 
-      use GermanB1Web, :verified_routes
+      use AnkommenWeb, :verified_routes
 
       # Import conveniences for testing with connections
       import Plug.Conn
       import Phoenix.ConnTest
-      import GermanB1Web.ConnCase
+      import AnkommenWeb.ConnCase
     end
   end
 
   setup tags do
-    GermanB1.DataCase.setup_sandbox(tags)
-    profile = GermanB1.Fixtures.profile_fixture()
+    Ankommen.DataCase.setup_sandbox(tags)
+    profile = Ankommen.Fixtures.profile_fixture()
 
     conn =
       Phoenix.ConnTest.build_conn()

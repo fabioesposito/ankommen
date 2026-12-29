@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.AddScenarioFocus do
+defmodule Ankommen.Repo.Migrations.AddScenarioFocus do
   use Ecto.Migration
 
   def change do

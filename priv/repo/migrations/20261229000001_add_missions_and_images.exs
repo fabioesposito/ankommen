@@ -1,4 +1,4 @@
-defmodule GermanB1.Repo.Migrations.AddMissionsAndImages do
+defmodule Ankommen.Repo.Migrations.AddMissionsAndImages do
   use Ecto.Migration
 
   def change do

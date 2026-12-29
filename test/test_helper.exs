@@ -1,2 +1,2 @@
 ExUnit.start()
-Ecto.Adapters.SQL.Sandbox.mode(GermanB1.Repo, :manual)
+Ecto.Adapters.SQL.Sandbox.mode(Ankommen.Repo, :manual)

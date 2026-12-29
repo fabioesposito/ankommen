@@ -1,4 +1,4 @@
-defmodule GermanB1.AudioFixtures do
+defmodule Ankommen.AudioFixtures do
   @moduledoc "Tiny valid PCM WAV fixtures for audio tests."
 
   def wav_bytes(duration_ms \\ 100) do

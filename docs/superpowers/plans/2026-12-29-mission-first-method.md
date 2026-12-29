@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Turn B1 Kompass from a pre-made scenario deck into a mission-first, 60-minute daily German method with weekly real-life missions, image/audio personal cards, early sound drills, mission-scoped SRS, and a six-month Bürgeramt deadline.
+**Goal:** Turn Ankommen from a pre-made scenario deck into a mission-first, 60-minute daily German method with weekly real-life missions, image/audio personal cards, early sound drills, mission-scoped SRS, and a six-month Bürgeramt deadline.
 
 **Architecture:** Keep the Phoenix LiveView + SQLite + SM-2 engine and the existing scenario deck. Add a `missions` layer (per-profile missions linked to cards, checklist, target date), scope new cards in the unfiltered queue to the current mission while keeping due reviews and all filtered/library sessions unchanged, add local image uploads for personal cards, add a `/toene` drill, and reshape `/` into the four-block session.
 
@@ -20,7 +20,7 @@
 - Deadline mission seed key: `"behoerde-deadline"`, target date defaults to `settings.start_date + 6 months`, editable; Behörde missions become suggested when `days_until <= 42`.
 - Seed sync never overwrites learner edits to seeded missions; only `mission_cards` rows with `source: :seed` are repaired; user links are preserved; missions removed from `missions.json` are kept.
 - Personal/custom cards are private to the creator profile (`cards.profile_id`), exactly as today.
-- Uploads: jpeg/jpg/png/webp only, max 5 MB, random filename in `data/uploads` (`config :german_b1, :uploads_dir` override), served read-only at `/uploads/:file`; no processing, no image search.
+- Uploads: jpeg/jpg/png/webp only, max 5 MB, random filename in `data/uploads` (`config :ankommen, :uploads_dir` override), served read-only at `/uploads/:file`; no processing, no image search.
 - No pronunciation scoring, no phoneme analysis, no STT grading; TTS only via existing `data-speak` click handler.
 - Keep existing routes `/lernen`, `/hoeren`, `/sprechen`, `/szenarien`, `/dialoge`, `/karten`, `/fortschritt`, `/coach`, and all existing progress/review data.
 - Platform: macOS, BSD tools; use `mix format --check-formatted` (never `sed -i`).
@@ -41,8 +41,8 @@ Each line is pinned by a test in the named task:
 
 **Files:**
 - Modify: `priv/seed/scenarios/alltag.json`
-- Modify: `lib/german_b1/seed.ex`
-- Test: `test/german_b1/seed_test.exs`, `test/german_b1/scenario_content_test.exs`
+- Modify: `lib/ankommen/seed.ex`
+- Test: `test/ankommen/seed_test.exs`, `test/ankommen/scenario_content_test.exs`
 
 **Interfaces:**
 - Produces: `Seed.validate_scenario!/1` accepts counts per slug: `alltag` 48 phrases / 68 words, other slugs 36 / 60; `Seed.load_cards/0` returns 1,368 cards.
@@ -50,18 +50,18 @@ Each line is pinned by a test in the named task:
 
 - [ ] **Step 1: Write the failing tests**
 
-In `test/german_b1/seed_test.exs`:
+In `test/ankommen/seed_test.exs`:
 - Change `scenario/1` and `valid_scenarios/0` so `alltag` builds 48 phrases and 68 words (others 36/60). Update card total assertion to `length(cards) == 1368`.
 - Add assertions: `validate_scenario!` rejects alltag with 36 phrases (`~r/48 phrases/`) and 60 words (`~r/68 words/`), and accepts 36/60 for nachbarn.
 
-In `test/german_b1/scenario_content_test.exs`:
+In `test/ankommen/scenario_content_test.exs`:
 - `assert_valid_scenario/1` uses per-slug counts and asserts alltag `length(phrases) == 48`, `length(words) == 68`.
 - Deck test asserts `1_368` cards, `624` phrase cards, `744` vocab cards, unique `item_key` count `404`; per-scenario card totals: nachbarn 324, alltag **396**, behoerde 324, arbeit 324; card offsets in order: alltag starts at `Enum.at(cards, 324)["id"] == "p-alltag-01-produce"`, behoerde at `720`, arbeit at `1044`; nachbarn word start still `144`.
 - Add content assertions: alltag answer text contains a bar/drink phrase and a transit phrase (e.g. `"Bar"`/`"Bier"` and `"Bahn"`/`"Flughafen"` or `"Zug"` — pick from the authored items).
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/seed_test.exs test/german_b1/scenario_content_test.exs`
+Run: `mix test test/ankommen/seed_test.exs test/ankommen/scenario_content_test.exs`
 Expected: FAIL on alltag counts (36 != 48) and total cards.
 
 - [ ] **Step 3: Author the top-up content**
@@ -70,18 +70,18 @@ Append to `priv/seed/scenarios/alltag.json`:
 - 12 phrase objects with ids `p-alltag-37`..`p-alltag-48`, each with `prompt`, `english`, `answer`, `explanation`; 6 bar lines (order drinks, ask for the bill/tab, ask what's recommended at the bar, say "just a small beer", ask to pay by card, say cheers) and 6 transit/travel lines (where is the platform, is this train to X, when does the next train leave, ask about a delay, ask where check-in is, ask about luggage). All unique prompts/answers; German natural, B1-ish.
 - 8 word objects with ids `w-alltag-61`..`w-alltag-68`, each with `id`, `type` (one of `noun verb adjective adverb function phrase`), `term`, `prompt`, `example`, `explanation`; nouns start with `der/die/das`; `example` must contain the target form (`example_form` if used) as whole words. Cover bar + transit (e.g. das Bier, die Rechnung, die Bar, der Zug, der Bahnsteig, der Flughafen, die Verspätung, das Gepäck or similar).
 
-In `lib/german_b1/seed.ex`:
+In `lib/ankommen/seed.ex`:
 - Replace hard-coded 36/60 in `validate_phrases!/2` and `validate_words!/2` with a per-slug map `@counts %{"alltag" => {48, 68}, _ => {36, 60}}` and error messages `"Invalid scenario #{slug}: expected #{expected} phrases"` / `"... #{expected} words"`.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/seed_test.exs test/german_b1/scenario_content_test.exs test/german_b1_web/live/scenario_live_test.exs`
+Run: `mix test test/ankommen/seed_test.exs test/ankommen/scenario_content_test.exs test/ankommen_web/live/scenario_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add priv/seed/scenarios/alltag.json lib/german_b1/seed.ex test/german_b1/seed_test.exs test/german_b1/scenario_content_test.exs
+git add priv/seed/scenarios/alltag.json lib/ankommen/seed.ex test/ankommen/seed_test.exs test/ankommen/scenario_content_test.exs
 git commit -m "feat(seed): add alltag bar and transit top-up"
 ```
 
@@ -91,19 +91,19 @@ git commit -m "feat(seed): add alltag bar and transit top-up"
 
 **Files:**
 - Create: `priv/repo/migrations/20261229000001_add_missions_and_images.exs`
-- Create: `lib/german_b1/missions/mission.ex`
-- Create: `lib/german_b1/missions/mission_card.ex`
-- Create: `lib/german_b1/missions/checklist_item.ex`
-- Create: `lib/german_b1/missions.ex`
-- Modify: `lib/german_b1/study/card.ex` (`image_path` field + cast/validate)
-- Modify: `lib/german_b1/study/setting.ex` (default 6, `current_mission_id`)
-- Modify: `lib/german_b1/study.ex` (`get_settings/2` default `new_per_day: 6`)
-- Modify: `lib/german_b1/profiles.ex` (`create_profile/1` default `new_per_day: 6`)
-- Test: `test/german_b1/missions_test.exs` (new); update `test/german_b1/profiles_test.exs`, `test/german_b1_web/controllers/profile_controller_test.exs`, `test/german_b1/study_dashboard_test.exs` where default 10 is asserted (change to 6)
+- Create: `lib/ankommen/missions/mission.ex`
+- Create: `lib/ankommen/missions/mission_card.ex`
+- Create: `lib/ankommen/missions/checklist_item.ex`
+- Create: `lib/ankommen/missions.ex`
+- Modify: `lib/ankommen/study/card.ex` (`image_path` field + cast/validate)
+- Modify: `lib/ankommen/study/setting.ex` (default 6, `current_mission_id`)
+- Modify: `lib/ankommen/study.ex` (`get_settings/2` default `new_per_day: 6`)
+- Modify: `lib/ankommen/profiles.ex` (`create_profile/1` default `new_per_day: 6`)
+- Test: `test/ankommen/missions_test.exs` (new); update `test/ankommen/profiles_test.exs`, `test/ankommen_web/controllers/profile_controller_test.exs`, `test/ankommen/study_dashboard_test.exs` where default 10 is asserted (change to 6)
 
 **Interfaces:**
-- Produces schemas: `GermanB1.Missions.Mission` (`profile_id`, `seed_key`, `title`, `situation`, `scenario` Ecto.Enum `[:nachbarn, :alltag, :behoerde, :arbeit]` nullable, `arc` string, `target_date` date nullable, `coach_prompt` string nullable, `done_at` utc_datetime nullable, `position` integer, `has_many :mission_cards`, `has_many :checklist_items`); `MissionCard` (`mission_id`, `card_id`, `source` enum `[:seed, :user]`); `ChecklistItem` (`mission_id`, `label`, `done` boolean, `position`). `Setting` gets `belongs_to :current_mission, Mission`; `Card` gets `field :image_path, :string`.
-- Produces `GermanB1.Missions` functions (all profile-scoped):
+- Produces schemas: `Ankommen.Missions.Mission` (`profile_id`, `seed_key`, `title`, `situation`, `scenario` Ecto.Enum `[:nachbarn, :alltag, :behoerde, :arbeit]` nullable, `arc` string, `target_date` date nullable, `coach_prompt` string nullable, `done_at` utc_datetime nullable, `position` integer, `has_many :mission_cards`, `has_many :checklist_items`); `MissionCard` (`mission_id`, `card_id`, `source` enum `[:seed, :user]`); `ChecklistItem` (`mission_id`, `label`, `done` boolean, `position`). `Setting` gets `belongs_to :current_mission, Mission`; `Card` gets `field :image_path, :string`.
+- Produces `Ankommen.Missions` functions (all profile-scoped):
 
 ```elixir
 list_missions(profile_id) :: [%Mission{}]   # order position, id; preload checklist_items, mission_cards
@@ -130,7 +130,7 @@ available_cards(profile_id, mission_id, q \\ "", limit \\ 20) :: [%Card{}]
 
 - Produces migration: `cards.image_path`; `missions`; `mission_cards` (unique index `[:mission_id, :card_id]`, cascade delete both FKs); `mission_checklist_items`; `settings.current_mission_id` references `missions` on_delete `:nilify_all`.
 
-- [ ] **Step 1: Write failing tests** (`test/german_b1/missions_test.exs`)
+- [ ] **Step 1: Write failing tests** (`test/ankommen/missions_test.exs`)
 
 Cover:
 - `create_mission/2` creates custom mission with arc `"custom"`, trimmed title/situation, increasing position; rejects blank title/situation.
@@ -141,12 +141,12 @@ Cover:
 - Checklist: add trims label / rejects blank; toggle flips `done`; delete removes; foreign mission/item returns `:not_found`.
 - `available_cards/3` returns seed produce cards + own cards, excludes cards already linked and other profiles' cards, filters by query.
 
-Update existing default assertions: `test/german_b1/profiles_test.exs` (`new_per_day == 6`), `profile_controller_test.exs`, `study_dashboard_test.exs` line asserting default 10.
+Update existing default assertions: `test/ankommen/profiles_test.exs` (`new_per_day == 6`), `profile_controller_test.exs`, `study_dashboard_test.exs` line asserting default 10.
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/missions_test.exs`
-Expected: FAIL (`GermanB1.Missions` undefined / migration missing).
+Run: `mix test test/ankommen/missions_test.exs`
+Expected: FAIL (`Ankommen.Missions` undefined / migration missing).
 
 - [ ] **Step 3: Implement migration, schemas, context and default changes**
 
@@ -161,13 +161,13 @@ Implement changesets with trims/validations; `Missions` query helpers scope ever
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/missions_test.exs test/german_b1/profiles_test.exs test/german_b1/study_dashboard_test.exs test/german_b1_web/controllers/profile_controller_test.exs`
+Run: `mix test test/ankommen/missions_test.exs test/ankommen/profiles_test.exs test/ankommen/study_dashboard_test.exs test/ankommen_web/controllers/profile_controller_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add priv/repo/migrations/20261229000001_add_missions_and_images.exs lib/german_b1/missions.ex lib/german_b1/missions lib/german_b1/study/card.ex lib/german_b1/study/setting.ex lib/german_b1/study.ex lib/german_b1/profiles.ex test/german_b1/missions_test.exs test/german_b1/profiles_test.exs test/german_b1/study_dashboard_test.exs test/german_b1_web/controllers/profile_controller_test.exs
+git add priv/repo/migrations/20261229000001_add_missions_and_images.exs lib/ankommen/missions.ex lib/ankommen/missions lib/ankommen/study/card.ex lib/ankommen/study/setting.ex lib/ankommen/study.ex lib/ankommen/profiles.ex test/ankommen/missions_test.exs test/ankommen/profiles_test.exs test/ankommen/study_dashboard_test.exs test/ankommen_web/controllers/profile_controller_test.exs
 git commit -m "feat(missions): add mission schema, context and tempo default"
 ```
 
@@ -177,15 +177,15 @@ git commit -m "feat(missions): add mission schema, context and tempo default"
 
 **Files:**
 - Create: `priv/seed/missions.json`
-- Create: `lib/german_b1/mission_seed.ex`
-- Modify: `lib/german_b1/missions.ex` (seed sync, suggested/deadline/overview/complete/reopen)
-- Modify: `lib/german_b1/profiles.ex` (call `Missions.seed_for_profile/1` inside `create_profile/1` transaction after settings + card states)
-- Modify: `lib/german_b1/study.ex` (`import_seed/1` and `replace_seed/1`: after card changes call `Missions.seed_all/0`; in `replace_seed/1` delete `mission_cards` rows for stale card ids before deleting cards)
-- Test: `test/german_b1/missions_seed_test.exs` (new)
+- Create: `lib/ankommen/mission_seed.ex`
+- Modify: `lib/ankommen/missions.ex` (seed sync, suggested/deadline/overview/complete/reopen)
+- Modify: `lib/ankommen/profiles.ex` (call `Missions.seed_for_profile/1` inside `create_profile/1` transaction after settings + card states)
+- Modify: `lib/ankommen/study.ex` (`import_seed/1` and `replace_seed/1`: after card changes call `Missions.seed_all/0`; in `replace_seed/1` delete `mission_cards` rows for stale card ids before deleting cards)
+- Test: `test/ankommen/missions_seed_test.exs` (new)
 
 **Interfaces:**
-- Produces `GermanB1.MissionSeed.load/0 :: [map]` (decoded non-empty validated list from `priv/seed/missions.json`), `GermanB1.MissionSeed.validate!/1 :: :ok` (raises `ArgumentError` on bad shape).
-- Produces `GermanB1.Missions` additions:
+- Produces `Ankommen.MissionSeed.load/0 :: [map]` (decoded non-empty validated list from `priv/seed/missions.json`), `Ankommen.MissionSeed.validate!/1 :: :ok` (raises `ArgumentError` on bad shape).
+- Produces `Ankommen.Missions` additions:
 
 ```elixir
 seed_for_profile(profile_id) :: :ok
@@ -238,7 +238,7 @@ Rules to implement:
 - `suggested_mission`: incomplete (`done_at == nil`) seed missions only, ordered `position, id`. If deadline mission has `target_date` and `days_until <= 42` (including overdue) → first incomplete `arc == "behoerde"`; otherwise first incomplete with `arc != "behoerde"` (nil if none). Custom missions never suggested.
 - `seed_for_profile` sets `settings.current_mission_id` only when it is nil; never overrides an existing/current custom choice.
 
-- [ ] **Step 1: Write failing tests** (`test/german_b1/missions_seed_test.exs`)
+- [ ] **Step 1: Write failing tests** (`test/ankommen/missions_seed_test.exs`)
 
 Import a small real-key subset before creating profile (or call `Missions.seed_for_profile` after importing cards) covering keys used by at least templates 1–3, 17. Assertions:
 - `MissionSeed.load/0` returns 17 missions, positions 1..17 unique, exactly one `deadline: true` with checklist; validation rejects duplicate seed_key, missing title/situation/coach_prompt/item_keys, unknown arc, unknown scenario, two deadline missions, duplicate position.
@@ -252,22 +252,22 @@ Import a small real-key subset before creating profile (or call `Missions.seed_f
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/missions_seed_test.exs`
+Run: `mix test test/ankommen/missions_seed_test.exs`
 Expected: FAIL (templates/file/functions missing).
 
 - [ ] **Step 3: Implement templates, validator, sync and hooks**
 
-Implement `MissionSeed` with `@missions_path Path.join(:code.priv_dir(:german_b1), "seed/missions.json")`, `load/0` (`File.read! |> Jason.decode! |> validate!`), `validate!/1` with explicit `raise ArgumentError, "..."` messages. Implement `Missions` additions with `Repo` queries and transactions. Hook `Profiles.create_profile/1` before returning profile; call `Missions.seed_all()` inside `Study.import_seed/1` and `Study.replace_seed/1` transactions after card writes/stale cleanup; in `replace_seed` add `Repo.delete_all(from mc in MissionCard, where: mc.card_id in ^stale_ids)` before card deletion.
+Implement `MissionSeed` with `@missions_path Path.join(:code.priv_dir(:ankommen), "seed/missions.json")`, `load/0` (`File.read! |> Jason.decode! |> validate!`), `validate!/1` with explicit `raise ArgumentError, "..."` messages. Implement `Missions` additions with `Repo` queries and transactions. Hook `Profiles.create_profile/1` before returning profile; call `Missions.seed_all()` inside `Study.import_seed/1` and `Study.replace_seed/1` transactions after card writes/stale cleanup; in `replace_seed` add `Repo.delete_all(from mc in MissionCard, where: mc.card_id in ^stale_ids)` before card deletion.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/missions_seed_test.exs test/german_b1/missions_test.exs test/german_b1/study_test.exs test/german_b1/profiles_test.exs`
+Run: `mix test test/ankommen/missions_seed_test.exs test/ankommen/missions_test.exs test/ankommen/study_test.exs test/ankommen/profiles_test.exs`
 Expected: PASS. (Existing tests using fake `w01-...` ids create no seed missions, so legacy queue behavior stays intact.)
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add priv/seed/missions.json lib/german_b1/mission_seed.ex lib/german_b1/missions.ex lib/german_b1/profiles.ex lib/german_b1/study.ex test/german_b1/missions_seed_test.exs
+git add priv/seed/missions.json lib/ankommen/mission_seed.ex lib/ankommen/missions.ex lib/ankommen/profiles.ex lib/ankommen/study.ex test/ankommen/missions_seed_test.exs
 git commit -m "feat(missions): seed mission arc, sync rules and deadline logic"
 ```
 
@@ -276,8 +276,8 @@ git commit -m "feat(missions): seed mission arc, sync rules and deadline logic"
 ### Task 4: Mission-scoped new cards and personal-card priority
 
 **Files:**
-- Modify: `lib/german_b1/study.ex` (`build_queue/3`, helpers)
-- Test: `test/german_b1/study_mission_queue_test.exs` (new)
+- Modify: `lib/ankommen/study.ex` (`build_queue/3`, helpers)
+- Test: `test/ankommen/study_mission_queue_test.exs` (new)
 
 **Interfaces:**
 - Consumes: `Missions` schema/tables from Task 2.
@@ -288,7 +288,7 @@ git commit -m "feat(missions): seed mission arc, sync rules and deadline logic"
   - Speak dormancy and `@active_scenarios` accessibility checks still apply to both queries.
 - Produces private `mission_scope_active?/2` reading settings + mission ownership (nil-safe).
 
-- [ ] **Step 1: Write failing tests** (`test/german_b1/study_mission_queue_test.exs`)
+- [ ] **Step 1: Write failing tests** (`test/ankommen/study_mission_queue_test.exs`)
 
 Setup: import seed cards with distinct scenarios/weeks; create profile; create mission M1 (add seed cards S1,S2), M2 (seed S3); set M1 current; create personal card P1 (unlinked) and P2 (linked M1). Assertions:
 - `build_queue(profile.id, now)` new cards are personal P1/P2 first, then S1/S2; S3 excluded; ordering P1/P2 by id/position then mission seed by week/position/id.
@@ -301,22 +301,22 @@ Setup: import seed cards with distinct scenarios/weeks; create profile; create m
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/study_mission_queue_test.exs`
+Run: `mix test test/ankommen/study_mission_queue_test.exs`
 Expected: FAIL (new cards include M2/cards or lack personal priority).
 
-- [ ] **Step 3: Implement queue scoping in `lib/german_b1/study.ex`**
+- [ ] **Step 3: Implement queue scoping in `lib/ankommen/study.ex`**
 
 Keep `due` query as is (with `apply_queue_opts`). Extract new-card fetching into `new_cards(profile_id, settings, remaining, opts)`: if `opts != []` or no valid current mission → existing single query; otherwise two queries — personal first (`source == :user and profile_id == ^profile_id`), then remaining `mission_cards` join cards/states for current mission excluding `source == :user`, both with `apply_queue_opts(profile_id, opts)` (speak dormancy/scenario accessibility). Preserve order `[asc: c.week, asc: c.position, asc: c.id]`.
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/study_mission_queue_test.exs test/german_b1/study_queue_test.exs`
+Run: `mix test test/ankommen/study_mission_queue_test.exs test/ankommen/study_queue_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1/study.ex test/german_b1/study_mission_queue_test.exs
+git add lib/ankommen/study.ex test/ankommen/study_mission_queue_test.exs
 git commit -m "feat(study): scope new cards to current mission with personal priority"
 ```
 
@@ -325,21 +325,21 @@ git commit -m "feat(study): scope new cards to current mission with personal pri
 ### Task 5: Local uploads and card images
 
 **Files:**
-- Create: `lib/german_b1/uploads.ex`
-- Create: `lib/german_b1_web/controllers/upload_controller.ex`
+- Create: `lib/ankommen/uploads.ex`
+- Create: `lib/ankommen_web/controllers/upload_controller.ex`
 - Modify: `config/test.exs` (`uploads_dir`)
-- Modify: `lib/german_b1_web/router.ex` (`get "/uploads/:file", UploadController, :show` in browser scope)
-- Modify: `lib/german_b1/study/card.ex` (cast/validate `image_path`)
-- Modify: `lib/german_b1/study.ex` (`create_card/2` passes image_path)
-- Modify: `lib/german_b1_web/live/cards_live.ex` + `cards_live.html.heex` (upload + thumbnail)
-- Modify: `lib/german_b1_web/live/study_live.html.heex` (card image)
-- Test: `test/german_b1/uploads_test.exs`, `test/german_b1_web/controllers/upload_controller_test.exs` (new); update `test/german_b1_web/live/cards_live_test.exs`, `test/german_b1_web/live/study_live_test.exs`
+- Modify: `lib/ankommen_web/router.ex` (`get "/uploads/:file", UploadController, :show` in browser scope)
+- Modify: `lib/ankommen/study/card.ex` (cast/validate `image_path`)
+- Modify: `lib/ankommen/study.ex` (`create_card/2` passes image_path)
+- Modify: `lib/ankommen_web/live/cards_live.ex` + `cards_live.html.heex` (upload + thumbnail)
+- Modify: `lib/ankommen_web/live/study_live.html.heex` (card image)
+- Test: `test/ankommen/uploads_test.exs`, `test/ankommen_web/controllers/upload_controller_test.exs` (new); update `test/ankommen_web/live/cards_live_test.exs`, `test/ankommen_web/live/study_live_test.exs`
 
 **Interfaces:**
-- Produces `GermanB1.Uploads`:
+- Produces `Ankommen.Uploads`:
 
 ```elixir
-dir() :: String.t()          # Application.get_env(:german_b1, :uploads_dir) || Path.join(Path.dirname(db_path), "uploads"); mkdir_p!
+dir() :: String.t()          # Application.get_env(:ankommen, :uploads_dir) || Path.join(Path.dirname(db_path), "uploads"); mkdir_p!
 url(filename) :: String.t()  # "/uploads/" <> filename
 store(source_path, original_name) :: {:ok, String.t()} | {:error, :invalid_type | :too_large | :missing}
   # ext whitelist .jpg .jpeg .png .webp (case-insensitive, normalized lowercase);
@@ -354,12 +354,12 @@ store(source_path, original_name) :: {:ok, String.t()} | {:error, :invalid_type 
 
 - [ ] **Step 1: Write failing tests**
 
-`test/german_b1/uploads_test.exs`:
+`test/ankommen/uploads_test.exs`:
 - `store/2` with valid `.png` temp file returns `{:ok, filename}` matching `~r/^[A-Za-z0-9_-]+\.png$/`, file exists in `Uploads.dir()` with same bytes, second store gets different filename.
 - Rejects `.gif`/`.svg`/no ext → `{:error, :invalid_type}`; file size > 5_000_000 → `{:error, :too_large}`; missing source → `{:error, :missing}`.
-- `config/test.exs` sets `config :german_b1, uploads_dir: Path.expand("../tmp/uploads", __DIR__)`; tests clean `Uploads.dir()` files in `on_exit`.
+- `config/test.exs` sets `config :ankommen, uploads_dir: Path.expand("../tmp/uploads", __DIR__)`; tests clean `Uploads.dir()` files in `on_exit`.
 
-`test/german_b1_web/controllers/upload_controller_test.exs`:
+`test/ankommen_web/controllers/upload_controller_test.exs`:
 - Store a file, `get(conn, ~p"/uploads/#{filename}")` returns 200, body equals file bytes, content-type image/png.
 - `get(conn, "/uploads/nope.png")` → 404; `"/uploads/..%2Fsecret.png"` / `"../secret.png"` → 404; non-whitelisted extension → 404.
 
@@ -372,7 +372,7 @@ store(source_path, original_name) :: {:ok, String.t()} | {:error, :invalid_type 
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/uploads_test.exs test/german_b1_web/controllers/upload_controller_test.exs test/german_b1_web/live/cards_live_test.exs`
+Run: `mix test test/ankommen/uploads_test.exs test/ankommen_web/controllers/upload_controller_test.exs test/ankommen_web/live/cards_live_test.exs`
 Expected: FAIL (modules/route missing).
 
 - [ ] **Step 3: Implement module, controller, route, context and views**
@@ -381,13 +381,13 @@ Implement `Uploads`, controller, route, `Card.custom_changeset` image_path cast/
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/uploads_test.exs test/german_b1_web/controllers/upload_controller_test.exs test/german_b1/study_test.exs test/german_b1_web/live/cards_live_test.exs test/german_b1_web/live/study_live_test.exs`
+Run: `mix test test/ankommen/uploads_test.exs test/ankommen_web/controllers/upload_controller_test.exs test/ankommen/study_test.exs test/ankommen_web/live/cards_live_test.exs test/ankommen_web/live/study_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1/uploads.ex lib/german_b1_web/controllers/upload_controller.ex config/test.exs lib/german_b1_web/router.ex lib/german_b1/study/card.ex lib/german_b1/study.ex lib/german_b1_web/live/cards_live.ex lib/german_b1_web/live/cards_live.html.heex lib/german_b1_web/live/study_live.html.heex test/german_b1/uploads_test.exs test/german_b1_web/controllers/upload_controller_test.exs test/german_b1_web/live/cards_live_test.exs test/german_b1_web/live/study_live_test.exs
+git add lib/ankommen/uploads.ex lib/ankommen_web/controllers/upload_controller.ex config/test.exs lib/ankommen_web/router.ex lib/ankommen/study/card.ex lib/ankommen/study.ex lib/ankommen_web/live/cards_live.ex lib/ankommen_web/live/cards_live.html.heex lib/ankommen_web/live/study_live.html.heex test/ankommen/uploads_test.exs test/ankommen_web/controllers/upload_controller_test.exs test/ankommen_web/live/cards_live_test.exs test/ankommen_web/live/study_live_test.exs
 git commit -m "feat(cards): add local image uploads for personal cards"
 ```
 
@@ -396,10 +396,10 @@ git commit -m "feat(cards): add local image uploads for personal cards"
 ### Task 6: Missions list page, create/activate/complete/target actions and nav
 
 **Files:**
-- Create: `lib/german_b1_web/live/missions_live.ex`, `lib/german_b1_web/live/missions_live.html.heex`
-- Modify: `lib/german_b1_web/router.ex` (`live "/missionen", MissionsLive, :index`)
-- Modify: `lib/german_b1_web/components/layouts.ex` (add `Missionen` `/missionen`)
-- Test: `test/german_b1_web/live/missions_live_test.exs` (new); update `test/german_b1_web/live/today_live_test.exs` nav href loop when needed
+- Create: `lib/ankommen_web/live/missions_live.ex`, `lib/ankommen_web/live/missions_live.html.heex`
+- Modify: `lib/ankommen_web/router.ex` (`live "/missionen", MissionsLive, :index`)
+- Modify: `lib/ankommen_web/components/layouts.ex` (add `Missionen` `/missionen`)
+- Test: `test/ankommen_web/live/missions_live_test.exs` (new); update `test/ankommen_web/live/today_live_test.exs` nav href loop when needed
 
 **Interfaces:**
 - Consumes: `Missions.list_missions/1`, `overview/2`, `create_mission/2`, `set_current/2`, `complete/3`, `reopen/2`, `update_mission/3`, `seed_for_profile/1`; `Missions.days_until/2`.
@@ -421,7 +421,7 @@ Setup: import real seed item keys for a few templates (or call `Missions.seed_fo
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1_web/live/missions_live_test.exs`
+Run: `mix test test/ankommen_web/live/missions_live_test.exs`
 Expected: FAIL (`MissionsLive` / route missing).
 
 - [ ] **Step 3: Implement LiveView, template, route and nav link**
@@ -430,13 +430,13 @@ Use `<Layouts.app active={:missions}>`; reuse existing CSS classes (`page-head`,
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1_web/live/missions_live_test.exs test/german_b1_web/live/today_live_test.exs`
+Run: `mix test test/ankommen_web/live/missions_live_test.exs test/ankommen_web/live/today_live_test.exs`
 Expected: PASS (update Today nav href loop to include `/missionen` if the test loops over nav paths).
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1_web/live/missions_live.ex lib/german_b1_web/live/missions_live.html.heex lib/german_b1_web/router.ex lib/german_b1_web/components/layouts.ex test/german_b1_web/live/missions_live_test.exs test/german_b1_web/live/today_live_test.exs
+git add lib/ankommen_web/live/missions_live.ex lib/ankommen_web/live/missions_live.html.heex lib/ankommen_web/router.ex lib/ankommen_web/components/layouts.ex test/ankommen_web/live/missions_live_test.exs test/ankommen_web/live/today_live_test.exs
 git commit -m "feat(missions): add missions list page and actions"
 ```
 
@@ -445,9 +445,9 @@ git commit -m "feat(missions): add missions list page and actions"
 ### Task 7: Mission detail page, checklist and card picker
 
 **Files:**
-- Create: `lib/german_b1_web/live/mission_live.ex`, `lib/german_b1_web/live/mission_live.html.heex`
-- Modify: `lib/german_b1_web/router.ex` (`live "/missionen/:id", MissionLive, :show`)
-- Test: `test/german_b1_web/live/mission_live_test.exs` (new)
+- Create: `lib/ankommen_web/live/mission_live.ex`, `lib/ankommen_web/live/mission_live.html.heex`
+- Modify: `lib/ankommen_web/router.ex` (`live "/missionen/:id", MissionLive, :show`)
+- Test: `test/ankommen_web/live/mission_live_test.exs` (new)
 
 **Interfaces:**
 - Consumes: `Missions.get_mission/2`, `update_mission/3`, `mission_card_list/2`, `available_cards/4`, `add_card/4`, `remove_card/3`, `add_checklist_item/3`, `toggle_checklist_item/3`, `delete_checklist_item/3`, `progress/2`.
@@ -466,7 +466,7 @@ git commit -m "feat(missions): add missions list page and actions"
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1_web/live/mission_live_test.exs`
+Run: `mix test test/ankommen_web/live/mission_live_test.exs`
 Expected: FAIL (route/LiveView missing).
 
 - [ ] **Step 3: Implement LiveView and template**
@@ -475,13 +475,13 @@ Handle `mount(%{"id" => id}, _session, socket)` with integer parsing (`Integer.p
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1_web/live/mission_live_test.exs test/german_b1_web/live/missions_live_test.exs`
+Run: `mix test test/ankommen_web/live/mission_live_test.exs test/ankommen_web/live/missions_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1_web/live/mission_live.ex lib/german_b1_web/live/mission_live.html.heex lib/german_b1_web/router.ex test/german_b1_web/live/mission_live_test.exs
+git add lib/ankommen_web/live/mission_live.ex lib/ankommen_web/live/mission_live.html.heex lib/ankommen_web/router.ex test/ankommen_web/live/mission_live_test.exs
 git commit -m "feat(missions): add mission detail, checklist and card picker"
 ```
 
@@ -490,13 +490,13 @@ git commit -m "feat(missions): add mission detail, checklist and card picker"
 ### Task 8: Today redesign — four-block session, mission hero, capture form and input tip
 
 **Files:**
-- Create: `lib/german_b1/input_ideas.ex`
-- Modify: `lib/german_b1_web/live/today_live.ex`, `today_live.html.heex`
-- Modify: `lib/german_b1_web/components/layouts.ex` (nav label/section order as spec; add `Töne` in Task 9 when route exists)
-- Test: `test/german_b1/input_ideas_test.exs` (new); update `test/german_b1_web/live/today_live_test.exs` (rewrite scenario-first assertions); check `test/german_b1_web/live/progress_live_test.exs` etc. for Today expectations
+- Create: `lib/ankommen/input_ideas.ex`
+- Modify: `lib/ankommen_web/live/today_live.ex`, `today_live.html.heex`
+- Modify: `lib/ankommen_web/components/layouts.ex` (nav label/section order as spec; add `Töne` in Task 9 when route exists)
+- Test: `test/ankommen/input_ideas_test.exs` (new); update `test/ankommen_web/live/today_live_test.exs` (rewrite scenario-first assertions); check `test/ankommen_web/live/progress_live_test.exs` etc. for Today expectations
 
 **Interfaces:**
-- Produces `GermanB1.InputIdeas.tip(date) :: String.t()` — non-empty German suggestion, rotates weekly by `rem(div(Date.to_gregorian_days(date), 7), length(@tips))`, `@tips` ≥ 6 items (series with subtitles, podcast, YouTube, German news, children's show, film without subtitles).
+- Produces `Ankommen.InputIdeas.tip(date) :: String.t()` — non-empty German suggestion, rotates weekly by `rem(div(Date.to_gregorian_days(date), 7), length(@tips))`, `@tips` ≥ 6 items (series with subtitles, podcast, YouTube, German news, children's show, film without subtitles).
 - TodayLive mount: `allow_upload(:image, accept: ~w(.jpg .jpeg .png .webp), max_entries: 1, max_file_size: 5_000_000)`; assigns `dashboard` (`Study.dashboard/2`), `overview` (`Missions.overview/2`), `input_tip`; calls `Missions.seed_for_profile(profile_id)` before loading overview. Form assigns `capture_form` default `%{"prompt" => "", "answer" => ""}` and `capture_errors` map.
 - Today template required elements/ids:
   - Header keeps `Tag N`, `"Dein Weg durch Behörde, Arbeit und Alltag."` may be replaced with mission-focused lede; keep `Tag` test compatibility.
@@ -508,7 +508,7 @@ git commit -m "feat(missions): add mission detail, checklist and card picker"
 
 - [ ] **Step 1: Write failing tests**
 
-`test/german_b1/input_ideas_test.exs`: `tip/1` returns non-empty string; same on same day, changes across a 7-day step, wraps over list length; all tips distinct.
+`test/ankommen/input_ideas_test.exs`: `tip/1` returns non-empty string; same on same day, changes across a 7-day step, wraps over list length; all tips distinct.
 
 Rewrite `today_live_test.exs` first test to assert: nav hrefs include `/missionen`, `/lernen`, `/dialoge`, `/coach`, `/karten`, `/fortschritt`, `/szenarien`; "Dein Weg..." or new hero text; four block labels `Töne`, `Chunks`, `Rollenspiel`, `Capture` and minute labels; `id="session-blocks"`, `id="capture-form"`, `id="input-tip"`; current mission title/situation shown when mission seeded/current, `id="today-mission"`; no `href="/szenarien/nachbarn"` grid links in Today; `"Fällige Wiederholungen (7 Tage)"` still present; settings form still works (update default new_per_day expectation to 6 if asserted).
 
@@ -522,7 +522,7 @@ Add TodayLive tests:
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/input_ideas_test.exs test/german_b1_web/live/today_live_test.exs`
+Run: `mix test test/ankommen/input_ideas_test.exs test/ankommen_web/live/today_live_test.exs`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement InputIdeas, TodayLive and template**
@@ -531,13 +531,13 @@ Rewrite `today_live.ex`/`.html.heex` around `dashboard` + `overview`; reuse exis
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/input_ideas_test.exs test/german_b1_web/live/today_live_test.exs test/german_b1_web/live/study_live_test.exs test/german_b1_web/live/scenario_live_test.exs`
+Run: `mix test test/ankommen/input_ideas_test.exs test/ankommen_web/live/today_live_test.exs test/ankommen_web/live/study_live_test.exs test/ankommen_web/live/scenario_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1/input_ideas.ex lib/german_b1_web/live/today_live.ex lib/german_b1_web/live/today_live.html.heex lib/german_b1_web/components/layouts.ex priv/static/assets/css/app.css test/german_b1/input_ideas_test.exs test/german_b1_web/live/today_live_test.exs
+git add lib/ankommen/input_ideas.ex lib/ankommen_web/live/today_live.ex lib/ankommen_web/live/today_live.html.heex lib/ankommen_web/components/layouts.ex priv/static/assets/css/app.css test/ankommen/input_ideas_test.exs test/ankommen_web/live/today_live_test.exs
 git commit -m "feat(today): mission hero, four-block session and capture form"
 ```
 
@@ -547,11 +547,11 @@ git commit -m "feat(today): mission hero, four-block session and capture form"
 
 **Files:**
 - Create: `priv/seed/sounds.json`
-- Create: `lib/german_b1/sound_drill.ex`
-- Create: `lib/german_b1_web/live/tones_live.ex`, `tones_live.html.heex`
-- Modify: `lib/german_b1_web/router.ex` (`live "/toene", TonesLive, :tones`)
-- Modify: `lib/german_b1_web/components/layouts.ex` (add `Töne` `/toene` nav entry)
-- Test: `test/german_b1/sound_drill_test.exs`, `test/german_b1_web/live/tones_live_test.exs` (new)
+- Create: `lib/ankommen/sound_drill.ex`
+- Create: `lib/ankommen_web/live/tones_live.ex`, `tones_live.html.heex`
+- Modify: `lib/ankommen_web/router.ex` (`live "/toene", TonesLive, :tones`)
+- Modify: `lib/ankommen_web/components/layouts.ex` (add `Töne` `/toene` nav entry)
+- Test: `test/ankommen/sound_drill_test.exs`, `test/ankommen_web/live/tones_live_test.exs` (new)
 
 **Interfaces:**
 - Produces `priv/seed/sounds.json`:
@@ -564,7 +564,7 @@ git commit -m "feat(today): mission hero, four-block session and capture form"
 ```
 Content: ≥ 10 distinct German minimal pairs (e.g. ü/u, ö/o, ch/k, r/l, ei/ie, voiced/unvoiced, short/long vowel variants; all words real German), ≥ 8 cheat-sheet sounds with IPA + example + short tip. All ids unique, all fields non-empty strings.
 
-- Produces `GermanB1.SoundDrill`:
+- Produces `Ankommen.SoundDrill`:
 
 ```elixir
 load_seed() :: %{pairs: [map], sounds: [map]}        # reads priv/seed/sounds.json, validates
@@ -599,7 +599,7 @@ target_choice(pair, date) :: "a" | "b"
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/sound_drill_test.exs test/german_b1_web/live/tones_live_test.exs`
+Run: `mix test test/ankommen/sound_drill_test.exs test/ankommen_web/live/tones_live_test.exs`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement seed data, SoundDrill and TonesLive**
@@ -608,13 +608,13 @@ Write `sounds.json` carefully checked for German spelling/IPA; helper to lookup 
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/sound_drill_test.exs test/german_b1_web/live/tones_live_test.exs test/german_b1_web/live/today_live_test.exs`
+Run: `mix test test/ankommen/sound_drill_test.exs test/ankommen_web/live/tones_live_test.exs test/ankommen_web/live/today_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add priv/seed/sounds.json lib/german_b1/sound_drill.ex lib/german_b1_web/live/tones_live.ex lib/german_b1_web/live/tones_live.html.heex lib/german_b1_web/router.ex lib/german_b1_web/components/layouts.ex test/german_b1/sound_drill_test.exs test/german_b1_web/live/tones_live_test.exs
+git add priv/seed/sounds.json lib/ankommen/sound_drill.ex lib/ankommen_web/live/tones_live.ex lib/ankommen_web/live/tones_live.html.heex lib/ankommen_web/router.ex lib/ankommen_web/components/layouts.ex test/ankommen/sound_drill_test.exs test/ankommen_web/live/tones_live_test.exs
 git commit -m "feat(tones): add sound drill, minimal pairs and backchaining page"
 ```
 
@@ -623,10 +623,10 @@ git commit -m "feat(tones): add sound drill, minimal pairs and backchaining page
 ### Task 10: Mission context for Coach and Dialoge
 
 **Files:**
-- Modify: `lib/german_b1/coach.ex` (`mission_context/1`, `reply_for/2`)
-- Modify: `lib/german_b1_web/live/coach_live.ex` (+ template titles if needed)
-- Modify: `lib/german_b1_web/live/dialogue_live.ex`, `dialogue_live.html.heex` (scenario query filter)
-- Test: `test/german_b1/coach_test.exs`, `test/german_b1_web/live/coach_live_test.exs`, `test/german_b1_web/live/dialogue_live_test.exs`
+- Modify: `lib/ankommen/coach.ex` (`mission_context/1`, `reply_for/2`)
+- Modify: `lib/ankommen_web/live/coach_live.ex` (+ template titles if needed)
+- Modify: `lib/ankommen_web/live/dialogue_live.ex`, `dialogue_live.html.heex` (scenario query filter)
+- Test: `test/ankommen/coach_test.exs`, `test/ankommen_web/live/coach_live_test.exs`, `test/ankommen_web/live/dialogue_live_test.exs`
 
 **Interfaces:**
 - Produces `Coach.mission_context(mission) :: map` where `mission` is `%Mission{}` or map with `id, title, situation, scenario, coach_prompt`; returns `%{id: "mission-#{id}", title: title, subtitle: situation, goal: situation, starter: starter, system_prompt: prompt, mission_id: id}`. `system_prompt` = trimmed `coach_prompt` when present; else if scenario valid: scenario `system_prompt` + `" Current situation: #{title} — #{situation}."`; else generic B1 German roleplay prompt for the situation ending with same `Korrektur:` line instruction (and "Do not switch to English unless asked"). `starter` = scenario `starter` when scenario valid, else `"Guten Tag! Was kann ich für Sie tun?"`.
@@ -652,7 +652,7 @@ git commit -m "feat(tones): add sound drill, minimal pairs and backchaining page
 
 - [ ] **Step 2: Run tests to verify they fail**
 
-Run: `mix test test/german_b1/coach_test.exs test/german_b1_web/live/coach_live_test.exs test/german_b1_web/live/dialogue_live_test.exs`
+Run: `mix test test/ankommen/coach_test.exs test/ankommen_web/live/coach_live_test.exs test/ankommen_web/live/dialogue_live_test.exs`
 Expected: FAIL.
 
 - [ ] **Step 3: Implement context helpers, CoachLive start and Dialoge filter**
@@ -661,13 +661,13 @@ Refactor `Coach.reply/2` internals into `request(system_prompt, messages)`; `rep
 
 - [ ] **Step 4: Run tests to verify they pass**
 
-Run: `mix test test/german_b1/coach_test.exs test/german_b1_web/live/coach_live_test.exs test/german_b1_web/live/dialogue_live_test.exs`
+Run: `mix test test/ankommen/coach_test.exs test/ankommen_web/live/coach_live_test.exs test/ankommen_web/live/dialogue_live_test.exs`
 Expected: PASS.
 
 - [ ] **Step 5: Commit**
 
 ```bash
-git add lib/german_b1/coach.ex lib/german_b1_web/live/coach_live.ex lib/german_b1_web/live/dialogue_live.ex lib/german_b1_web/live/dialogue_live.html.heex test/german_b1/coach_test.exs test/german_b1_web/live/coach_live_test.exs test/german_b1_web/live/dialogue_live_test.exs
+git add lib/ankommen/coach.ex lib/ankommen_web/live/coach_live.ex lib/ankommen_web/live/dialogue_live.ex lib/ankommen_web/live/dialogue_live.html.heex test/ankommen/coach_test.exs test/ankommen_web/live/coach_live_test.exs test/ankommen_web/live/dialogue_live_test.exs
 git commit -m "feat(coach): add mission roleplay context and dialogue scenario filter"
 ```
 

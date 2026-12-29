@@ -23,7 +23,7 @@ erl_crash.dump
 /tmp/
 
 # Ignore package tarball (built via "mix hex.build").
-german_b1-*.tar
+ankommen-*.tar
 
 # Ignore built JS assets; hand-written CSS in priv/static/assets/css stays tracked.
 /priv/static/assets/js/
