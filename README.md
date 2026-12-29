@@ -1,15 +1,17 @@
 # B1 Kompass
 
-A local Phoenix LiveView app for getting comfortable **speaking and understanding German in everyday situations**. It focuses on finding the words when you need them and understanding what people say back.
+A local Phoenix LiveView app for getting comfortable **speaking and understanding German in everyday situations**. It uses a mission-first method: each week you prepare one real situation (neighbours, bar, café, travel, work, authorities) in a 60-minute daily session — 10 min Töne, 25 min Chunks, 15 min Rollenspiel, 10 min Capture — and capture what you actually needed into your own image/audio cards. No grammar theory pages.
 
-Four scenarios drive the whole study plan:
+The seed library covers four scenarios:
 
 - **Nachbarn & Hund** — small talk with neighbours, the weather, your dog and life in the building
-- **Alltag** — restaurant, café and hotel: ordering, asking questions, booking, paying and small problems
+- **Alltag** — restaurant, café, bar, hotel and travel: ordering, asking questions, booking, paying and small problems
 - **Bürgeramt & Ausländerbehörde** — appointments, registration, documents, residence permit and polite follow-up questions
 - **Fintech-Team** — stand-up, code review, deployments and incidents in a software team
 
-The seed deck has **1,296 cards**: 144 practical sentence/chunk items (each expanding to four scheduled cards: `produce`, `speak`, `understand`, `listen`), 240 scenario words (three cards each) and 12 guided dialogues (3 per scenario, 8 turns each). The old formal-B1 deck and grammar pages have been removed completely. Cards are scheduled with an Anki-style SM-2 variant and all progress is stored in SQLite.
+**17 seeded missions** form a six-month arc: weeks 1–4 social/service basics, weeks 5–8 travel and invitations, weeks 9–16 work German, weeks 17–24 Behörde prep. A deadline mission (`Termin: Niederlassungserlaubnis`) defaults to six months after your start date, has an editable document checklist and a countdown, and its Behörde missions become the suggested plan in the final six weeks.
+
+The seed deck has **1,368 cards**: 156 practical sentence/chunk items (each expanding to four scheduled cards: `produce`, `speak`, `understand`, `listen`), 248 scenario words (three cards each), 12 guided dialogues (3 per scenario, 8 turns each), 17 mission templates and a minimal-pair/sound cheat-sheet seed. Alltag gained a 12-phrase + 8-word bar/transit top-up. Cards are scheduled with an Anki-style SM-2 variant and all progress is stored in SQLite.
 
 ## Quick start
 
@@ -70,21 +72,28 @@ Anyone who can reach the app on the LAN can pick, create or rename any profile.
 
 ## Daily use
 
-1. **Heute** shows the elapsed day (`Tag N`, no fixed deadline), due cards, new cards left, your streak, the four scenarios with phrase/word progress, the 7-day due forecast and settings. Click **Lernen starten** or **Dialoge üben**.
-2. **Lernen** shows one card at a time from the unified queue:
+1. **Heute** shows `Tag N`, the current mission (title, situation, progress), the Behörde deadline countdown when set, the four session blocks and the next-mission hint:
+   - **Töne (10 Min)** — minimal-pair listening drill and backchaining for the current mission's sentences.
+   - **Chunks (25 Min)** — SRS queue: due reviews from any card plus new cards from the current mission (and your own personal cards first).
+   - **Rollenspiel (15 Min)** — matching Dialoge and Coach roleplay for the current mission.
+   - **Capture (10 Min)** — write down what you actually needed or heard as a personal card with an optional image; it enters SRS immediately and links to the current mission.
+   - Also shows the weekly input tip, streak, card stats, 7-day due forecast and settings.
+2. **Missionen** lists the seeded six-month arc and your own missions: mark current, done/reopen, set or clear a target date, open the detail page for checklist items and card picker (add/remove library or personal cards), and see per-mission progress.
+3. **Töne** runs three minimal-pair rounds (hear one word, pick A/B), backchaining of up to two current-mission sentences (shortest suffix to full sentence), and a German sounds cheat sheet with IPA, examples and tips. A readable fallback stays usable when the browser has no speech synthesis. There is no pronunciation scoring.
+4. **Lernen** shows one card at a time from the unified queue:
    - `Leertaste` or `Enter` reveals the answer; `1` Nochmal · `2` Schwer · `3` Gut · `4` Einfach rates the card.
    - Kinds: `produce` (English/context cue → German), `speak` (say the answer aloud), `understand` (hear a German sentence, then check its meaning) and `listen` (dictation of a German sentence).
-   - Learning cards come back later in the same session; finished cards leave the queue. Keyboard shortcuts are ignored while typing in a field or focused button.
-3. **Dialoge** runs short guided conversations grouped by scenario (12 dialogues, 8 turns each):
+   - Personal cards can show an uploaded image on the card front. Learning cards come back later in the same session; finished cards leave the queue. Keyboard shortcuts are ignored while typing in a field or focused button.
+5. **Dialoge** runs short guided conversations grouped by scenario (12 dialogues, 8 turns each); `/dialoge?scenario=<slug>` filters to one scenario:
    - Partner turns are **audio-first**: the German line plays via browser TTS with replay, slow replay (`Langsam`, rate 0.7), "Text anzeigen" and "Übersetzung" toggles.
    - Your turns show an English cue, then you answer by microphone (if `DEEPSEEK_API_KEY` is set) or by typing. `Prüfen` compares content words, shows what matched/missed and reveals the model German answer + English translation before you continue with **Weiter**.
    - Dialogues never write reviews or card states. Without a key, typed answers work fully; microphone setup is explained inline.
-4. **Szenarien** lists all four scenarios with progress and links to detail pages containing the phrase list, dialogues, vocabulary list and quick actions: **Ganze Szene üben**, **Sätze üben**, **Wortschatz üben**.
-5. **Hören** and **Sprechen** run focused sessions over `listen` and `speak` cards; both accept `?scenario=<slug>` (e.g. `/hoeren?scenario=nachbarn`). Speak cards are dormant when no DeepSeek key is configured.
-6. **Karten** lets you search/filter all cards by text, track, kind, scenario, content type (Sätze/Wortschatz), module and state, and add your own cards.
-7. **Fortschritt** shows scenario-first plan progress: per-scenario phrase/word coverage, skill breakdown (Produzieren, Sprechen, Verstehen, Hören), mature counts, custom cards separately, the 7-day due-review forecast and a 14-day activity chart.
-8. **Coach** offers optional DeepSeek roleplay for the same four scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team) with short replies and gentle `Korrektur:` hints.
-9. Set **Neue Karten pro Tag** on Heute (0–50, default 10). `0` pauses only new cards; due reviews continue with no cap.
+6. **Coach** offers optional DeepSeek roleplay for the four scenarios (Nachbarn & Hund, Alltag, Behörde, Fintech-Team) with short replies and gentle `Korrektur:` hints. `/coach?mission=<id>` starts directly in a mission's roleplay using its prompt; missions with a scenario reuse that scenario's starter.
+7. **Szenarien** is the library: all four scenarios with progress and detail pages containing phrase list, dialogues, vocabulary list and quick actions: **Ganze Szene üben**, **Sätze üben**, **Wortschatz üben**.
+8. **Hören** and **Sprechen** run focused sessions over `listen` and `speak` cards; both accept `?scenario=<slug>` (e.g. `/hoeren?scenario=nachbarn`). Speak cards are dormant when no DeepSeek key is configured.
+9. **Karten** lets you search/filter all cards by text, track, kind, scenario, content type (Sätze/Wortschatz), module and state, and add your own cards with an optional image upload (jpeg/jpg/png/webp, max 5 MB).
+10. **Fortschritt** shows scenario-first plan progress: per-scenario phrase/word coverage, skill breakdown (Produzieren, Sprechen, Verstehen, Hören), mature counts, custom cards separately, the 7-day due-review forecast and a 14-day activity chart.
+11. Set **Neue Karten pro Tag** on Heute (0–50, default 6). `0` pauses only new cards; due reviews continue with no cap. Due reviews always come from all cards; the current mission only limits which new seed cards enter the queue. Filtered sessions (`?scenario=`, Hören, Sprechen) keep the old all-cards behavior.
 
 Day boundaries and `Tag N` use UTC; `Tag N` is elapsed days since `start_date` and keeps counting.
 
@@ -94,17 +103,19 @@ Scenario order is fixed: `nachbarn` → `alltag` → `behoerde` → `arbeit`.
 
 | Strand | Per scenario | Total |
 |---|---:|---:|
-| Phrases (full utterances/chunks; 4 cards each: produce/speak/understand/listen) | 36 items | 144 items = 576 cards |
-| Words (3 cards each: produce/speak/listen) | 60 items | 240 items = 720 cards |
+| Phrases (full utterances/chunks; 4 cards each: produce/speak/understand/listen) | 36 items (alltag: 48) | 156 items = 624 cards |
+| Words (3 cards each: produce/speak/listen) | 60 items (alltag: 68) | 248 items = 744 cards |
 | Dialogues (8 turns: 4 partner + 4 learner) | 3 dialogues | 12 dialogues |
+| Mission templates | — | 17 missions |
+| Sound drill seed | — | 13 minimal pairs + 12 sounds |
 
-Every scenario card uses `week` = scenario order (1–4); scenario UI shows the scenario title. Seed files live in `priv/seed/scenarios/<slug>.json` with metadata, inline `words`, `phrases` and `dialogues`. Each dialogue learner turn has a `cue` (shown before answering) and `en` (model translation shown after check/reveal).
+Alltag's top-up adds 12 phrases (`p-alltag-37`..`p-alltag-48`, bar and transit) and 8 words (`w-alltag-61`..`w-alltag-68`). Every scenario card uses `week` = scenario order (1–4); scenario UI shows the scenario title. Seed files live in `priv/seed/scenarios/<slug>.json` with metadata, inline `words`, `phrases` and `dialogues`; `priv/seed/missions.json` holds the 17 mission templates (arc, position, scenario, `coach_prompt`, `item_keys`, checklist, deadline flag); `priv/seed/sounds.json` holds minimal pairs and the sounds cheat sheet. Each dialogue learner turn has a `cue` (shown before answering) and `en` (model translation shown after check/reveal).
 
-Validation is strict: exactly four scenarios, 36 phrases + 60 words + 3 dialogues each, globally unique ids/terms/prompts, noun articles and example target forms, derivation rules for phrase/word card groups, and dialogue role/cue/en structure. Editing the JSON files and restarting `./run.sh` updates seed cards without touching review history or custom cards; seed cards whose ids disappear are removed along with their states/reviews.
+Validation is strict: exactly four scenarios, 36 phrases + 60 words + 3 dialogues each (alltag: 48 phrases + 68 words), globally unique ids/terms/prompts, noun articles and example target forms, derivation rules for phrase/word card groups, dialogue role/cue/en structure, unique mission seed keys/positions with one deadline mission, and non-empty sound seed fields. Seed mission sync creates missing missions whose item keys resolve to seed cards, repairs only `source: :seed` card links, and never overwrites learner edits to titles, situations, checklists, target dates or coach prompts; user card links are preserved. Editing the JSON files and restarting `./run.sh` updates seed cards without touching review history, custom cards or learner-edited missions; seed cards whose ids disappear are removed along with their states/reviews and seed mission links.
 
 ## Optional AI features
 
-Both **Dialoge** microphones and **Coach** use DeepSeek via `DEEPSEEK_API_KEY`. Everything else — learning, Hören, typed Dialoge, scenarios, cards, progress — works without a key.
+**Dialoge** microphones and **Coach** (including mission roleplay via `/coach?mission=<id>`) use DeepSeek via `DEEPSEEK_API_KEY`. Everything else — mission plan, learning, Töne, Hören, typed Dialoge, scenarios, cards, uploads, progress — works without a key.
 
 ```bash
 cp .env.example .env
@@ -139,7 +150,7 @@ Microphone buttons in **Sprechen**, **Dialoge** and **Coach** record up to 60 se
 
 ## Data and backup
 
-Progress lives in `data/german_b1_dev.db` (override with `DATABASE_PATH`). To back it up, stop the app, then copy that file. Deleting it resets progress; the next `./run.sh` recreates and reseeds the database.
+Progress lives in `data/german_b1_dev.db` (override with `DATABASE_PATH`). Personal card images live next to it in `data/uploads/` (random filenames, jpeg/jpg/png/webp, max 5 MB) and are served read-only at `/uploads/:file`; they are included in the Docker volume `b1_data`. To back up, stop the app, then copy both the database file and the uploads directory. Deleting the database resets progress; deleting uploads leaves cards in place without images. The next `./run.sh` recreates and reseeds the database.
 
 ## Tests and checks
 
@@ -150,29 +161,40 @@ mix compile --warnings-as-errors
 mix assets.build
 ```
 
-Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so no network or API key is needed. Seed tests validate all four scenario files, the 1,296 derived cards, strict dialogue/phrase/word rules and seed replacement that removes stale seed cards while preserving custom cards.
+Tests use a separate SQLite test database and mock DeepSeek with `Req.Test`, so no network or API key is needed. Seed tests validate all four scenario files, the 1,368 derived cards, the 17 mission templates and sound seed, strict dialogue/phrase/word rules, seed replacement that removes stale seed cards while preserving custom cards and learner-edited missions, mission-scoped queue rules, uploads (type/size/traversal), Töne drills and mission context for Coach/Dialoge.
 
 ## Project layout
 
-- `lib/german_b1/study.ex` — settings, seeding, custom cards, browsing, queue filters, reviews, dashboard and scenario progress
+- `lib/german_b1/study.ex` — settings, seeding, custom cards, browsing, mission-scoped queue, reviews, dashboard and scenario progress
+- `lib/german_b1/missions.ex` — per-profile missions: CRUD, seed sync/repair, arc/deadline suggestions, checklist, card links, progress
+- `lib/german_b1/missions/` — `Mission`, `MissionCard`, `ChecklistItem` schemas
+- `lib/german_b1/mission_seed.ex` — mission template loader/validator
+- `lib/german_b1/sound_drill.ex` — minimal-pair rotation, backchaining segments and drill builder
+- `lib/german_b1/uploads.ex` — local image storage for personal cards
+- `lib/german_b1/input_ideas.ex` — weekly input suggestion rotation
 - `lib/german_b1/scheduler.ex` — pure SM-2 variant scheduler
 - `lib/german_b1/seed.ex` — scenario loader, validation, phrase/word expansion and seed replacement entrypoint
 - `lib/german_b1/curriculum.ex` — track labels and weekday helpers
 - `lib/german_b1/answer_check.ex` — dictation normalization/diff and speaking content-word hints
-- `lib/german_b1/coach.ex` — optional DeepSeek chat client with four day-to-day scenarios
+- `lib/german_b1/coach.ex` — optional DeepSeek chat client with four scenarios and mission contexts
 - `lib/german_b1/speech.ex` — DeepSeek speech-to-text (ASR) client
 - `lib/german_b1/audio.ex` — ffmpeg conversion to 16 kHz mono WAV
 - `lib/german_b1_web/controllers/transcribe_controller.ex` — `POST /api/transcribe` upload endpoint
-- `lib/german_b1_web/live/` — Today, Study (Lernen/Hören/Sprechen), Dialogue, Scenario, Cards, Progress, Coach LiveViews
+- `lib/german_b1_web/controllers/upload_controller.ex` — read-only `GET /uploads/:file`
+- `lib/german_b1_web/live/` — Today, Missions, Mission, Tones, Study (Lernen/Hören/Sprechen), Dialogue, Scenario, Cards, Progress, Coach LiveViews
 - `assets/js/app.js` — LiveSocket plus browser TTS, study keyboard hook, autoplay and push-to-talk voice hook
 - `priv/static/assets/css/app.css` — hand-written design system
 - `priv/seed/scenarios/` — the four scenario JSON files
+- `priv/seed/missions.json`, `priv/seed/sounds.json` — mission arc templates and sound-drill seed
 - `docs/superpowers/specs/` — design docs; `docs/superpowers/plans/` — implementation plans
 
 ## Honest limits
 
-- 384 scenario items / 1,296 cards are a practical core for the four situations, not exhaustive coverage. Custom cards let you add your own phrases.
-- Browser TTS is synthetic, not real human dialogue audio; voice quality depends on OS/browser. Listening to real speakers outside the app still matters.
-- Speaking is transcript-based practice/self-assessment, not pronunciation scoring. Without `DEEPSEEK_API_KEY`, microphones and speak cards are dormant while Dialoge work with typed answers.
+- 404 scenario items / 1,368 cards and 17 missions are a practical core for the four situations, not exhaustive coverage. The bar/transit top-up covers common lines only; Capture and your own cards fill the rest.
+- Browser TTS is synthetic, not real human dialogue audio; voice quality depends on OS/browser. Listening to real speakers outside the app still matters. If the browser cannot speak, Töne falls back to readable pair words/IPA and the sounds table.
+- Töne is self-checked listening discrimination and repeating, not pronunciation scoring; there is no phoneme feedback. Speaking in Karten/Study is transcript-based self-assessment. Without `DEEPSEEK_API_KEY`, microphones and speak cards are dormant while Dialoge and Coach text work.
+- Images are uploaded by you for personal cards only; seed cards keep their English cues. There is no image search or AI image generation.
+- Missions are per profile and personal cards stay private to the profile that created them. Seed mission templates are shared from `priv/seed/missions.json`; learner edits to a seeded mission survive later seed syncs.
 - The old formal-B1 exam deck and grammar pages are removed; there is no archive or restore toggle.
-- Multiple passwordless profiles on a home LAN: anyone on the network can access all profiles. Do not expose it to the internet. Microphone features require HTTPS (localhost or a TLS proxy) as noted in Sprechen.
+- There is no session log, timer or push reminder; the 60-minute split is guidance and missed days just bring due reviews back.
+- Multiple passwordless profiles on a home LAN: anyone on the network can access all profiles, and uploaded images are served unauthenticated from `/uploads/:file` under random filenames. Uploads are stored unencrypted on the server. Do not expose it to the internet. Microphone features require HTTPS (localhost or a TLS proxy) as noted in Sprechen.

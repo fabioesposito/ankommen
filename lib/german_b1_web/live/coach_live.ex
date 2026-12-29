@@ -1,28 +1,43 @@
 defmodule GermanB1Web.CoachLive do
   use GermanB1Web, :live_view
 
-  alias GermanB1.Coach
+  alias GermanB1.{Coach, Missions}
 
   @impl true
-  def mount(_params, _session, socket) do
+  def mount(params, _session, socket) do
+    {active, messages} =
+      mission_context(socket.assigns.current_profile.id, Map.get(params, "mission"))
+
     {:ok,
      assign(socket,
        page_title: "Coach",
        configured: Coach.configured?(),
        scenarios: Coach.scenarios(),
-       active: nil,
-       messages: [],
+       active: active,
+       messages: messages,
        input: "",
        loading: false,
        error: nil
      )}
   end
 
+  defp mission_context(profile_id, mission_id) when is_binary(mission_id) do
+    with {id, ""} <- Integer.parse(mission_id),
+         %{} = mission <- Missions.get_mission(profile_id, id) do
+      context = Coach.mission_context(mission)
+      {context, [%{role: "assistant", content: context.starter}]}
+    else
+      _error -> {nil, []}
+    end
+  end
+
+  defp mission_context(_profile_id, _mission_id), do: {nil, []}
+
   @impl true
   def handle_event("select_scenario", %{"id" => id}, socket) when not socket.assigns.loading do
     case Coach.get_scenario(id) do
       nil -> {:noreply, socket}
-      scenario -> {:noreply, start_scenario(socket, scenario)}
+      scenario -> {:noreply, start_context(socket, scenario)}
     end
   end
 
@@ -51,7 +66,7 @@ defmodule GermanB1Web.CoachLive do
         socket =
           socket
           |> assign(messages: history, input: "", loading: true, error: nil)
-          |> start_async(:coach_reply, fn -> Coach.reply(active.id, history) end)
+          |> start_async(:coach_reply, fn -> Coach.reply_for(active, history) end)
 
         {:noreply, socket}
     end
@@ -94,7 +109,7 @@ defmodule GermanB1Web.CoachLive do
   def handle_event("reset", _params, socket) when not socket.assigns.loading do
     case socket.assigns.active do
       nil -> {:noreply, socket}
-      scenario -> {:noreply, start_scenario(socket, scenario)}
+      context -> {:noreply, start_context(socket, context)}
     end
   end
 
@@ -115,10 +130,10 @@ defmodule GermanB1Web.CoachLive do
     {:noreply, assign(socket, loading: false, error: Coach.error_message(:api_error))}
   end
 
-  defp start_scenario(socket, scenario) do
+  defp start_context(socket, context) do
     assign(socket,
-      active: scenario,
-      messages: [%{role: "assistant", content: scenario.starter}],
+      active: context,
+      messages: [%{role: "assistant", content: context.starter}],
       input: "",
       loading: false,
       error: nil

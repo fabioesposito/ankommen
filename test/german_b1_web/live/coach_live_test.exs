@@ -3,7 +3,8 @@ defmodule GermanB1Web.CoachLiveTest do
 
   import Phoenix.LiveViewTest
 
-  alias GermanB1.Coach
+  alias GermanB1.{Coach, Missions, MissionSeed, Repo, Seed, Study}
+  alias GermanB1.Missions.Mission
 
   setup do
     key = System.get_env("DEEPSEEK_API_KEY")
@@ -231,5 +232,93 @@ defmodule GermanB1Web.CoachLiveTest do
 
     html = render_submit(view, "change_input", %{"message" => "Ich habe Kopfschmerzen."})
     refute html =~ "Bitte schreibe eine Nachricht."
+  end
+
+  describe "mission context" do
+    defp seeded_mission(profile) do
+      template =
+        Enum.find(MissionSeed.load(), &(&1["seed_key"] == "start-nachbarn-begruessen"))
+
+      keys = MapSet.new(template["item_keys"])
+      cards = Seed.load_cards() |> Enum.filter(&MapSet.member?(keys, &1["item_key"]))
+      {:ok, _} = Study.import_seed(cards)
+      Repo.get_by!(Mission, profile_id: profile.id, seed_key: "start-nachbarn-begruessen")
+    end
+
+    test "starts directly in the mission context and uses its coach prompt", %{
+      conn: conn,
+      profile: profile
+    } do
+      System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+      mission = seeded_mission(profile)
+      test_pid = self()
+
+      Req.Test.stub(GermanB1.Coach, fn conn ->
+        body = conn |> Req.Test.raw_body() |> IO.iodata_to_binary() |> Jason.decode!()
+        send(test_pid, {:system, hd(body["messages"])["content"]})
+
+        Req.Test.json(conn, %{
+          "choices" => [%{"message" => %{"content" => "Hallo!\nKorrektur: —"}}]
+        })
+      end)
+
+      {:ok, view, html} = live(conn, ~p"/coach?mission=#{mission.id}")
+      allow_coach(view)
+
+      assert html =~ mission.title
+      assert html =~ mission.situation
+      assert html =~ Coach.get_scenario("nachbarn").starter
+      refute html =~ "Wähle ein Rollenspiel"
+
+      render_submit(view, "send", %{"message" => "Hallo, wie geht es dir?"})
+      html = render_async(view)
+      assert html =~ "Hallo!"
+      expected_prompt = mission.coach_prompt
+      assert_received {:system, ^expected_prompt}
+
+      html = render_click(view, "reset")
+      assert html =~ mission.title
+      assert html =~ Coach.get_scenario("nachbarn").starter
+    end
+
+    test "ignores another profile's mission and unknown mission ids", %{
+      conn: conn,
+      profile: profile
+    } do
+      System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+      other = GermanB1.Fixtures.profile_fixture(%{name: "Andere"})
+
+      {:ok, secret} =
+        Missions.create_mission(other.id, %{
+          "title" => "Geheime Mission",
+          "situation" => "Geheimer Satz"
+        })
+
+      {:ok, _view, html} = live(conn, ~p"/coach?mission=#{secret.id}")
+      assert html =~ "Nachbarn &amp; Hund"
+      assert html =~ "Arbeit"
+      refute html =~ "Geheime Mission"
+      refute html =~ "Geheimer Satz"
+
+      {:ok, _view, html} = live(conn, ~p"/coach?mission=999999")
+      assert html =~ "Nachbarn &amp; Hund"
+
+      {:ok, _view, html} = live(conn, ~p"/coach?mission=abc")
+      assert html =~ "Nachbarn &amp; Hund"
+      assert profile.id != other.id
+    end
+
+    test "without a key shows the setup hint even with a mission param", %{
+      conn: conn,
+      profile: profile
+    } do
+      System.delete_env("DEEPSEEK_API_KEY")
+      mission = seeded_mission(profile)
+
+      {:ok, _view, html} = live(conn, ~p"/coach?mission=#{mission.id}")
+
+      assert html =~ "DEEPSEEK_API_KEY"
+      refute html =~ ~s(id="chat-form")
+    end
   end
 end

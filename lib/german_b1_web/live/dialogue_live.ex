@@ -3,12 +3,29 @@ defmodule GermanB1Web.DialogueLive do
 
   alias GermanB1.{AnswerCheck, Seed, Speech}
 
+  @scenario_ids ~w(nachbarn alltag behoerde arbeit)
+
   @impl true
   def mount(params, _session, socket) do
     case Map.get(params, "id") do
       nil ->
-        scenarios = Seed.load_scenarios()
-        {:ok, assign(socket, page_title: "Dialoge", scenarios: scenarios, not_found: false)}
+        filter_scenario = parse_scenario(Map.get(params, "scenario"))
+
+        scenarios =
+          Seed.load_scenarios()
+          |> then(fn scenarios ->
+            if filter_scenario,
+              do: Enum.filter(scenarios, &(&1["id"] == filter_scenario)),
+              else: scenarios
+          end)
+
+        {:ok,
+         assign(socket,
+           page_title: "Dialoge",
+           scenarios: scenarios,
+           filter_scenario: filter_scenario,
+           not_found: false
+         )}
 
       id ->
         case Seed.get_dialogue(id) do
@@ -19,6 +36,7 @@ defmodule GermanB1Web.DialogueLive do
                not_found: true,
                scenario: nil,
                dialogue: nil,
+               filter_scenario: nil,
                turn_index: 0,
                input: "",
                feedback: nil,
@@ -34,6 +52,7 @@ defmodule GermanB1Web.DialogueLive do
              |> assign(:page_title, dialogue["title"])
              |> assign(:scenario, scenario)
              |> assign(:dialogue, dialogue)
+             |> assign(:filter_scenario, nil)
              |> assign(:not_found, false)
              |> assign(:asr_configured, Speech.configured?())
              |> reset_dialogue()}
@@ -178,6 +197,9 @@ defmodule GermanB1Web.DialogueLive do
       {:noreply, reset_dialogue(socket)}
     end
   end
+
+  defp parse_scenario(id) when id in @scenario_ids, do: id
+  defp parse_scenario(_id), do: nil
 
   defp reset_dialogue(socket) do
     assign(socket,

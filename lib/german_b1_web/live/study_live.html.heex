@@ -43,6 +43,13 @@
           <span :if={is_nil(@current.card.scenario)} class="mono muted">Eigene Karte</span>
         </div>
 
+        <img
+          :if={@current.card.image_path}
+          src={GermanB1.Uploads.url(@current.card.image_path)}
+          class="card-image"
+          alt=""
+        />
+
         <p class="card-prompt">{@current.card.prompt}</p>
 
         <%= cond do %>

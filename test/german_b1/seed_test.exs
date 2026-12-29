@@ -75,13 +75,15 @@ defmodule GermanB1.SeedTest do
   end
 
   defp scenario(slug) do
+    {phrase_count, word_count} = if slug == "alltag", do: {48, 68}, else: {36, 60}
+
     %{
       "id" => slug,
       "title" => "Titel #{slug}",
       "subtitle" => "Subtitle #{slug}",
       "description" => "Description #{slug}",
-      "phrases" => for(i <- 1..36, do: phrase_item(slug, i)),
-      "words" => for(i <- 1..60, do: word_item(slug, i)),
+      "phrases" => for(i <- 1..phrase_count, do: phrase_item(slug, i)),
+      "words" => for(i <- 1..word_count, do: word_item(slug, i)),
       "dialogues" => for(i <- 1..3, do: dialogue(slug, i))
     }
   end
@@ -166,6 +168,22 @@ defmodule GermanB1.SeedTest do
         Seed.validate_scenario!(bad_count)
       end
 
+      alltag_few_phrases =
+        scenario("alltag")
+        |> put_in(["phrases"], Enum.take(scenario("alltag")["phrases"], 36))
+
+      assert_raise ArgumentError, ~r/48 phrases/, fn ->
+        Seed.validate_scenario!(alltag_few_phrases)
+      end
+
+      alltag_few_words =
+        scenario("alltag")
+        |> put_in(["words"], Enum.take(scenario("alltag")["words"], 60))
+
+      assert_raise ArgumentError, ~r/68 words/, fn ->
+        Seed.validate_scenario!(alltag_few_words)
+      end
+
       duplicate_phrase =
         scenario("nachbarn")
         |> put_in(["phrases", Access.at(1), "id"], "p-nachbarn-01")
@@ -233,7 +251,7 @@ defmodule GermanB1.SeedTest do
   describe "card validation" do
     test "accepts generated scenario cards and rejects malformed groups" do
       cards = valid_cards()
-      assert length(cards) == 1296
+      assert length(cards) == 1368
       assert :ok = Seed.validate_cards!(cards)
 
       assert_raise ArgumentError, ~r/duplicate card id/, fn ->
@@ -343,14 +361,14 @@ defmodule GermanB1.SeedTest do
       interval_after: 0
     })
 
-    assert %{inserted: 1_296, updated: 0, total: 1_296, removed: 1} = Seed.seed!()
-    assert Repo.aggregate(Card, :count, :id) == 1_297
-    assert Repo.aggregate(CardState, :count, :id) == 1_297
+    assert %{inserted: 1_368, updated: 0, total: 1_368, removed: 1} = Seed.seed!()
+    assert Repo.aggregate(Card, :count, :id) == 1_369
+    assert Repo.aggregate(CardState, :count, :id) == 1_369
     refute Repo.get_by(Card, external_id: "w01-arbeit-01")
     assert Repo.get!(Card, custom.id).source == :user
     assert [%GermanB1.Study.Review{card_id: card_id}] = Repo.all(GermanB1.Study.Review)
     assert card_id == custom.id
-    assert %{inserted: 0, updated: 1_296, total: 1_296, removed: 0} = Seed.seed!()
+    assert %{inserted: 0, updated: 1_368, total: 1_368, removed: 0} = Seed.seed!()
   end
 
   test "scenario order is fixed" do

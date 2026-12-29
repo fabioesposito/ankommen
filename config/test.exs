@@ -35,6 +35,9 @@ config :phoenix_live_view,
 config :phoenix,
   sort_verified_routes_query_params: true
 
+# Store test image uploads under the git-ignored tmp directory.
+config :german_b1, uploads_dir: Path.expand("../tmp/uploads", __DIR__)
+
 # Mock DeepSeek HTTP calls in tests.
 config :german_b1, GermanB1.Coach, req_options: [plug: {Req.Test, GermanB1.Coach}]
 config :german_b1, GermanB1.Speech, req_options: [plug: {Req.Test, GermanB1.Speech}]

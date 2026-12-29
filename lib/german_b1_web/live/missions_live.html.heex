@@ -1,0 +1,163 @@
+<Layouts.app flash={@flash} active={:missions} current_profile={@current_profile}>
+  <header class="page-head">
+    <div>
+      <p class="eyebrow">Dein Plan</p>
+      <h1>Missionen</h1>
+      <p class="lede">
+        Eine echte Situation pro Woche: erst sprechen, dann Karten und Töne dazu.
+      </p>
+    </div>
+    <div class="day-badge">{length(@missions)} Missionen</div>
+  </header>
+
+  <section
+    class="panel"
+    id="current-mission"
+    data-current-mission-id={@overview.current && @overview.current.id}
+  >
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Aktuelle Mission</p>
+        <%= if @overview.current do %>
+          <h2>{@overview.current.title}</h2>
+          <p class="muted">{@overview.current.situation}</p>
+        <% else %>
+          <h2>Noch keine Mission gewählt.</h2>
+          <p class="muted">Wähle unten eine Mission aus oder lege eine eigene an.</p>
+        <% end %>
+      </div>
+      <%= if @overview.current do %>
+        <a href={"/missionen/#{@overview.current.id}"} class="btn btn-secondary btn-small">
+          Details
+        </a>
+      <% end %>
+    </div>
+
+    <p
+      :if={
+        @overview.suggested &&
+          (@overview.current == nil || @overview.suggested.id != @overview.current.id)
+      }
+      class="muted"
+    >
+      Vorschlag als Nächstes: {@overview.suggested.title}
+    </p>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Eigene Mission</p>
+        <h2>Mission anlegen</h2>
+      </div>
+    </div>
+
+    <form id="mission-form" phx-submit="create" class="form-grid">
+      <div class="field field-full">
+        <label for="mission-title">Titel</label>
+        <input
+          id="mission-title"
+          type="text"
+          name="mission[title]"
+          value={@form["title"]}
+          placeholder="z. B. Abend an der Bar"
+        />
+        <p :if={field_error(@form_errors, "title")} class="error-text">
+          {field_error(@form_errors, "title")}
+        </p>
+      </div>
+
+      <div class="field field-full">
+        <label for="mission-situation">Situation</label>
+        <textarea
+          id="mission-situation"
+          name="mission[situation]"
+          rows="2"
+          placeholder="Worum geht es? Wo bist du, wer spricht mit dir?"
+        >{@form["situation"]}</textarea>
+        <p :if={field_error(@form_errors, "situation")} class="error-text">
+          {field_error(@form_errors, "situation")}
+        </p>
+      </div>
+
+      <div class="field field-full">
+        <button type="submit" class="btn btn-primary">Mission anlegen</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Alle Missionen</p>
+        <h2>Dein Weg</h2>
+      </div>
+    </div>
+
+    <div id="mission-list" class="mission-list">
+      <article :for={mission <- @missions} class="mission-row" id={"mission-#{mission.id}"}>
+        <div class="mission-row-head">
+          <div>
+            <span class="eyebrow">{arc_label(mission.arc)}</span>
+            <h3>{mission.title}</h3>
+            <p class="muted">{mission.situation}</p>
+          </div>
+          <span class="mono muted">
+            {@progress[mission.id].seen} / {@progress[mission.id].total}
+          </span>
+        </div>
+
+        <p :if={mission.target_date} class="mono muted">
+          {format_date(mission.target_date)} · {countdown_text(mission)}
+        </p>
+
+        <div class="mission-row-actions">
+          <a href={"/missionen/#{mission.id}"} class="btn btn-ghost btn-small">Details</a>
+          <button
+            type="button"
+            class="btn btn-secondary btn-small"
+            phx-click="set_current"
+            phx-value-id={mission.id}
+            disabled={@overview.current && @overview.current.id == mission.id}
+          >
+            Als aktuell
+          </button>
+          <button
+            :if={mission.done_at}
+            type="button"
+            class="btn btn-ghost btn-small"
+            phx-click="reopen"
+            phx-value-id={mission.id}
+          >
+            Wieder öffnen
+          </button>
+          <button
+            :if={!mission.done_at}
+            type="button"
+            class="btn btn-ghost btn-small"
+            phx-click="complete"
+            phx-value-id={mission.id}
+          >
+            Erledigt
+          </button>
+        </div>
+
+        <form
+          id={"target-form-#{mission.id}"}
+          phx-submit="set_target"
+          class="target-form"
+        >
+          <input type="hidden" name="mission_id" value={mission.id} />
+          <label class="sr-only" for={"target-date-#{mission.id}"}>Zieldatum</label>
+          <input
+            id={"target-date-#{mission.id}"}
+            type="date"
+            name="date"
+            value={mission.target_date && Date.to_iso8601(mission.target_date)}
+          />
+          <button type="submit" class="btn btn-ghost btn-small">Datum speichern</button>
+        </form>
+      </article>
+    </div>
+  </section>
+</Layouts.app>

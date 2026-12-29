@@ -31,10 +31,12 @@ defmodule GermanB1.StudyTest do
 
   describe "settings" do
     test "get_settings/1 creates default row and returns it on later calls", %{profile: profile} do
+      Repo.delete_all(Setting)
+
       settings = Study.get_settings(profile.id, ~D[2026-12-19])
 
-      assert settings.id == 1
-      assert settings.new_per_day == 10
+      assert settings.id
+      assert settings.new_per_day == 6
       assert settings.start_date == ~D[2026-12-19]
 
       again = Study.get_settings(profile.id, ~D[2026-12-20])
@@ -241,6 +243,26 @@ defmodule GermanB1.StudyTest do
                Study.create_card(profile.id, Map.put(attrs, "prompt", "Zweite Karte"))
 
       assert second.position == 1
+    end
+
+    test "accepts a valid image_path and rejects invalid ones", %{profile: profile} do
+      assert {:ok, card} =
+               Study.create_card(profile.id, %{
+                 "prompt" => "Bildkarte",
+                 "answer" => "with image",
+                 "track" => "alltag",
+                 "image_path" => "bild_1.png"
+               })
+
+      assert card.image_path == "bild_1.png"
+
+      assert {:error, %Ecto.Changeset{}} =
+               Study.create_card(profile.id, %{
+                 "prompt" => "Böse Karte",
+                 "answer" => "bad",
+                 "track" => "alltag",
+                 "image_path" => "../evil.png"
+               })
     end
 
     test "accepts the wortschatz track and rejects unknown tracks", %{profile: profile} do
@@ -549,7 +571,7 @@ defmodule GermanB1.StudyTest do
           "prompt" => "Eins",
           "scenario" => "nachbarn",
           "item_type" => "phrase",
-          "item_key" => "p-nachbarn-01"
+          "item_key" => "x-phrase-01"
         }),
         seed_card("w01-arbeit-02", %{"prompt" => "Zwei"})
       ]

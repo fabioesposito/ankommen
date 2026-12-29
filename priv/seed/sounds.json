@@ -1,0 +1,31 @@
+{
+  "pairs": [
+    {"id": "ue-u", "a": "über", "b": "Ufer", "ipa_a": "ˈyːbɐ", "ipa_b": "ˈuːfɐ", "hint": "ü mit runden Lippen, u ohne Lippenrundung"},
+    {"id": "oe-o", "a": "schön", "b": "schon", "ipa_a": "ʃøːn", "ipa_b": "ʃoːn", "hint": "ö rund wie ü, o offen gesprochen"},
+    {"id": "ee-ie", "a": "See", "b": "sie", "ipa_a": "zeː", "ipa_b": "ziː", "hint": "langes e gegen langes i"},
+    {"id": "ch-sch", "a": "Kirche", "b": "Kirsche", "ipa_a": "ˈkɪʁçə", "ipa_b": "ˈkɪʁʃə", "hint": "ch weich in der Mitte, sch breit"},
+    {"id": "r-l", "a": "rot", "b": "Lot", "ipa_a": "ʁoːt", "ipa_b": "loːt", "hint": "r hinten im Rachen, l mit der Zungenspitze"},
+    {"id": "ie-i", "a": "bieten", "b": "bitten", "ipa_a": "ˈbiːtn̩", "ipa_b": "ˈbɪtn̩", "hint": "ie lang, i kurz und offen"},
+    {"id": "g-k", "a": "Garten", "b": "Karten", "ipa_a": "ˈɡaʁtn̩", "ipa_b": "ˈkaʁtn̩", "hint": "g stimmhaft, k ohne Stimme"},
+    {"id": "a-kurz-lang", "a": "Stadt", "b": "Staat", "ipa_a": "ʃtat", "ipa_b": "ʃtaːt", "hint": "Stadt kurz, Staat lang"},
+    {"id": "sch-s", "a": "scheinen", "b": "seinen", "ipa_a": "ˈʃaɪnən", "ipa_b": "ˈzaɪnən", "hint": "sch breit, s stimmhaft"},
+    {"id": "z-s", "a": "Zäune", "b": "Säue", "ipa_a": "ˈtsɔɪnə", "ipa_b": "ˈzɔɪnə", "hint": "z klingt wie ts, s stimmhaft"},
+    {"id": "pf-f", "a": "Pfanne", "b": "Fahne", "ipa_a": "ˈp͡fanə", "ipa_b": "ˈfaːnə", "hint": "pf mit kurzem Lippenverschluss"},
+    {"id": "w-f", "a": "weil", "b": "feil", "ipa_a": "vaɪl", "ipa_b": "faɪl", "hint": "w stimmhaft, f ohne Stimme"},
+    {"id": "ng-n", "a": "singen", "b": "sinnen", "ipa_a": "ˈzɪŋən", "ipa_b": "ˈzɪnən", "hint": "ng hinten im Gaumen, n vorne"}
+  ],
+  "sounds": [
+    {"letters": "ü", "ipa": "yː", "example": "über", "tip": "Lippen runden wie bei u, Zunge wie bei i"},
+    {"letters": "ö", "ipa": "øː", "example": "schön", "tip": "Lippen runden, Zunge wie bei e"},
+    {"letters": "ä", "ipa": "ɛː", "example": "Bär", "tip": "wie ein offenes, langes e"},
+    {"letters": "ch", "ipa": "ç", "example": "Kirche", "tip": "weiches ch nach e und i, wie ein Hauch"},
+    {"letters": "sch", "ipa": "ʃ", "example": "Schule", "tip": "Lippen leicht vorstülpen, breiter Luftstrom"},
+    {"letters": "r", "ipa": "ʁ", "example": "rot", "tip": "im Rachen gerieben, nicht gerollt"},
+    {"letters": "ei", "ipa": "aɪ", "example": "Bein", "tip": "gleitet von a nach i"},
+    {"letters": "ie", "ipa": "iː", "example": "Liebe", "tip": "immer langes i"},
+    {"letters": "z", "ipa": "ts", "example": "Zeit", "tip": "wie ein scharfes ts"},
+    {"letters": "w", "ipa": "v", "example": "Wein", "tip": "stimmhaft wie in Wasser"},
+    {"letters": "pf", "ipa": "p͡f", "example": "Pfanne", "tip": "Lippen schließen und dann f"},
+    {"letters": "ng", "ipa": "ŋ", "example": "singen", "tip": "hinten im Gaumen, wie in singen"}
+  ]
+}

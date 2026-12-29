@@ -81,7 +81,7 @@ defmodule GermanB1.StudyDashboardTest do
     Study.get_settings(profile.id, ~D[2026-12-19])
     dashboard = Study.dashboard(profile.id, @now)
 
-    assert dashboard.settings.new_per_day == 10
+    assert dashboard.settings.new_per_day == 6
     assert dashboard.day == 1
     assert dashboard.seed_seen == 0
     assert dashboard.seed_total == 0

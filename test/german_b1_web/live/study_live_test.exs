@@ -509,7 +509,7 @@ defmodule GermanB1Web.StudyLiveTest do
       nachbarn_phrase =
         Seed.expand_phrase_item(
           %{
-            "id" => "p-nachbarn-01",
+            "id" => "p-nachbarn-99",
             "prompt" => "Ask how the weekend was.",
             "english" => "How was the weekend?",
             "answer" => "Wie war das Wochenende?",
@@ -522,7 +522,7 @@ defmodule GermanB1Web.StudyLiveTest do
       nachbarn_word =
         Seed.expand_word_item(
           %{
-            "id" => "w-nachbarn-01",
+            "id" => "w-nachbarn-99",
             "type" => "noun",
             "term" => "die Nachbarschaft",
             "prompt" => "the neighborhood",
@@ -536,7 +536,7 @@ defmodule GermanB1Web.StudyLiveTest do
       alltag_word =
         Seed.expand_word_item(
           %{
-            "id" => "w-alltag-01",
+            "id" => "w-alltag-99",
             "type" => "noun",
             "term" => "das Hotel",
             "prompt" => "the hotel",
@@ -615,6 +615,21 @@ defmodule GermanB1Web.StudyLiveTest do
 
       render_click(view, "rate", %{"rating" => "3"})
       assert [%Review{rating: 3, prev_state: :new}] = Repo.all(Review)
+    end
+
+    test "renders a personal card image on the card front", %{conn: conn, profile: profile} do
+      {:ok, _} =
+        Study.create_card(profile.id, %{
+          "prompt" => "Bildkarte",
+          "answer" => "Karte mit Bild",
+          "track" => "alltag",
+          "image_path" => "test.png"
+        })
+
+      {:ok, _view, html} = live(conn, ~p"/lernen")
+
+      assert html =~ "Bildkarte"
+      assert html =~ ~s(src="/uploads/test.png")
     end
   end
 end

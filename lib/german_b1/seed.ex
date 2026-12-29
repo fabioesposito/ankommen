@@ -10,6 +10,7 @@ defmodule GermanB1.Seed do
   @kinds ~w(recognize produce cloze listen speak understand)
   @item_types ~w(phrase vocab)
   @tracks ~w(wortschatz arbeit alltag behoerde sprache)
+  @counts %{"alltag" => %{phrases: 48, words: 68}}
 
   def scenario_order, do: @scenario_order
 
@@ -223,8 +224,10 @@ defmodule GermanB1.Seed do
   end
 
   defp validate_phrases!(slug, phrases) do
-    unless is_list(phrases) and length(phrases) == 36 do
-      raise ArgumentError, "Invalid scenario #{slug}: expected 36 phrases"
+    expected = get_in(@counts, [slug, :phrases]) || 36
+
+    unless is_list(phrases) and length(phrases) == expected do
+      raise ArgumentError, "Invalid scenario #{slug}: expected #{expected} phrases"
     end
 
     for item <- phrases do
@@ -243,8 +246,10 @@ defmodule GermanB1.Seed do
   end
 
   defp validate_words!(slug, words) do
-    unless is_list(words) and length(words) == 60 do
-      raise ArgumentError, "Invalid scenario #{slug}: expected 60 words"
+    expected = get_in(@counts, [slug, :words]) || 60
+
+    unless is_list(words) and length(words) == expected do
+      raise ArgumentError, "Invalid scenario #{slug}: expected #{expected} words"
     end
 
     for word <- words do

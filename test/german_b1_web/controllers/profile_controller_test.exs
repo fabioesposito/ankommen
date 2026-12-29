@@ -35,7 +35,7 @@ defmodule GermanB1Web.ProfileControllerTest do
     assert get_session(conn, "profile_id") == profile.id
 
     setting = Repo.get_by!(Setting, profile_id: profile.id)
-    assert setting.new_per_day == 10
+    assert setting.new_per_day == 6
     assert setting.start_date == Date.utc_today()
   end
 

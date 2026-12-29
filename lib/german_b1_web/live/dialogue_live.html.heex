@@ -198,6 +198,13 @@
             Höre zuerst zu, antworte dann auf Deutsch und vergleiche mit der Musterantwort.
           </p>
         </div>
+        <a
+          :if={assigns[:filter_scenario]}
+          href="/dialoge"
+          class="btn btn-ghost btn-small"
+        >
+          Alle Dialoge
+        </a>
       </header>
 
       <section :for={scenario <- @scenarios} class="panel">

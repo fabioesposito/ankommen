@@ -29,7 +29,7 @@ defmodule GermanB1.ProfilesTest do
     assert profile.name == "Fabio"
 
     setting = Repo.get_by!(Setting, profile_id: profile.id)
-    assert setting.new_per_day == 10
+    assert setting.new_per_day == 6
     assert setting.start_date == Date.utc_today()
 
     card_ids = Repo.all(from c in Card, order_by: c.id, select: c.id)

@@ -379,4 +379,102 @@ defmodule GermanB1Web.CardsLiveTest do
     assert html =~ "How was the weekend?"
     refute html =~ "Phrase prompt"
   end
+
+  test "uploads an image for a custom card and shows a thumbnail", %{conn: conn} do
+    File.mkdir_p!(GermanB1.Uploads.dir())
+    on_exit(fn -> File.rm_rf(GermanB1.Uploads.dir()) end)
+
+    {:ok, view, _html} = live(conn, ~p"/karten")
+    assert has_element?(view, "#card-form input[type=file]")
+
+    png = <<137, 80, 78, 71, 13, 10, 26, 10, 42>>
+
+    upload =
+      file_input(view, "#card-form", :image, [
+        %{name: "hund.png", content: png, type: "image/png"}
+      ])
+
+    render_upload(upload, "hund.png")
+
+    html =
+      view
+      |> form("#card-form", %{
+        "card" => %{
+          "prompt" => "Mit Bild",
+          "answer" => "with image",
+          "example" => "",
+          "explanation" => "",
+          "track" => "alltag"
+        }
+      })
+      |> render_submit()
+
+    assert html =~ "Karte hinzugefügt."
+    card = Repo.get_by!(Card, prompt: "Mit Bild")
+    assert card.image_path =~ ~r/^[A-Za-z0-9_-]+\.png$/
+    assert File.read!(Path.join(GermanB1.Uploads.dir(), card.image_path)) == png
+    assert html =~ ~s(src="/uploads/#{card.image_path}")
+  end
+
+  test "saves a card without image and flashes when the upload is rejected", %{conn: conn} do
+    File.mkdir_p!(GermanB1.Uploads.dir())
+    on_exit(fn -> File.rm_rf(GermanB1.Uploads.dir()) end)
+    {:ok, view, _html} = live(conn, ~p"/karten")
+
+    upload =
+      file_input(view, "#card-form", :image, [
+        %{name: "notiz.gif", content: "GIF89a", type: "image/gif"}
+      ])
+
+    assert {:error, _reason} = render_upload(upload, "notiz.gif")
+
+    html =
+      view
+      |> form("#card-form", %{
+        "card" => %{
+          "prompt" => "Ohne Bild",
+          "answer" => "no image",
+          "example" => "",
+          "explanation" => "",
+          "track" => "alltag"
+        }
+      })
+      |> render_submit()
+
+    assert html =~ "Bild konnte nicht gespeichert werden"
+    assert html =~ "Bitte ein Bild als JPG, PNG oder WebP wählen."
+    card = Repo.get_by!(Card, prompt: "Ohne Bild")
+    assert card.image_path == nil
+  end
+
+  test "saves a card without image when the upload is too large", %{conn: conn} do
+    File.mkdir_p!(GermanB1.Uploads.dir())
+    on_exit(fn -> File.rm_rf(GermanB1.Uploads.dir()) end)
+    {:ok, view, _html} = live(conn, ~p"/karten")
+
+    upload =
+      file_input(view, "#card-form", :image, [
+        %{name: "riesig.png", content: :binary.copy("a", 5_000_001), type: "image/png"}
+      ])
+
+    assert {:error, _reason} = render_upload(upload, "riesig.png")
+
+    html =
+      view
+      |> form("#card-form", %{
+        "card" => %{
+          "prompt" => "Zu großes Bild",
+          "answer" => "too large",
+          "example" => "",
+          "explanation" => "",
+          "track" => "alltag"
+        }
+      })
+      |> render_submit()
+
+    assert html =~ "Bild konnte nicht gespeichert werden"
+    assert html =~ "Das Bild ist zu groß"
+    card = Repo.get_by!(Card, prompt: "Zu großes Bild")
+    assert card.image_path == nil
+  end
 end

@@ -20,6 +20,9 @@ defmodule GermanB1Web.Router do
 
     live_session :app, on_mount: [{GermanB1Web.ProfileAuth, :require_profile}] do
       live "/", TodayLive, :today
+      live "/missionen", MissionsLive, :index
+      live "/missionen/:id", MissionLive, :show
+      live "/toene", TonesLive, :tones
       live "/lernen", StudyLive, :study
       live "/hoeren", StudyLive, :listen
       live "/sprechen", StudyLive, :speak
@@ -32,6 +35,7 @@ defmodule GermanB1Web.Router do
       live "/coach", CoachLive, :coach
     end
 
+    get "/uploads/:file", UploadController, :show
     post "/api/transcribe", TranscribeController, :create
   end
 end

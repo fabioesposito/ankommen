@@ -255,6 +255,90 @@
       "english": "Excuse me, the bill is not correct.",
       "answer": "Entschuldigung, die Rechnung stimmt nicht.",
       "explanation": "stimmt nicht = isn't right."
+    },
+    {
+      "id": "p-alltag-37",
+      "prompt": "Order a beer at the bar.",
+      "english": "I'd like a beer, please.",
+      "answer": "Ich hätte gern ein Bier.",
+      "explanation": "höflich bestellen: ich hätte gern …"
+    },
+    {
+      "id": "p-alltag-38",
+      "prompt": "Ask what the bartender recommends.",
+      "english": "What do you recommend at the bar?",
+      "answer": "Was empfehlen Sie an der Bar?",
+      "explanation": "nach der Empfehlung fragen"
+    },
+    {
+      "id": "p-alltag-39",
+      "prompt": "Ask for a small beer.",
+      "english": "A small beer, please.",
+      "answer": "Ein kleines Bier, bitte.",
+      "explanation": "klein = small; Bier ist neutral: das Bier"
+    },
+    {
+      "id": "p-alltag-40",
+      "prompt": "Ask if you can pay by card at the bar.",
+      "english": "Can I pay by card at the bar?",
+      "answer": "Kann ich an der Bar mit Karte zahlen?",
+      "explanation": "mit Karte zahlen = pay by card"
+    },
+    {
+      "id": "p-alltag-41",
+      "prompt": "Say you would like to pay now.",
+      "english": "We'd like to pay now.",
+      "answer": "Wir möchten bitte zahlen.",
+      "explanation": "möchten = would like; bitte macht es höflich"
+    },
+    {
+      "id": "p-alltag-42",
+      "prompt": "Say cheers with your friends.",
+      "english": "Cheers! To you!",
+      "answer": "Prost! Auf dich!",
+      "explanation": "Prost! sagt man beim Anstoßen"
+    },
+    {
+      "id": "p-alltag-43",
+      "prompt": "Ask where the platform is.",
+      "english": "Where is the platform?",
+      "answer": "Wo ist der Bahnsteig?",
+      "explanation": "der Bahnsteig = train platform"
+    },
+    {
+      "id": "p-alltag-44",
+      "prompt": "Ask whether this train goes to Munich.",
+      "english": "Does this train go to Munich?",
+      "answer": "Fährt dieser Zug nach München?",
+      "explanation": "nach München fahren = go to Munich"
+    },
+    {
+      "id": "p-alltag-45",
+      "prompt": "Ask when the next train leaves.",
+      "english": "When does the next train leave?",
+      "answer": "Wann fährt der nächste Zug?",
+      "explanation": "der nächste Zug = the next train"
+    },
+    {
+      "id": "p-alltag-46",
+      "prompt": "Ask whether the train is delayed.",
+      "english": "Is the train delayed?",
+      "answer": "Hat der Zug Verspätung?",
+      "explanation": "Verspätung haben = to be delayed"
+    },
+    {
+      "id": "p-alltag-47",
+      "prompt": "Ask where the check-in is at the airport.",
+      "english": "Where is check-in at the airport?",
+      "answer": "Wo ist der Check-in am Flughafen?",
+      "explanation": "am Flughafen = at the airport"
+    },
+    {
+      "id": "p-alltag-48",
+      "prompt": "Ask where you can pick up your luggage.",
+      "english": "Where can I pick up my luggage?",
+      "answer": "Wo kann ich mein Gepäck abholen?",
+      "explanation": "Gepäck abholen = pick up luggage"
     }
   ],
   "words": [
@@ -739,6 +823,70 @@
       "prompt": "the bill, please",
       "example": "Die Rechnung, bitte!",
       "explanation": "Restaurant-Redemittel"
+    },
+    {
+      "id": "w-alltag-61",
+      "type": "noun",
+      "term": "das Glas",
+      "prompt": "the glass",
+      "example": "Das Glas ist noch halb voll.",
+      "explanation": "das Glas, -̈er"
+    },
+    {
+      "id": "w-alltag-62",
+      "type": "noun",
+      "term": "die Bar",
+      "prompt": "the bar",
+      "example": "Die Bar ist heute Abend gut besucht.",
+      "explanation": "die Bar, -s"
+    },
+    {
+      "id": "w-alltag-63",
+      "type": "noun",
+      "term": "der Zug",
+      "prompt": "the train",
+      "example": "Der Zug fährt in zehn Minuten.",
+      "explanation": "der Zug, -̈e"
+    },
+    {
+      "id": "w-alltag-64",
+      "type": "noun",
+      "term": "der Bahnsteig",
+      "prompt": "the platform",
+      "example": "Der Bahnsteig ist gleich links.",
+      "explanation": "der Bahnsteig, -e"
+    },
+    {
+      "id": "w-alltag-65",
+      "type": "noun",
+      "term": "der Flughafen",
+      "prompt": "the airport",
+      "example": "Der Flughafen liegt weit außerhalb.",
+      "explanation": "der Flughafen, -̈"
+    },
+    {
+      "id": "w-alltag-66",
+      "type": "noun",
+      "term": "die Verspätung",
+      "prompt": "the delay",
+      "example": "Die Verspätung beträgt zehn Minuten.",
+      "explanation": "die Verspätung, -en"
+    },
+    {
+      "id": "w-alltag-67",
+      "type": "noun",
+      "term": "das Gepäck",
+      "prompt": "the luggage",
+      "example": "Das Gepäck steht am Ausgang.",
+      "explanation": "das Gepäck (ohne Plural)"
+    },
+    {
+      "id": "w-alltag-68",
+      "type": "noun",
+      "term": "der Fahrplan",
+      "prompt": "the timetable",
+      "example": "Der Fahrplan hängt am Bahnsteig.",
+      "explanation": "der Fahrplan, -̈e"
     }
   ],
   "dialogues": [

@@ -7,14 +7,16 @@ defmodule GermanB1Web.Layouts do
 
   @nav [
     %{key: :today, href: "/", label: "Heute", num: "01"},
-    %{key: :study, href: "/lernen", label: "Lernen", num: "02"},
-    %{key: :dialogues, href: "/dialoge", label: "Dialoge", num: "03"},
-    %{key: :szenarien, href: "/szenarien", label: "Szenarien", num: "04"},
-    %{key: :listen, href: "/hoeren", label: "Hören", num: "05"},
-    %{key: :speak, href: "/sprechen", label: "Sprechen", num: "06"},
-    %{key: :cards, href: "/karten", label: "Karten", num: "07"},
-    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "08"},
-    %{key: :coach, href: "/coach", label: "Coach", num: "09"}
+    %{key: :missions, href: "/missionen", label: "Missionen", num: "02"},
+    %{key: :tones, href: "/toene", label: "Töne", num: "03"},
+    %{key: :study, href: "/lernen", label: "Lernen", num: "04"},
+    %{key: :dialogues, href: "/dialoge", label: "Dialoge", num: "05"},
+    %{key: :szenarien, href: "/szenarien", label: "Szenarien", num: "06"},
+    %{key: :listen, href: "/hoeren", label: "Hören", num: "07"},
+    %{key: :speak, href: "/sprechen", label: "Sprechen", num: "08"},
+    %{key: :cards, href: "/karten", label: "Karten", num: "09"},
+    %{key: :progress, href: "/fortschritt", label: "Fortschritt", num: "10"},
+    %{key: :coach, href: "/coach", label: "Coach", num: "11"}
   ]
 
   attr :flash, :map, required: true

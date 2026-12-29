@@ -188,6 +188,93 @@ defmodule GermanB1.CoachTest do
     end
   end
 
+  describe "mission_context/1 and reply_for/2" do
+    test "uses coach_prompt verbatim and the scenario starter" do
+      mission = %{
+        id: 7,
+        title: "An der Bar",
+        situation: "Bestellen und small talken",
+        scenario: :alltag,
+        coach_prompt: "Custom mission prompt"
+      }
+
+      context = Coach.mission_context(mission)
+      assert context.id == "mission-7"
+      assert context.title == "An der Bar"
+      assert context.subtitle == "Bestellen und small talken"
+      assert context.goal == "Bestellen und small talken"
+      assert context.system_prompt == "Custom mission prompt"
+      assert context.starter == Coach.get_scenario("alltag").starter
+      assert context.mission_id == 7
+
+      no_scenario = %{
+        id: 8,
+        title: "Bar",
+        situation: "Abend",
+        scenario: nil,
+        coach_prompt: "Eigener Prompt"
+      }
+
+      assert Coach.mission_context(no_scenario).starter == "Guten Tag! Was kann ich für Sie tun?"
+    end
+
+    test "falls back to the scenario prompt plus situation, or a generic prompt" do
+      mission = %{
+        id: 9,
+        title: "Termin",
+        situation: "Unterlagen beim Bürgeramt",
+        scenario: :behoerde,
+        coach_prompt: nil
+      }
+
+      context = Coach.mission_context(mission)
+      assert context.system_prompt =~ Coach.get_scenario("behoerde").system_prompt
+      assert context.system_prompt =~ "Termin"
+      assert context.system_prompt =~ "Unterlagen beim Bürgeramt"
+
+      generic =
+        Coach.mission_context(%{
+          id: 10,
+          title: "Eigene",
+          situation: "Mit dem Nachbarn reden",
+          scenario: nil,
+          coach_prompt: "  "
+        })
+
+      assert generic.system_prompt =~ "Mit dem Nachbarn reden"
+      assert generic.system_prompt =~ "Korrektur:"
+      assert generic.system_prompt =~ "Do not switch to English"
+    end
+
+    test "reply_for/2 sends the context system prompt and keeps key errors" do
+      System.put_env("DEEPSEEK_API_KEY", "sk-secret")
+      test_pid = self()
+
+      Req.Test.stub(GermanB1.Coach, fn conn ->
+        body = conn |> Req.Test.raw_body() |> IO.iodata_to_binary() |> Jason.decode!()
+        send(test_pid, {:system, hd(body["messages"])["content"]})
+        Req.Test.json(conn, valid_completion("Hallo!\nKorrektur: —"))
+      end)
+
+      context =
+        Coach.mission_context(%{
+          id: 12,
+          title: "Bar",
+          situation: "Bestellen",
+          scenario: :alltag,
+          coach_prompt: "Special mission prompt"
+        })
+
+      assert {:ok, "Hallo!\nKorrektur: —"} =
+               Coach.reply_for(context, [%{role: "user", content: "Ein Bier, bitte."}])
+
+      assert_received {:system, "Special mission prompt"}
+
+      System.delete_env("DEEPSEEK_API_KEY")
+      assert Coach.reply_for(context, []) == {:error, :not_configured}
+    end
+  end
+
   describe "error_message/1" do
     test "returns a non-empty friendly message for every error atom" do
       for reason <- [

@@ -108,6 +108,12 @@
         </p>
 
         <article :for={card <- @listing.cards} class="card-row">
+          <img
+            :if={card.image_path}
+            src={GermanB1.Uploads.url(card.image_path)}
+            class="card-thumb"
+            alt=""
+          />
           <div class="card-row-top">
             <.track_badge track={card.track} />
             <.kind_badge kind={card.kind} />
@@ -163,7 +169,7 @@
         </div>
       </div>
 
-      <form id="card-form" phx-submit="save_card" class="form-grid">
+      <form id="card-form" phx-submit="save_card" phx-change="validate_card" class="form-grid">
         <div class="field field-full">
           <label for="card-prompt">Prompt</label>
           <input
@@ -205,6 +211,21 @@
           </select>
           <p :if={field_error(@form_errors, "track")} class="error-text">
             {field_error(@form_errors, "track")}
+          </p>
+        </div>
+
+        <div class="field field-full">
+          <label for="card-image">Bild (optional)</label>
+          <.live_file_input upload={@uploads.image} />
+          <p :for={err <- upload_errors(@uploads.image)} class="error-text">
+            {upload_error_message(err)}
+          </p>
+          <p
+            :for={entry <- @uploads.image.entries}
+            :if={upload_errors(@uploads.image, entry) != []}
+            class="error-text"
+          >
+            {upload_error_message(hd(upload_errors(@uploads.image, entry)))}
           </p>
         </div>
 

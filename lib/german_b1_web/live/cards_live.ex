@@ -1,7 +1,7 @@
 defmodule GermanB1Web.CardsLive do
   use GermanB1Web, :live_view
 
-  alias GermanB1.{Curriculum, Seed, Study}
+  alias GermanB1.{Curriculum, Seed, Study, Uploads}
 
   @default_filters %{
     "q" => "",
@@ -25,6 +25,11 @@ defmodule GermanB1Web.CardsLive do
   def mount(_params, _session, socket) do
     {:ok,
      socket
+     |> allow_upload(:image,
+       accept: ~w(.jpg .jpeg .png .webp),
+       max_entries: 1,
+       max_file_size: 5_000_000
+     )
      |> assign(:page_title, "Karten")
      |> assign(:filters, @default_filters)
      |> assign(:form, @default_form)
@@ -56,14 +61,31 @@ defmodule GermanB1Web.CardsLive do
     {:noreply, socket |> assign(:filters, filters) |> assign_listing()}
   end
 
+  def handle_event("validate_card", %{"card" => params}, socket) when is_map(params) do
+    form = Map.merge(socket.assigns.form, Map.take(params, Map.keys(@default_form)))
+    {:noreply, assign(socket, :form, form)}
+  end
+
+  def handle_event("validate_card", _params, socket), do: {:noreply, socket}
+
   def handle_event("save_card", %{"card" => params}, socket) when is_map(params) do
-    params = Map.take(params, ["prompt", "answer", "example", "explanation", "track"])
+    params =
+      Map.take(params, ["prompt", "answer", "example", "explanation", "track", "image_path"])
+
+    {socket, image_path, upload_error} = consume_image(socket)
+    params = if image_path, do: Map.put(params, "image_path", image_path), else: params
 
     case Study.create_card(socket.assigns.current_profile.id, params) do
       {:ok, _card} ->
+        socket =
+          if upload_error do
+            put_flash(socket, :error, upload_flash_message(upload_error))
+          else
+            put_flash(socket, :info, "Karte hinzugefügt.")
+          end
+
         {:noreply,
          socket
-         |> put_flash(:info, "Karte hinzugefügt.")
          |> assign(:filters, @default_filters)
          |> assign(:form, @default_form)
          |> assign(:form_errors, %{})
@@ -78,6 +100,65 @@ defmodule GermanB1Web.CardsLive do
   end
 
   def handle_event("save_card", _params, socket), do: {:noreply, socket}
+
+  defp consume_image(socket) do
+    config = socket.assigns.uploads.image
+    entries = config.entries
+
+    case Enum.find(entries, &(not &1.valid? or not &1.done?)) do
+      %{} = entry ->
+        reason =
+          case Phoenix.Component.upload_errors(config, entry) do
+            [reason | _] -> reason
+            [] -> :upload_failed
+          end
+
+        {reject_entries(socket, entries), nil, reason}
+
+      nil ->
+        results =
+          consume_uploaded_entries(socket, :image, fn %{path: path}, entry ->
+            {:ok, Uploads.store(path, entry.client_name)}
+          end)
+
+        case results do
+          [{:ok, filename}] -> {socket, filename, nil}
+          [{:error, reason}] -> {socket, nil, reason}
+          [] -> {socket, nil, nil}
+        end
+    end
+  end
+
+  defp reject_entries(socket, entries) do
+    socket =
+      Enum.reduce(entries, socket, fn entry, sock ->
+        cancel_upload(sock, :image, entry.ref)
+      end)
+
+    case socket.assigns.uploads.image.entries do
+      [] ->
+        socket
+
+      remaining ->
+        Phoenix.LiveView.Upload.drop_upload_entries(
+          socket,
+          socket.assigns.uploads.image,
+          Enum.map(remaining, & &1.ref)
+        )
+    end
+  end
+
+  defp upload_flash_message(reason) do
+    "Bild konnte nicht gespeichert werden — Karte wurde ohne Bild gespeichert. " <>
+      upload_error_message(reason)
+  end
+
+  defp upload_error_message(:too_large), do: "Das Bild ist zu groß (höchstens 5 MB)."
+
+  defp upload_error_message(reason) when reason in [:not_accepted, :invalid_type],
+    do: "Bitte ein Bild als JPG, PNG oder WebP wählen."
+
+  defp upload_error_message(_reason), do: "Erlaubt sind JPG, PNG oder WebP bis 5 MB."
 
   defp assign_listing(socket) do
     listing = Study.list_cards(socket.assigns.current_profile.id, socket.assigns.filters)

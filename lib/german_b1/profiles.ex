@@ -30,11 +30,12 @@ defmodule GermanB1.Profiles do
            {:ok, _setting} <-
              Repo.insert(
                Setting.changeset(%Setting{profile_id: profile.id}, %{
-                 new_per_day: 10,
+                 new_per_day: 6,
                  start_date: today
                })
              ) do
         create_card_states(profile)
+        GermanB1.Missions.seed_for_profile(profile.id)
         profile
       else
         {:error, changeset} -> Repo.rollback(changeset)

@@ -12,18 +12,42 @@
     </div>
   </header>
 
-  <section class="hero-card">
+  <section class="hero-card" id="today-mission">
     <div class="hero-copy">
       <p class="eyebrow">Heute</p>
-      <h2>
-        {if ready?(@dashboard), do: "Für heute geschafft.", else: "Deine nächste Runde wartet."}
-      </h2>
-      <p class="hero-counts">
-        <span class="mono">{@dashboard.due_reviews} fällig</span>
-        <span class="dot" aria-hidden="true">·</span>
-        <span class="mono">{@dashboard.new_left} neue Karten</span>
+
+      <%= if @overview.current do %>
+        <h2>{@overview.current.title}</h2>
+        <p>{@overview.current.situation}</p>
+        <p class="mono muted">
+          {@current_progress.seen} / {@current_progress.total} Karten ·
+          <a href={"/missionen/#{@overview.current.id}"} class="text-link">Details</a>
+        </p>
+      <% else %>
+        <h2>Noch keine Mission gewählt.</h2>
+        <p class="muted">Wähle eine Mission oder lege eine eigene an.</p>
+        <a href="/missionen" class="btn btn-ghost btn-small">Mission wählen</a>
+      <% end %>
+
+      <p :if={deadline_text(@overview.deadline_days)} class="mono deadline-line">
+        {deadline_text(@overview.deadline_days)}
+        <span :if={@overview.deadline && @overview.deadline.target_date}>
+          · {format_date(@overview.deadline.target_date)}
+        </span>
+      </p>
+
+      <p
+        :if={
+          @overview.suggested &&
+            (@overview.current == nil || @overview.suggested.id != @overview.current.id)
+        }
+        id="next-mission"
+        class="muted"
+      >
+        Nächste Mission: <a href="/missionen" class="text-link">{@overview.suggested.title}</a>
       </p>
     </div>
+
     <div class="hero-actions">
       <a :if={not ready?(@dashboard)} href="/lernen" class="btn btn-primary">
         Lernen starten <span aria-hidden="true">→</span>
@@ -33,6 +57,118 @@
       </span>
       <a href="/dialoge" class="btn btn-secondary">Dialoge üben</a>
     </div>
+  </section>
+
+  <section class="panel" id="session-blocks">
+    <div class="panel-head">
+      <div>
+        <p class="eyebrow">Heute · 60 Minuten</p>
+        <h2>Deine Session</h2>
+      </div>
+    </div>
+
+    <div class="session-blocks">
+      <article class="session-block">
+        <p class="eyebrow">1 · Töne</p>
+        <h3>Töne</h3>
+        <p class="muted">10 Min · Minimalpaare &amp; Sätze</p>
+        <a href="/toene" class="btn btn-secondary btn-small">Töne starten</a>
+      </article>
+
+      <article class="session-block">
+        <p class="eyebrow">2 · Chunks</p>
+        <h3>Chunks</h3>
+        <p class="mono muted">
+          {@dashboard.due_reviews} fällig · {@dashboard.new_left} neue Karten
+        </p>
+        <p class="muted">25 Min · Karten aus deiner Mission</p>
+        <a href="/lernen" class="btn btn-secondary btn-small">Chunks starten</a>
+      </article>
+
+      <article class="session-block">
+        <p class="eyebrow">3 · Rollenspiel</p>
+        <h3>Rollenspiel</h3>
+        <p class="muted">15 Min · laut üben</p>
+        <div class="card-audio">
+          <a href="/dialoge" class="btn btn-secondary btn-small">Dialoge üben</a>
+          <a
+            href={
+              if @overview.current,
+                do: "/coach?mission=#{@overview.current.id}",
+                else: "/coach"
+            }
+            class="btn btn-ghost btn-small"
+          >
+            Coach
+          </a>
+        </div>
+      </article>
+
+      <article class="session-block">
+        <p class="eyebrow">4 · Capture</p>
+        <h3>Capture</h3>
+        <p class="muted">10 Min · was du heute brauchst</p>
+
+        <form
+          id="capture-form"
+          phx-submit="capture"
+          phx-change="validate_capture"
+          class="form-grid"
+        >
+          <div class="field field-full">
+            <label for="capture-prompt">Was willst du sagen?</label>
+            <input
+              id="capture-prompt"
+              type="text"
+              name="capture[prompt]"
+              value={@capture_form["prompt"]}
+              placeholder="z. B. Am Tresen bestellen"
+            />
+            <p :if={field_error(@capture_errors, "prompt")} class="error-text">
+              {field_error(@capture_errors, "prompt")}
+            </p>
+          </div>
+
+          <div class="field field-full">
+            <label for="capture-answer">Auf Deutsch</label>
+            <input
+              id="capture-answer"
+              type="text"
+              name="capture[answer]"
+              value={@capture_form["answer"]}
+              placeholder="z. B. Ich hätte gern ein Bier."
+            />
+            <p :if={field_error(@capture_errors, "answer")} class="error-text">
+              {field_error(@capture_errors, "answer")}
+            </p>
+          </div>
+
+          <div class="field field-full">
+            <label for="capture-image">Bild (optional)</label>
+            <.live_file_input upload={@uploads.image} />
+            <p :for={err <- upload_errors(@uploads.image)} class="error-text">
+              {upload_error_message(err)}
+            </p>
+            <p
+              :for={entry <- @uploads.image.entries}
+              :if={upload_errors(@uploads.image, entry) != []}
+              class="error-text"
+            >
+              {upload_error_message(hd(upload_errors(@uploads.image, entry)))}
+            </p>
+          </div>
+
+          <div class="field field-full">
+            <button type="submit" class="btn btn-primary btn-small">Karte speichern</button>
+          </div>
+        </form>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel" id="input-tip">
+    <p class="eyebrow">Input diese Woche</p>
+    <p>{@input_tip}</p>
   </section>
 
   <section class="stat-grid" aria-label="Tagesübersicht">
@@ -55,35 +191,6 @@
       <span class="stat-label">Heute wiederholt</span>
       <strong class="stat-value">{@dashboard.reviews_today}</strong>
       <span class="stat-meta">insgesamt {@dashboard.total_reviews}</span>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-head">
-      <div>
-        <p class="eyebrow">Szenarien</p>
-        <h2>Dein Alltag auf Deutsch</h2>
-      </div>
-      <a href="/szenarien" class="text-link">Alle Szenarien →</a>
-    </div>
-
-    <div class="scenario-grid">
-      <a
-        :for={scenario <- @dashboard.scenarios}
-        href={"/szenarien/#{scenario.slug}"}
-        class="scenario-card scenario-card-mini"
-      >
-        <p class="eyebrow">Szenario</p>
-        <h3>{scenario.title}</h3>
-        <p class="mono muted">
-          Sätze {scenario.phrase_seen} / {scenario.phrase_total} · Wörter {scenario.word_seen} / {scenario.word_total}
-        </p>
-        <.progress_bar
-          value={scenario.phrase_seen}
-          total={scenario.phrase_total}
-          label={"#{scenario.title} Sätze"}
-        />
-      </a>
     </div>
   </section>
 

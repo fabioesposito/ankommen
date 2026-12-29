@@ -146,6 +146,22 @@ defmodule GermanB1Web.DialogueLiveTest do
     assert html =~ ~s(href="/dialoge")
   end
 
+  test "filters dialogues by scenario query and links back to all dialogues", %{conn: conn} do
+    {:ok, _view, html} = live(conn, ~p"/dialoge?scenario=alltag")
+
+    assert html =~ "Restaurant, Café &amp; Hotel"
+    refute html =~ "Nachbarn &amp; Hund"
+    refute html =~ ~s(href="/dialoge/d-nachbarn-01")
+    assert html =~ ~s(href="/dialoge/d-alltag-01")
+    assert html =~ ~s(href="/dialoge")
+    assert html =~ "Alle Dialoge"
+    assert length(Regex.scan(~r/href="\/dialoge\/d-/, html)) == 3
+
+    {:ok, _view, html} = live(conn, ~p"/dialoge?scenario=bogus")
+    assert length(Regex.scan(~r/href="\/dialoge\/d-/, html)) == 12
+    refute html =~ "Alle Dialoge"
+  end
+
   test "every scenario dialogue data is reachable", %{conn: conn} do
     for scenario <- Seed.load_scenarios(), dialogue <- scenario["dialogues"] do
       {:ok, view, html} = live(conn, ~p"/dialoge/#{dialogue["id"]}")

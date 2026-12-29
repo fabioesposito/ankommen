@@ -3,7 +3,8 @@ defmodule GermanB1.Study do
 
   import Ecto.Query
 
-  alias GermanB1.{Curriculum, Repo, Scheduler, Seed, Speech}
+  alias GermanB1.{Curriculum, Missions, Repo, Scheduler, Seed, Speech}
+  alias GermanB1.Missions.{Mission, MissionCard}
   alias GermanB1.Profiles.Profile
   alias GermanB1.Study.{Card, CardState, Review, Setting}
 
@@ -42,7 +43,7 @@ defmodule GermanB1.Study do
       nil ->
         Repo.insert!(%Setting{
           profile_id: profile_id,
-          new_per_day: 10,
+          new_per_day: 6,
           start_date: today
         })
 
@@ -75,19 +76,23 @@ defmodule GermanB1.Study do
       Repo.transaction(fn ->
         profile_ids = Repo.all(from p in Profile, select: p.id)
 
-        cards
-        |> Enum.with_index()
-        |> Enum.reduce(%{inserted: 0, updated: 0}, fn {card, index}, acc ->
-          attrs = normalize_seed_attrs(card, index)
+        acc =
+          cards
+          |> Enum.with_index()
+          |> Enum.reduce(%{inserted: 0, updated: 0}, fn {card, index}, acc ->
+            attrs = normalize_seed_attrs(card, index)
 
-          case find_seed_card(attrs.external_id) do
-            nil ->
-              insert_seed_card(attrs, profile_ids, acc)
+            case find_seed_card(attrs.external_id) do
+              nil ->
+                insert_seed_card(attrs, profile_ids, acc)
 
-            existing ->
-              update_seed_card(existing, attrs, acc)
-          end
-        end)
+              existing ->
+                update_seed_card(existing, attrs, acc)
+            end
+          end)
+
+        Missions.seed_all()
+        acc
       end)
 
     case result do
@@ -135,9 +140,11 @@ defmodule GermanB1.Study do
         if stale_ids != [] do
           Repo.delete_all(from r in Review, where: r.card_id in ^stale_ids)
           Repo.delete_all(from s in CardState, where: s.card_id in ^stale_ids)
+          Repo.delete_all(from mc in MissionCard, where: mc.card_id in ^stale_ids)
           Repo.delete_all(from c in Card, where: c.id in ^stale_ids)
         end
 
+        Missions.seed_all()
         Map.put(acc, :removed, length(stale_ids))
       end)
 
@@ -506,23 +513,68 @@ defmodule GermanB1.Study do
       |> apply_queue_opts(profile_id, opts)
       |> Repo.all()
 
-    new_cards =
-      if remaining > 0 do
+    new_cards = new_cards(profile_id, settings, remaining, opts)
+
+    due ++ new_cards
+  end
+
+  defp new_cards(_profile_id, _settings, remaining, _opts) when remaining <= 0, do: []
+
+  defp new_cards(profile_id, settings, remaining, opts) do
+    if opts == [] and mission_scope_active?(profile_id, settings) do
+      mission_id = settings.current_mission_id
+
+      personal =
         from(c in Card,
           join: s in CardState,
           on: s.card_id == c.id and s.profile_id == ^profile_id,
-          where: s.state == :new,
+          where: s.state == :new and c.source == :user and c.profile_id == ^profile_id,
           order_by: [asc: c.week, asc: c.position, asc: c.id],
           limit: ^remaining,
           preload: [state: s]
         )
         |> apply_queue_opts(profile_id, opts)
         |> Repo.all()
-      else
-        []
-      end
 
-    due ++ new_cards
+      left = remaining - length(personal)
+
+      mission_cards =
+        if left > 0 do
+          from(c in Card,
+            join: s in CardState,
+            on: s.card_id == c.id and s.profile_id == ^profile_id,
+            join: mc in MissionCard,
+            on: mc.card_id == c.id and mc.mission_id == ^mission_id,
+            where: s.state == :new and c.source != :user,
+            order_by: [asc: c.week, asc: c.position, asc: c.id],
+            limit: ^left,
+            preload: [state: s]
+          )
+          |> apply_queue_opts(profile_id, opts)
+          |> Repo.all()
+        else
+          []
+        end
+
+      personal ++ mission_cards
+    else
+      from(c in Card,
+        join: s in CardState,
+        on: s.card_id == c.id and s.profile_id == ^profile_id,
+        where: s.state == :new,
+        order_by: [asc: c.week, asc: c.position, asc: c.id],
+        limit: ^remaining,
+        preload: [state: s]
+      )
+      |> apply_queue_opts(profile_id, opts)
+      |> Repo.all()
+    end
+  end
+
+  defp mission_scope_active?(_profile_id, %{current_mission_id: nil}), do: false
+
+  defp mission_scope_active?(profile_id, %{current_mission_id: mission_id}) do
+    Repo.exists?(from m in Mission, where: m.id == ^mission_id and m.profile_id == ^profile_id)
   end
 
   defp apply_queue_opts(query, profile_id, opts) do

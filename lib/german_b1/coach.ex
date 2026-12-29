@@ -99,56 +99,116 @@ defmodule GermanB1.Coach do
     end
   end
 
-  def reply(scenario_id, messages) when is_list(messages) do
-    with {:ok, scenario} <- fetch_scenario(scenario_id),
-         {:ok, api_key} <- fetch_api_key() do
-      history =
-        messages
-        |> Enum.take(-@max_history)
-        |> Enum.map(&normalize_message/1)
+  def mission_context(mission) do
+    id = field(mission, :id)
+    title = field(mission, :title)
+    situation = field(mission, :situation)
+    scenario = scenario_for(field(mission, :scenario))
+    coach_prompt = field(mission, :coach_prompt)
 
-      body = %{
-        "model" => model(),
-        "messages" => [%{"role" => "system", "content" => scenario.system_prompt} | history],
-        "temperature" => 0.7,
-        "max_tokens" => 400,
-        "stream" => false,
-        "thinking" => %{"type" => "disabled"}
-      }
+    starter =
+      if scenario, do: scenario.starter, else: "Guten Tag! Was kann ich für Sie tun?"
 
-      req_options =
-        :german_b1
-        |> Application.get_env(__MODULE__, [])
-        |> Keyword.get(:req_options, [])
+    system_prompt =
+      cond do
+        is_binary(coach_prompt) and String.trim(coach_prompt) != "" ->
+          String.trim(coach_prompt)
 
-      options =
-        Keyword.merge(req_options,
-          json: body,
-          headers: [{"authorization", "Bearer #{api_key}"}],
-          receive_timeout: 30_000,
-          retry: false
-        )
+        scenario != nil ->
+          "#{scenario.system_prompt} Current situation: #{title} — #{situation}."
 
-      case Req.post(@endpoint, options) do
-        {:ok, %Req.Response{status: 200, body: response_body}} ->
-          parse_reply(response_body)
-
-        {:ok, %Req.Response{status: status}} when status in [401, 403] ->
-          {:error, :unauthorized}
-
-        {:ok, %Req.Response{status: 429}} ->
-          {:error, :rate_limited}
-
-        {:ok, %Req.Response{}} ->
-          {:error, :api_error}
-
-        {:error, _reason} ->
-          {:error, :network}
+        true ->
+          "You are a patient B1 German roleplay partner for everyday day-to-day situations in Germany. " <>
+            "Stay in role for this situation: #{title} — #{situation}. " <>
+            "Reply in short, natural German at B1 level (2-3 sentences) and ask one simple follow-up question. " <>
+            "Do not switch to English unless the learner explicitly asks. " <>
+            "End every reply with a separate line starting with 'Korrektur:' that briefly corrects the learner's last German message " <>
+            "(grammar, vocabulary or register), or write 'Korrektur: —' if it was fine. Be warm and encouraging."
       end
+
+    %{
+      id: "mission-#{id}",
+      title: title,
+      subtitle: situation,
+      goal: situation,
+      starter: starter,
+      system_prompt: system_prompt,
+      mission_id: id
+    }
+  end
+
+  def reply(scenario_id, messages) when is_list(messages) do
+    with {:ok, scenario} <- fetch_scenario(scenario_id) do
+      reply_for(scenario, messages)
     end
   end
 
   def reply(_scenario_id, _messages), do: {:error, :unknown_scenario}
+
+  def reply_for(%{system_prompt: system_prompt}, messages) when is_list(messages) do
+    with {:ok, api_key} <- fetch_api_key() do
+      request(system_prompt, messages, api_key)
+    end
+  end
+
+  def reply_for(_context, _messages), do: {:error, :unknown_scenario}
+
+  defp request(system_prompt, messages, api_key) do
+    history =
+      messages
+      |> Enum.take(-@max_history)
+      |> Enum.map(&normalize_message/1)
+
+    body = %{
+      "model" => model(),
+      "messages" => [%{"role" => "system", "content" => system_prompt} | history],
+      "temperature" => 0.7,
+      "max_tokens" => 400,
+      "stream" => false,
+      "thinking" => %{"type" => "disabled"}
+    }
+
+    req_options =
+      :german_b1
+      |> Application.get_env(__MODULE__, [])
+      |> Keyword.get(:req_options, [])
+
+    options =
+      Keyword.merge(req_options,
+        json: body,
+        headers: [{"authorization", "Bearer #{api_key}"}],
+        receive_timeout: 30_000,
+        retry: false
+      )
+
+    case Req.post(@endpoint, options) do
+      {:ok, %Req.Response{status: 200, body: response_body}} ->
+        parse_reply(response_body)
+
+      {:ok, %Req.Response{status: status}} when status in [401, 403] ->
+        {:error, :unauthorized}
+
+      {:ok, %Req.Response{status: 429}} ->
+        {:error, :rate_limited}
+
+      {:ok, %Req.Response{}} ->
+        {:error, :api_error}
+
+      {:error, _reason} ->
+        {:error, :network}
+    end
+  end
+
+  defp field(map, key) when is_map(map) do
+    Map.get(map, key) || Map.get(map, Atom.to_string(key))
+  end
+
+  defp scenario_for(nil), do: nil
+
+  defp scenario_for(scenario) when is_atom(scenario), do: get_scenario(Atom.to_string(scenario))
+
+  defp scenario_for(scenario) when is_binary(scenario), do: get_scenario(scenario)
+  defp scenario_for(_), do: nil
 
   def error_message(reason) do
     Map.get(
