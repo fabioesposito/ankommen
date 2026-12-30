@@ -7,12 +7,13 @@ defmodule Ankommen.SoundDrill do
   alias Ankommen.Missions.MissionCard
   alias Ankommen.Study.Card
 
-  @seed_path Path.join(:code.priv_dir(:ankommen), "seed/sounds.json")
   @pair_fields ~w(id a b ipa_a ipa_b hint)
   @sound_fields ~w(letters ipa example tip)
 
+  defp seed_path, do: Path.join(:code.priv_dir(:ankommen), "seed/sounds.json")
+
   def load_seed do
-    decoded = @seed_path |> File.read!() |> Jason.decode!()
+    decoded = seed_path() |> File.read!() |> Jason.decode!()
     seed = %{pairs: Map.get(decoded, "pairs"), sounds: Map.get(decoded, "sounds")}
     validate_seed!(seed)
     seed

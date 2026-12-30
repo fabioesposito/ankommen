@@ -1,12 +1,13 @@
 defmodule Ankommen.MissionSeed do
   @moduledoc "Loads and validates seeded mission templates."
 
-  @missions_path Path.join(:code.priv_dir(:ankommen), "seed/missions.json")
   @scenarios ~w(nachbarn alltag behoerde arbeit)
   @arcs ~w(start travel work behoerde)
 
+  defp seed_path, do: Path.join(:code.priv_dir(:ankommen), "seed/missions.json")
+
   def load do
-    decoded = @missions_path |> File.read!() |> Jason.decode!()
+    decoded = seed_path() |> File.read!() |> Jason.decode!()
     validate!(decoded)
     Map.fetch!(decoded, "missions")
   end

@@ -3,7 +3,6 @@ defmodule Ankommen.Seed do
 
   alias Ankommen.{AnswerCheck, Study}
 
-  @seed_dir Path.join(:code.priv_dir(:ankommen), "seed")
   @scenario_order [:nachbarn, :alltag, :behoerde, :arbeit]
   @scenario_ids Enum.map(@scenario_order, &Atom.to_string/1)
   @types ~w(noun verb adjective adverb function phrase)
@@ -14,7 +13,9 @@ defmodule Ankommen.Seed do
 
   def scenario_order, do: @scenario_order
 
-  def load_scenarios(root \\ @seed_dir) do
+  defp seed_dir, do: Path.join(:code.priv_dir(:ankommen), "seed")
+
+  def load_scenarios(root \\ seed_dir()) do
     root
     |> Path.join("scenarios/*.json")
     |> Path.wildcard()
@@ -113,7 +114,7 @@ defmodule Ankommen.Seed do
     [produce, speak, listen]
   end
 
-  def load_cards(root \\ @seed_dir) do
+  def load_cards(root \\ seed_dir()) do
     scenarios = load_scenarios(root)
     validate_scenarios!(scenarios)
 
